@@ -30,7 +30,7 @@
   
 
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
   
 
@@ -40,6 +40,7 @@
   <link rel="alternate" type="application/rss+xml" title="MitxelMoriana" href="http://mitxelmoriana.com/feed.xml">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
+
     <body>
         <script>
     (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -66,8 +67,6 @@
         </svg>
       </a>
       <div class="trigger">
-        
-          <a class="page-link" href="/cv/">CV</a>
         
       </div>
     </nav>
@@ -138,8 +137,9 @@ para tratar de delimitar linealmente las categorías “de respuesta”, en este
 
 <p>Como veremos, la función objetivo a optimizar en la clasificación lineal como problema de regresión logística
 no tendrá una solución “en forma cerrada” (closed-form solution) o, dicho de otro modo,
-que no vamos a poder encontrar una solución en forma de expresión matemática con operaciones “sencillas”.
-Esta dificultad nos va a permitir introducir un algoritmo de búsqueda de soluciones de forma iterativa que, de hecho,
+que no vamos a poder encontrar una fórmula con solución exacta.</p>
+
+<p>Esta dificultad nos va a permitir introducir un algoritmo de búsqueda de soluciones de forma iterativa que, de hecho,
 aplicaremos a la resolución de muchos otros problemas de optimización que surgen en machine learning,
 incluyendo también el de la regresión lineal de los <em>posts</em> anteriores.</p>
 
@@ -158,157 +158,157 @@ o no presentaban una enfermedad cardíaca y la edad y frecuencia cardíaca máxi
     <tr>
       <td style="text-align: center">67</td>
       <td style="text-align: center">108</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">65</td>
       <td style="text-align: center">129</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">62</td>
       <td style="text-align: center">160</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">63</td>
       <td style="text-align: center">147</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">52</td>
       <td style="text-align: center">155</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">56</td>
       <td style="text-align: center">142</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">55</td>
       <td style="text-align: center">148</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">61</td>
       <td style="text-align: center">132</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">40</td>
       <td style="text-align: center">154</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">53</td>
       <td style="text-align: center">168</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">51</td>
       <td style="text-align: center">160</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">41</td>
       <td style="text-align: center">172</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">43</td>
       <td style="text-align: center">160</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">57</td>
       <td style="text-align: center">112</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">48</td>
       <td style="text-align: center">139</td>
-      <td style="text-align: center">0 (No)</td>
+      <td style="text-align: center">No</td>
     </tr>
     <tr>
       <td style="text-align: center">64</td>
       <td style="text-align: center">144</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">60</td>
       <td style="text-align: center">160</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">61</td>
       <td style="text-align: center">173</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">63</td>
       <td style="text-align: center">150</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">37</td>
       <td style="text-align: center">187</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">59</td>
       <td style="text-align: center">178</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">56</td>
       <td style="text-align: center">153</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">44</td>
       <td style="text-align: center">173</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">52</td>
       <td style="text-align: center">162</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">57</td>
       <td style="text-align: center">174</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">54</td>
       <td style="text-align: center">160</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">48</td>
       <td style="text-align: center">168</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">66</td>
       <td style="text-align: center">158</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">49</td>
       <td style="text-align: center">171</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
     <tr>
       <td style="text-align: center">58</td>
       <td style="text-align: center">162</td>
-      <td style="text-align: center">1 (Sí)</td>
+      <td style="text-align: center">Sí</td>
     </tr>
   </tbody>
 </table>
 
-<p>Nuestro objetivo es construir un modelo predictivo de tal forma que podamos predecir con cierta fiabilidad
+<p>Nuestro objetivo es construir un modelo predictivo que nos permita predecir con cierto nivel de confianza
 si un nuevo paciente está sano o enfermo a partir de su edad y de medir su frecuencia cardíaca máxima. Hasta
 aquí vemos que el planteamiento es muy similar al de la regresión como predicción.</p>
 
@@ -366,7 +366,646 @@ _.each(sick, function (hrate, age) {
 
 <p><br /></p>
 
-<p>[To be continued]</p>
+<p>A ojo, podemos ver que los pacientes enfermos (las cruces) tienden a acumularse en el lado superior derecho,
+mientras que los sanos (los círculos) parecen acumularse en el lado inferior izquierdo. Da la sensación de que podríamos
+trazar una <strong>recta</strong> que separase estas dos áreas del gráfico. ¡Esta es precisamente la recta que vamos a aprender a calcular!</p>
+
+<p>Pero Mitxel, ¿por qué no utilizar una curva en lugar de una recta? ¡Ciertamente! Es del todo posible utilizar curvas
+para <em>clasificar</em>, pero recuerda que este es un artículo sobre clasificación <em>lineal</em>, por lo que por ahora nos limitaremos
+a utilizar rectas (y planos e hiperplanos).</p>
+
+<p>Pues bien, ¿qué modelo utilizar? Dado que nuestro objetivo es dividir el área en dos secciones, necesitaremos un modelo de recta que, 
+al comparar la posición de los puntos respecto a ésta, arroje algún tipo de resultado numérico que informe
+de si el punto está a un lado u a otro.</p>
+
+<p>Una primera idea podría ser utilizar los cuadrados de las distancias verticales de un punto a una recta, como hicimos en la regresión
+lineal, pero es fácil ver que el cuadrado (al perder su signo) no nos dice nada sobre si un punto cae a un lado u otro de una recta.
+Por otro lado, las distancias verticales (siguiendo el eje cartesiano vertical), tampoco parecen ser la mejor opción para
+determinar lo que está a un lado u otro de una recta (¿y si nuestra recta hipotética fuese completamente vertical?).</p>
+
+<p>¡Pero la intuición era buena! En lugar de las distancias verticales, usaremos las distancias perpendiculares a nuestra recta hipotética,
+de este modo las (mínimas) distancias punto-recta y el signo de esta distancia nos informarán de si un punto está a un lado u otro.
+La distancia de cada uno de los puntos a la recta también será importante, puesto que en nuestro modelo un punto muy cercano a la recta, por definición, 
+podría haber caído fácilmente a un lado u otro, mientras que los puntos más alejados serán los que clasificaremos con mayor confianza.</p>
+
+<p>Así pues, para una recta, del tipo $ w_1x_1 + w_2x_2 + w_0 = 0 $ o, generalizando $w^Tx = 0$, donde $w_1$ y $w_2$ representan los <em>weights</em>
+o componentes horizontal y vertical a calcular, la distancia mínima o perpendicular a la recta será:</p>
+
+<p>Por trigonometría básica y siendo $v$ la distancia vertical entre el punto y la recta:</p>
+
+\[d = v \cos\alpha\]
+
+<p>Construyendo un triángulo rectángulo de componentes $w_1$ (horizontal, opuesto a $\alpha$) y $w_2$ (vertical, adyacente a $\alpha$):</p>
+
+\[\cos\alpha = \frac{w_2}{\lVert w \rVert}\]
+
+<p>Y combinando las dos idas:</p>
+
+\[d = v \cdot \frac{w_2}{\lVert w \rVert} = \frac{w^T x}{w_2}\cdot\frac{w_2}{\lVert w \rVert} = \frac{w^T x}{\lVert w \rVert}\]
+
+<p>Que es una fórmula muy bonita porque al haber desaparecido $w_2$, tiene forma generalizada (aplicable a dos o más dimensiones).</p>
+
+<div id="vertperp" class="jxgbox" style="width:100%; min-height:380px;"></div>
+<script type="text/javascript">
+var bV = JXG.JSXGraph.initBoard('vertperp', {boundingbox:[-1, 7, 8, -1], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+
+// Frontera: y = 0.5x + 1  <=>  w^T x = 0,  con w = (1, -2), ||w|| = sqrt(5)
+var l1 = bV.create('point', [0, 1], {visible:false});
+var l2 = bV.create('point', [6, 4], {visible:false});
+bV.create('line', [l1, l2], {strokeColor:'#333333', strokeWidth:2});
+bV.create('text', [4.4, 2.1, 'frontera: w^T x = 0'], {fontSize:13});
+
+// Punto P, pie vertical V y pie perpendicular F
+var P = bV.create('point', [2, 6],   {name:'P', size:4, face:'x', strokeColor:'#0072B2', fixed:true, label:{offset:[10,2], fontSize:15}});
+var V = bV.create('point', [2, 2],   {name:'V', size:2, fixed:true, strokeColor:'#009E73', fillColor:'#009E73', label:{offset:[6,-14]}});
+var F = bV.create('point', [3.6, 2.8], {name:'F', size:2, fixed:true, strokeColor:'#D55E00', fillColor:'#D55E00', label:{offset:[8,-4]}});
+
+// Cateto que corre por la frontera (F-V)
+bV.create('segment', [F, V], {strokeColor:'#999999', strokeWidth:1});
+
+// Distancia VERTICAL (hipotenusa): P-V
+bV.create('segment', [P, V], {strokeColor:'#009E73', strokeWidth:2});
+bV.create('text', [0.35, 4.2, 'v = w^T x / w2'], {fontSize:13, color:'#009E73'});
+
+// Distancia PERPENDICULAR (cateto): P-F
+bV.create('segment', [P, F], {strokeColor:'#D55E00', strokeWidth:2, dash:2});
+bV.create('text', [3.5, 4.7, 'd = w^T x / ||w||'], {fontSize:13, color:'#D55E00'});
+
+// Marca de angulo recto en F (entre P-F y F-V)
+bV.create('segment', [[3.421, 3.158], [3.063, 2.979]], {strokeColor:'#555', strokeWidth:1});
+bV.create('segment', [[3.063, 2.979], [3.242, 2.621]], {strokeColor:'#555', strokeWidth:1});
+
+// Angulo en P (= inclinacion de la recta, alpha)
+bV.create('angle', [V, P, F], {radius:1.1, name:'&alpha;', fillColor:'#0072B2', fillOpacity:0.2});
+</script>
+
+<p><br />
+Ahora que tenemos una fórmula para las distancias, tenemos que encontrar una expresión optimizable, es decir,
+que nos permita encontrar los valores de los <em>weights</em> que mejor clasifican las observaciones
+realizadas en nuestra tabla (o cuan bien predicen futures observaciones, que viene a ser lo mismo).</p>
+
+<p>Una idea interesante podría ser, por ejemplo, utilizar la <em>función signo</em> para clasificar observaciones/generar predicciones:</p>
+
+\[\hat{y}_i = \operatorname{sign}(w^T x_i)\]
+
+<p>Nótese que hemos prescindido del denominador de la expresión de la distance $d$, puesto que al ser una constante positiva,
+no tiene ningún efecto sobre el resultado de la función signo, lo que nos permite simplificar.</p>
+
+<p>Deberíamos intentar entonces maximizar que el número de observaciones $y_i$ que tengan el mismo signo que $\hat{y}_i$,
+o lo que es lo mismo, tratar de minimizar el número de casos del tipo:</p>
+
+\[\qquad \text{error} \iff y_i \, (w^T x_i) &lt; 0\]
+
+<p>La condición $y_i\,(w^T x_i) &lt; 0$ sólo nos dice, para <em>un</em> punto, si está bien o mal clasificado.
+Para construir una función optimizable podríamos, por ejemplo, usar el sumatorio de la
+la <strong>función indicadora</strong> $\mathbf{1}[\cdot]$, que vale $1$ cuando la condición se cumple y $0$ cuando no.</p>
+
+\[J(w) = \sum_{i=1}^{n} \mathbf{1}\!\left[\, y_i \, (w^T x_i) &lt; 0 \,\right]\]
+
+<p>El concepto de esta función cuya optimización representa una minimización de coste es popularmente conocida como <em>loss function</em>.
+Habitualmente no puede ser optimizada/resuelta de forma exacta, por lo que debemos encontrar
+métodos iterativos para resolverla.</p>
+
+<p>Debido a que hemos elegido como base de nuestra <em>loss function</em> la función signo (que es analíticamente terrible,
+porque no es derivable), la única forma que tendríamos para tratar de optimizar nuestra función objetivo
+sería ploteando montones de rectas paralelas y con diferentes orientaciones en el espacio y calculando para cada una
+la cantidad de errores, hasta encontrar una (o varias) soluciones que resulten en el mínimo número de errores.</p>
+
+<p>De forma visual:</p>
+
+<div id="enumanim" class="jxgbox" style="width:100%; min-height:480px;"></div>
+<script type="text/javascript">
+var bE = JXG.JSXGraph.initBoard('enumanim', {boundingbox:[-1, 9, 10, -3.7], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+
+var Cx = 4.5, Cy = 4.5;   // centro de la nube
+
+// datos: c=0 sano (circulo), c=1 enfermo (cruz)
+var datos = [
+  {x:2.0, y:3.0, c:0}, {x:3.0, y:2.3, c:0}, {x:2.4, y:4.2, c:0}, {x:3.6, y:3.4, c:0},
+  {x:6.2, y:6.1, c:1}, {x:6.6, y:5.0, c:1}, {x:7.0, y:6.6, c:1}, {x:5.4, y:5.4, c:1},
+  {x:5.0, y:2.6, c:1}   // un enfermo "dificil", abajo del todo
+];
+
+// sliders: theta (orientacion de la normal) y t (corte a lo largo de la normal)
+var sTheta = bE.create('slider', [[0,-2.4],[4,-2.4],[0, 0.9, Math.PI]], {name:'theta', snapWidth:0.01});
+var sT     = bE.create('slider', [[0,-3.3],[4,-3.3],[-4, 0, 4]], {name:'t (corte)', snapWidth:0.01});
+
+function nx(){ return Math.cos(sTheta.Value()); }
+function ny(){ return Math.sin(sTheta.Value()); }
+function projOf(p){ return (p.x - Cx)*nx() + (p.y - Cy)*ny(); }
+function predOf(p){ return (projOf(p) >= sT.Value()) ? 1 : 0; }
+function errores(){ var e = 0; for (var i=0;i<datos.length;i++){ if (predOf(datos[i]) != datos[i].c) e++; } return e; }
+
+// eje de proyeccion: recta por C en direccion de la normal n
+var pC  = bE.create('point', [Cx, Cy], {visible:false});
+var pCn = bE.create('point', [function(){return Cx+3*nx();}, function(){return Cy+3*ny();}], {visible:false});
+bE.create('line', [pC, pCn], {strokeColor:'#0072B2', strokeWidth:1, dash:2});
+bE.create('arrow', [pC, [function(){return Cx+1.4*nx();}, function(){return Cy+1.4*ny();}]], {strokeColor:'#0072B2', strokeWidth:2});
+bE.create('text', [function(){return Cx+3.05*nx();}, function(){return Cy+3.05*ny();}, 'normal n'], {fontSize:12, color:'#0072B2'});
+
+// punto de corte Q sobre la normal, y la RECTA de decision (perpendicular a n en Q)
+var Q  = bE.create('point', [function(){return Cx+sT.Value()*nx();}, function(){return Cy+sT.Value()*ny();}], {name:'corte', size:3, strokeColor:'#000', fillColor:'#000', label:{offset:[8,8]}});
+var Qp = bE.create('point', [function(){return Cx+sT.Value()*nx()-ny();}, function(){return Cy+sT.Value()*ny()+nx();}], {visible:false});
+bE.create('line', [Q, Qp], {strokeColor:'#333', strokeWidth:2});
+
+// puntos de datos + su proyeccion sobre la normal
+for (var i=0;i<datos.length;i++){
+  (function(p){
+    var foot = bE.create('point', [function(){return Cx+projOf(p)*nx();}, function(){return Cy+projOf(p)*ny();}],
+                          {name:'', size:1, strokeColor:'#bbbbbb', fillColor:'#bbbbbb'});
+    bE.create('segment', [[p.x,p.y], foot], {strokeColor:'#dddddd', strokeWidth:1, dash:1});
+    bE.create('point', [p.x, p.y], {
+      name:'', size:4, face:(p.c==1?'x':'o'), fixed:true,
+      strokeColor:function(){ return predOf(p)!=p.c ? '#D55E00' : '#0072B2'; },
+      fillColor: function(){ return predOf(p)!=p.c ? '#D55E00' : (p.c==1?'#0072B2':'#ffffff'); }
+    });
+  })(datos[i]);
+}
+
+// contador de errores (dinamico) y ayudas
+bE.create('text', [5.3, 8.4, function(){ return 'errores con este corte: ' + errores(); }], {fontSize:15, cssStyle:'font-weight:bold'});
+bE.create('text', [5.3, 7.7, 'mueve t  -> la recta barre los huecos'], {fontSize:12, color:'#555'});
+bE.create('text', [5.3, 7.2, 'mueve theta -> cambia la orientacion'], {fontSize:12, color:'#555'});
+</script>
+
+<p><br />
+Podemos escribir, de hecho, un script que minimice nuestra <em>loss function</em> de forma iterativa.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">def</span> <span class="nf">minimo_errores_lineal</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">mejor_errores</span> <span class="o">=</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">mejor_frontera</span> <span class="o">=</span> <span class="bp">None</span>
+
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">3600</span><span class="p">):</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="mf">3600.0</span>
+        <span class="n">normal</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="n">np</span><span class="p">.</span><span class="nf">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)])</span>
+        <span class="n">proyecciones</span> <span class="o">=</span> <span class="n">X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">normal</span><span class="p">)</span>
+        <span class="n">orden</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sort</span><span class="p">(</span><span class="n">proyecciones</span><span class="p">)</span>
+        <span class="n">cortes</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([[</span><span class="n">orden</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span>
+                                 <span class="p">(</span><span class="n">orden</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">orden</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span>
+                                 <span class="p">[</span><span class="n">orden</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]])</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">cortes</span><span class="p">:</span>
+            <span class="n">prediccion</span> <span class="o">=</span> <span class="p">(</span><span class="n">proyecciones</span> <span class="o">&gt;=</span> <span class="n">t</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+            <span class="n">errores</span> <span class="o">=</span> <span class="nf">min</span><span class="p">((</span><span class="n">prediccion</span> <span class="o">!=</span> <span class="n">y</span><span class="p">).</span><span class="nf">sum</span><span class="p">(),</span> <span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prediccion</span><span class="p">)</span> <span class="o">!=</span> <span class="n">y</span><span class="p">).</span><span class="nf">sum</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">errores</span> <span class="o">&lt;</span> <span class="n">mejor_errores</span><span class="p">:</span>
+                <span class="n">mejor_errores</span> <span class="o">=</span> <span class="n">errores</span>
+                <span class="n">mejor_frontera</span> <span class="o">=</span> <span class="p">(</span><span class="n">normal</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mejor_errores</span><span class="p">,</span> <span class="n">mejor_frontera</span>
+
+
+<span class="n">EDAD</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">67</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">53</span><span class="p">,</span> <span class="mi">51</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">43</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span>
+                 <span class="mi">64</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">37</span><span class="p">,</span> <span class="mi">59</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">54</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">58</span><span class="p">])</span>
+<span class="n">FC</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">108</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">147</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="mi">142</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">154</span><span class="p">,</span> <span class="mi">168</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">172</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">112</span><span class="p">,</span> <span class="mi">139</span><span class="p">,</span>
+               <span class="mi">144</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">173</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">187</span><span class="p">,</span> <span class="mi">178</span><span class="p">,</span> <span class="mi">153</span><span class="p">,</span> <span class="mi">173</span><span class="p">,</span> <span class="mi">162</span><span class="p">,</span> <span class="mi">174</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">168</span><span class="p">,</span> <span class="mi">158</span><span class="p">,</span> <span class="mi">171</span><span class="p">,</span> <span class="mi">162</span><span class="p">])</span>
+
+<span class="n">ENFERMO</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span><span class="p">)</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">([</span><span class="n">EDAD</span><span class="p">,</span> <span class="n">FC</span><span class="p">])</span>
+<span class="n">errores</span><span class="p">,</span> <span class="n">frontera</span> <span class="o">=</span> <span class="nf">minimo_errores_lineal</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">ENFERMO</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">mejor frontera =</span><span class="sh">"</span><span class="p">,</span> <span class="n">frontera</span><span class="p">)</span>  <span class="c1"># -&gt; (array([0.8800633 , 0.47485639]), np.float64(120.86659558228276))
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">mínimo número de errores =</span><span class="sh">"</span><span class="p">,</span> <span class="n">errores</span><span class="p">)</span>  <span class="c1"># -&gt; 3</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Así, una solución posible para nuestra frontera solución será:</p>
+
+\[0.8800633 \cdot \text{edad} + 0.47485639 \cdot \text{fc} - 120.8666 = 0\]
+
+<p>Gráficamente:</p>
+
+<div id="frontera_exacta" class="jxgbox" style="width:400px; height:400px;"></div>
+<script type="text/javascript">
+var bF = JXG.JSXGraph.initBoard('frontera_exacta', {boundingbox:[15,200,90,90], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+bF.create('axis', [[20, 0], [20, 20]]);
+bF.create('axis', [[0, 100], [100, 100]]);
+
+var sanos = {"67":108,"65":129,"62":160,"63":147,"52":155,"56":142,"55":148,"61":132,"40":154,"53":168,"51":160,"41":172,"43":160,"57":112,"48":139};
+var enfermos = {"64":144,"60":160,"61":173,"63":150,"37":187,"59":178,"56":153,"44":173,"52":162,"57":174,"54":160,"48":168,"66":158,"49":171,"58":162};
+
+// los 3 sanos que la frontera exacta clasifica mal (caen en el lado "enfermo")
+var malClasificados = {"62":160, "63":147, "53":168};
+
+_.each(sanos, function (hrate, age) {
+    if (malClasificados[age] === hrate) {
+        bF.create('point', [parseInt(age), hrate], {face:'o', withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00', size:3});
+    } else {
+        bF.create('point', [parseInt(age), hrate], {face:'o', withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'});
+    }
+});
+_.each(enfermos, function (hrate, age) {
+    bF.create('point', [parseInt(age), hrate], {face:'x', withLabel:false, strokeColor:'#0072B2'});
+});
+
+// frontera exacta:  0.8800633*edad + 0.47485639*fc = 120.8666
+bF.create('line', [[35, 189.67], [70, 124.80]], {strokeColor:'#333333', strokeWidth:2});
+
+bF.create('text', [60, 190, 'En naranja, los 3 errores'], {fontSize:12, color:'#D55E00'});
+</script>
+
+<p><br />
+Aunque nuestro primer modelo ingenuo nos ha permitido encontrar una solución para dos dimensiones,
+es muy importante notar que para el caso general nuestra solución es computacionalmente <strong>terrible</strong>,
+ya que al ir agregando variables/dimensiones, el número de orientaciones y paralelas que deberemos trazar
+crecerá <strong>exponencialmente</strong>:</p>
+
+\[O(n^d) \times O(n\,d) = O\!\left(n^{\,d+1}\, d\right) \;\approx\; O(n^d)\]
+
+<p>Si echamos la vista atrás veremos que nuestros “problemas” comenzaron con la elección de una función
+con un muy pobre comportamiento analítico (la función signo). Una idea mucho más interesante
+será utilizar la función logística.</p>
+
+<h2 id="la-función-logística">La función logística</h2>
+
+<p>La <strong>función logística</strong> tiene la siguiente forma estándar:</p>
+
+\[\sigma(z) = \frac{1}{1 + e^{-z}}\]
+
+<p>Su gráfica es una muy característica curva en forma de “S”, cuyo rango va de 0 a 1.</p>
+
+<div id="sigmoide" class="jxgbox" style="width:400px; height:300px;"></div>
+<script type="text/javascript">
+var boardSig = JXG.JSXGraph.initBoard('sigmoide', {boundingbox:[-8,1.15,8,-0.15], axis:true, showCopyright:false, showNavigation:false});
+boardSig.create('functiongraph', [function(x){ return 1/(1+Math.exp(-x)); }, -8, 8], {strokeWidth:2});
+boardSig.create('text',[0.5, 1.05, '&sigma;(z) = 1 / (1 + e^(-z))']);
+</script>
+
+<p><br />
+Usar esta función tiene diversas ventajas respecto a la función signo. En primer lugar, nos permitirá asignar
+a cada punto un valor decimal entre 0 y 1, lo que immediatamente podemos interpretar como una probabilidad.
+En segundo lugar, la curva es derivable en todo su dominio, y la derivada no es particularmente complicada.</p>
+
+\[\sigma(z) = \frac{1}{1 + e^{-z}} = \left(1 + e^{-z}\right)^{-1}\]
+
+<p>Derivamos con la regla de la cadena (la derivada de $u^{-1}$ es $-u^{-2}u’$, y la derivada de $1+e^{-z}$ es $-e^{-z}$):</p>
+
+\[\sigma'(z) = -\left(1 + e^{-z}\right)^{-2}\cdot\left(-e^{-z}\right) = \frac{e^{-z}}{\left(1 + e^{-z}\right)^{2}}\]
+
+<p>Ahora reescribimos la expresión para que aparezca la propia $\sigma$, separando el cuadrado del denominador en dos factores:</p>
+
+\[\sigma'(z) = \frac{1}{1 + e^{-z}}\cdot\frac{e^{-z}}{1 + e^{-z}}\]
+
+<p>El primer factor es exactamente $\sigma(z)$. Y el segundo factor no es más que $1 - \sigma(z)$, como puede comprobarse:</p>
+
+\[1 - \sigma(z) = 1 - \frac{1}{1 + e^{-z}} = \frac{\left(1 + e^{-z}\right) - 1}{1 + e^{-z}} = \frac{e^{-z}}{1 + e^{-z}}\]
+
+<p>Por tanto:</p>
+
+\[\sigma'(z) = \frac{e^{-z}}{\left(1 + e^{-z}\right)^{2}} = \underbrace{\frac{1}{1 + e^{-z}}}_{\sigma(z)}\cdot\underbrace{\frac{e^{-z}}{1 + e^{-z}}}_{1-\sigma(z)} = \sigma(z)\bigl(1 - \sigma(z)\bigr) \tag{1}\]
+
+<h2 id="el-modelo-de-regresión-logística">El modelo de regresión logística</h2>
+
+<p>La idea es realizar ahora el mismo trabajo que hicimos con la función signo, pero con la función logística.</p>
+
+<p>Así pues, tomaremos del mismo modo la expresión “simplificada” de la distancia $w^T x$ y la “inyectaremos” en lugar de $z$.</p>
+
+<p>Esta expresión, además, la podemos interpretar ahora como la probabilidad de que la observación pertenezca a la categoría “enfermo”.</p>
+
+\[\sigma(w^T x_i) = \frac{1}{1 + e^{-w^T x_i}} = P(y_i = 1 \mid x_i) = p_i\]
+
+<p>Optimizar, ahora, será equivalente a encontrar los <em>weights</em> que determinan la recta que hace que nuestras observaciones
+sean las más <em>probables</em> posible.</p>
+
+<h2 id="la-función-objetivo-máxima-verosimilitud">La función objetivo: máxima verosimilitud</h2>
+
+<p>Para cada paciente, nuestro modelo asigna la probabilidad $p_i$ de estar enfermo y, por tanto, $1 - p_i$ de estar sano.
+Aprovechando que $y_i$ sólo puede tomar valores $0$ ó $1$, podemos expresar para cada punto
+la probabilidad de estar correctamente clasificado como un producto:</p>
+
+\[P(y_i \mid x_i) = p_i^{\,y_i} \, (1 - p_i)^{\,1 - y_i}\]
+
+<p>Comprueba: si $y_i = 1$ queda $p_i$; si $y_i = 0$ queda $1 - p_i$.</p>
+
+<p>Aún más, la probabilidad de observar <strong>toda</strong> nuestra tabla de datos
+(aka <em>verosimilitud</em>) se puede expresar como el producto de las probabilidades individuales:</p>
+
+\[L(w) = \prod_{i=1}^{n} p_i^{\,y_i} \, (1 - p_i)^{\,1 - y_i}\]
+
+<p>Como maximizar un producto de muchos numeritos pequeños es numérica y algebraicamente incómodo, podemos aplicar
+el truco clásico de tomar los logaritmos. El logaritmo es una función creciente, de modo que el $w$ que maximiza
+$L(w)$ es el mismo que maximiza $\log L(w)$, y gracias a las propiedades de los logaritmos no sólo convertiremos
+el productorio en sumatorio, sino que también “bajaremos” los exponentes de las expresiones de probabilidad:</p>
+
+\[\log L(w) = \sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
+
+<p>Como nuestro objetivo es, por convención, encontrar una <em>loss function</em> a <strong>minimizar</strong>, podemos invertir el signo
+de la expresión de máxima verosimilitud, lo que resulta en nuestra función objetivo definitiva, conocida como <em>cross-entropy loss</em> o <em>log-loss</em>:</p>
+
+\[J(w) = -\sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
+
+<p>Minimizar $J(w)$ equivale a maximizar la verosimilitud. Además, esta función es <strong>convexa</strong>, así que tiene un único mínimo global. ¡Muy buenas noticias!</p>
+
+<h2 id="sin-solución-cerrada-el-descenso-de-gradiente">Sin solución cerrada: el descenso de gradiente</h2>
+
+<p>En los posts anteriores derivábamos la función objetivo, igualábamos a cero y <em>despejábamos</em> $w$ con una fórmula cerrada.
+Si intentamos hacer lo mismo con $J(w)$, calcularemos su derivada e igualaremos a cero, pero nos toparemos
+con que la $\sigma$ (con su exponencial por dentro) hace imposible despejar $w$ de forma analítica. La
+solución es buscar el mínimo <strong>de forma iterativa</strong> (análogamente a como lidiamos anteriormente con la <em>loss function</em> con forma de función indicadora).</p>
+
+<p>Aplicaremos aquí el famoso algoritmo conocido como <strong>descenso de gradiente</strong> o <em>gradient descend</em>, que puede entenderse intuitivamente como
+a un excursionista perdido en la niebla que quiere bajar de la montaña: aunque no puede ver ningún valle a lo lejos,
+en cada punto puede notar hacia dónde baja más la pendiente y dar un pasito en esa dirección. Repitiendo
+el proceso muchas veces, acabará llegando a un valle (o, al menos, a uno de los valles).</p>
+
+<p>Matemáticamente, “la dirección de máxima pendiente ascendente” es el <strong>gradiente</strong> (el vector de derivadas
+parciales), así que para <em>bajar</em> damos pasos en la dirección <strong>opuesta</strong> al gradiente:</p>
+
+\[w \leftarrow w - \eta \, \dfrac{\partial J(w)}{\partial w}\]
+
+<p>donde $\eta$ (eta) es la <strong>tasa de aprendizaje</strong> (<em>learning rate</em>), un numerito que controla el tamaño del
+paso: si es demasiado grande, corremos el riesgo de pasarnos de largo y no converger nunca; si es demasiado
+pequeño, tardaremos una eternidad en llegar. Repetimos la actualización hasta que $w$ apenas cambie de una
+iteración a la siguiente.</p>
+
+<h2 id="el-gradiente-de-la-función-objetivo">El gradiente de la función objetivo</h2>
+
+<p>Sólo nos falta una pieza: la derivada de $J(w)$ respecto a $w$. Aquí es donde entra en juego la expresión (1)
+que calculamos anteriormente.</p>
+
+<p>Primero, dos abreviaturas para no perdernos. Llamamos $z_i = w^T x_i$ al marcador lineal (proveniente de la idea de distancia)
+y $p_i = \sigma(z_i)$ a la probabilidad o sigmoide. Como $J$ depende de $w$ a través de $p_i$, que a su vez depende de $z_i$,
+aplicaremos la regla de la cadena:</p>
+
+\[\frac{\partial J}{\partial w} = \sum_{i=1}^{n} \frac{\partial J_i}{\partial p_i}\cdot\frac{\partial p_i}{\partial z_i}\cdot\frac{\partial z_i}{\partial w}\]
+
+<p>donde $J_i = -\bigl[y_i \log p_i + (1 - y_i)\log(1 - p_i)\bigr]$ es el sumando $i$-ésimo.</p>
+
+<p>En cuanto al primer término, derivamos respecto a $p_i$, recordando que la derivada de $\log(1-p)$ es $-\tfrac{1}{1-p}$:</p>
+
+\[\frac{\partial J_i}{\partial p_i} = -\left[\frac{y_i}{p_i} - \frac{1 - y_i}{1 - p_i}\right] = -\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\]
+
+<p>El segundo término es la derivada de una sigmoide, cuya fórmula obtuvimos anteriormente en (1):</p>
+
+\[\frac{\partial p_i}{\partial z_i} = p_i\,(1 - p_i)\]
+
+<p>Nótese que si evaluamos el producto de estos dos términos podemos cancelar los denominadores:</p>
+
+<p>\(\frac{\partial J_i}{\partial p_i}\cdot\frac{\partial p_i}{\partial z_i} = \frac{\partial J_i}{\partial z_i}\)
+\(= \left[-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right] p_i(1 - p_i)\)
+\(= -y_i(1 - p_i) + (1 - y_i)\,p_i\)</p>
+
+<p>Desarrollando y simplificando, casi todo se cancela:</p>
+
+\[\frac{\partial J_i}{\partial z_i} = -y_i + y_i p_i + p_i - y_i p_i = p_i - y_i\]
+
+<p>En cuanto al tercer término, puesto que $z_i = w^T x_i$</p>
+
+\[\dfrac{\partial z_i}{\partial w} = x_i\]
+
+<p>En definitiva:</p>
+
+\[\frac{\partial J_i}{\partial w} = \underbrace{\left[-\frac{y_i}{p_i} + \frac{1-y_i}{1-p_i}\right]}_{\partial J_i/\partial p_i}\cdot\underbrace{p_i(1-p_i)}_{\partial p_i/\partial z_i}\cdot\underbrace{x_i}_{\partial z_i/\partial w} = (p_i - y_i)\,x_i\]
+
+<p>De donde se obtiene la fórmula “de libro”:</p>
+
+\[\frac{\partial J(w)}{\partial w} = \sum_{i=1}^{n} (p_i - y_i)\,x_i = \sum_{i=1}^{n}\bigl(\sigma(w^T x_i) - y_i\bigr)\,x_i\]
+
+<p>Que, además, puede expresarse en forma matricial, si $X$ es nuestra matriz de variables predictoras, $T$ el vector de valores objetivo y aplicamos
+la sigmoide elemento a elemento sobre $Xw$:</p>
+
+\[\dfrac{\partial J(w)}{\partial w} = X^T \left( \sigma(Xw) - T \right)\]
+
+<p>Nótese que, de hecho, es exactamente la misma forma que el gradiente de la regresión lineal
+$X^T(Xw - T)$, solo que ahora la predicción $Xw$ pasa por la sigmoide. La regla de actualización del
+descenso de gradiente queda entonces:</p>
+
+\[w \leftarrow w - \eta \, X^T \left( \sigma(Xw) - T \right)\]
+
+<h2 id="manos-a-la-obra-implementación-en-python">Manos a la obra: implementación en python</h2>
+
+<p>Nuestras variables predictoras viven en escalas muy distintas
+(la <code>Edad</code> ronda los 40–67 y la <code>Frecuencia cardíaca</code> los 108–187). Para realizar el descenso de gradiente es necesario <strong>normalizar</strong> las variables
+antes de entrenar: a cada una le restamos su media y la dividimos por su desviación típica. Una vez calculados
+los pesos en el espacio normalizado, los reconvertimos al espacio original para poder dibujar la frontera sobre
+nuestra nube de puntos.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">class</span> <span class="nc">LogisticRegression</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">number_of_predictive_variables</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">number_of_predictive_variables</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">number_of_predictive_variables</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">=</span> <span class="bp">None</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sd</span> <span class="o">=</span> <span class="bp">None</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">sigmoid</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+
+    <span class="k">def</span> <span class="nf">_design_matrix</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x_data</span><span class="p">):</span>
+        <span class="n">x_normalized</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">(</span><span class="n">x_data</span><span class="p">)</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">x_normalized</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">hstack</span><span class="p">([</span><span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">x_normalized</span><span class="p">])</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">t_data</span><span class="p">,</span> <span class="o">*</span><span class="n">x_data</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">20000</span><span class="p">):</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">(</span><span class="n">x_data</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">=</span> <span class="n">raw</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sd</span> <span class="o">=</span> <span class="n">raw</span><span class="p">.</span><span class="nf">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">X</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_design_matrix</span><span class="p">(</span><span class="n">x_data</span><span class="p">)</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">t_data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+            <span class="n">gradient</span> <span class="o">=</span> <span class="n">X</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">))</span> <span class="o">-</span> <span class="n">T</span><span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">gradient</span>
+
+    <span class="k">def</span> <span class="nf">predict_proba</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">x_values</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">x_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="n">x</span><span class="p">]).</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">))</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">x_values</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nf">int</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="o">*</span><span class="n">x_values</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">boundary_weights</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="c1"># devuelve [b0, b1, b2] en el espacio ORIGINAL, tal que b0 + b1*x1 + b2*x2 = 0
+</span>        <span class="n">b0</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span><span class="p">)</span>
+        <span class="n">b_rest</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([[</span><span class="n">b0</span><span class="p">],</span> <span class="n">b_rest</span><span class="p">])</span>
+
+
+<span class="n">AGE</span>   <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">67</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">53</span><span class="p">,</span> <span class="mi">51</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">43</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span>
+                  <span class="mi">64</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">37</span><span class="p">,</span> <span class="mi">59</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">54</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">58</span><span class="p">])</span>
+<span class="n">HRATE</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">108</span><span class="p">,</span> <span class="mi">129</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">147</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="mi">142</span><span class="p">,</span> <span class="mi">148</span><span class="p">,</span> <span class="mi">132</span><span class="p">,</span> <span class="mi">154</span><span class="p">,</span> <span class="mi">168</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">172</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">112</span><span class="p">,</span> <span class="mi">139</span><span class="p">,</span>
+                  <span class="mi">144</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">173</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">187</span><span class="p">,</span> <span class="mi">178</span><span class="p">,</span> <span class="mi">153</span><span class="p">,</span> <span class="mi">173</span><span class="p">,</span> <span class="mi">162</span><span class="p">,</span> <span class="mi">174</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">168</span><span class="p">,</span> <span class="mi">158</span><span class="p">,</span> <span class="mi">171</span><span class="p">,</span> <span class="mi">162</span><span class="p">])</span>
+<span class="n">SICK</span>  <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">15</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">15</span><span class="p">)</span>  <span class="c1"># 15 sanos, 15 enfermos
+</span>
+<span class="n">model</span> <span class="o">=</span> <span class="nc">LogisticRegression</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">model</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">SICK</span><span class="p">,</span> <span class="n">AGE</span><span class="p">,</span> <span class="n">HRATE</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">pesos (espacio normalizado) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="n">w</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">pesos de la frontera (espacio original) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">boundary_weights</span><span class="p">())</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">prob. enfermo (edad 60, fc 175) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">175</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">prob. enfermo (edad 60, fc 120) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">))</span>
+<span class="c1"># pesos (espacio normalizado) = [-0.30846899  1.79764042  3.37494467]
+# pesos de la frontera (espacio original) = [-41.81646452   0.2237823    0.18840724]
+# prob. enfermo (edad 60, fc 175) = 0.9898666714935286
+# prob. enfermo (edad 60, fc 120) = 0.003077186040739993</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Así, nuestra nueva solución usando este modelo será:</p>
+
+\[0.2237823 \cdot \text{edad} + 0.18840724 \cdot \text{fc} - 41.81646452 = 0\]
+
+<p>Nótese que cada iteración $T$ tiene un coste de \(O(n \cdot d)\), por lo que el coste del algoritmo será:</p>
+
+\[O(T \cdot n \cdot d)\]
+
+<p>Puesto que $d$ aquí no es un exponente (a diferencia de antes), vemos que este nuevo modelo escalará mucho mejor
+con el número de dimensiones, una de sus ventajas principales.</p>
+
+<div id="frontera_logistica" class="jxgbox" style="width:400px; height:400px;"></div>
+<script type="text/javascript">
+var bL = JXG.JSXGraph.initBoard('frontera_logistica', {boundingbox:[15,200,90,90], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+bL.create('axis', [[20, 0], [20, 20]]);
+bL.create('axis', [[0, 100], [100, 100]]);
+
+var sanos = {"67":108,"65":129,"62":160,"63":147,"52":155,"56":142,"55":148,"61":132,"40":154,"53":168,"51":160,"41":172,"43":160,"57":112,"48":139};
+var enfermos = {"64":144,"60":160,"61":173,"63":150,"37":187,"59":178,"56":153,"44":173,"52":162,"57":174,"54":160,"48":168,"66":158,"49":171,"58":162};
+
+// puntos que la frontera LOGISTICA clasifica mal (4 errores)
+var malSanos    = {"62":160, "53":168};   // sanos que caen en el lado "enfermo"
+var malEnfermos = {"64":144, "56":153};   // enfermos que caen en el lado "sano"
+
+_.each(sanos, function (hrate, age) {
+    if (malSanos[age] === hrate) {
+        bL.create('point', [parseInt(age), hrate], {face:'o', withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00', size:3});
+    } else {
+        bL.create('point', [parseInt(age), hrate], {face:'o', withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'});
+    }
+});
+_.each(enfermos, function (hrate, age) {
+    if (malEnfermos[age] === hrate) {
+        bL.create('point', [parseInt(age), hrate], {face:'x', withLabel:false, strokeColor:'#D55E00', size:3});
+    } else {
+        bL.create('point', [parseInt(age), hrate], {face:'x', withLabel:false, strokeColor:'#0072B2'});
+    }
+});
+
+// frontera LOGISTICA (regresion logistica): 0.2238*edad + 0.1884*fc = 41.82  -> linea solida
+bL.create('line', [[35, 180.38], [70, 138.80]], {strokeColor:'#333333', strokeWidth:2});
+
+bL.create('text', [30, 191, 'frontera logística: 4 errores'], {fontSize:13});
+</script>
+
+<p><br />
+Fíjate, además, en un detalle interesante: la frontera logística tiene un error más en el entrenamiento
+(4 vs 3) respecto a la frontera calculada a partir de la función indicatriz. Esto es porque no minimiza
+el conteo de errores, sino la entropía cruzada, que reparte la “culpa” de forma suave entre todos los puntos,
+en lugar de perseguir el mínimo exacto de errores.</p>
+
+<p>Lo verdaderamente potente es que, al igual que ocurría con la regresión lineal, todo esto generaliza sin esfuerzo:
+con tres variables predictoras la frontera sería un plano, y con muchas más, un hiperplano que ya no podríamos
+dibujar pero que el descenso de gradiente calcularía exactamente igual y, además, en un tiempo razonable.</p>
+
+<p><strong>Próximamente</strong></p>
+
+<p>En los próximos posts exploraremos qué hacer cuando las categorías son más de dos (clasificación multiclase con
+la función <em>softmax</em>) y cómo el descenso de gradiente que acabamos de conocer se convierte en la herramienta
+que hace funcionar, ni más ni menos, que a las redes neuronales.</p>
 
     </div>
 </article>
@@ -388,7 +1027,18 @@ _.each(sick, function (hrate, age) {
                     
                     
                     <li>
+                        <a href="https://facebook.com/mitxel.moriana"><i class="fa fa-facebook-official"></i></a>
+                    </li>
+                    
+                    
+                    <li>
                         <a href="https://linkedin.com/in/morianamitxel"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://twitter.com/mitxelmoriana"><i class="fa fa-twitter-square"></i></a>
 
                     </li>
                     
@@ -404,7 +1054,6 @@ _.each(sick, function (hrate, age) {
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-
 
 
 
