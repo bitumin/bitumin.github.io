@@ -6,8 +6,8 @@
 </description>
     <link>http://mitxelmoriana.com/</link>
     <atom:link href="http://mitxelmoriana.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Mon, 13 Jul 2026 09:57:48 +0200</pubDate>
-    <lastBuildDate>Mon, 13 Jul 2026 09:57:48 +0200</lastBuildDate>
+    <pubDate>Mon, 13 Jul 2026 10:47:08 +0200</pubDate>
+    <lastBuildDate>Mon, 13 Jul 2026 10:47:08 +0200</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     
       <item>
@@ -786,7 +786,7 @@ Si intentamos hacer lo mismo con $J(w)$, calcularemos su derivada e igualaremos 
 con que la $\sigma$ (con su exponencial por dentro) hace imposible despejar $w$ de forma analítica. La
 solución es buscar el mínimo &lt;strong&gt;de forma iterativa&lt;/strong&gt; (análogamente a como lidiamos anteriormente con la &lt;em&gt;loss function&lt;/em&gt; con forma de función indicadora).&lt;/p&gt;
 
-&lt;p&gt;Aplicaremos aquí el famoso algoritmo para encontrar mínimos conocido como &lt;strong&gt;descenso de gradiente&lt;/strong&gt; o &lt;em&gt;gradient descend&lt;/em&gt;,
+&lt;p&gt;Aplicaremos aquí el famoso algoritmo para encontrar mínimos conocido como &lt;strong&gt;descenso de gradiente&lt;/strong&gt; o &lt;em&gt;gradient descent&lt;/em&gt;,
 que puede entenderse intuitivamente como a un excursionista perdido en la niebla que quiere bajar de la montaña:
 aunque no puede ver ningún valle a lo lejos, en cada punto puede notar hacia dónde baja más la pendiente y dar un pasito
 en esa dirección. Repitiendo el proceso muchas veces, acabará llegando a un valle (o, al menos, a uno de los valles).&lt;/p&gt;
