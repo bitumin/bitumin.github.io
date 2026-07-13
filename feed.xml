@@ -6,8 +6,8 @@
 </description>
     <link>http://mitxelmoriana.com/</link>
     <atom:link href="http://mitxelmoriana.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 12 Jul 2026 22:09:33 +0200</pubDate>
-    <lastBuildDate>Sun, 12 Jul 2026 22:09:33 +0200</lastBuildDate>
+    <pubDate>Mon, 13 Jul 2026 09:57:48 +0200</pubDate>
+    <lastBuildDate>Mon, 13 Jul 2026 09:57:48 +0200</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     
       <item>
@@ -486,13 +486,13 @@ bV.create(&apos;angle&apos;, [V, P, F], {radius:1.1, name:&apos;&amp;alpha;&apos
 &lt;p&gt;&lt;br /&gt;
 Ahora que tenemos una fórmula para las distancias, tenemos que encontrar una expresión optimizable, es decir,
 que nos permita encontrar los valores de los &lt;em&gt;weights&lt;/em&gt; que mejor clasifican las observaciones
-realizadas en nuestra tabla (o cuan bien predicen futures observaciones, que viene a ser lo mismo).&lt;/p&gt;
+realizadas en nuestra tabla (o cuan bien predicen futuras observaciones, que viene a ser lo mismo).&lt;/p&gt;
 
 &lt;p&gt;Una idea interesante podría ser, por ejemplo, utilizar la &lt;em&gt;función signo&lt;/em&gt; para clasificar observaciones/generar predicciones:&lt;/p&gt;
 
 \[\hat{y}_i = \operatorname{sign}(w^T x_i)\]
 
-&lt;p&gt;Nótese que hemos prescindido del denominador de la expresión de la distance $d$, puesto que al ser una constante positiva,
+&lt;p&gt;Nótese que hemos prescindido del denominador de la expresión de la distancia $d$, puesto que al ser una constante positiva,
 no tiene ningún efecto sobre el resultado de la función signo, lo que nos permite simplificar.&lt;/p&gt;
 
 &lt;p&gt;Deberíamos intentar entonces maximizar que el número de observaciones $y_i$ que tengan el mismo signo que $\hat{y}_i$,
@@ -757,10 +757,10 @@ la probabilidad de estar correctamente clasificado como un producto:&lt;/p&gt;
 
 \[P(y_i \mid x_i) = p_i^{\,y_i} \, (1 - p_i)^{\,1 - y_i}\]
 
-&lt;p&gt;Comprueba: si $y_i = 1$ queda $p_i$; si $y_i = 0$ queda $1 - p_i$.&lt;/p&gt;
+&lt;p&gt;Nótese que si $y_i = 1$ queda $p_i$; si $y_i = 0$ queda $1 - p_i$.&lt;/p&gt;
 
-&lt;p&gt;Aún más, la probabilidad de observar &lt;strong&gt;toda&lt;/strong&gt; nuestra tabla de datos
-(aka &lt;em&gt;verosimilitud&lt;/em&gt;) se puede expresar como el producto de las probabilidades individuales:&lt;/p&gt;
+&lt;p&gt;De esta forma, la probabilidad de observar &lt;strong&gt;toda&lt;/strong&gt; nuestra tabla de datos
+(aka &lt;em&gt;verosimilitud&lt;/em&gt;) se puede expresar como el productorio de las probabilidades individuales:&lt;/p&gt;
 
 \[L(w) = \prod_{i=1}^{n} p_i^{\,y_i} \, (1 - p_i)^{\,1 - y_i}\]
 
@@ -772,7 +772,8 @@ el productorio en sumatorio, sino que también “bajaremos” los exponentes de
 \[\log L(w) = \sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
 
 &lt;p&gt;Como nuestro objetivo es, por convención, encontrar una &lt;em&gt;loss function&lt;/em&gt; a &lt;strong&gt;minimizar&lt;/strong&gt;, podemos invertir el signo
-de la expresión de máxima verosimilitud, lo que resulta en nuestra función objetivo definitiva, conocida como &lt;em&gt;cross-entropy loss&lt;/em&gt; o &lt;em&gt;log-loss&lt;/em&gt;:&lt;/p&gt;
+de la expresión de máxima verosimilitud, lo que resulta en nuestra función objetivo definitiva,
+conocida como &lt;em&gt;cross-entropy loss&lt;/em&gt;, &lt;em&gt;logistic loss&lt;/em&gt; o &lt;em&gt;log-loss&lt;/em&gt;:&lt;/p&gt;
 
 \[J(w) = -\sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
 
@@ -785,10 +786,10 @@ Si intentamos hacer lo mismo con $J(w)$, calcularemos su derivada e igualaremos 
 con que la $\sigma$ (con su exponencial por dentro) hace imposible despejar $w$ de forma analítica. La
 solución es buscar el mínimo &lt;strong&gt;de forma iterativa&lt;/strong&gt; (análogamente a como lidiamos anteriormente con la &lt;em&gt;loss function&lt;/em&gt; con forma de función indicadora).&lt;/p&gt;
 
-&lt;p&gt;Aplicaremos aquí el famoso algoritmo conocido como &lt;strong&gt;descenso de gradiente&lt;/strong&gt; o &lt;em&gt;gradient descend&lt;/em&gt;, que puede entenderse intuitivamente como
-a un excursionista perdido en la niebla que quiere bajar de la montaña: aunque no puede ver ningún valle a lo lejos,
-en cada punto puede notar hacia dónde baja más la pendiente y dar un pasito en esa dirección. Repitiendo
-el proceso muchas veces, acabará llegando a un valle (o, al menos, a uno de los valles).&lt;/p&gt;
+&lt;p&gt;Aplicaremos aquí el famoso algoritmo para encontrar mínimos conocido como &lt;strong&gt;descenso de gradiente&lt;/strong&gt; o &lt;em&gt;gradient descend&lt;/em&gt;,
+que puede entenderse intuitivamente como a un excursionista perdido en la niebla que quiere bajar de la montaña:
+aunque no puede ver ningún valle a lo lejos, en cada punto puede notar hacia dónde baja más la pendiente y dar un pasito
+en esa dirección. Repitiendo el proceso muchas veces, acabará llegando a un valle (o, al menos, a uno de los valles).&lt;/p&gt;
 
 &lt;p&gt;Matemáticamente, “la dirección de máxima pendiente ascendente” es el &lt;strong&gt;gradiente&lt;/strong&gt; (el vector de derivadas
 parciales), así que para &lt;em&gt;bajar&lt;/em&gt; damos pasos en la dirección &lt;strong&gt;opuesta&lt;/strong&gt; al gradiente:&lt;/p&gt;
@@ -802,8 +803,8 @@ iteración a la siguiente.&lt;/p&gt;
 
 &lt;h2 id=&quot;el-gradiente-de-la-función-objetivo&quot;&gt;El gradiente de la función objetivo&lt;/h2&gt;
 
-&lt;p&gt;Sólo nos falta una pieza: la derivada de $J(w)$ respecto a $w$. Aquí es donde entra en juego la expresión (1)
-que calculamos anteriormente.&lt;/p&gt;
+&lt;p&gt;Sólo nos falta una pieza: la derivada de $J(w)$ respecto a $w$. Aquí es donde entra en juego la expresión
+de la derivada de la función logística (1) que calculamos anteriormente.&lt;/p&gt;
 
 &lt;p&gt;Primero, dos abreviaturas para no perdernos. Llamamos $z_i = w^T x_i$ al marcador lineal (proveniente de la idea de distancia)
 y $p_i = \sigma(z_i)$ a la probabilidad o sigmoide. Como $J$ depende de $w$ a través de $p_i$, que a su vez depende de $z_i$,

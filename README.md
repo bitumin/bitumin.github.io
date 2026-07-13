@@ -43,3 +43,5 @@ Camino hasta transformers (segunda mitad de la serie):
 - [ ] **XI — Modelos de secuencia**: RNN / LSTM y sus límites (motivan la atención).
 - [ ] **XII — Mecanismo de atención**: query-key-value, self-attention (= softmax [IV] sobre productos punto [III]).
 - [ ] **XIII — El Transformer completo**: multi-head, positional encoding, residual + layer norm → base de los LLMs.
+
+Orden recomendado: IV → V → VI → VII, con VIII y IX como interludios cortos. Transformers ≈ XII–XIII (requieren antes redes neuronales, embeddings y atención).
