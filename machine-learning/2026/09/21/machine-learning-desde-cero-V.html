@@ -819,8 +819,8 @@ con $\lambda$ enorme, el término de la derecha domina y todos los pesos se van 
 cuadrado de las distancias, comentábamos que existen modelos que añaden a la función de error sumandos
 “regularizadores” para penalizar los pesos demasiado grandes, y enlazábamos la <strong>regularización de Tikhonov</strong>. Esta es
 $\lVert T - Xw \rVert^2 + \lVert \Gamma w \rVert^2$ para una matriz $\Gamma$ cualquiera; ridge es el caso particular
-$\Gamma = \sqrt{\lambda}\, I$, y el nombre de <em>ridge</em> se lo pusieron Hoerl y Kennard en 1970. Enseguida veremos que
-además resuelve el problema de la inversa de $X^TX$ que dejamos anotado en la letra pequeña del post II.</p>
+$\Gamma = \sqrt{\lambda}\, I$. Enseguida veremos que además resuelve el problema de la inversa de $X^TX$ que dejamos
+anotado en la letra pequeña del post II.</p>
 
 <p>Un detalle práctico: al término independiente $w_0$ no se le penaliza. $w_0$ no controla la flexibilidad de la curva,
 sólo la sube o la baja en bloque, y penalizarlo empujaría las predicciones hacia cero sin motivo (si le sumáramos una

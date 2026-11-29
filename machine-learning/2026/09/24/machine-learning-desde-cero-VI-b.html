@@ -171,10 +171,8 @@ cantidad la llamamos el <strong>margen geométrico</strong> del punto $i$, y al 
 
 <p>La idea de la SVM es elegir la frontera que maximiza ese margen: de todas las fronteras que separan bien, nos quedamos
 con la que pasa más lejos de todos los puntos, la que deja el pasillo más ancho. Tiene sentido: una frontera que pasa
-rozando una observación podría haberla dejado al otro lado con un poquito de ruido en la medición. (La idea del
-hiperplano de margen máximo se remonta a Vapnik y Lerner (1963); Boser, Guyon y Vapnik la combinaron con kernels en
-1992, y Cortes y Vapnik le añadieron en 1995 el margen blando que veremos más abajo. A los vectores en cuestión los
-llamaré “vectores de soporte”, que es como me suena mejor.)</p>
+rozando una observación podría haberla dejado al otro lado con un poquito de ruido en la medición. (A los vectores en
+cuestión los llamaré “vectores de soporte”, que es como me suena mejor.)</p>
 
 <p>Maximizar (1) directamente tiene una pega: la expresión no depende de la escala. Si multiplicamos $w$ y $b$ por
 cualquier constante positiva $c$, la frontera $w^Tx + b = 0$ es la misma recta y el margen tampoco cambia (el numerador
@@ -1052,10 +1050,9 @@ un RBF con $\gamma$ por defecto ($1/d$ es el valor típico, que es lo que hemos 
 polinómicas cuando hay razones para sospechar una relación suave y de orden bajo o hace falta un modelo interpretable.
 En caso de duda, se prueban los dos y se compara en validación.</p>
 
-<p>Una última nota de contexto. Las SVM con kernel fueron el estado del arte en clasificación durante los años noventa y
-buena parte de los dos mil, y siguen siendo una buena opción con datasets de tamaño moderado. Las desplazó ese
-$O(n^2)$, cuando los datasets empezaron a medirse en millones de ejemplos, y, en problemas como las imágenes o el
-sonido, los modelos capaces de aprender sus propias features, que es de lo que va el próximo post.</p>
+<p>Una última nota. Las SVM con kernel son una buena opción con datasets de tamaño moderado. Con millones de ejemplos ese
+$O(n^2)$ las deja fuera de juego y, en problemas como las imágenes o el sonido, funcionan mejor los modelos capaces de
+aprender sus propias features, que es de lo que va el próximo post.</p>
 
 <h2 id="recapitulando">Recapitulando</h2>
 
