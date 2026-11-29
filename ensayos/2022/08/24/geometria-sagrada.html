@@ -283,9 +283,9 @@
 
 <h3 id="fibonacci-como-caso-particular">Fibonacci como caso particular</h3>
 
-<p>Al parecer, si un número puede reducir su cuadrado a una combinación lineal de primer orden de sí mismo, entonces los términos de su enésima potencia siguen una secuencia recursiva.</p>
+<p>Esto no es exclusivo de Phi. Si el cuadrado de un número se puede escribir como una combinación lineal de primer orden de sí mismo, entonces cada vez que aparezca ese cuadrado podemos sustituirlo, de modo que cualquier potencia del número se reduce a una expresión de primer grado, y los coeficientes de cada potencia se obtienen de los de la potencia anterior, es decir, siguen una secuencia recursiva.</p>
 
-<p>Por ejemplo, supongamos que existe tal número que cumple<sup id="fnref:10"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>:</p>
+<p>Por ejemplo, tomemos un número que cumpla<sup id="fnref:10"><a href="#fn:10" class="footnote" rel="footnote" role="doc-noteref">10</a></sup>:</p>
 
 \[x^2 = 2x + 3\]
 
@@ -319,7 +319,7 @@ x^5 &amp;= x^4 x = (a^3 + 2ab)x^2 + (a^2 b + b^2)x = (a^3 + 2ab)(ax + b) + (a^2 
 
 \[a_n = a_{n-1}\, a_2 + b_{n-1}\]
 
-<p>En forma de secuencia de potencias, nuestra proposición sería “si un número puede reducir su cuadrado a una combinación lineal de primer orden, entonces los términos de su enésima potencia siguen una secuencia recursiva”, del tipo:</p>
+<p>Es decir, la reducción de las potencias queda descrita por la siguiente recurrencia:</p>
 
 \[x^2 = a_2 x + b_2 \quad\rightarrow\quad x^n = (a_{n-1} a_2 + b_{n-1})\,x + a_{n-1} b_2 \qquad (n &gt; 2)\]
 

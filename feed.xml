@@ -6,8 +6,8 @@
 </description>
     <link>https://bitumin.github.io/</link>
     <atom:link href="https://bitumin.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 29 Nov 2026 10:47:29 +0100</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 10:47:29 +0100</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 10:58:16 +0100</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:58:16 +0100</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     <language>es</language>
     
@@ -3656,9 +3656,9 @@ que ninguna recta puede separar: el &lt;strong&gt;XOR&lt;/strong&gt;.&lt;/p&gt;
 
 &lt;h3 id=&quot;fibonacci-como-caso-particular&quot;&gt;Fibonacci como caso particular&lt;/h3&gt;
 
-&lt;p&gt;Al parecer, si un número puede reducir su cuadrado a una combinación lineal de primer orden de sí mismo, entonces los términos de su enésima potencia siguen una secuencia recursiva.&lt;/p&gt;
+&lt;p&gt;Esto no es exclusivo de Phi. Si el cuadrado de un número se puede escribir como una combinación lineal de primer orden de sí mismo, entonces cada vez que aparezca ese cuadrado podemos sustituirlo, de modo que cualquier potencia del número se reduce a una expresión de primer grado, y los coeficientes de cada potencia se obtienen de los de la potencia anterior, es decir, siguen una secuencia recursiva.&lt;/p&gt;
 
-&lt;p&gt;Por ejemplo, supongamos que existe tal número que cumple&lt;sup id=&quot;fnref:10&quot;&gt;&lt;a href=&quot;#fn:10&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;10&lt;/a&gt;&lt;/sup&gt;:&lt;/p&gt;
+&lt;p&gt;Por ejemplo, tomemos un número que cumpla&lt;sup id=&quot;fnref:10&quot;&gt;&lt;a href=&quot;#fn:10&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;10&lt;/a&gt;&lt;/sup&gt;:&lt;/p&gt;
 
 \[x^2 = 2x + 3\]
 
@@ -3692,7 +3692,7 @@ x^5 &amp;amp;= x^4 x = (a^3 + 2ab)x^2 + (a^2 b + b^2)x = (a^3 + 2ab)(ax + b) + (
 
 \[a_n = a_{n-1}\, a_2 + b_{n-1}\]
 
-&lt;p&gt;En forma de secuencia de potencias, nuestra proposición sería “si un número puede reducir su cuadrado a una combinación lineal de primer orden, entonces los términos de su enésima potencia siguen una secuencia recursiva”, del tipo:&lt;/p&gt;
+&lt;p&gt;Es decir, la reducción de las potencias queda descrita por la siguiente recurrencia:&lt;/p&gt;
 
 \[x^2 = a_2 x + b_2 \quad\rightarrow\quad x^n = (a_{n-1} a_2 + b_{n-1})\,x + a_{n-1} b_2 \qquad (n &amp;gt; 2)\]
 
