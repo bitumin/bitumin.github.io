@@ -905,6 +905,10 @@ a:hover {
   font-size: 13px;
   color: #7a8492;
 }
+.cv .cv-columns a {
+  color: inherit;
+  text-decoration: underline;
+}
 .cv .cv-columns {
   display: flex;
   gap: 30px;
