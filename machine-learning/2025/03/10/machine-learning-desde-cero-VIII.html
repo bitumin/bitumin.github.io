@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Machine learning desde cero (VIII): Redes neuronales y backpropagation | Mitxel Moriana</title>
+  <meta name="description" content="Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2025/03/10/machine-learning-desde-cero-VIII.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Machine learning desde cero (VIII): Redes neuronales y backpropagation">
+  <meta property="og:description" content="Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2025/03/10/machine-learning-desde-cero-VIII.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2025-03-10T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-7.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-7.jpg">
+  
+  <meta name="twitter:title" content="Machine learning desde cero (VIII): Redes neuronales y backpropagation">
+  <meta name="twitter:description" content="Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Machine learning desde cero (VIII): Redes neuronales y backpropagation",
+    "description": "Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.",
+    "inLanguage": "es",
+    "datePublished": "2025-03-10T00:00:00+01:00",
+    "dateModified": "2025-03-10T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2025/03/10/machine-learning-desde-cero-VIII.html",
+    "url": "https://bitumin.github.io/machine-learning/2025/03/10/machine-learning-desde-cero-VIII.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-7.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-7.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Machine learning desde cero (VIII)
+            
+            <br><span class="post-subtitle">Redes neuronales y backpropagation</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2025-03-10T00:00:00+01:00" itemprop="datePublished">10 de marzo de 2025</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="repasito-hasta-ahora-phi-lo-elegíamos-nosotros">Repasito: hasta ahora $\phi$ lo elegíamos nosotros</h2>
+
+<p>En los dos posts anteriores conseguimos fronteras que no eran rectas cambiando los datos de sitio:</p>
+
+<ul>
+  <li>En el <a href="/machine-learning/2020/09/21/machine-learning-desde-cero-VI.html">post VI</a> fabricábamos columnas nuevas (potencias y productos de las medidas) con un mapa de features
+$\phi(x)$ y seguíamos usando la misma maquinaria lineal, porque el modelo seguía siendo lineal en los pesos. Cuando el
+número de columnas explotaba, el <em>kernel trick</em> nos permitía calcular los productos punto $\phi(x_i)^T\phi(x_j)$ sin
+construir las features.</li>
+  <li>En el <a href="/machine-learning/2023/08/28/machine-learning-desde-cero-VII.html">post VII</a>, con el margen máximo y la <em>hinge loss</em>, llegábamos a las SVM.</li>
+</ul>
+
+<p>En ambos casos el mapa $\phi$ lo elegíamos nosotros: primero el grado del polinomio, luego el kernel y su $\gamma$. En
+este post y en el siguiente veremos cómo hacer que la máquina aprenda también el mapa de features: en lugar de fijar
+$\phi$ de antemano, lo parametrizaremos y lo optimizaremos con el descenso de gradiente de siempre. Hoy construiremos
+la red y calcularemos su gradiente; en el próximo la pondremos a aprender. Empezaremos por el XOR, que es el ejemplo más
+sencillo en el que se ve qué aporta una capa oculta.</p>
+
+<h2 id="el-xor">El XOR</h2>
+
+<p>El ejemplo más conocido de problema que ninguna recta puede resolver tiene sólo cuatro observaciones, dos variables
+predictoras y dos clases. Se llama <strong>XOR</strong> (del inglés <em>exclusive or</em>, la disyunción exclusiva) y consiste en predecir
+si dos bits son distintos:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$x_1$</th>
+      <th style="text-align: center">$x_2$</th>
+      <th style="text-align: center">clase</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Los dos puntos de una diagonal son de una clase y los dos de la otra diagonal son de la otra:</p>
+
+<div id="xor_nube" class="jxgbox" style="width:100%; min-height:380px;"></div>
+<script type="text/javascript">
+var bX = JXG.JSXGraph.initBoard('xor_nube', {boundingbox:[-0.55, 1.75, 1.85, -0.55], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bX.create('axis', [[0,0],[1,0]], {strokeColor:'#cccccc', ticks:{visible:false}});
+bX.create('axis', [[0,0],[0,1]], {strokeColor:'#cccccc', ticks:{visible:false}});
+bX.create('point', [0,0], {face:'o', size:5, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', strokeWidth:2});
+bX.create('point', [1,1], {face:'o', size:5, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', strokeWidth:2});
+bX.create('point', [0,1], {face:'x', size:5, withLabel:false, strokeColor:'#D55E00', strokeWidth:2});
+bX.create('point', [1,0], {face:'x', size:5, withLabel:false, strokeColor:'#D55E00', strokeWidth:2});
+bX.create('text', [-0.45, 1.65, 'o clase 0    x clase 1'], {fontSize:13, color:'#555'});
+bX.create('text', [-0.45, 1.45, 'la recta x1 + x2 = 0,5 falla en (1, 1)'], {fontSize:12, color:'#009E73'});
+bX.create('line', [[-0.5, 1.0], [1.0, -0.5]], {strokeColor:'#009E73', strokeWidth:2});
+bX.create('text', [1.15, 0.02, 'x1'], {fontSize:12, color:'#555'});
+bX.create('text', [0.04, 1.35, 'x2'], {fontSize:12, color:'#555'});
+</script>
+
+<p><br />
+Esta vez podemos demostrar que no existe ninguna recta que separe las dos clases. Supongamos que existiera una recta
+$w_1x_1 + w_2x_2 + w_0 = 0$ que separara correctamente, y llamemos $f(x) = w_1x_1 + w_2x_2 + w_0$ al marcador. Tomando
+la clase 1 como el lado positivo, haría falta:</p>
+
+\[f(0,0) &lt; 0, \qquad f(0,1) &gt; 0, \qquad f(1,0) &gt; 0, \qquad f(1,1) &lt; 0\]
+
+<p>Sumando los dos puntos de la clase 1:</p>
+
+\[f(0,1) + f(1,0) = (w_0 + w_2) + (w_0 + w_1) = 2w_0 + w_1 + w_2 &gt; 0\]
+
+<p>Y sumando los dos de la clase 0:</p>
+
+\[f(0,0) + f(1,1) = w_0 + (w_0 + w_1 + w_2) = 2w_0 + w_1 + w_2 &lt; 0\]
+
+<p>Las dos sumas son la misma expresión, $2w_0 + w_1 + w_2$, que no puede ser a la vez mayor y menor que cero. Por tanto,
+no existe tal recta (si llamamos positivo al otro lado se invierten las dos desigualdades y la contradicción es la
+misma). Lo máximo que consigue una recta es acertar 3 de los 4 puntos, como la del dibujo. Nótese que el problema no
+está en el algoritmo sino en la familia de modelos, como ya vimos en el <a href="/machine-learning/2020/09/21/machine-learning-desde-cero-VI.html">post VI</a>. (Es el ejemplo clásico de lo que
+no puede hacer un perceptrón de una sola capa.)</p>
+
+<h2 id="resolviendo-el-xor-a-mano">Resolviendo el XOR a mano</h2>
+
+<p>Antes de hablar de redes neuronales vamos a resolver el XOR a mano, eligiendo los pesos a dedo. Merece la pena ir
+despacio aquí, porque el resto del post se apoya en esta idea.</p>
+
+<p>En el post VI fabricábamos features fijas ($x_1^2$, $x_1x_2$, $x_2^2$…). Aquí vamos a fabricar features que sean, ellas
+mismas, clasificadores lineales: cada feature nueva será “¿de qué lado de esta recta cae el punto?”, pasada por una
+sigmoide para que sea suave.</p>
+
+<p>Dibujemos dos rectas paralelas sobre el XOR:</p>
+
+\[x_1 + x_2 = 0{,}5 \qquad\text{y}\qquad x_1 + x_2 = 1{,}5\]
+
+<p>La suma $x_1+x_2$ vale $0$ en $(0,0)$, $1$ en los dos puntos de la clase 1 y $2$ en $(1,1)$. Es decir, los dos puntos de
+la clase 1 son exactamente los que caen en la banda entre las dos rectas:</p>
+
+<div id="xor_banda" class="jxgbox" style="width:100%; min-height:380px;"></div>
+<script type="text/javascript">
+var bB = JXG.JSXGraph.initBoard('xor_banda', {boundingbox:[-0.55, 1.95, 1.85, -0.55], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bB.create('axis', [[0,0],[1,0]], {strokeColor:'#cccccc', ticks:{visible:false}});
+bB.create('axis', [[0,0],[0,1]], {strokeColor:'#cccccc', ticks:{visible:false}});
+// banda 0,5 <= x1 + x2 <= 1,5 recortada a la caja de dibujo
+bB.create('polygon', [[-0.55, 1.05], [-0.55, 1.95], [-0.45, 1.95], [1.85, -0.35], [1.85, -0.55], [1.05, -0.55]],
+          {fillColor:'#D55E00', fillOpacity:0.10, borders:{visible:false}, vertices:{visible:false}, withLines:false});
+bB.create('line', [[-0.5, 1.0], [1.0, -0.5]], {strokeColor:'#333333', strokeWidth:2});
+bB.create('line', [[-0.5, 2.0], [2.0, -0.5]], {strokeColor:'#333333', strokeWidth:2});
+bB.create('point', [0,0], {face:'o', size:5, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', strokeWidth:2});
+bB.create('point', [1,1], {face:'o', size:5, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', strokeWidth:2});
+bB.create('point', [0,1], {face:'x', size:5, withLabel:false, strokeColor:'#D55E00', strokeWidth:2});
+bB.create('point', [1,0], {face:'x', size:5, withLabel:false, strokeColor:'#D55E00', strokeWidth:2});
+bB.create('text', [-0.45, 1.85, 'x1 + x2 = 0,5    (unidad oculta 1)'], {fontSize:12, color:'#333'});
+bB.create('text', [-0.45, 1.65, 'x1 + x2 = 1,5    (unidad oculta 2)'], {fontSize:12, color:'#333'});
+bB.create('text', [0.62, 0.62, 'la banda es la clase 1'], {fontSize:12, color:'#D55E00'});
+</script>
+
+<p><br />
+Definimos dos <strong>unidades ocultas</strong>, cada una con la forma de una regresión logística:</p>
+
+\[h_1 = \sigma\bigl(20(x_1 + x_2) - 10\bigr), \qquad h_2 = \sigma\bigl(20(x_1 + x_2) - 30\bigr)\]
+
+<p>El $20$ no es más que un factor de escala para que la sigmoide <strong>sature</strong> (es decir, para que caiga en una de sus dos
+mesetas, cerca de 0 o cerca de 1) y las respuestas salgan casi binarias. Dentro del paréntesis, $20(x_1+x_2) - 10 = 0$
+es la recta $x_1+x_2 = 0{,}5$, y $20(x_1+x_2) - 30 = 0$ es la recta $x_1+x_2 = 1{,}5$. Así que $h_1$ responde a “¿está
+el punto por encima de la primera recta?” y $h_2$ a “¿y por encima de la segunda?”.</p>
+
+<p>Cada punto queda descrito ahora por el par $(h_1, h_2)$ en lugar de por $(x_1, x_2)$. Hemos cambiado de espacio, igual
+que en el post VI, sólo que este $\phi$ no es un polinomio sino un par de clasificadores lineales pasados por una
+sigmoide. Veamos dónde caen los cuatro puntos en el nuevo espacio:</p>
+
+<div id="xor_oculto" class="jxgbox" style="width:100%; min-height:380px;"></div>
+<script type="text/javascript">
+var bO = JXG.JSXGraph.initBoard('xor_oculto', {boundingbox:[-0.35, 1.45, 1.45, -0.35], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bO.create('axis', [[0,0],[1,0]], {strokeColor:'#cccccc', ticks:{visible:false}});
+bO.create('axis', [[0,0],[0,1]], {strokeColor:'#cccccc', ticks:{visible:false}});
+bO.create('line', [[0.5, 0.0], [1.4, 0.9]], {strokeColor:'#009E73', strokeWidth:2});
+bO.create('point', [0,0], {face:'o', size:5, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', strokeWidth:2});
+bO.create('point', [1,1], {face:'o', size:5, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', strokeWidth:2});
+bO.create('point', [1,0], {face:'x', size:7, withLabel:false, strokeColor:'#D55E00', strokeWidth:2});
+bO.create('text', [1.02, -0.13, '(0,1) y (1,0), juntos'], {fontSize:11, color:'#D55E00'});
+bO.create('text', [-0.30, 0.06, '(0,0)'], {fontSize:11, color:'#0072B2'});
+bO.create('text', [1.05, 1.02, '(1,1)'], {fontSize:11, color:'#0072B2'});
+bO.create('text', [-0.30, 1.35, 'espacio oculto (h1, h2)'], {fontSize:13, color:'#555'});
+bO.create('text', [-0.30, 1.18, 'la recta h1 - h2 = 0,5 ya separa'], {fontSize:12, color:'#009E73'});
+</script>
+
+<p><br />
+$(0,0)$ va a parar a $(0{,}000045;\ 0{,}000000)$; los dos puntos de la clase 1 caen en el mismo sitio,
+$(0{,}999955;\ 0{,}000045)$; y $(1,1)$ acaba en $(1{,}000000;\ 0{,}999955)$. Es decir, en las esquinas $(0,0)$, $(1,0)$
+y $(1,1)$ de un cuadrado. En ese cuadrado la clase 1 está sola en una esquina, así que ahora sí hay una recta que
+separa, por ejemplo $h_1 - h_2 = 0{,}5$. Le aplicamos el mismo tratamiento que antes (escalar y sigmoide) y ya tenemos
+el modelo completo:</p>
+
+\[p = \sigma\bigl(20h_1 - 20h_2 - 10\bigr)\]
+
+<p>En la siguiente figura puedes mover las dos rectas, $x_1 + x_2 = c_1$ y $x_1 + x_2 = c_2$, con los deslizadores. A la
+izquierda está el plano de siempre con las dos rectas; a la derecha, dónde caen los cuatro puntos en el espacio oculto
+$(h_1, h_2)$:</p>
+
+<div style="display:flex; flex-wrap:wrap; gap:6px;">
+<div id="oculto_int_a" class="jxgbox" style="flex:1 1 46%; min-width:250px; height:330px;"></div>
+<div id="oculto_int_b" class="jxgbox" style="flex:1 1 46%; min-width:250px; height:330px;"></div>
+</div>
+<script type="text/javascript">
+var bIA = JXG.JSXGraph.initBoard('oculto_int_a', {boundingbox:[-0.75, 2.15, 2.15, -1.15], axis:false,
+                                 showCopyright:false, showNavigation:false, keepaspectratio:true});
+var bIB = JXG.JSXGraph.initBoard('oculto_int_b', {boundingbox:[-0.42, 1.52, 1.52, -0.42], axis:false,
+                                 showCopyright:false, showNavigation:false, keepaspectratio:true});
+bIA.addChild(bIB);                                   // los deslizadores de la izquierda mueven la derecha
+var sC1 = bIA.create('slider', [[-0.60, -0.72], [1.05, -0.72], [0.05, 0.5, 2.0]], {name:'c1', snapWidth:0.05});
+var sC2 = bIA.create('slider', [[-0.60, -1.00], [1.05, -1.00], [0.05, 1.5, 2.0]], {name:'c2', snapWidth:0.05});
+function sig(z){ return 1.0 / (1.0 + Math.exp(-z)); }
+var PTS = [[0,0,0],[0,1,1],[1,0,1],[1,1,0]];        // x1, x2, clase
+function h1de(p){ return sig(20*(p[0]+p[1]) - 20*sC1.Value()); }
+function h2de(p){ return sig(20*(p[0]+p[1]) - 20*sC2.Value()); }
+function errores(){
+  var e = 0;
+  for (var i = 0; i < PTS.length; i++) {
+    var pred = (h1de(PTS[i]) - h2de(PTS[i]) > 0.5) ? 1 : 0;
+    if (pred !== PTS[i][2]) e++;
+  }
+  return e;
+}
+// --- izquierda: el plano original y las dos rectas ---
+bIA.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bIA.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bIA.create('line', [[function(){return sC1.Value();}, 0], [0, function(){return sC1.Value();}]],
+           {strokeColor:'#333333', strokeWidth:2});
+bIA.create('line', [[function(){return sC2.Value();}, 0], [0, function(){return sC2.Value();}]],
+           {strokeColor:'#333333', strokeWidth:2, dash:2});
+_.each(PTS, function(p){
+  bIA.create('point', [p[0], p[1]], {face: p[2] ? 'x' : 'o', size:5, withLabel:false, fixed:true,
+             strokeColor: p[2] ? '#D55E00' : '#0072B2', fillColor:'#ffffff', strokeWidth:2});
+});
+bIA.create('text', [-0.70, 2.00, 'plano original (x1, x2)'], {fontSize:12, color:'#555'});
+// --- derecha: el espacio oculto, calculado en vivo ---
+bIB.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bIB.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bIB.create('line', [[0.5, 0.0], [1.5, 1.0]], {strokeColor:'#009E73', strokeWidth:2});
+_.each(PTS, function(p){
+  bIB.create('point', [function(){ return h1de(p); }, function(){ return h2de(p); }],
+             {face: p[2] ? 'x' : 'o', size:5, withLabel:false,
+              strokeColor: p[2] ? '#D55E00' : '#0072B2', fillColor:'#ffffff', strokeWidth:2});
+});
+bIB.create('text', [-0.38, 1.42, 'espacio oculto (h1, h2)'], {fontSize:12, color:'#555'});
+bIB.create('text', [-0.38, 1.26, 'en verde, h1 - h2 = 0,5'], {fontSize:11, color:'#009E73'});
+bIB.create('text', [-0.38, -0.32, function(){ return 'errores: ' + errores() + ' de 4'; }],
+           {fontSize:14, cssStyle:'font-weight:bold'});
+</script>
+
+<p><br />
+Con $c_1 = 0{,}5$ y $c_2 = 1{,}5$ hay cero errores. Si subes $c_1$ hasta 1 o más, la banda deja de contener a los dos
+puntos de la clase 1, que se van a la esquina del $(0,0)$ y ya no se pueden separar. Si bajas $c_2$ por debajo de 1, la
+banda no contiene a nadie y los cuatro puntos quedan sobre la diagonal. Lo que hace falta es que la banda contenga
+exactamente a la clase 1, y eso es lo que el entrenamiento tendrá que encontrar por su cuenta.</p>
+
+<p>Comprobemos con numpy los valores de $c_1 = 0{,}5$ y $c_2 = 1{,}5$:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">def</span> <span class="nf">sigmoide</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+
+
+<span class="n">XOR_X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">XOR_T</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="c1"># capa oculta: las dos rectas paralelas  x1 + x2 = 0,5  y  x1 + x2 = 1,5
+</span><span class="n">W1</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([[</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">],</span>
+               <span class="p">[</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">]])</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="o">-</span><span class="mf">10.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">30.0</span><span class="p">])</span>
+
+<span class="c1"># capa de salida: una sola recta en el plano (h1, h2):  h1 - h2 = 0,5
+</span><span class="n">W2</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mf">20.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">20.0</span><span class="p">])</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="o">-</span><span class="mf">10.0</span>
+
+<span class="n">A1</span> <span class="o">=</span> <span class="nf">sigmoide</span><span class="p">(</span><span class="n">XOR_X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">W1</span><span class="p">.</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">b1</span><span class="p">)</span>          <span class="c1"># 4 x 2: la representacion oculta
+</span><span class="n">P</span> <span class="o">=</span> <span class="nf">sigmoide</span><span class="p">(</span><span class="n">A1</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">W2</span><span class="p">)</span> <span class="o">+</span> <span class="n">b2</span><span class="p">)</span>                <span class="c1"># 4 probabilidades
+</span>
+<span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nf">zip</span><span class="p">(</span><span class="n">XOR_X</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">P</span><span class="p">,</span> <span class="n">XOR_T</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">x = (%d, %d) -&gt; h = (%.6f, %.6f) -&gt; p = %.6f   (t = %d)</span><span class="sh">"</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">errores =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">int</span><span class="p">(((</span><span class="n">P</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">!=</span> <span class="n">XOR_T</span><span class="p">).</span><span class="nf">sum</span><span class="p">()),</span> <span class="sh">"</span><span class="s">/ 4</span><span class="sh">"</span><span class="p">)</span>
+<span class="c1"># x = (0, 0) -&gt; h = (0.000045, 0.000000) -&gt; p = 0.000045   (t = 0)
+# x = (0, 1) -&gt; h = (0.999955, 0.000045) -&gt; p = 0.999955   (t = 1)
+# x = (1, 0) -&gt; h = (0.999955, 0.000045) -&gt; p = 0.999955   (t = 1)
+# x = (1, 1) -&gt; h = (1.000000, 0.999955) -&gt; p = 0.000045   (t = 0)
+# errores = 0 / 4</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Lo que acabamos de construir es una red neuronal:</p>
+
+<ul>
+  <li>Hemos apilado dos <strong>capas</strong>. Cada una hace lo mismo: una transformación lineal ($Wx + b$) seguida de una no
+linealidad (la sigmoide).</li>
+  <li>La capa de arriba es un clasificador lineal como los de siempre; lo que ha cambiado es con qué lo alimentamos.</li>
+  <li>La capa de abajo es el mapa de features $\phi$, que ahora tiene parámetros: los $W^1$ y $b^1$ que hemos elegido a
+mano. Puesto que $\phi$ depende de unos parámetros, podemos derivar respecto a ellos y ajustarlos con el descenso de
+gradiente, igual que el resto de pesos.</li>
+</ul>
+
+<p>Nótese que sin la sigmoide de en medio no habríamos ganado nada: la composición de dos transformaciones lineales,
+$W^2(W^1x + b^1) + b^2 = (W^2W^1)x + (W^2b^1 + b^2)$, es otra transformación lineal. Por muchas capas que apiláramos,
+seguiríamos teniendo una recta.</p>
+
+<p>Un detalle antes de seguir. Aquí he puesto una sigmoide en la salida porque el problema es binario y así se ve la
+geometría, pero en el código general pondremos softmax, para que valga igual con $K$ clases. El modelo es el mismo: ya
+vimos en el post IV que con $K=2$ softmax es la sigmoide.</p>
+
+<p>Falta saber cómo encontrar esos pesos sin elegirlos a mano. La respuesta es el descenso de gradiente, y para eso
+necesitamos el gradiente de la red respecto a todos sus pesos. Calcularlo y comprobarlo es lo que queda de post.</p>
+
+<h2 id="la-red-por-capas-notación">La red por capas: notación</h2>
+
+<p>Usaré superíndices para numerar las capas y subíndices para numerar las unidades dentro de cada capa. Ojo, que $W^l$
+significa “la matriz de pesos de la capa $l$” y no “$W$ elevado a $l$”; es la notación habitual en la literatura.</p>
+
+<p>Una red de $L$ capas se define así:</p>
+
+\[a^0 = x, \qquad z^l = W^l a^{l-1} + b^l, \qquad a^l = g(z^l) \quad (l = 1, \dots, L) \tag{1}\]
+
+<p>donde:</p>
+
+<ul>
+  <li>$a^0 = x$ es la entrada (la observación, sin la columna de unos del
+<a href="/machine-learning/2016/12/01/machine-learning-desde-cero-II.html">post II</a>: ahora el término independiente va aparte, en $b$,
+como en las SVM).</li>
+  <li>$W^l$ es una matriz de $n_l \times n_{l-1}$ (una fila por unidad de la capa $l$, una columna por unidad de la capa
+anterior), y $b^l$ un vector de $n_l$ componentes, el <strong>sesgo</strong>. Aquí $n_l$ es el número de unidades de la capa $l$, que
+no hay que confundir con $n$, el número de observaciones.</li>
+  <li>$z^l$ son los marcadores de la capa $l$, los $z = w^Tx$ de siempre, pero varios a la vez.</li>
+  <li>$a^l$ son las <strong>activaciones</strong> de la capa $l$ (las $h$ del XOR son, con esta notación, $a^1$).</li>
+  <li>$g$ es la <strong>función de activación</strong>, y se aplica elemento a elemento. En el XOR a mano hemos usado la sigmoide, pero
+el código usará por defecto la tangente hiperbólica, $\tanh(z) = 2\sigma(2z) - 1$: la misma curva en S, reescalada al
+intervalo $(-1, 1)$ y centrada en el cero, con una derivada igual de barata, \(\tanh'(z) = 1 - \tanh^2(z)\). Por qué la
+preferimos a la sigmoide (y qué es la ReLU), en el próximo post.</li>
+  <li>En la última capa, en lugar de $g$ ponemos softmax, y $a^L = p$ son las probabilidades del
+<a href="/machine-learning/2018/09/17/machine-learning-desde-cero-IV.html">post IV</a>. Por tanto $n_L = K$, el número de clases.</li>
+</ul>
+
+<p>Con esta notación, y con softmax en la salida, la red del XOR es una red $2 \to 2 \to 2$ (dos entradas, dos unidades
+ocultas, dos clases):</p>
+
+<div id="diagrama" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+var bD = JXG.JSXGraph.initBoard('diagrama', {boundingbox:[-1.3, 3.3, 8.3, -1.5], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+var ENT = [[0,2],[0,0]], OCU = [[3.5,2],[3.5,0]], SAL = [[7,2],[7,0]];
+_.each(ENT, function(a){ _.each(OCU, function(b){ bD.create('segment', [a,b], {strokeColor:'#bbbbbb', strokeWidth:1}); }); });
+_.each(OCU, function(a){ _.each(SAL, function(b){ bD.create('segment', [a,b], {strokeColor:'#bbbbbb', strokeWidth:1}); }); });
+var nodo = function(p, txt, color){
+  bD.create('point', p, {face:'o', size:14, withLabel:false, strokeColor:color, fillColor:'#ffffff', strokeWidth:2, fixed:true});
+  bD.create('text', [p[0]-0.22, p[1]-0.15, txt], {fontSize:13, color:color});
+};
+nodo(ENT[0], 'x1', '#0072B2'); nodo(ENT[1], 'x2', '#0072B2');
+nodo(OCU[0], 'h1', '#D55E00'); nodo(OCU[1], 'h2', '#D55E00');
+nodo(SAL[0], 'p0', '#009E73'); nodo(SAL[1], 'p1', '#009E73');
+bD.create('text', [-1.25, 3.0, 'a0 = x'], {fontSize:13, color:'#0072B2'});
+bD.create('text', [2.55, 3.0, 'a1 = g(W1 a0 + b1)'], {fontSize:13, color:'#D55E00'});
+bD.create('text', [5.9, 3.0, 'a2 = softmax(W2 a1 + b2)'], {fontSize:13, color:'#009E73'});
+bD.create('text', [1.25, 1.15, 'W1 (2x2)'], {fontSize:12, color:'#777'});
+bD.create('text', [4.75, 1.15, 'W2 (2x2)'], {fontSize:12, color:'#777'});
+bD.create('text', [-1.25, -1.2, 'cada línea es un peso; cada círculo suma lo que le llega, le añade su b y lo pasa por g'], {fontSize:12, color:'#555'});
+</script>
+
+<p><br />
+El paso hacia delante o <em>forward pass</em> consiste en aplicar (1) de izquierda a derecha: multiplicar, sumar el sesgo,
+aplicar $g$, y repetir hasta llegar a softmax.</p>
+
+<p>La función objetivo es la entropía cruzada categórica del post IV, promediada sobre las $n$ observaciones (la
+promediamos, en lugar de sumarla, para que el <em>learning rate</em> no dependa de cuántos datos tengamos):</p>
+
+\[J = \frac{1}{n}\sum_{i=1}^{n} J_i, \qquad J_i = -\sum_{k=1}^{K} y_{ik}\,\log p_{ik}\]
+
+<p>Queremos minimizar $J$ respecto a todos los $W^l$ y $b^l$ a la vez, con descenso de gradiente.</p>
+
+<h2 id="el-gradiente-con-varias-capas">El gradiente con varias capas</h2>
+
+<p>En los posts III y IV la cadena era corta: la <em>loss</em> dependía de $w$ a través de $p$, que dependía de $z$, que dependía
+directamente de $w$:</p>
+
+\[\frac{\partial J_i}{\partial w} = \frac{\partial J_i}{\partial z}\cdot\frac{\partial z}{\partial w}
+= (p - y)\,x\]
+
+<p>Ahora hay más eslabones. En una red de tres capas, $W^1$ afecta a $z^1$, que afecta a $a^1$, que afecta a todas las
+componentes de $z^2$ (cada unidad está conectada con todas las de la capa siguiente), y así hasta $z^3$, $p$ y $J_i$.
+Cuando una variable $u$ influye en $J$ a través de varias variables intermedias $v_1, \dots, v_m$, la regla de la cadena
+suma la aportación de cada una:</p>
+
+\[\frac{\partial J}{\partial u} = \sum_{k=1}^{m} \frac{\partial J}{\partial v_k}\cdot\frac{\partial v_k}{\partial u}\]
+
+<p>(Es lo que hicimos en el post IV al sumar sobre las $K$ salidas de softmax.) Aplicándola en cada salto, la derivada
+respecto a un solo peso de la primera capa queda como una suma sobre todos los caminos que van de ese peso a la salida:</p>
+
+\[\frac{\partial J_i}{\partial W^1_{jm}} = \sum_{r}\sum_{s} \frac{\partial J_i}{\partial z^3_s}
+\cdot \frac{\partial z^3_s}{\partial a^2_r}\cdot\frac{\partial a^2_r}{\partial z^2_r}
+\cdot \frac{\partial z^2_r}{\partial a^1_j}\cdot\frac{\partial a^1_j}{\partial z^1_j}
+\cdot\frac{\partial z^1_j}{\partial W^1_{jm}}\]
+
+<p>(No hay suma sobre las unidades de la capa 1 porque el peso $W^1_{jm}$ sólo aparece en $z^1_j$: cada unidad tiene su
+propia fila de pesos.)</p>
+
+<p>El número de caminos es el producto de las anchuras de las capas por encima, y si calculáramos así cada peso estaríamos
+repitiendo una y otra vez los mismos trozos de cadena. <em>Backpropagation</em> consiste en calcular esos trozos compartidos
+una sola vez y reutilizarlos, yendo de la última capa hacia la primera.</p>
+
+<h2 id="backpropagation-paso-a-paso">Backpropagation, paso a paso</h2>
+
+<h3 id="la-delta-de-una-capa">La delta de una capa</h3>
+
+<p>La cantidad intermedia que vamos a guardar es:</p>
+
+\[\delta^l = \frac{\partial J_i}{\partial z^l}\]
+
+<p>es decir, un vector con tantas componentes como unidades tenga la capa $l$, donde $\delta^l_j$ nos dice cuánto
+cambiaría la <em>loss</em> si moviéramos un pelín el marcador de la unidad $j$ de la capa $l$. (No tiene nada que ver con la
+delta de Kronecker del post IV: la literatura usa la misma letra para las dos cosas. Y tanto $\delta^l$ como $z^l$ y
+$a^l$ son los de una observación concreta; omito el índice $i$ para no cargar la notación.)</p>
+
+<p>Elegimos el marcador $z^l$, y no directamente los pesos $W^l$, por dos razones:</p>
+
+<ol>
+  <li>Todo lo que la capa $l$ le hace a $J_i$ pasa por su $z^l$: los pesos $W^l$, los sesgos $b^l$ y las activaciones
+$a^{l-1}$ influyen en $J_i$ únicamente a través de $z^l$.</li>
+  <li>Conocida $\delta^l$, los gradientes de $W^l$ y $b^l$ son inmediatos, porque $z^l$ es lineal en ellos.</li>
+</ol>
+
+<p>El plan es calcular $\delta^L$ en la última capa, propagarla hacia atrás hasta $\delta^1$, y de cada $\delta^l$ extraer
+los gradientes que buscamos.</p>
+
+<h3 id="la-delta-de-la-capa-de-salida">La delta de la capa de salida</h3>
+
+<p>La última capa es softmax seguida de entropía cruzada categórica, que es la situación del post IV. Allí llegamos a la
+expresión (4) de aquel post:</p>
+
+\[\frac{\partial J_i}{\partial z_m} = p_m - y_m\]
+
+<p>Aquella derivación sólo usaba que $p = \text{softmax}(z)$ y que $J_i = -\sum_k y_k \log p_k$, no de dónde salía $z$, así
+que vale igual aquí:</p>
+
+\[\delta^L = p - y \tag{2}\]
+
+<p>Nótese que vuelve a salir “predicción menos objetivo”, la misma expresión de los posts III y IV.</p>
+
+<h3 id="la-recursión-de-deltal1-a-deltal">La recursión: de $\delta^{l+1}$ a $\delta^{l}$</h3>
+
+<p>Supongamos que ya conocemos $\delta^{l+1}$ y queremos $\delta^l$. Fijémonos en la unidad $j$ de la capa $l$. Su marcador
+pasa por la activación, $a^l_j = g(z^l_j)$, y esa $a^l_j$ llega a todas las unidades de la capa siguiente, porque en</p>
+
+\[z^{l+1}_k = \sum_{j} W^{l+1}_{kj}\, a^l_j + b^{l+1}_k\]
+
+<p>aparece en el marcador de cada unidad $k$ (aquí $k$ recorre las unidades de la capa $l+1$, no las clases). Ese es el
+único camino que tiene $z^l_j$ para llegar a $J_i$, así que la regla de la cadena, sumando sobre todos los destinos $k$,
+nos dice:</p>
+
+\[\frac{\partial J_i}{\partial z^l_j} = \sum_{k} \frac{\partial J_i}{\partial z^{l+1}_k}
+\cdot \frac{\partial z^{l+1}_k}{\partial a^l_j} \cdot \frac{\partial a^l_j}{\partial z^l_j}\]
+
+<p>Las tres piezas son:</p>
+
+<ul>
+  <li>$\dfrac{\partial J_i}{\partial z^{l+1}_k} = \delta^{l+1}_k$, por la definición de delta. Ya la tenemos calculada.</li>
+  <li>\(\dfrac{\partial z^{l+1}_k}{\partial a^l_j} = W^{l+1}_{kj}\), porque en la suma de arriba $a^l_j$ aparece multiplicada
+por ese peso y nada más.</li>
+  <li>\(\dfrac{\partial a^l_j}{\partial z^l_j} = g'(z^l_j)\), la derivada de la activación, que no depende de $k$ y por tanto
+sale fuera del sumatorio.</li>
+</ul>
+
+<p>Sustituyendo:</p>
+
+\[\delta^l_j = \left(\sum_{k} W^{l+1}_{kj}\,\delta^{l+1}_k\right) g'(z^l_j)\]
+
+<p>El sumatorio recorre la columna $j$ de $W^{l+1}$ (todos los pesos que salen de nuestra unidad) y la multiplica por el
+vector $\delta^{l+1}$, que es lo que hace la traspuesta. En forma vectorial:</p>
+
+\[\delta^l = \Bigl((W^{l+1})^T \delta^{l+1}\Bigr) \odot g'(z^l) \tag{3}\]
+
+<p>donde $\odot$ es el producto elemento a elemento (o <strong>producto de Hadamard</strong>), que aparece porque $g$ se aplica
+componente a componente.</p>
+
+<p>En palabras: la culpa de una unidad se obtiene repartiendo hacia atrás la culpa de las unidades a las que alimenta, con
+los mismos pesos por los que fue la señal, y multiplicando por la pendiente de su activación. Hacia delante
+multiplicamos por $W^{l+1}$; hacia atrás, por su traspuesta. De ahí el nombre de propagación hacia atrás.</p>
+
+<p>En la figura, la misma red de antes recorrida en los dos sentidos:</p>
+
+<div id="atras" class="jxgbox" style="width:100%; min-height:420px;"></div>
+<script type="text/javascript">
+var bAt = JXG.JSXGraph.initBoard('atras', {boundingbox:[-1.5, 6.6, 8.5, -1.6], axis:false,
+                                showCopyright:false, showNavigation:false, keepaspectratio:true});
+function red(dy, col, hacia, colEntrada) {
+  var A = [[0,2.0+dy],[0,0.4+dy]], B = [[3.5,2.0+dy],[3.5,0.4+dy]], C = [[7,2.0+dy],[7,0.4+dy]];
+  colEntrada = colEntrada || col;
+  function cables(P, Q, c, dash){
+    _.each(P, function(a){ _.each(Q, function(b){
+      var de = (hacia === 'adelante') ? a : b, a2 = (hacia === 'adelante') ? b : a;
+      bAt.create('arrow', [de, a2], {strokeColor:c, strokeWidth:1.2, dash:dash, lastArrow:{size:4}});
+    }); });
+  }
+  cables(A, B, colEntrada, (colEntrada === col) ? 0 : 2); cables(B, C, col, 0);
+  _.each([A,B,C], function(L, i){ _.each(L, function(p){
+    bAt.create('point', p, {face:'o', size:11, withLabel:false, strokeColor: i ? col : colEntrada, fillColor:'#ffffff', strokeWidth:2, fixed:true});
+  }); });
+  return [A,B,C];
+}
+// --- hacia delante (arriba) ---
+red(3.2, '#0072B2', 'adelante');
+bAt.create('text', [-1.45, 5.9, 'HACIA DELANTE: la señal'], {fontSize:13, color:'#0072B2'});
+bAt.create('text', [1.75, 4.85, '· W1'], {fontSize:12, color:'#555', anchorX:'middle'});
+bAt.create('text', [5.25, 4.85, '· W2'], {fontSize:12, color:'#555', anchorX:'middle'});
+bAt.create('text', [7.35, 5.35, 'p'],  {fontSize:13, color:'#0072B2'});
+bAt.create('text', [-1.45, 5.35, 'x'], {fontSize:13, color:'#0072B2'});
+// --- hacia atrás (abajo) ---
+red(-0.9, '#D55E00', 'atras', '#bbbbbb');
+bAt.create('text', [-1.45, 1.75, 'HACIA ATRÁS: la culpa'], {fontSize:13, color:'#D55E00'});
+bAt.create('text', [0.05, -0.95, 'no hace falta: ∂J/∂W1 = δ1 · xᵀ'], {fontSize:12, color:'#999'});
+bAt.create('text', [5.25, 1.40, '· W2 traspuesta'], {fontSize:12, color:'#555', anchorX:'middle'});
+bAt.create('text', [6.55, 1.55, 'δ2 = p − y'], {fontSize:13, color:'#D55E00'});
+bAt.create('text', [3.05, 1.55, 'δ1'], {fontSize:13, color:'#D55E00'});
+bAt.create('text', [-1.45, 1.20, 'x'], {fontSize:13, color:'#999'});
+bAt.create('text', [-1.45, -1.35, 'la misma W2, traspuesta, y en cada círculo oculto un producto por g prima'],
+          {fontSize:12, color:'#555'});
+</script>
+
+<p><br />
+La $W^1$ no hace falta en el viaje de vuelta: por debajo de la capa 1 no queda nadie a quien pasarle la culpa, y su
+gradiente sale de $\delta^1$ y $x$, como veremos ahora.</p>
+
+<h3 id="de-las-deltas-a-los-gradientes">De las deltas a los gradientes</h3>
+
+<p>Sólo falta bajar de $z^l$ a los pesos. Como</p>
+
+\[z^l_j = \sum_{m} W^l_{jm}\, a^{l-1}_m + b^l_j\]
+
+<p>es lineal y el peso $W^l_{jm}$ sólo aparece en la componente $j$-ésima de $z^l$, en la regla de la cadena queda un
+único término:</p>
+
+\[\frac{\partial J_i}{\partial W^l_{jm}} = \frac{\partial J_i}{\partial z^l_j}\cdot\frac{\partial z^l_j}{\partial W^l_{jm}}
+= \delta^l_j\, a^{l-1}_m\]
+
+<p>Esto vale para toda pareja $(j, m)$, así que la matriz completa de derivadas es el <strong>producto exterior</strong> de los dos
+vectores (la matriz cuyo elemento $(j,m)$ es $\delta^l_j\,a^{l-1}_m$):</p>
+
+\[\frac{\partial J_i}{\partial W^l} = \delta^l\,(a^{l-1})^T \tag{4}\]
+
+<p>Con el sesgo es aún más sencillo, porque $\partial z^l_j/\partial b^l_j = 1$:</p>
+
+\[\frac{\partial J_i}{\partial b^l} = \delta^l \tag{5}\]
+
+<h3 id="la-suma-sobre-caminos-factorizada">La suma sobre caminos, factorizada</h3>
+
+<p>Volvamos a la suma sobre caminos del principio para ver dónde ha ido a parar. Tomemos la red de aquella expresión con
+dos unidades por capa (una $2\to2\to2\to2$) y el peso \(W^1_{11}\). Sustituyendo cada derivada parcial por su valor
+(\(\delta^3_s\), \(W^3_{sr}\), \(g'(z^2_r)\), \(W^2_{r1}\), \(g'(z^1_1)\) y \(a^0_1\)), la suma tiene $2\times2 = 4$
+caminos:</p>
+
+\[\begin{aligned}
+\frac{\partial J_i}{\partial W^1_{11}} = \Bigl[\;
+&amp; \delta^3_1 W^3_{11}\,g'(z^2_1)\,W^2_{11} \;+\; \delta^3_2 W^3_{21}\,g'(z^2_1)\,W^2_{11} \\
++\;&amp; \delta^3_1 W^3_{12}\,g'(z^2_2)\,W^2_{21} \;+\; \delta^3_2 W^3_{22}\,g'(z^2_2)\,W^2_{21}
+\;\Bigr]\,g'(z^1_1)\,a^0_1
+\end{aligned}\]
+
+<p>Agrupando por la unidad de la segunda capa por la que pasan y sacando factor común:</p>
+
+\[\frac{\partial J_i}{\partial W^1_{11}} = \Bigl[\;
+\underbrace{\bigl(\delta^3_1 W^3_{11} + \delta^3_2 W^3_{21}\bigr)g'(z^2_1)}_{\textstyle \delta^2_1}\,W^2_{11}
+\;+\;
+\underbrace{\bigl(\delta^3_1 W^3_{12} + \delta^3_2 W^3_{22}\bigr)g'(z^2_2)}_{\textstyle \delta^2_2}\,W^2_{21}
+\;\Bigr]\,g'(z^1_1)\,a^0_1\]
+
+<p>Los dos trozos señalados son la ecuación (3) escrita componente a componente, es decir, $\delta^2_1$ y $\delta^2_2$. Y
+el corchete multiplicado por \(g'(z^1_1)\) es otra vez (3), para la capa 1:</p>
+
+\[\frac{\partial J_i}{\partial W^1_{11}} = \bigl(\delta^2_1 W^2_{11} + \delta^2_2 W^2_{21}\bigr)g'(z^1_1)\,a^0_1
+= \delta^1_1\,a^0_1\]
+
+<p>que es (4) para esa componente. Los caminos siguen ahí, agrupados sacando factor común.</p>
+
+<p>El ahorro está en que $\delta^2_1$ y $\delta^2_2$ no dependen del peso que estábamos derivando: son los mismos dos
+números para los otros cinco parámetros de la primera capa (las otras tres entradas de $W^1$ y los dos sesgos). Peso a
+peso, esos seis parámetros costarían 24 caminos, y en todos repetiríamos el mismo tramo de arriba; con (3) lo calculamos
+una sola vez.</p>
+
+<h3 id="las-cuatro-ecuaciones">Las cuatro ecuaciones</h3>
+
+\[\delta^L = p - y \tag{2}\]
+
+\[\delta^l = \Bigl((W^{l+1})^T \delta^{l+1}\Bigr) \odot g'(z^l) \tag{3}\]
+
+\[\frac{\partial J_i}{\partial W^l} = \delta^l\,(a^{l-1})^T \tag{4}\]
+
+\[\frac{\partial J_i}{\partial b^l} = \delta^l \tag{5}\]
+
+<p>Dos aclaraciones. La (4) y la (5) valen para toda capa $l = 1,\dots,L$; la (3), para $l = 1,\dots,L-1$. Y la (2) es la
+única que depende de lo que haya en la salida: sale así porque emparejamos softmax con entropía cruzada, y con otra
+pareja hay que rehacer ese paso. Por ejemplo, con sigmoides en la salida y error cuadrático,
+$J_i = \tfrac12\lVert a^L - y\rVert^2$, sale \(\delta^L = (a^L - y)\odot\sigma'(z^L)\), y ese \(\sigma'\) de más hace
+que una salida saturada y equivocada aprenda muy despacio. (Con salida lineal y error cuadrático vuelve a salir
+“predicción menos objetivo”, $\hat y - y$.)</p>
+
+<p>En palabras:</p>
+
+<ul>
+  <li>(2): la culpa de la capa de salida es la probabilidad predicha menos la deseada. Si has dado un 0,9 a la clase
+correcta, vale $-0{,}1$; si le has dado un 0,1, vale $-0{,}9$.</li>
+  <li>(3): la culpa viaja hacia atrás por los mismos pesos, y en cada unidad se multiplica por la pendiente de su
+activación. Si una unidad está saturada (\(g'\approx 0\)), la culpa no pasa de ahí. Volveremos a esto en el próximo
+post, porque trae problemas.</li>
+  <li>(4): el gradiente de un peso $W^l_{jm}$ es el producto de la culpa de la unidad a la que llega ($\delta^l_j$) por la
+señal que transportó ($a^{l-1}_m$). Si la entrada valía cero, su gradiente es cero.</li>
+  <li>(5): el sesgo es un peso cuya entrada vale siempre 1 (la columna de unos del post II), así que su gradiente es
+directamente $\delta^l$.</li>
+</ul>
+
+<p>Por último, el $1/n$. Como $J = \frac{1}{n}\sum_i J_i$ y las operaciones de (3) a (5) son lineales en $\delta$, podemos
+dividir por $n$ una sola vez, al construir $\delta^L$, y el factor se arrastra hasta la primera capa. Así lo hace el
+código.</p>
+
+<h2 id="el-algoritmo-y-su-implementación">El algoritmo y su implementación</h2>
+
+<p>Cada iteración del descenso de gradiente es un bucle hacia delante seguido de un bucle hacia atrás:</p>
+
+<ol>
+  <li><strong>Hacia delante.</strong> Para cada observación, $a^0 = x$ y, para $l = 1 \dots L$, calcular $z^l = W^la^{l-1} + b^l$ y
+$a^l = g(z^l)$ (softmax en la última). Hay que guardar todas las $z^l$ y $a^l$, que se necesitan a la vuelta.</li>
+  <li><strong>Hacia atrás.</strong> $\delta^L = (p - y)/n$. Para $l = L \dots 1$: anotar
+$\partial J/\partial W^l = \delta^l (a^{l-1})^T$ y $\partial J/\partial b^l = \delta^l$, sumando sobre las $n$
+observaciones, y si $l &gt; 1$, calcular \(\delta^{l-1} = ((W^l)^T\delta^l)\odot g'(z^{l-1})\).</li>
+  <li><strong>Actualizar.</strong> $W^l \leftarrow W^l - \eta\,\partial J/\partial W^l$, e igual con los sesgos.</li>
+</ol>
+
+<p>Guardar todas las $z^l$ y $a^l$ cuesta memoria; a cambio, obtenemos todos los gradientes en una sola pasada hacia atrás.</p>
+
+<p>La implementación es una clase con <code class="language-plaintext highlighter-rouge">__init__</code>, <code class="language-plaintext highlighter-rouge">train</code> y <code class="language-plaintext highlighter-rouge">predict</code>, como en los posts anteriores, con las cuatro
+ecuaciones marcadas en el código:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">class</span> <span class="nc">NeuralNetwork</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Red de capas densas: lineal + activacion, y softmax en la salida.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">sizes</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">activation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">sigmoid</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">relu</span><span class="sh">"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="nc">ValueError</span><span class="p">(</span><span class="sh">"</span><span class="s">activacion desconocida: %r</span><span class="sh">"</span> <span class="o">%</span> <span class="n">activation</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sizes</span> <span class="o">=</span> <span class="nf">list</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>              <span class="c1"># p.ej. [2, 2, 2] = 2 entradas, 2 ocultas, 2 clases
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">activation</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span>                <span class="c1"># la lambda del weight decay (post V), con el 1/2 del post VII
+</span>        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">b</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">entrada</span><span class="p">,</span> <span class="n">salida</span> <span class="ow">in</span> <span class="nf">zip</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">sizes</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">self</span><span class="p">.</span><span class="n">sizes</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">entrada</span><span class="p">),</span> <span class="p">(</span><span class="n">salida</span><span class="p">,</span> <span class="n">entrada</span><span class="p">)))</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">b</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">salida</span><span class="p">))</span>
+
+    <span class="c1"># --- activaciones y sus derivadas -------------------------------------
+</span>    <span class="k">def</span> <span class="nf">g</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">activation</span> <span class="o">==</span> <span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">tanh</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">activation</span> <span class="o">==</span> <span class="sh">"</span><span class="s">sigmoid</span><span class="sh">"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">maximum</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>             <span class="c1"># relu
+</span>
+    <span class="k">def</span> <span class="nf">g_prima</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">activation</span> <span class="o">==</span> <span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">a</span>                <span class="c1"># 1 - tanh^2
+</span>        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">activation</span> <span class="o">==</span> <span class="sh">"</span><span class="s">sigmoid</span><span class="sh">"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>              <span class="c1"># sigma(1 - sigma)
+</span>        <span class="nf">return </span><span class="p">(</span><span class="n">z</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>        <span class="c1"># relu
+</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">Z</span><span class="p">.</span><span class="nf">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>  <span class="c1"># estabilidad numerica (post IV)
+</span>        <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">e</span> <span class="o">/</span> <span class="n">e</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+
+    <span class="c1"># --- paso hacia delante -----------------------------------------------
+</span>    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)]</span>      <span class="c1"># A[0] = a^0 = x
+</span>        <span class="n">Z</span> <span class="o">=</span> <span class="p">[</span><span class="bp">None</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">)):</span>
+            <span class="n">Z</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">l</span><span class="p">].</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">b</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>
+            <span class="n">A</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">softmax</span><span class="p">(</span><span class="n">Z</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">self</span><span class="p">.</span><span class="nf">g</span><span class="p">(</span><span class="n">Z</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">A</span><span class="p">,</span> <span class="n">Z</span>
+
+    <span class="k">def</span> <span class="nf">loss</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">clip</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mf">1e-15</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">Y</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">P</span><span class="p">))</span> <span class="o">/</span> <span class="nf">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">W</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">:</span>
+            <span class="n">J</span> <span class="o">+=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">W</span> <span class="o">*</span> <span class="n">W</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">J</span>
+
+    <span class="c1"># --- paso hacia atras: backpropagation --------------------------------
+</span>    <span class="k">def</span> <span class="nf">gradients</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">L</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+        <span class="n">dW</span> <span class="o">=</span> <span class="p">[</span><span class="bp">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">L</span>
+        <span class="n">db</span> <span class="o">=</span> <span class="p">[</span><span class="bp">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">L</span>
+
+        <span class="n">delta</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">L</span><span class="p">]</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>                                       <span class="c1"># (2): p - y
+</span>        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">L</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">dW</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">l</span><span class="p">])</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>     <span class="c1"># (4)
+</span>            <span class="n">db</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                                <span class="c1"># (5)
+</span>            <span class="k">if</span> <span class="n">l</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">delta</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">])</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="nf">g_prima</span><span class="p">(</span><span class="n">Z</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>   <span class="c1"># (3)
+</span>        <span class="k">return</span> <span class="n">dW</span><span class="p">,</span> <span class="n">db</span>
+
+    <span class="c1"># --- entrenamiento ----------------------------------------------------
+</span>    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">20000</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+            <span class="n">dW</span><span class="p">,</span> <span class="n">db</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">gradients</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">)):</span>
+                <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">dW</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+                <span class="n">self</span><span class="p">.</span><span class="n">b</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">b</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">db</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict_proba</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="nf">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">((</span><span class="nf">len</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">k</span><span class="p">))</span>
+    <span class="n">Y</span><span class="p">[</span><span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">t</span><span class="p">)),</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="n">Y</span>
+
+
+<span class="n">XOR_X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">XOR_T</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="n">red</span> <span class="o">=</span> <span class="nc">NeuralNetwork</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">W1 inicial =</span><span class="se">\n</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">probabilidades ANTES de entrenar =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="n">XOR_X</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J antes de entrenar =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">round</span><span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">XOR_X</span><span class="p">,</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">XOR_T</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="mi">6</span><span class="p">))</span>
+<span class="c1"># W1 inicial =
+#  [[ 0.0889 -0.0934]
+#  [ 0.4528  0.0742]]
+# probabilidades ANTES de entrenar = [0.5    0.4774 0.5722 0.5484]
+# J antes de entrenar = 0.696424</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Algunas notas sobre la implementación:</p>
+
+<ul>
+  <li>Trabajamos con matrices de $n$ filas, una por observación. Por eso (4) aparece en el código como
+<code class="language-plaintext highlighter-rouge">delta.T.dot(A[l])</code>: es la suma de los $n$ productos exteriores, uno por observación, hecha de una vez. Y (5) se
+convierte en la suma por columnas. Con una sola capa (sin capa oculta), <code class="language-plaintext highlighter-rouge">delta.T.dot(A[0])</code> es la (6) del post IV,
+$(P - Y)^TX$, dividida por $n$ (allí la columna de unos iba dentro de $X$; aquí esa parte es <code class="language-plaintext highlighter-rouge">db</code>).</li>
+  <li>Python empieza a contar en cero: <code class="language-plaintext highlighter-rouge">self.W[0]</code> es nuestra $W^1$, mientras que <code class="language-plaintext highlighter-rouge">A[l]</code> y <code class="language-plaintext highlighter-rouge">Z[l]</code> sí son $a^l$ y $z^l$. Por
+eso en el código <code class="language-plaintext highlighter-rouge">W[l]</code> va con <code class="language-plaintext highlighter-rouge">A[l]</code> y no con <code class="language-plaintext highlighter-rouge">A[l-1]</code>.</li>
+  <li>El <code class="language-plaintext highlighter-rouge">+ self.penalty * self.W[l]</code> de (4) es el <em>weight decay</em> del post V, que usaremos en el próximo post (con él los
+pesos influyen en $J$ también directamente, y por eso ese término se deriva aparte). Con <code class="language-plaintext highlighter-rouge">penalty=0.0</code>, el valor por
+defecto, no hace nada. <code class="language-plaintext highlighter-rouge">loss</code> suma $\tfrac12\lambda\lVert W\rVert^2$, con el $\tfrac12$ del post VII, para que su
+derivada sea $\lambda W$.</li>
+  <li><code class="language-plaintext highlighter-rouge">g_prima</code> recibe tanto $z$ como $a$: como \(\sigma' = \sigma(1-\sigma)\) y \(\tanh' = 1 - \tanh^2\), la derivada se
+puede calcular a partir del valor ya calculado de la activación.</li>
+  <li>Los pesos iniciales no son ceros, como sí lo eran en los posts III y IV. Veremos por qué en el próximo post.</li>
+</ul>
+
+<h2 id="comprobación-numérica-del-gradiente">Comprobación numérica del gradiente</h2>
+
+<p>Al escribir a mano el gradiente de una función con decenas de parámetros es fácil equivocarse en un signo, una
+traspuesta o un índice, y un gradiente mal calculado no da ningún error: la red entrena igualmente, sólo que peor. Por
+suerte hay una forma sencilla de comprobarlo. La derivada parcial respecto a un parámetro $\theta$ es, por definición,
+un límite, y podemos aproximarlo moviendo ese parámetro un pelín arriba y un pelín abajo:</p>
+
+\[\frac{\partial J}{\partial \theta} \approx \frac{J(\theta + \epsilon) - J(\theta - \epsilon)}{2\epsilon} \tag{6}\]
+
+<p>A esto se le llama <strong>diferencia finita centrada</strong>. La versión no centrada,
+$(J(\theta+\epsilon) - J(\theta))/\epsilon$, tiene un error de orden $\epsilon$; la centrada, de orden $\epsilon^2$,
+porque los términos de orden par del desarrollo de Taylor se cancelan al restar:</p>
+
+\[J(\theta \pm \epsilon) = J(\theta) \pm \epsilon J'(\theta) + \tfrac{\epsilon^2}{2}J''(\theta) \pm \tfrac{\epsilon^3}{6}J'''(\theta) + \dots\]
+
+\[\frac{J(\theta+\epsilon)-J(\theta-\epsilon)}{2\epsilon} = J'(\theta) + O(\epsilon^2)\]
+
+<p>Si bajamos demasiado $\epsilon$, en cambio, la resta de dos números casi iguales empieza a perder cifras significativas
+y el error vuelve a subir. En la prueba que haremos ahora, el error relativo sale de unos $10^{-5}$ con
+$\epsilon = 10^{-2}$, $10^{-7}$ con $10^{-3}$ y $10^{-9}$ con $10^{-4}$ (cien veces menos cada vez que dividimos
+$\epsilon$ entre diez), toca fondo en unos $5\cdot10^{-11}$ con $10^{-5}$ y a partir de ahí sube: $5\cdot10^{-10}$ con
+$10^{-6}$ y $6\cdot10^{-8}$ con $10^{-8}$. Usaremos por tanto $\epsilon = 10^{-5}$.</p>
+
+<p>Para comparar el gradiente analítico con el numérico usamos el error relativo:</p>
+
+\[\frac{\lVert \nabla_{\text{analítico}} - \nabla_{\text{numérico}} \rVert}{\lVert \nabla_{\text{analítico}}\rVert + \lVert \nabla_{\text{numérico}}\rVert}\]
+
+<p>Haremos la prueba sobre una red de tres capas de tamaños distintos, con <code class="language-plaintext highlighter-rouge">penalty</code> activado y datos aleatorios, para que
+ninguna simetría esconda un error. Y comprobaremos también una versión rota de <code class="language-plaintext highlighter-rouge">gradients</code>, a la que le he quitado el
+\(g'(z^l)\) de la ecuación (3), para ver si la prueba lo detecta:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase NeuralNetwork del bloque anterior)
+</span>
+<span class="k">def</span> <span class="nf">comprueba_gradiente</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">):</span>
+    <span class="n">dW</span><span class="p">,</span> <span class="n">db</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">gradients</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+    <span class="n">analitico</span><span class="p">,</span> <span class="n">numerico</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="n">W</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">parametros</span><span class="p">,</span> <span class="n">gradiente</span> <span class="ow">in</span> <span class="p">((</span><span class="n">red</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">dW</span><span class="p">[</span><span class="n">l</span><span class="p">]),</span> <span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="n">b</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">db</span><span class="p">[</span><span class="n">l</span><span class="p">])):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="p">.</span><span class="nf">ndindex</span><span class="p">(</span><span class="n">parametros</span><span class="p">.</span><span class="n">shape</span><span class="p">):</span>
+                <span class="n">original</span> <span class="o">=</span> <span class="n">parametros</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">parametros</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">original</span> <span class="o">+</span> <span class="n">epsilon</span>
+                <span class="n">J_mas</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+                <span class="n">parametros</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">original</span> <span class="o">-</span> <span class="n">epsilon</span>
+                <span class="n">J_menos</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+                <span class="n">parametros</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">original</span>                  <span class="c1"># lo dejamos como estaba
+</span>                <span class="n">numerico</span><span class="p">.</span><span class="nf">append</span><span class="p">((</span><span class="n">J_mas</span> <span class="o">-</span> <span class="n">J_menos</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">epsilon</span><span class="p">))</span>
+                <span class="n">analitico</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">gradiente</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">analitico</span><span class="p">,</span> <span class="n">numerico</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">analitico</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">numerico</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">analitico</span><span class="p">,</span> <span class="n">numerico</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">analitico</span> <span class="o">-</span> <span class="n">numerico</span><span class="p">)</span> <span class="o">/</span>
+                                 <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">analitico</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">numerico</span><span class="p">)))</span>
+
+
+<span class="k">class</span> <span class="nc">RedRota</span><span class="p">(</span><span class="n">NeuralNetwork</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">La misma red, pero </span><span class="sh">'</span><span class="s">olvidando</span><span class="sh">'</span><span class="s"> multiplicar por g</span><span class="sh">'</span><span class="s">(z) al retroceder.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">gradients</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
+        <span class="n">A</span><span class="p">,</span> <span class="n">Z</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">L</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">),</span> <span class="nf">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+        <span class="n">dW</span><span class="p">,</span> <span class="n">db</span> <span class="o">=</span> <span class="p">[</span><span class="bp">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">L</span><span class="p">,</span> <span class="p">[</span><span class="bp">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">L</span>
+        <span class="n">delta</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">L</span><span class="p">]</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">L</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">dW</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">l</span><span class="p">])</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">]</span>
+            <span class="n">db</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">l</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">delta</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="n">l</span><span class="p">])</span>              <span class="c1"># &lt;-- falta  * g'(z^l)
+</span>        <span class="k">return</span> <span class="n">dW</span><span class="p">,</span> <span class="n">db</span>
+
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">rng</span><span class="p">.</span><span class="nf">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+
+<span class="n">red</span> <span class="o">=</span> <span class="nc">NeuralNetwork</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">analitico</span><span class="p">,</span> <span class="n">numerico</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="nf">comprueba_gradiente</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">parametros comprobados =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">analitico</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">primeros 4 analiticos  =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">analitico</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">primeros 4 numericos   =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">numerico</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">error relativo = %.1e</span><span class="sh">"</span> <span class="o">%</span> <span class="n">error</span><span class="p">)</span>
+
+<span class="n">rota</span> <span class="o">=</span> <span class="nc">RedRota</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">error relativo de la version rota = %.1e</span><span class="sh">"</span> <span class="o">%</span> <span class="nf">comprueba_gradiente</span><span class="p">(</span><span class="n">rota</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)[</span><span class="mi">2</span><span class="p">])</span>
+<span class="c1"># parametros comprobados = 83
+# primeros 4 analiticos  = [ 0.06126113 -0.04320328  0.12905453  0.05105827]
+# primeros 4 numericos   = [ 0.06126113 -0.04320328  0.12905453  0.05105827]
+# error relativo = 5.3e-11
+# error relativo de la version rota = 1.2e-01</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>El error relativo es de $5{,}3 \cdot 10^{-11}$ en los 83 parámetros de la red: las dos formas de calcular el gradiente
+coinciden hasta la décima cifra, lo que nos permite confiar en las ecuaciones (2) a (5). La versión rota da
+$1{,}2 \cdot 10^{-1}$, más de nueve órdenes de magnitud peor. Como regla práctica (con activaciones suaves y
+<code class="language-plaintext highlighter-rouge">float64</code>), por debajo de $10^{-7}$ puedes estar tranquilo, entre $10^{-7}$ y $10^{-4}$ hay que sospechar, y por encima
+de $10^{-4}$ hay un bug.</p>
+
+<p>Las diferencias finitas no sirven para entrenar porque son muy caras: cada parámetro exige dos pasadas hacia delante
+completas, mientras que <em>backpropagation</em> calcula todos los gradientes con una pasada hacia delante y una hacia atrás.
+La comprobación de gradiente es una herramienta de depuración: se ejecuta una vez, con pocos datos y una red pequeña.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>Una red neuronal apila transformaciones lineales con una no linealidad en medio. La capa oculta es un mapa de features
+$\phi$ con parámetros, y por tanto se puede aprender.</li>
+  <li>Con dos unidades ocultas basta para resolver el XOR: dos rectas paralelas que recortan una banda, y una capa de salida
+que dice “dentro de la banda”.</li>
+  <li>El gradiente se calcula con las ecuaciones (2) a (5), guardando $\delta^l = \partial J_i/\partial z^l$ y propagándola
+de la última capa a la primera.</li>
+  <li>Las diferencias finitas centradas permiten comprobar que el gradiente está bien calculado.</li>
+</ul>
+
+<p><strong>Próximamente</strong></p>
+
+<p>Allá por el <a href="/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">post III</a> prometí que el descenso de gradiente
+acabaría siendo “la herramienta que hace funcionar, ni más ni menos, que a las redes neuronales”. Ya tenemos la pieza
+que faltaba, el gradiente, pero todavía no una red que aprenda: si inicializamos los pesos a cero, como veníamos
+haciendo, la red no se mueve del sitio, y con la sigmoide como activación oculta el gradiente se desvanece antes de
+llegar a las primeras capas.</p>
+
+<p>En el próximo post veremos las activaciones y la inicialización, pondremos la red a trabajar en un problema de verdad
+con validación y <em>weight decay</em>, miraremos qué ha aprendido la capa oculta, veremos que la función objetivo deja de ser
+convexa y echaremos las cuentas de lo que cuesta todo esto.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>
