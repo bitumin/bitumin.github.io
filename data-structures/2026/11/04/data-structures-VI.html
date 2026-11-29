@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures VI: Conjuntos y mapas | Mitxel Moriana</title>
+  <meta name="description" content="Conjuntos y mapas como tipos abstractos: qué operaciones ofrecen, cómo los implementan Set y Map en JavaScript (V8) y el array en PHP, y qué significa que estén ordenados.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/04/data-structures-VI.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures VI: Conjuntos y mapas">
+  <meta property="og:description" content="Conjuntos y mapas como tipos abstractos: qué operaciones ofrecen, cómo los implementan Set y Map en JavaScript (V8) y el array en PHP, y qué significa que estén ordenados.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/04/data-structures-VI.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-04T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures VI: Conjuntos y mapas">
+  <meta name="twitter:description" content="Conjuntos y mapas como tipos abstractos: qué operaciones ofrecen, cómo los implementan Set y Map en JavaScript (V8) y el array en PHP, y qué significa que estén ordenados.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures VI: Conjuntos y mapas",
+    "description": "Conjuntos y mapas como tipos abstractos: qué operaciones ofrecen, cómo los implementan Set y Map en JavaScript (V8) y el array en PHP, y qué significa que estén ordenados.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-04T00:00:00+01:00",
+    "dateModified": "2026-11-04T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/04/data-structures-VI.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/04/data-structures-VI.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures VI
+            
+            <br><span class="post-subtitle">Conjuntos y mapas</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-04T00:00:00+01:00" itemprop="datePublished">4 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="dos-interfaces-sobre-la-misma-tabla">Dos interfaces sobre la misma tabla</h2>
+
+<p>En el <a href="/data-structures/2026/11/02/data-structures-V.html">post anterior</a> construimos una tabla hash y vimos que tanto el
+<code class="language-plaintext highlighter-rouge">array</code> de PHP como los <code class="language-plaintext highlighter-rouge">Map</code> y <code class="language-plaintext highlighter-rouge">Set</code> de JS son, por debajo, tablas hash. En este post miramos las mismas piezas
+desde fuera. Un conjunto y un mapa son, como la pila y la cola del
+<a href="/data-structures/2026/10/27/data-structures-IV.html">post IV</a>, tipos de dato abstractos: se definen por las operaciones
+que ofrecen, sin decir cómo se guardan los datos.</p>
+
+<ul>
+  <li>Un <strong>conjunto</strong> (<em>set</em>) es una colección de valores sin repetidos. Sus operaciones son añadir un valor, eliminarlo
+y preguntar si está.</li>
+  <li>Un <strong>mapa</strong> (<em>map</em>, también llamado diccionario o <em>array</em> asociativo) es una colección de pares clave-valor en la
+que cada clave aparece una sola vez. Sus operaciones son asociar un valor a una clave, leer el valor de una clave
+y eliminar una clave.</li>
+</ul>
+
+<p>Las dos definiciones son casi la misma. Un conjunto es un mapa del que sólo nos interesan las claves, y un mapa es
+un conjunto de claves en el que cada una lleva un valor al lado. Por eso se implementan igual, y por eso veremos
+que en PHP, que no tiene conjuntos, se usan las claves de un <code class="language-plaintext highlighter-rouge">array</code>.</p>
+
+<p>Buena parte del código de todos los días es uno de estos dos tipos: contar apariciones, agrupar elementos por una
+propiedad, indexar registros por su identificador, quitar duplicados o recordar resultados ya calculados. En todos
+los casos se sustituye una búsqueda $O(n)$ repetida muchas veces por una consulta $O(1)$ de media a una tabla
+construida una sola vez.</p>
+
+<p>Lo que la definición deja abierto es en qué orden se recorren los elementos, y esa es la decisión que más separa
+unas implementaciones de otras. La dejo para la segunda mitad del post.</p>
+
+<h2 id="en-js-set-y-map">En JS: <code class="language-plaintext highlighter-rouge">Set</code> y <code class="language-plaintext highlighter-rouge">Map</code></h2>
+
+<p>JS tiene los dos tipos desde ES2015:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">seen</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">seen</span><span class="p">);</span>            <span class="c1">// Set(3) { 3, 1, 2 }</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">seen</span><span class="p">.</span><span class="nx">size</span><span class="p">);</span>       <span class="c1">// 3</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">seen</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span>     <span class="c1">// true</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">seen</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="dl">'</span><span class="s1">2</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// false</span>
+
+<span class="kd">const</span> <span class="nx">stock</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">();</span>
+<span class="nx">stock</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="dl">'</span><span class="s1">pera</span><span class="dl">'</span><span class="p">,</span> <span class="mi">12</span><span class="p">);</span>
+<span class="nx">stock</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="dl">'</span><span class="s1">kiwi</span><span class="dl">'</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<span class="nx">stock</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="dl">'</span><span class="s1">pera</span><span class="dl">'</span><span class="p">,</span> <span class="mi">11</span><span class="p">);</span>              <span class="c1">// la clave ya existe: sólo cambia el valor</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">stock</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="dl">'</span><span class="s1">pera</span><span class="dl">'</span><span class="p">));</span>     <span class="c1">// 11</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">stock</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="dl">'</span><span class="s1">uva</span><span class="dl">'</span><span class="p">));</span>      <span class="c1">// undefined</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">stock</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="dl">'</span><span class="s1">kiwi</span><span class="dl">'</span><span class="p">));</span>     <span class="c1">// true</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">stock</span><span class="p">.</span><span class="nx">size</span><span class="p">);</span>            <span class="c1">// 2</span></code></pre></figure>
+
+<p>(De la primera línea sale la forma habitual de quitar los duplicados de un <em>array</em>: <code class="language-plaintext highlighter-rouge">[...new Set(values)]</code>.)</p>
+
+<p>Hay dos cosas que conviene saber sobre ellos.</p>
+
+<p>La primera es qué entienden por “la misma clave”. No convierten las claves a ningún tipo común (<code class="language-plaintext highlighter-rouge">2</code> y <code class="language-plaintext highlighter-rouge">'2'</code> son
+claves distintas) y las comparan con un algoritmo que la especificación llama <em>SameValueZero</em>: igual que <code class="language-plaintext highlighter-rouge">===</code>,
+salvo que <code class="language-plaintext highlighter-rouge">NaN</code> se considera igual a sí mismo. Los objetos se comparan por identidad, no por contenido:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">odd</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">([</span><span class="kc">NaN</span><span class="p">,</span> <span class="kc">NaN</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">0</span><span class="p">,</span> <span class="p">{},</span> <span class="p">{}]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">odd</span><span class="p">.</span><span class="nx">size</span><span class="p">);</span>   <span class="c1">// 4: un NaN, un 0 y dos objetos distintos</span>
+
+<span class="kd">const</span> <span class="nx">user</span> <span class="o">=</span> <span class="p">{</span><span class="na">id</span><span class="p">:</span> <span class="mi">1</span><span class="p">};</span>
+<span class="kd">const</span> <span class="nx">online</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">([</span><span class="nx">user</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">online</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">user</span><span class="p">));</span>      <span class="c1">// true</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">online</span><span class="p">.</span><span class="nf">has</span><span class="p">({</span><span class="na">id</span><span class="p">:</span> <span class="mi">1</span><span class="p">}));</span>   <span class="c1">// false: es otro objeto, aunque tenga el mismo contenido</span></code></pre></figure>
+
+<p>Que un objeto pueda ser clave es la diferencia principal con usar un objeto corriente como diccionario, cuyas
+claves sólo pueden ser cadenas (o símbolos): <code class="language-plaintext highlighter-rouge">object[1]</code> y <code class="language-plaintext highlighter-rouge">object['1']</code> son la misma propiedad, y cualquier objeto
+usado como clave acaba convertido en la cadena <code class="language-plaintext highlighter-rouge">'[object Object]'</code>. En el post anterior vimos cómo resuelve V8 las
+claves de tipo objeto de un <code class="language-plaintext highlighter-rouge">Map</code>: asigna a cada objeto que se usa como clave un número aleatorio, que hace de hash.</p>
+
+<p>La segunda es lo que garantizan. Según la
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener noreferrer">documentación de MDN</a>, la
+especificación del lenguaje no exige una tabla hash: sólo pide que el acceso sea, de media, mejor que $O(n)$, y
+admite tanto una tabla hash como un árbol de búsqueda. Sí exige, en cambio, que el recorrido siga el orden de
+inserción. V8 cumple las dos cosas con la tabla hash del post anterior, la que guarda las entradas en un <em>array</em>
+en el orden en que llegaron.</p>
+
+<h3 id="operaciones-entre-conjuntos">Operaciones entre conjuntos</h3>
+
+<p>Además de las tres operaciones básicas, de un conjunto se espera poder combinarlo con otro:</p>
+
+<div id="conjuntos" class="jxgbox" style="width:100%; min-height:260px;"></div>
+<script type="text/javascript">
+(function () {
+    var b = JXG.JSXGraph.initBoard('conjuntos', {boundingbox:[-5, 3.6, 5, -3.2], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+    var circulo = function (x, color) {
+        b.create('circle', [[x, 0], 2.3], {strokeColor:color, strokeWidth:2, fillColor:color, fillOpacity:0.15, fixed:true, highlight:false,
+                                         center:{visible:false}});
+    };
+    var texto = function (x, y, t, color, size) {
+        b.create('text', [x, y, t], {fontSize:size || 16, color:color || '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    };
+    circulo(-1.2, '#0072B2');
+    circulo(1.2, '#D55E00');
+    texto(-2.9, 2.6, 'a', '#0072B2', 18);
+    texto(2.9, 2.6, 'b', '#D55E00', 18);
+    texto(-2.3, 0.5, '1');
+    texto(-2.0, -0.6, '2');
+    texto(0, 0.5, '3');
+    texto(0, -0.6, '4');
+    texto(2.2, 0, '5');
+    texto(-2.2, -2.8, 'diferencia a − b', '#0072B2', 12);
+    texto(0, -1.6, 'intersección', '#555555', 12);
+    texto(0, 3.2, 'unión: todo lo coloreado', '#555555', 12);
+})();
+</script>
+
+<p><br />
+JS las incorporó hace poco (están en todos los navegadores desde 2024, y en la versión de Node que uso):</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">a</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]);</span>
+<span class="kd">const</span> <span class="nx">b</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nf">union</span><span class="p">(</span><span class="nx">b</span><span class="p">));</span>                  <span class="c1">// Set(5) { 1, 2, 3, 4, 5 }</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nf">intersection</span><span class="p">(</span><span class="nx">b</span><span class="p">));</span>           <span class="c1">// Set(2) { 3, 4 }</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nf">difference</span><span class="p">(</span><span class="nx">b</span><span class="p">));</span>             <span class="c1">// Set(2) { 1, 2 }</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="k">new</span> <span class="nc">Set</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]).</span><span class="nf">isSubsetOf</span><span class="p">(</span><span class="nx">a</span><span class="p">));</span>   <span class="c1">// true</span></code></pre></figure>
+
+<p>Sobre una tabla hash las tres cuestan lo que cuesta recorrer un conjunto preguntando en el otro: $O(n + m)$ de media
+para dos conjuntos de $n$ y $m$ elementos. Con dos <em>arrays</em>, la misma intersección hecha con <code class="language-plaintext highlighter-rouge">includes</code> dentro de un
+bucle sería $O(n \cdot m)$.</p>
+
+<h2 id="en-php-las-claves-de-un-array">En PHP: las claves de un <code class="language-plaintext highlighter-rouge">array</code></h2>
+
+<p>En el <a href="/data-structures/2017/09/24/data-structures-en-js-y-php.html">primer post</a> cité la frase de la documentación de
+PHP según la cual su <code class="language-plaintext highlighter-rouge">array</code> es un mapa ordenado, y en el anterior vimos que es una tabla hash. Como mapa se usa
+directamente:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$stock</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="nv">$stock</span><span class="p">[</span><span class="s1">'pera'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">12</span><span class="p">;</span>
+<span class="nv">$stock</span><span class="p">[</span><span class="s1">'kiwi'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="nv">$stock</span><span class="p">[</span><span class="s1">'pera'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">11</span><span class="p">;</span>                         <span class="c1">// la clave ya existe: sólo cambia el valor</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$stock</span><span class="p">[</span><span class="s1">'pera'</span><span class="p">]);</span>                    <span class="c1">// int(11)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$stock</span><span class="p">[</span><span class="s1">'uva'</span><span class="p">]</span> <span class="o">??</span> <span class="kc">null</span><span class="p">);</span>             <span class="c1">// NULL</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$stock</span><span class="p">[</span><span class="s1">'kiwi'</span><span class="p">]));</span>             <span class="c1">// bool(true)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">array_key_exists</span><span class="p">(</span><span class="s1">'kiwi'</span><span class="p">,</span> <span class="nv">$stock</span><span class="p">));</span>  <span class="c1">// bool(true)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$stock</span><span class="p">));</span>                     <span class="c1">// int(2)</span></code></pre></figure>
+
+<p>(<code class="language-plaintext highlighter-rouge">isset</code> devuelve <code class="language-plaintext highlighter-rouge">false</code> también cuando la clave existe pero su valor es <code class="language-plaintext highlighter-rouge">null</code>; <code class="language-plaintext highlighter-rouge">array_key_exists</code> sólo mira la
+clave.)</p>
+
+<p>PHP no tiene un tipo conjunto. Lo habitual es guardar los valores como claves de un <code class="language-plaintext highlighter-rouge">array</code>, con cualquier cosa
+como valor, y preguntar con <code class="language-plaintext highlighter-rouge">isset</code>:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$seen</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$seen</span><span class="p">[</span><span class="nv">$value</span><span class="p">]</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nv">$seen</span><span class="p">));</span>   <span class="c1">// [3, 1, 2]</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$seen</span><span class="p">[</span><span class="mi">2</span><span class="p">]));</span>     <span class="c1">// bool(true)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$seen</span><span class="p">[</span><span class="mi">7</span><span class="p">]));</span>     <span class="c1">// bool(false)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$seen</span><span class="p">));</span>        <span class="c1">// int(3)</span>
+
+<span class="c1">// operaciones entre conjuntos, sobre las claves</span>
+<span class="nv">$a</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span> <span class="o">=&gt;</span> <span class="kc">true</span><span class="p">,</span> <span class="s1">'b'</span> <span class="o">=&gt;</span> <span class="kc">true</span><span class="p">,</span> <span class="s1">'c'</span> <span class="o">=&gt;</span> <span class="kc">true</span><span class="p">];</span>
+<span class="nv">$b</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'b'</span> <span class="o">=&gt;</span> <span class="kc">true</span><span class="p">,</span> <span class="s1">'c'</span> <span class="o">=&gt;</span> <span class="kc">true</span><span class="p">,</span> <span class="s1">'d'</span> <span class="o">=&gt;</span> <span class="kc">true</span><span class="p">];</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nv">$a</span> <span class="o">+</span> <span class="nv">$b</span><span class="p">));</span>                      <span class="c1">// ["a","b","c","d"]</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nb">array_intersect_key</span><span class="p">(</span><span class="nv">$a</span><span class="p">,</span> <span class="nv">$b</span><span class="p">)));</span>  <span class="c1">// ["b","c"]</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nb">array_diff_key</span><span class="p">(</span><span class="nv">$a</span><span class="p">,</span> <span class="nv">$b</span><span class="p">)));</span>       <span class="c1">// ["a"]</span></code></pre></figure>
+
+<p>La alternativa que se ve a menudo, guardar los valores en una lista y preguntar con <code class="language-plaintext highlighter-rouge">in_array</code>, es una búsqueda
+lineal: $O(n)$ por pregunta, frente al $O(1)$ de media de <code class="language-plaintext highlighter-rouge">isset</code>. Con una lista de 100.000 elementos, cada
+<code class="language-plaintext highlighter-rouge">in_array</code> que no encuentra lo que busca hace 100.000 comparaciones. (Además, <code class="language-plaintext highlighter-rouge">in_array</code> compara con <code class="language-plaintext highlighter-rouge">==</code> si no se
+le pasa <code class="language-plaintext highlighter-rouge">true</code> como tercer argumento: <code class="language-plaintext highlighter-rouge">in_array('2', [3, 1, 2])</code> es <code class="language-plaintext highlighter-rouge">true</code>.) Por lo mismo conviene fijarse en el
+nombre de las funciones: <code class="language-plaintext highlighter-rouge">array_intersect_key</code> y <code class="language-plaintext highlighter-rouge">array_diff_key</code> trabajan con las claves y aprovechan la tabla
+hash; <code class="language-plaintext highlighter-rouge">array_intersect</code> y <code class="language-plaintext highlighter-rouge">array_diff</code>, sin el <code class="language-plaintext highlighter-rouge">_key</code>, comparan valores y no pueden hacerlo.</p>
+
+<h3 id="lo-que-puede-ser-clave">Lo que puede ser clave</h3>
+
+<p>El precio de usar el <code class="language-plaintext highlighter-rouge">array</code> como conjunto es que sus claves sólo pueden ser enteros o cadenas, y que PHP
+convierte lo demás, a veces de forma inesperada (las reglas están en la
+<a href="https://www.php.net/manual/en/language.types.array.php" target="_blank" rel="noopener noreferrer">documentación</a>):</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$array</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="nv">$array</span><span class="p">[</span><span class="s2">"1"</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'a'</span><span class="p">;</span>    <span class="c1">// una cadena que es un entero decimal se convierte en entero</span>
+<span class="nv">$array</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'b'</span><span class="p">;</span>      <span class="c1">// misma clave que la anterior</span>
+<span class="nv">$array</span><span class="p">[</span><span class="kc">true</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'c'</span><span class="p">;</span>   <span class="c1">// true se convierte en 1: misma clave otra vez</span>
+<span class="nv">$array</span><span class="p">[</span><span class="s2">"01"</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'d'</span><span class="p">;</span>   <span class="c1">// esta no: "01" no es la forma normal de escribir 1</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$array</span><span class="p">);</span>
+<span class="c1">// array(2) {</span>
+<span class="c1">//   [1]=&gt;</span>
+<span class="c1">//   string(1) "c"</span>
+<span class="c1">//   ["01"]=&gt;</span>
+<span class="c1">//   string(1) "d"</span>
+<span class="c1">// }</span></code></pre></figure>
+
+<p>Los <code class="language-plaintext highlighter-rouge">float</code> se truncan y <code class="language-plaintext highlighter-rouge">null</code> se convierte en la cadena vacía, y en PHP 8.5.12 las dos cosas emiten un aviso de
+obsolescencia (un <code class="language-plaintext highlighter-rouge">float</code> con decimales, desde PHP 8.1). Así pues, a diferencia de un <code class="language-plaintext highlighter-rouge">Set</code> de JS, un conjunto
+hecho con claves no distingue <code class="language-plaintext highlighter-rouge">1</code> de <code class="language-plaintext highlighter-rouge">"1"</code> ni de <code class="language-plaintext highlighter-rouge">true</code>.</p>
+
+<p>Los <em>arrays</em> y los objetos no pueden ser clave: <code class="language-plaintext highlighter-rouge">$array[$objeto]</code> lanza un <code class="language-plaintext highlighter-rouge">TypeError</code>. Para un conjunto o un mapa
+de objetos está <a href="https://www.php.net/manual/en/class.splobjectstorage.php" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">SplObjectStorage</code></a>, de la biblioteca
+estándar, que su documentación describe como un mapa de objetos a datos o, ignorando los datos, un conjunto de
+objetos. Compara los objetos por identidad, como el <code class="language-plaintext highlighter-rouge">Set</code> de JS:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$ana</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">stdClass</span><span class="p">;</span>
+<span class="nv">$luis</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">stdClass</span><span class="p">;</span>
+
+<span class="nv">$online</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SplObjectStorage</span><span class="p">();</span>
+<span class="nv">$online</span><span class="p">[</span><span class="nv">$ana</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'desde las 9:00'</span><span class="p">;</span>
+<span class="nv">$online</span><span class="p">[</span><span class="nv">$ana</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'desde las 9:30'</span><span class="p">;</span>   <span class="c1">// el mismo objeto: no se repite</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$online</span><span class="p">));</span>           <span class="c1">// int(1)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$online</span><span class="p">[</span><span class="nv">$ana</span><span class="p">]));</span>     <span class="c1">// bool(true)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$online</span><span class="p">[</span><span class="nv">$luis</span><span class="p">]));</span>    <span class="c1">// bool(false)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$online</span><span class="p">[</span><span class="nv">$ana</span><span class="p">]);</span>            <span class="c1">// string(14) "desde las 9:30"</span></code></pre></figure>
+
+<p>Los dos lenguajes tienen además un <code class="language-plaintext highlighter-rouge">WeakMap</code>, un mapa con claves de tipo objeto que no impide que el recolector de
+basura libere un objeto usado como clave: cuando el objeto desaparece, su entrada desaparece con él.</p>
+
+<p>Fuera de la biblioteca estándar, la extensión <a href="https://www.php.net/manual/en/book.ds.php" target="_blank" rel="noopener noreferrer">ds</a>, que mencioné en el
+primer post y que hay que instalar aparte, ofrece <code class="language-plaintext highlighter-rouge">Ds\Set</code> y <code class="language-plaintext highlighter-rouge">Ds\Map</code>, que admiten valores y claves de cualquier
+tipo y conservan también el orden de inserción.</p>
+
+<h2 id="tres-formas-de-entender-el-orden">Tres formas de entender el orden</h2>
+
+<p>“Ordenado” se usa con tres sentidos distintos al hablar de conjuntos y mapas, y conviene separarlos.</p>
+
+<p><strong>Sin orden.</strong> Es lo que da una tabla hash sin más, como la clase <code class="language-plaintext highlighter-rouge">HashMap</code> del post anterior: recorrerla es
+recorrer sus cubos, y el orden que sale depende de la función hash y del número de cubos, de modo que puede cambiar
+con cada redimensionado. Es el caso, por ejemplo, del <code class="language-plaintext highlighter-rouge">unordered_map</code> de C++.</p>
+
+<p><strong>Orden de inserción.</strong> Es lo que dan <code class="language-plaintext highlighter-rouge">Map</code> y <code class="language-plaintext highlighter-rouge">Set</code> en JS y el <code class="language-plaintext highlighter-rouge">array</code> en PHP, gracias a que guardan las entradas
+en un <em>array</em> aparte en el orden en que llegaron. Tiene dos detalles: cambiar el valor de una clave que ya existe
+no la mueve, y eliminarla y volver a insertarla la manda al final.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">([[</span><span class="dl">'</span><span class="s1">b</span><span class="dl">'</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">a</span><span class="dl">'</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]);</span>
+<span class="nx">map</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="dl">'</span><span class="s1">c</span><span class="dl">'</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+<span class="nx">map</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="dl">'</span><span class="s1">b</span><span class="dl">'</span><span class="p">,</span> <span class="mi">9</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">([...</span><span class="nx">map</span><span class="p">.</span><span class="nf">keys</span><span class="p">()]);</span>   <span class="c1">// [ 'b', 'a', 'c' ]</span>
+<span class="nx">map</span><span class="p">.</span><span class="k">delete</span><span class="p">(</span><span class="dl">'</span><span class="s1">b</span><span class="dl">'</span><span class="p">);</span>
+<span class="nx">map</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="dl">'</span><span class="s1">b</span><span class="dl">'</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">([...</span><span class="nx">map</span><span class="p">.</span><span class="nf">keys</span><span class="p">()]);</span>   <span class="c1">// [ 'a', 'c', 'b' ]</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$map</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'b'</span> <span class="o">=&gt;</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'a'</span> <span class="o">=&gt;</span> <span class="mi">2</span><span class="p">];</span>
+<span class="nv">$map</span><span class="p">[</span><span class="s1">'c'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="nv">$map</span><span class="p">[</span><span class="s1">'b'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">9</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nv">$map</span><span class="p">));</span>   <span class="c1">// ["b","a","c"]</span>
+<span class="k">unset</span><span class="p">(</span><span class="nv">$map</span><span class="p">[</span><span class="s1">'b'</span><span class="p">]);</span>
+<span class="nv">$map</span><span class="p">[</span><span class="s1">'b'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nv">$map</span><span class="p">));</span>   <span class="c1">// ["a","c","b"]</span></code></pre></figure>
+
+<p>(Los objetos de JS no cumplen esto del todo: como vimos en el post anterior, colocan primero las claves que
+parecen enteros, en orden numérico.)</p>
+
+<p><strong>Orden por clave.</strong> El mapa mantiene sus claves ordenadas de menor a mayor en todo momento, se hayan insertado
+como se hayan insertado. Es lo que en otros lenguajes se llama mapa ordenado (<code class="language-plaintext highlighter-rouge">std::map</code> en C++, <code class="language-plaintext highlighter-rouge">TreeMap</code> en Java),
+y ni JS ni PHP lo tienen. Es el único de los tres que cambia lo que se puede preguntar, y también lo que cuesta.</p>
+
+<h2 id="lo-que-garantiza-un-mapa-ordenado-por-clave">Lo que garantiza un mapa ordenado por clave</h2>
+
+<p>Una tabla hash sólo sabe responder a “¿está exactamente esta clave?”. Como la función hash dispersa las claves a
+propósito, dos claves consecutivas acaban en cubos sin relación, y cualquier pregunta que dependa del orden obliga
+a mirar todas las entradas. Un mapa ordenado por clave responde además, sin recorrerlo entero, a preguntas como
+estas:</p>
+
+<ul>
+  <li>¿Cuál es la clave más pequeña, y la más grande?</li>
+  <li>¿Qué entradas tienen la clave entre dos valores dados? (los precios entre las 9:30 y las 11:00, los pedidos de
+marzo)</li>
+  <li>¿Cuál es la clave anterior o la siguiente a una dada, esté o no en el mapa? (la tarifa que corresponde a un peso,
+el primer evento a partir de una hora)</li>
+  <li>Recorrer todas las entradas en orden de clave.</li>
+</ul>
+
+<p>Con lo que hemos visto hasta ahora en la serie, la única forma de tener las claves ordenadas es un <em>array</em>
+ordenado, con la búsqueda binaria del <a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a>:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">SortedMap</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">keys</span> <span class="o">=</span> <span class="p">[];</span>     <span class="c1">// siempre ordenadas</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">values</span> <span class="o">=</span> <span class="p">[];</span>   <span class="c1">// values[i] es el valor de keys[i]</span>
+    <span class="p">}</span>
+
+    <span class="c1">// posición de la primera clave que no es menor que `key` (búsqueda binaria)</span>
+    <span class="nf">lowerBound</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">low</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="kd">let</span> <span class="nx">high</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">low</span> <span class="o">&lt;</span> <span class="nx">high</span><span class="p">)</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">middle</span> <span class="o">=</span> <span class="p">(</span><span class="nx">low</span> <span class="o">+</span> <span class="nx">high</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">[</span><span class="nx">middle</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">low</span> <span class="o">=</span> <span class="nx">middle</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="nx">high</span> <span class="o">=</span> <span class="nx">middle</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">low</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">get</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">i</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">lowerBound</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">===</span> <span class="nx">key</span> <span class="p">?</span> <span class="k">this</span><span class="p">.</span><span class="nx">values</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="p">:</span> <span class="kc">undefined</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">set</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">i</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">lowerBound</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">===</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">values</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">.</span><span class="nf">splice</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>       <span class="c1">// desplaza todo lo que hay detrás: O(n)</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">values</span><span class="p">.</span><span class="nf">splice</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// las entradas con from &lt;= clave &lt; to, en orden</span>
+    <span class="nf">range</span><span class="p">(</span><span class="k">from</span><span class="p">,</span> <span class="nx">to</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">entries</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">lowerBound</span><span class="p">(</span><span class="k">from</span><span class="p">);</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">.</span><span class="nx">length</span> <span class="o">&amp;&amp;</span> <span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nx">to</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">entries</span><span class="p">.</span><span class="nf">push</span><span class="p">([</span><span class="k">this</span><span class="p">.</span><span class="nx">keys</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span> <span class="k">this</span><span class="p">.</span><span class="nx">values</span><span class="p">[</span><span class="nx">i</span><span class="p">]]);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">entries</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">prices</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SortedMap</span><span class="p">();</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">time</span><span class="p">,</span> <span class="nx">price</span><span class="p">]</span> <span class="k">of</span> <span class="p">[[</span><span class="dl">'</span><span class="s1">10:30</span><span class="dl">'</span><span class="p">,</span> <span class="mi">104</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">09:00</span><span class="dl">'</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">12:15</span><span class="dl">'</span><span class="p">,</span> <span class="mi">99</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">09:45</span><span class="dl">'</span><span class="p">,</span> <span class="mi">102</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">11:00</span><span class="dl">'</span><span class="p">,</span> <span class="mi">101</span><span class="p">]])</span> <span class="p">{</span>
+    <span class="nx">prices</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">time</span><span class="p">,</span> <span class="nx">price</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prices</span><span class="p">.</span><span class="nx">keys</span><span class="p">);</span>                    <span class="c1">// [ '09:00', '09:45', '10:30', '11:00', '12:15' ]</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prices</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="dl">'</span><span class="s1">09:45</span><span class="dl">'</span><span class="p">));</span>            <span class="c1">// 102</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prices</span><span class="p">.</span><span class="nf">range</span><span class="p">(</span><span class="dl">'</span><span class="s1">09:30</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">11:00</span><span class="dl">'</span><span class="p">));</span> <span class="c1">// [ [ '09:45', 102 ], [ '10:30', 104 ] ]</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">SortedMap</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">array</span> <span class="nv">$keys</span> <span class="o">=</span> <span class="p">[];</span>     <span class="c1">// siempre ordenadas</span>
+    <span class="k">public</span> <span class="kt">array</span> <span class="nv">$values</span> <span class="o">=</span> <span class="p">[];</span>   <span class="c1">// $values[$i] es el valor de $keys[$i]</span>
+
+    <span class="c1">// posición de la primera clave que no es menor que $key (búsqueda binaria)</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">lowerBound</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+        <span class="nv">$low</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="nv">$high</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">);</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$low</span> <span class="o">&lt;</span> <span class="nv">$high</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$middle</span> <span class="o">=</span> <span class="nb">intdiv</span><span class="p">(</span><span class="nv">$low</span> <span class="o">+</span> <span class="nv">$high</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">strcmp</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">[</span><span class="nv">$middle</span><span class="p">],</span> <span class="nv">$key</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$low</span> <span class="o">=</span> <span class="nv">$middle</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="nv">$high</span> <span class="o">=</span> <span class="nv">$middle</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$low</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">get</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">mixed</span> <span class="p">{</span>
+        <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">lowerBound</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">??</span> <span class="kc">null</span><span class="p">)</span> <span class="o">===</span> <span class="nv">$key</span> <span class="o">?</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">values</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">set</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">,</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">lowerBound</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">((</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">??</span> <span class="kc">null</span><span class="p">)</span> <span class="o">===</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">values</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$value</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nb">array_splice</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">,</span> <span class="nv">$i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="nv">$key</span><span class="p">]);</span>       <span class="c1">// desplaza todo lo que hay detrás: O(n)</span>
+            <span class="nb">array_splice</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">values</span><span class="p">,</span> <span class="nv">$i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="nv">$value</span><span class="p">]);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// las entradas con $from &lt;= clave &lt; $to, en orden</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">range</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$from</span><span class="p">,</span> <span class="kt">string</span> <span class="nv">$to</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+        <span class="nv">$entries</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">lowerBound</span><span class="p">(</span><span class="nv">$from</span><span class="p">);</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="nb">strcmp</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">[</span><span class="nv">$i</span><span class="p">],</span> <span class="nv">$to</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$entries</span><span class="p">[</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">[</span><span class="nv">$i</span><span class="p">]]</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">values</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$entries</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$prices</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SortedMap</span><span class="p">();</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="s1">'10:30'</span> <span class="o">=&gt;</span> <span class="mi">104</span><span class="p">,</span> <span class="s1">'09:00'</span> <span class="o">=&gt;</span> <span class="mi">100</span><span class="p">,</span> <span class="s1">'12:15'</span> <span class="o">=&gt;</span> <span class="mi">99</span><span class="p">,</span> <span class="s1">'09:45'</span> <span class="o">=&gt;</span> <span class="mi">102</span><span class="p">,</span> <span class="s1">'11:00'</span> <span class="o">=&gt;</span> <span class="mi">101</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$time</span> <span class="o">=&gt;</span> <span class="nv">$price</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$prices</span><span class="o">-&gt;</span><span class="nf">set</span><span class="p">(</span><span class="nv">$time</span><span class="p">,</span> <span class="nv">$price</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nv">$prices</span><span class="o">-&gt;</span><span class="n">keys</span><span class="p">);</span>                     <span class="c1">// ["09:00","09:45","10:30","11:00","12:15"]</span>
+<span class="k">echo</span> <span class="nv">$prices</span><span class="o">-&gt;</span><span class="nf">get</span><span class="p">(</span><span class="s1">'09:45'</span><span class="p">);</span>                          <span class="c1">// 102</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nv">$prices</span><span class="o">-&gt;</span><span class="nb">range</span><span class="p">(</span><span class="s1">'09:30'</span><span class="p">,</span> <span class="s1">'11:00'</span><span class="p">));</span>  <span class="c1">// {"09:45":102,"10:30":104}</span></code></pre></figure>
+
+<p>Las claves se insertaron desordenadas y el mapa las tiene siempre en orden. La clave más pequeña es <code class="language-plaintext highlighter-rouge">keys[0]</code>, la
+más grande es la última, y la consulta por rango localiza el principio con una búsqueda binaria y lee posiciones
+contiguas.</p>
+
+<p>Para poner cifras, con 100.000 claves y un rango que contiene 100 de ellas, un <code class="language-plaintext highlighter-rouge">Map</code> tiene que examinar las
+100.000 entradas, y el <em>array</em> ordenado hace 16 comparaciones para localizar el principio y lee las 100 que siguen.</p>
+
+<p>El problema está en <code class="language-plaintext highlighter-rouge">set</code>. Insertar una clave nueva en mitad de un <em>array</em> desplaza todas las que van detrás, y
+construir ese mismo mapa insertando las 100.000 claves en orden aleatorio supone 2.499 millones de
+desplazamientos en el <em>array</em> de claves, unos 25.000 por inserción (una cuarta parte de $n$, porque el <em>array</em>
+crece de 0 a $n$ y cada inserción desplaza, de media, la mitad de lo que hay en ese momento). Si las claves se
+conocen todas de antemano, lo razonable es no insertarlas una a una: se añaden sin orden y se ordena una sola vez
+al final, $O(n \log n)$.</p>
+
+<h2 id="costes">Costes</h2>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Operación</th>
+      <th style="text-align: center">Tabla hash</th>
+      <th style="text-align: center"><em>Array</em> ordenado</th>
+      <th style="text-align: center">Árbol de búsqueda equilibrado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Buscar una clave</td>
+      <td style="text-align: center">$O(1)$ de media</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar o eliminar</td>
+      <td style="text-align: center">$O(1)$ de media, amortizado</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mínimo y máximo</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claves en un rango ($k$ resultados)</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n + k)$</td>
+      <td style="text-align: center">$O(\log n + k)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Clave anterior o siguiente</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrer en orden de clave</td>
+      <td style="text-align: center">$O(n \log n)$, ordenando</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrer en orden de inserción</td>
+      <td style="text-align: center">$O(n)$ en JS y PHP</td>
+      <td style="text-align: center">no lo conserva</td>
+      <td style="text-align: center">no lo conserva</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Las dos primeras columnas son rápidas cada una en lo que la otra es lenta, y ninguna sirve cuando las inserciones
+y las consultas por orden se mezclan. La tercera es la estructura que resuelve ese caso: un árbol de búsqueda, que
+mantiene las claves ordenadas e inserta en $O(\log n)$. Es con lo que están hechos los mapas ordenados de otros
+lenguajes, y lo veremos en los dos próximos posts (los árboles binarios de búsqueda en <em>Data structures VII</em> y los
+árboles balanceados en <em>Data structures VIII</em>).</p>
+
+<p>Nótese que ninguna columna gana en todas las filas. La tabla hash es la mejor en lo que más se usa, buscar e
+insertar por clave exacta, y por eso es la implementación por defecto en JS y en PHP. El árbol paga un $\log n$ en
+esas dos operaciones a cambio de poder responder a todas las demás.</p>
+
+<p>Cuando en JS o en PHP hace falta el orden por clave, hay tres salidas según el caso:</p>
+
+<ul>
+  <li>Si sólo se necesita al final (para mostrar un listado, por ejemplo), se usa la tabla hash y se ordena una vez:
+<code class="language-plaintext highlighter-rouge">[...map.keys()].sort()</code> en JS, <code class="language-plaintext highlighter-rouge">ksort($array)</code> en PHP. Es $O(n \log n)$ cada vez que se hace.</li>
+  <li>Si los datos cambian poco y se consultan mucho, un <em>array</em> ordenado como el de arriba.</li>
+  <li>Si cambian continuamente, un árbol, propio o de una librería, o delegarlo en una base de datos, cuyos índices
+son precisamente árboles.</li>
+</ul>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Un conjunto es una colección sin repetidos y un mapa, una colección de pares con claves únicas. Son tipos
+abstractos, y un conjunto es un mapa del que sólo se usan las claves.</li>
+  <li>En JS son <code class="language-plaintext highlighter-rouge">Set</code> y <code class="language-plaintext highlighter-rouge">Map</code>: aceptan claves de cualquier tipo, no las convierten, comparan los objetos por identidad
+y se recorren en orden de inserción. En V8 son tablas hash.</li>
+  <li>PHP no tiene conjuntos: se usan las claves de un <code class="language-plaintext highlighter-rouge">array</code> con <code class="language-plaintext highlighter-rouge">isset</code>, que es $O(1)$ de media, y no <code class="language-plaintext highlighter-rouge">in_array</code>,
+que es $O(n)$. Las claves sólo pueden ser enteros o cadenas (<code class="language-plaintext highlighter-rouge">"1"</code>, <code class="language-plaintext highlighter-rouge">1</code> y <code class="language-plaintext highlighter-rouge">true</code> son la misma), y para objetos
+está <code class="language-plaintext highlighter-rouge">SplObjectStorage</code>.</li>
+  <li>“Ordenado” puede significar orden de inserción, que es lo que dan JS y PHP, u orden por clave, que no da
+ninguno de los dos.</li>
+  <li>Un mapa ordenado por clave responde a mínimo, máximo, rangos y vecinos sin recorrer todas las entradas. Con un
+<em>array</em> ordenado eso cuesta $O(n)$ por inserción; con un árbol de búsqueda equilibrado, $O(\log n)$.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures VII</em>, veremos los árboles y los árboles binarios de búsqueda, la estructura
+que mantiene las claves ordenadas sin desplazar nada al insertar.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures VIII: Árboles balanceados | Mitxel Moriana</title>
+  <meta name="description" content="Árboles balanceados en JavaScript y PHP: rotaciones, árboles AVL, la idea de los rojinegros y los árboles B que usan SQLite, PostgreSQL y MySQL para sus tablas e índices.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/14/data-structures-VIII.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures VIII: Árboles balanceados">
+  <meta property="og:description" content="Árboles balanceados en JavaScript y PHP: rotaciones, árboles AVL, la idea de los rojinegros y los árboles B que usan SQLite, PostgreSQL y MySQL para sus tablas e índices.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/14/data-structures-VIII.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-14T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures VIII: Árboles balanceados">
+  <meta name="twitter:description" content="Árboles balanceados en JavaScript y PHP: rotaciones, árboles AVL, la idea de los rojinegros y los árboles B que usan SQLite, PostgreSQL y MySQL para sus tablas e índices.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures VIII: Árboles balanceados",
+    "description": "Árboles balanceados en JavaScript y PHP: rotaciones, árboles AVL, la idea de los rojinegros y los árboles B que usan SQLite, PostgreSQL y MySQL para sus tablas e índices.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-14T00:00:00+01:00",
+    "dateModified": "2026-11-14T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/14/data-structures-VIII.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/14/data-structures-VIII.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures VIII
+            
+            <br><span class="post-subtitle">Árboles balanceados</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-14T00:00:00+01:00" itemprop="datePublished">14 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="el-problema-que-dejamos-pendiente">El problema que dejamos pendiente</h2>
+
+<p>En el <a href="/data-structures/2026/11/10/data-structures-VII.html">post anterior</a> vimos que buscar, insertar y eliminar en un árbol
+binario de búsqueda cuesta $O(h)$, siendo $h$ la altura del árbol, y que esa altura depende del orden en que llegan
+las claves: con un millón de claves barajadas salía un árbol de altura 51, y con las mismas claves en orden, una lista
+enlazada de altura 999.999.</p>
+
+<p>Un <strong>árbol balanceado</strong> (o equilibrado) es un árbol de búsqueda que se reorganiza a sí mismo en cada inserción y en
+cada borrado para garantizar que su altura es $O(\log n)$ pase lo que pase. Hay muchas variantes, y todas siguen el
+mismo esquema: una condición sobre la forma del árbol que acota su altura, y una reparación local, que sólo toca los
+nodos del camino recorrido, cuando una operación rompe la condición. Veremos una de ellas en detalle (el árbol AVL),
+otra por encima (el árbol rojinegro) y después los árboles B, que son los que hay debajo de casi todas las bases de
+datos.</p>
+
+<h2 id="rotaciones">Rotaciones</h2>
+
+<p>La herramienta con la que se reparan los árboles binarios es la <strong>rotación</strong>, una operación que cambia la forma del
+árbol sin alterar el orden de sus claves. En una rotación a la derecha sobre un nodo $y$, su hijo izquierdo $x$ sube
+a ocupar su lugar, $y$ baja a ser el hijo derecho de $x$, y el subárbol que colgaba a la derecha de $x$ pasa a colgar
+a la izquierda de $y$. La rotación a la izquierda es la operación inversa.</p>
+
+<div id="rotacion" class="jxgbox" style="width:100%; min-height:300px;"></div>
+<script type="text/javascript">
+// dibuja un árbol: nodes = {clave: [x, y]}, edges = [[padre, hijo], ...]
+var dsTree = function(b, nodes, edges, options) {
+    options = options || {};
+    var marked = options.marked || [], faded = options.faded || [];
+    var has = function(list, key) { return list.indexOf(key) !== -1; };
+    edges.forEach(function(e) {
+        b.create('segment', [nodes[e[0]], nodes[e[1]]], {strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+    });
+    Object.keys(nodes).forEach(function(key) {
+        var on = has(marked, key), off = has(faded, key);
+        b.create('point', nodes[key], {size:13, face: off ? '^' : 'o', name:'', fixed:true, highlight:false, showInfobox:false,
+            strokeColor: on ? '#D55E00' : (off ? '#999999' : '#555555'), strokeWidth: on ? 3 : 1.5, fillColor: on ? '#fbe3d4' : (off ? '#eeeeee' : '#ffffff')});
+        b.create('text', [nodes[key][0], nodes[key][1], key.replace(/_.*$/, '')], {fontSize:14, color:'#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    });
+};
+var dsLabel = function(b, x, y, text, color, anchor) {
+    return b.create('text', [x, y, text], {fontSize:13, color:color || '#777777', anchorX:anchor || 'left', anchorY:'middle', fixed:true, highlight:false});
+};
+var dsArrow = function(b, from, to) {
+    return b.create('arrow', [from, to], {strokeColor:'#999999', strokeWidth:2, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+};
+(function() {
+    var b = JXG.JSXGraph.initBoard('rotacion', {boundingbox:[0, 7.6, 25, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    dsTree(b, {y:[7, 6], x:[4, 4], C:[9.5, 4], A:[2, 2], B:[6, 2]}, [['y', 'x'], ['y', 'C'], ['x', 'A'], ['x', 'B']], {marked:['x', 'y'], faded:['A', 'B', 'C']});
+    dsTree(b, {x:[18, 6], A:[15.5, 4], y:[21, 4], B:[19, 2], C:[23, 2]}, [['x', 'A'], ['x', 'y'], ['y', 'B'], ['y', 'C']], {marked:['x', 'y'], faded:['A', 'B', 'C']});
+    dsArrow(b, [11, 5.3], [14, 5.3]);
+    dsArrow(b, [14, 4.3], [11, 4.3]);
+    dsLabel(b, 12.5, 5.8, 'rotación a la derecha', '#777777', 'middle');
+    dsLabel(b, 12.5, 3.8, 'rotación a la izquierda', '#777777', 'middle');
+    dsLabel(b, 12.5, 0.8, 'A, B y C son subárboles enteros. En los dos árboles, el inorden es A, x, B, y, C.', '#777777', 'middle');
+})();
+</script>
+
+<p><br />
+Nótese lo que consigue: el subárbol A sube un nivel, el subárbol C baja un nivel y B se queda a la misma profundidad.
+Si el árbol era demasiado alto por el lado de A, la rotación lo compensa. Y sólo cambia tres referencias, es decir,
+cuesta $O(1)$ por grande que sea el árbol.</p>
+
+<h2 id="árboles-avl">Árboles AVL</h2>
+
+<p>El <strong>árbol AVL</strong> (por las iniciales de Adelson-Velsky y Landis, que lo publicaron en 1962) fue el primer árbol
+balanceado. Su condición es que, en todos los nodos, las alturas de los dos subárboles difieran como mucho en 1.</p>
+
+<p>La condición no obliga al árbol a ser perfecto, pero basta para acotar su altura. El árbol AVL de altura $h$ con menos
+nodos posibles se construye con una raíz, un subárbol mínimo de altura $h - 1$ y otro de altura $h - 2$, de modo que
+su número de nodos cumple $N(h) = 1 + N(h-1) + N(h-2)$. Es la recurrencia de la
+<a href="https://es.wikipedia.org/wiki/Sucesi%C3%B3n_de_Fibonacci" target="_blank" rel="noopener noreferrer">sucesión de Fibonacci</a>, que crece de forma exponencial, y
+de ella sale que la altura de un árbol AVL de $n$ nodos nunca supera $1{,}44 \log_2 n$: unos 28 niveles para un
+millón de claves, frente a los 19 del árbol perfecto.</p>
+
+<h3 id="reparar-tras-una-inserción">Reparar tras una inserción</h3>
+
+<p>La inserción empieza igual que en el post anterior: la clave nueva entra como hoja. Eso puede aumentar en 1 la altura
+de los subárboles que la contienen, de modo que hay que volver hacia la raíz por el camino de bajada, actualizando la
+altura de cada nodo y comprobando su condición. Si en un nodo la diferencia de alturas ha pasado a ser 2, hay dos
+casos (y sus dos simétricos):</p>
+
+<ul>
+  <li>El lado alto es el exterior: el nodo está desequilibrado hacia la izquierda y su hijo izquierdo también tiene más
+alto su lado izquierdo (o igual). Es el subárbol A de la figura anterior, y una rotación a la derecha lo arregla.</li>
+  <li>El lado alto es el interior: el nodo está desequilibrado hacia la izquierda pero su hijo izquierdo tiene más alto
+su lado derecho (el subárbol B de la figura). Una rotación a la derecha no sirve, porque B no cambia de
+profundidad. Antes hay que rotar el hijo a la izquierda, lo que nos deja en el primer caso, y entonces rotar el
+nodo a la derecha. Se le llama <strong>rotación doble</strong>.</li>
+</ul>
+
+<div id="rotacion-doble" class="jxgbox" style="width:100%; min-height:260px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('rotacion-doble', {boundingbox:[0, 7, 25, 0.6], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    dsTree(b, {'30':[5, 6], '10':[3, 4], '20':[5, 2]}, [['30', '10'], ['10', '20']], {marked:['20']});
+    dsTree(b, {'30_':[13.5, 6], '20_':[11.5, 4], '10_':[9.5, 2]}, [['30_', '20_'], ['20_', '10_']], {marked:['20_']});
+    dsTree(b, {'20__':[20.5, 5], '10__':[18.5, 3], '30__':[22.5, 3]}, [['20__', '10__'], ['20__', '30__']], {marked:['20__']});
+    dsArrow(b, [6.5, 4], [9, 4]);
+    dsArrow(b, [15, 4], [17.5, 4]);
+    dsLabel(b, 7.75, 4.5, 'izquierda sobre 10', '#777777', 'middle');
+    dsLabel(b, 16.25, 4.5, 'derecha sobre 30', '#777777', 'middle');
+    dsLabel(b, 12.5, 1, 'insertando 30, 10 y 20: el lado alto del 30 es el interior de su hijo', '#777777', 'middle');
+})();
+</script>
+
+<p><br />
+En el borrado ocurre lo mismo, con la diferencia de que un subárbol pierde altura en lugar de ganarla, y la
+reparación es idéntica. Por eso en la implementación hay una sola función, <code class="language-plaintext highlighter-rouge">rebalance</code>, que recibe un nodo cuyos
+subárboles ya están equilibrados, actualiza su altura, aplica la rotación que haga falta y devuelve la raíz que le
+queda al subárbol. La inserción y el borrado son los del árbol binario de búsqueda del post anterior, escritos de
+forma recursiva, y llaman a <code class="language-plaintext highlighter-rouge">rebalance</code> en cada nodo a la vuelta de la recursión.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">key</span> <span class="o">=</span> <span class="nx">key</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">height</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="o">-</span><span class="mi">1</span> <span class="p">:</span> <span class="nx">node</span><span class="p">.</span><span class="nx">height</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">update</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">node</span><span class="p">.</span><span class="nx">height</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">max</span><span class="p">(</span><span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">),</span> <span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">AvlTree</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">rotations</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// el hijo izquierdo sube y node baja a su derecha</span>
+    <span class="nf">rotateRight</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">pivot</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">;</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="nx">pivot</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="nx">pivot</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="nx">node</span><span class="p">;</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nx">pivot</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">rotations</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">pivot</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// el hijo derecho sube y node baja a su izquierda</span>
+    <span class="nf">rotateLeft</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">pivot</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="nx">pivot</span><span class="p">.</span><span class="nx">left</span><span class="p">;</span>
+        <span class="nx">pivot</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="nx">node</span><span class="p">;</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nx">pivot</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">rotations</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">pivot</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// devuelve la raíz del subárbol, ya equilibrado</span>
+    <span class="nf">rebalance</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">balance</span> <span class="o">=</span> <span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">)</span> <span class="o">-</span> <span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">balance</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">.</span><span class="nx">left</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">.</span><span class="nx">right</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">rotateLeft</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">);</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nf">rotateRight</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">balance</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">.</span><span class="nx">right</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nf">height</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">.</span><span class="nx">left</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">rotateRight</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">);</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nf">rotateLeft</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">has</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">===</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">key</span> <span class="o">&lt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="p">?</span> <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="p">:</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">insert</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">before</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">insertInto</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">&gt;</span> <span class="nx">before</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">insertInto</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">++</span><span class="p">;</span>
+            <span class="k">return</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">&lt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">insertInto</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">&gt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">insertInto</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nf">rebalance</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="nf">remove</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">before</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">&lt;</span> <span class="nx">before</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">&lt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">&gt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="kd">let</span> <span class="nx">successor</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+            <span class="k">while </span><span class="p">(</span><span class="nx">successor</span><span class="p">.</span><span class="nx">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">successor</span> <span class="o">=</span> <span class="nx">successor</span><span class="p">.</span><span class="nx">left</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="o">=</span> <span class="nx">successor</span><span class="p">.</span><span class="nx">key</span><span class="p">;</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">successor</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nf">rebalance</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$left</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$right</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$height</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">int</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="n">height</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span> <span class="o">?</span> <span class="o">-</span><span class="mi">1</span> <span class="o">:</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">height</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="n">update</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+    <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">height</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">),</span> <span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">AvlTree</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$root</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$size</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$rotations</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="c1">// el hijo izquierdo sube y $node baja a su derecha</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">rotateRight</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span>
+        <span class="nv">$pivot</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+        <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">=</span> <span class="nv">$pivot</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="nv">$pivot</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$node</span><span class="p">;</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nv">$pivot</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">rotations</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nv">$pivot</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// el hijo derecho sube y $node baja a su izquierda</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">rotateLeft</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span>
+        <span class="nv">$pivot</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$pivot</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+        <span class="nv">$pivot</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">=</span> <span class="nv">$node</span><span class="p">;</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nv">$pivot</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">rotations</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nv">$pivot</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// devuelve la raíz del subárbol, ya equilibrado</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">rebalance</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span>
+        <span class="nf">update</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+        <span class="nv">$balance</span> <span class="o">=</span> <span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">)</span> <span class="o">-</span> <span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$balance</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">rotateLeft</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">);</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">rotateRight</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$balance</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nf">height</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">rotateRight</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">);</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">rotateLeft</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">has</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">===</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$key</span> <span class="o">&lt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">?</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">:</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">insert</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$before</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">insertInto</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span> <span class="o">&gt;</span> <span class="nv">$before</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="n">insertInto</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">++</span><span class="p">;</span>
+            <span class="k">return</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">&lt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">insertInto</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">&gt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">insertInto</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">rebalance</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">remove</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$before</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span> <span class="o">&lt;</span> <span class="nv">$before</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="n">removeFrom</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">?Node</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">&lt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">&gt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$successor</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+            <span class="k">while</span> <span class="p">(</span><span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$successor</span> <span class="o">=</span> <span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">=</span> <span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">;</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">,</span> <span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">rebalance</span><span class="p">(</span><span class="nv">$node</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Algunas notas sobre el código:</p>
+
+<ul>
+  <li>Cada nodo guarda su altura, para no tener que recalcularla recorriendo el subárbol. Una hoja tiene altura 0 y, por
+convenio, un subárbol vacío tiene altura $-1$.</li>
+  <li>Ahora la recursión no es un problema: el número de llamadas anidadas es la altura del árbol, que está acotada.</li>
+  <li>El contador <code class="language-plaintext highlighter-rouge">rotations</code> no forma parte de la estructura. Lo uso para la tabla que viene a continuación (una
+rotación doble cuenta como dos).</li>
+</ul>
+
+<h3 id="lo-que-se-consigue">Lo que se consigue</h3>
+
+<p>Repito el experimento del post anterior, con las mismas claves y el mismo generador pseudoaleatorio. Las cifras son
+recuentos, y coinciden exactamente en Node v24.13.1 y en PHP 8.5.12:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$n$</th>
+      <th style="text-align: center">altura mínima</th>
+      <th style="text-align: center">barajadas: altura</th>
+      <th style="text-align: center">barajadas: nodos visitados</th>
+      <th style="text-align: center">en orden: altura</th>
+      <th style="text-align: center">en orden: nodos visitados</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">9</td>
+      <td style="text-align: center">11</td>
+      <td style="text-align: center">9,22</td>
+      <td style="text-align: center">9</td>
+      <td style="text-align: center">8,99</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10.000</td>
+      <td style="text-align: center">13</td>
+      <td style="text-align: center">15</td>
+      <td style="text-align: center">12,57</td>
+      <td style="text-align: center">13</td>
+      <td style="text-align: center">12,36</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">16</td>
+      <td style="text-align: center">19</td>
+      <td style="text-align: center">15,93</td>
+      <td style="text-align: center">16</td>
+      <td style="text-align: center">15,69</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">19</td>
+      <td style="text-align: center">23</td>
+      <td style="text-align: center">19,32</td>
+      <td style="text-align: center">19</td>
+      <td style="text-align: center">18,95</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Con un millón de claves barajadas la altura pasa de 51 a 23 y una búsqueda visita de media 19,32 nodos en lugar de
+25,29. Pero el cambio importante está en las columnas de la derecha: el millón de claves en orden, que antes ni
+siquiera podíamos construir, da ahora un árbol de altura 19, la mínima posible.</p>
+
+<p>El precio son las rotaciones, y es pequeño: 0,70 rotaciones por inserción con las claves barajadas y exactamente 1
+con las claves en orden. Al eliminar después, al azar, la mitad de ese millón de claves, hicieron falta 0,17
+rotaciones por borrado y el árbol que quedó, de 500.000 nodos, tenía altura 19.</p>
+
+<h2 id="árboles-rojinegros">Árboles rojinegros</h2>
+
+<p>El árbol balanceado más habitual en las bibliotecas estándar no es el AVL sino el <strong>árbol rojinegro</strong> (<em>red-black
+tree</em>). No voy a
+implementarlo, porque los casos de su inserción y su borrado son bastantes más que los del AVL, pero la idea se puede
+contar en pocas líneas. Cada nodo lleva un bit adicional, su color, y el árbol cumple tres reglas:</p>
+
+<ul>
+  <li>La raíz es negra.</li>
+  <li>Un nodo rojo no puede tener un hijo rojo.</li>
+  <li>Todos los caminos desde la raíz hasta una referencia nula pasan por el mismo número de nodos negros.</li>
+</ul>
+
+<p>De la tercera regla se sigue que, contando sólo los nodos negros, el árbol está perfectamente equilibrado; y de la
+segunda, que los rojos, intercalados entre los negros, pueden como mucho duplicar la longitud de un camino. Por
+tanto, el camino más largo mide como mucho el doble que el más corto, y la altura no supera $2 \log_2 (n + 1)$.</p>
+
+<p>Es una condición más laxa que la del AVL (hasta 40 niveles para un millón de claves, frente a 28), y eso es lo que se
+busca: el árbol tolera más desequilibrio y a cambio se repara menos veces, con un número de rotaciones por operación
+acotado por una constante. Búsquedas algo más lentas e inserciones y borrados algo más rápidos. Es el árbol que
+utiliza, por ejemplo, el <code class="language-plaintext highlighter-rouge">TreeMap</code> de Java (su
+<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener noreferrer">documentación</a> lo describe
+como “a Red-Black tree based NavigableMap implementation”) y el que usa el
+<a href="https://docs.kernel.org/core-api/rbtree.html" target="_blank" rel="noopener noreferrer">núcleo de Linux</a> para, entre otras cosas, las regiones de memoria de
+un proceso y los temporizadores de alta resolución.</p>
+
+<h2 id="árboles-b">Árboles B</h2>
+
+<p>Tanto el AVL como el rojinegro suponen que seguir una referencia es barato. Deja de serlo cuando los datos no caben en
+memoria y viven en un disco: allí se lee por bloques (las <strong>páginas</strong>, de unos pocos kilobytes) y traer una página
+cuesta miles de veces más que cualquier operación en memoria, incluso en un SSD. Un árbol binario con diez millones de
+claves tiene al menos 23 niveles, y si cada nodo está en una página distinta, cada búsqueda son 23 lecturas de disco.</p>
+
+<p>El <strong>árbol B</strong> (<em>B-tree</em>, de Bayer y McCreight, 1970) reduce el número de lecturas haciendo los nodos tan grandes como
+una página. Cada nodo guarda muchas claves ordenadas, y entre cada dos claves consecutivas, una referencia al hijo
+que contiene las claves intermedias: un nodo con $k$ claves tiene $k + 1$ hijos.</p>
+
+<div id="arbol-b" class="jxgbox" style="width:100%; min-height:240px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('arbol-b', {boundingbox:[0, 6.4, 25, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var page = function(x, y, keys) {
+        keys.forEach(function(key, i) {
+            b.create('polygon', [[x + 1.4 * i, y], [x + 1.4 * (i + 1), y], [x + 1.4 * (i + 1), y + 1], [x + 1.4 * i, y + 1]], {fillColor:'#ffffff', fillOpacity:1, fixed:true, highlight:false, hasInnerPoints:false, borders:{strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false}, vertices:{visible:false, fixed:true}});
+            b.create('text', [x + 1.4 * i + 0.7, y + 0.5, String(key)], {fontSize:14, color:'#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+        });
+    };
+    var link = function(from, to) {
+        b.create('segment', [from, to], {strokeColor:'#0072B2', strokeWidth:1.5, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+    };
+    page(10.4, 4.6, [30, 60]);
+    page(1, 1.6, [5, 12, 21]);
+    page(8.3, 1.6, [34, 41, 47, 55]);
+    page(17.7, 1.6, [63, 78, 90]);
+    link([10.4, 4.6], [3.1, 2.6]);
+    link([11.8, 4.6], [11.1, 2.6]);
+    link([13.2, 4.6], [19.8, 2.6]);
+    dsLabel(b, 3.1, 0.9, 'claves menores que 30', '#777777', 'middle');
+    dsLabel(b, 11.1, 0.9, 'entre 30 y 60', '#777777', 'middle');
+    dsLabel(b, 19.8, 0.9, 'mayores que 60', '#777777', 'middle');
+})();
+</script>
+
+<p><br />
+Buscar es lo mismo que en un árbol binario de búsqueda, con más de dos caminos en cada nodo: se localiza la clave
+dentro del nodo (con una búsqueda binaria, porque sus claves están en un <em>array</em> ordenado) y, si no está, se baja por
+la referencia que queda entre las dos claves que la rodean.</p>
+
+<p>El equilibrio se mantiene con dos reglas. Todos los nodos, salvo la raíz, tienen que estar llenos al menos hasta la
+mitad, y todas las hojas tienen que estar a la misma profundidad. Lo segundo se consigue haciendo crecer el árbol por
+arriba en lugar de por abajo: una clave nueva se inserta siempre en una hoja, y si la hoja está llena, se <strong>divide</strong>
+en dos mitades y la clave central sube al padre para separarlas. Si el padre también estaba lleno, se divide a su
+vez, y así hasta la raíz. Cuando es la raíz la que se divide se crea una raíz nueva encima, y ese es el único momento
+en que el árbol gana un nivel, que ganan todas las hojas a la vez. El borrado hace lo contrario: un nodo que se queda
+por debajo de la mitad toma claves de un hermano o se fusiona con él.</p>
+
+<p>Si cada nodo tiene entre $m/2$ y $m$ hijos, la altura de un árbol B con $n$ claves está entre $\log_m n$ y
+$\log_{m/2} n$. Es el mismo $O(\log n)$ de los árboles binarios, pero con una base del logaritmo de varios cientos en
+lugar de 2, y esa es toda la diferencia: con 400 hijos por nodo, tres niveles dan para $400^3 = 64$ millones de
+claves.</p>
+
+<p>(Para el curioso: un árbol rojinegro es un árbol B con nodos de hasta tres claves dibujado con nodos binarios. Cada
+nodo negro, junto con sus hijos rojos, forma uno de esos nodos, y por eso todos los caminos tienen el mismo número de
+negros.)</p>
+
+<p>En la variante que usan casi todas las bases de datos, a veces llamada árbol B+, los nodos interiores sólo contienen
+claves y referencias, y los datos completos están únicamente en las hojas. Así caben más claves en cada nodo interior
+y el árbol es más bajo.</p>
+
+<h2 id="en-js-y-en-php">En JS y en PHP</h2>
+
+<p>Ni JS ni PHP ofrecen un árbol balanceado entre sus colecciones, por lo mismo que vimos en el post anterior: sus mapas
+son tablas hash. Sin embargo, desde los dos se puede usar sin instalar nada más uno de los árboles B más utilizados del mundo, el de
+<a href="https://www.sqlite.org/" target="_blank" rel="noopener noreferrer">SQLite</a>: en PHP con las extensiones <code class="language-plaintext highlighter-rouge">sqlite3</code> y <code class="language-plaintext highlighter-rouge">pdo_sqlite</code>, y en Node con el módulo
+<code class="language-plaintext highlighter-rouge">node:sqlite</code> (que en Node v24.13.1 todavía está marcado como experimental y muestra un aviso al cargarlo).</p>
+
+<p>Según la <a href="https://www.sqlite.org/fileformat2.html" target="_blank" rel="noopener noreferrer">descripción de su formato de fichero</a>, una base de datos SQLite
+es una secuencia de páginas del mismo tamaño (4.096 bytes por defecto), y cada tabla y cada índice es un árbol B
+cuyos nodos son páginas. En el árbol de una tabla la clave es el <code class="language-plaintext highlighter-rouge">rowid</code> (o la columna declarada como
+<code class="language-plaintext highlighter-rouge">INTEGER PRIMARY KEY</code>) y las filas están sólo en las hojas: “interior table b-trees hold only keys and pointers to
+children”. En el de un índice, la clave es el valor de la columna indexada.</p>
+
+<p>El formato es lo bastante sencillo como para leerlo a mano. El primer byte de cada página dice de qué tipo es (5 y 2
+son las páginas interiores de tablas e índices), y una página interior contiene una lista de celdas que empiezan con
+el número de página de un hijo, más el número del último hijo en la cabecera. Con eso podemos recorrer el árbol por
+niveles y contar cuántas páginas hay en cada uno. Creo una tabla con $n$ filas y un índice sobre su segunda columna, y
+mido los dos árboles:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">fs</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">node:fs</span><span class="dl">'</span><span class="p">);</span>
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">DatabaseSync</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">node:sqlite</span><span class="dl">'</span><span class="p">);</span>
+
+<span class="c1">// páginas de cada nivel del árbol B cuya raíz es la página root</span>
+<span class="kd">function</span> <span class="nf">levels</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span> <span class="nx">root</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">fd</span> <span class="o">=</span> <span class="nx">fs</span><span class="p">.</span><span class="nf">openSync</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span> <span class="dl">'</span><span class="s1">r</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">header</span> <span class="o">=</span> <span class="nx">Buffer</span><span class="p">.</span><span class="nf">alloc</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+    <span class="nx">fs</span><span class="p">.</span><span class="nf">readSync</span><span class="p">(</span><span class="nx">fd</span><span class="p">,</span> <span class="nx">header</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">pageSize</span> <span class="o">=</span> <span class="nx">header</span><span class="p">.</span><span class="nf">readUInt16BE</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">page</span> <span class="o">=</span> <span class="nx">Buffer</span><span class="p">.</span><span class="nf">alloc</span><span class="p">(</span><span class="nx">pageSize</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">counts</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="kd">let</span> <span class="nx">level</span> <span class="o">=</span> <span class="p">[</span><span class="nx">root</span><span class="p">];</span>
+    <span class="k">while </span><span class="p">(</span><span class="nx">level</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">counts</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">level</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">next</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">number</span> <span class="k">of</span> <span class="nx">level</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">fs</span><span class="p">.</span><span class="nf">readSync</span><span class="p">(</span><span class="nx">fd</span><span class="p">,</span> <span class="nx">page</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">pageSize</span><span class="p">,</span> <span class="p">(</span><span class="nx">number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="nx">pageSize</span><span class="p">);</span>
+            <span class="kd">const</span> <span class="nx">start</span> <span class="o">=</span> <span class="nx">number</span> <span class="o">===</span> <span class="mi">1</span> <span class="p">?</span> <span class="mi">100</span> <span class="p">:</span> <span class="mi">0</span><span class="p">;</span>        <span class="c1">// la página 1 empieza con la cabecera del fichero</span>
+            <span class="kd">const</span> <span class="nx">type</span> <span class="o">=</span> <span class="nx">page</span><span class="p">[</span><span class="nx">start</span><span class="p">];</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">type</span> <span class="o">===</span> <span class="mi">5</span> <span class="o">||</span> <span class="nx">type</span> <span class="o">===</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>              <span class="c1">// página interior (de tabla o de índice)</span>
+                <span class="kd">const</span> <span class="nx">cells</span> <span class="o">=</span> <span class="nx">page</span><span class="p">.</span><span class="nf">readUInt16BE</span><span class="p">(</span><span class="nx">start</span> <span class="o">+</span> <span class="mi">3</span><span class="p">);</span>
+                <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">cells</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="kd">const</span> <span class="nx">cell</span> <span class="o">=</span> <span class="nx">page</span><span class="p">.</span><span class="nf">readUInt16BE</span><span class="p">(</span><span class="nx">start</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="nx">i</span><span class="p">);</span>
+                    <span class="nx">next</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nf">readUInt32BE</span><span class="p">(</span><span class="nx">cell</span><span class="p">));</span>  <span class="c1">// cada celda empieza con el número de su página hija</span>
+                <span class="p">}</span>
+                <span class="nx">next</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nf">readUInt32BE</span><span class="p">(</span><span class="nx">start</span> <span class="o">+</span> <span class="mi">8</span><span class="p">));</span> <span class="c1">// y la última hija va en la cabecera</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="nx">level</span> <span class="o">=</span> <span class="nx">next</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="nx">fs</span><span class="p">.</span><span class="nf">closeSync</span><span class="p">(</span><span class="nx">fd</span><span class="p">);</span>
+    <span class="k">return</span> <span class="nx">counts</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">n</span> <span class="k">of</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">100000</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">,</span> <span class="mi">10000000</span><span class="p">])</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">file</span> <span class="o">=</span> <span class="s2">`items-</span><span class="p">${</span><span class="nx">n</span><span class="p">}</span><span class="s2">.db`</span><span class="p">;</span>
+    <span class="nx">fs</span><span class="p">.</span><span class="nf">rmSync</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span> <span class="p">{</span> <span class="na">force</span><span class="p">:</span> <span class="kc">true</span> <span class="p">});</span>
+    <span class="kd">const</span> <span class="nx">db</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">DatabaseSync</span><span class="p">(</span><span class="nx">file</span><span class="p">);</span>
+    <span class="nx">db</span><span class="p">.</span><span class="nf">exec</span><span class="p">(</span><span class="dl">'</span><span class="s1">CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT)</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">db</span><span class="p">.</span><span class="nf">exec</span><span class="p">(</span><span class="dl">'</span><span class="s1">BEGIN</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">insert</span> <span class="o">=</span> <span class="nx">db</span><span class="p">.</span><span class="nf">prepare</span><span class="p">(</span><span class="dl">'</span><span class="s1">INSERT INTO items (id, name) VALUES (?, ?)</span><span class="dl">'</span><span class="p">);</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">id</span> <span class="o">&lt;=</span> <span class="nx">n</span><span class="p">;</span> <span class="nx">id</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">insert</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nx">id</span><span class="p">,</span> <span class="dl">'</span><span class="s1">item </span><span class="dl">'</span> <span class="o">+</span> <span class="nx">id</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="nx">db</span><span class="p">.</span><span class="nf">exec</span><span class="p">(</span><span class="dl">'</span><span class="s1">COMMIT</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">db</span><span class="p">.</span><span class="nf">exec</span><span class="p">(</span><span class="dl">'</span><span class="s1">CREATE INDEX items_name ON items (name)</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">roots</span> <span class="o">=</span> <span class="nx">db</span><span class="p">.</span><span class="nf">prepare</span><span class="p">(</span><span class="dl">'</span><span class="s1">SELECT name, rootpage FROM sqlite_schema ORDER BY rootpage</span><span class="dl">'</span><span class="p">).</span><span class="nf">all</span><span class="p">();</span>
+    <span class="nx">db</span><span class="p">.</span><span class="nf">close</span><span class="p">();</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">{</span> <span class="nx">name</span><span class="p">,</span> <span class="nx">rootpage</span> <span class="p">}</span> <span class="k">of</span> <span class="nx">roots</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span> <span class="nx">name</span><span class="p">,</span> <span class="nf">levels</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span> <span class="nx">rootpage</span><span class="p">).</span><span class="nf">join</span><span class="p">(</span><span class="dl">'</span><span class="s1"> &gt; </span><span class="dl">'</span><span class="p">));</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>La función que lee el fichero, en PHP (el resto es la traducción directa, con la clase <code class="language-plaintext highlighter-rouge">SQLite3</code>):</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="c1">// páginas de cada nivel del árbol B cuya raíz es la página $root</span>
+<span class="k">function</span> <span class="n">levels</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$file</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$root</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+    <span class="nv">$handle</span> <span class="o">=</span> <span class="nb">fopen</span><span class="p">(</span><span class="nv">$file</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">);</span>
+    <span class="nv">$pageSize</span> <span class="o">=</span> <span class="nb">unpack</span><span class="p">(</span><span class="s1">'n'</span><span class="p">,</span> <span class="nb">fread</span><span class="p">(</span><span class="nv">$handle</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">16</span><span class="p">)[</span><span class="mi">1</span><span class="p">];</span>
+    <span class="nv">$counts</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="nv">$level</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$root</span><span class="p">];</span>
+    <span class="k">while</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$level</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$counts</span><span class="p">[]</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$level</span><span class="p">);</span>
+        <span class="nv">$next</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$level</span> <span class="k">as</span> <span class="nv">$number</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nb">fseek</span><span class="p">(</span><span class="nv">$handle</span><span class="p">,</span> <span class="p">(</span><span class="nv">$number</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="nv">$pageSize</span><span class="p">);</span>
+            <span class="nv">$page</span> <span class="o">=</span> <span class="nb">fread</span><span class="p">(</span><span class="nv">$handle</span><span class="p">,</span> <span class="nv">$pageSize</span><span class="p">);</span>
+            <span class="nv">$start</span> <span class="o">=</span> <span class="nv">$number</span> <span class="o">===</span> <span class="mi">1</span> <span class="o">?</span> <span class="mi">100</span> <span class="o">:</span> <span class="mi">0</span><span class="p">;</span>                   <span class="c1">// la página 1 empieza con la cabecera del fichero</span>
+            <span class="nv">$type</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="nv">$page</span><span class="p">[</span><span class="nv">$start</span><span class="p">]);</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$type</span> <span class="o">===</span> <span class="mi">5</span> <span class="o">||</span> <span class="nv">$type</span> <span class="o">===</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>                   <span class="c1">// página interior (de tabla o de índice)</span>
+                <span class="nv">$cells</span> <span class="o">=</span> <span class="nb">unpack</span><span class="p">(</span><span class="s1">'n'</span><span class="p">,</span> <span class="nv">$page</span><span class="p">,</span> <span class="nv">$start</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)[</span><span class="mi">1</span><span class="p">];</span>
+                <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$cells</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+                    <span class="nv">$cell</span> <span class="o">=</span> <span class="nb">unpack</span><span class="p">(</span><span class="s1">'n'</span><span class="p">,</span> <span class="nv">$page</span><span class="p">,</span> <span class="nv">$start</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="nv">$i</span><span class="p">)[</span><span class="mi">1</span><span class="p">];</span>
+                    <span class="nv">$next</span><span class="p">[]</span> <span class="o">=</span> <span class="nb">unpack</span><span class="p">(</span><span class="s1">'N'</span><span class="p">,</span> <span class="nv">$page</span><span class="p">,</span> <span class="nv">$cell</span><span class="p">)[</span><span class="mi">1</span><span class="p">];</span>     <span class="c1">// cada celda empieza con el número de su página hija</span>
+                <span class="p">}</span>
+                <span class="nv">$next</span><span class="p">[]</span> <span class="o">=</span> <span class="nb">unpack</span><span class="p">(</span><span class="s1">'N'</span><span class="p">,</span> <span class="nv">$page</span><span class="p">,</span> <span class="nv">$start</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)[</span><span class="mi">1</span><span class="p">];</span>    <span class="c1">// y la última hija va en la cabecera</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="nv">$level</span> <span class="o">=</span> <span class="nv">$next</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="nb">fclose</span><span class="p">(</span><span class="nv">$handle</span><span class="p">);</span>
+    <span class="k">return</span> <span class="nv">$counts</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Páginas en cada nivel, de la raíz a las hojas:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">filas</th>
+      <th style="text-align: center">árbol de la tabla</th>
+      <th style="text-align: center">árbol del índice</th>
+      <th style="text-align: center">tamaño del fichero</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">1 &gt; 4</td>
+      <td style="text-align: center">1 &gt; 4</td>
+      <td style="text-align: center">45 KB</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">1 &gt; 459</td>
+      <td style="text-align: center">1 &gt; 3 &gt; 454</td>
+      <td style="text-align: center">3,8 MB</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">1 &gt; 12 &gt; 4.871</td>
+      <td style="text-align: center">1 &gt; 29 &gt; 4.849</td>
+      <td style="text-align: center">40 MB</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10.000.000</td>
+      <td style="text-align: center">1 &gt; 146 &gt; 53.244</td>
+      <td style="text-align: center">1 &gt; 2 &gt; 314 &gt; 51.401</td>
+      <td style="text-align: center">431 MB</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Las cifras son idénticas con el SQLite 3.51.2 que trae Node v24.13.1 y con el 3.54.1 de PHP 8.5.12. De la tabla se
+pueden sacar varias cosas:</p>
+
+<ul>
+  <li>Diez millones de filas caben en un árbol de tres niveles. Buscar una fila por su <code class="language-plaintext highlighter-rouge">id</code> es leer tres páginas (la
+raíz, una de las 146 intermedias y una hoja), allí donde un árbol binario equilibrado necesitaría seguir 23
+referencias.</li>
+  <li>Cada página interior de la tabla tiene unos 400 hijos ($4.871 / 12 \approx 406$ con un millón de filas), y en cada
+hoja caben unas 200 filas de las nuestras.</li>
+  <li>El árbol del índice es algo más alto, cuatro niveles con diez millones de filas, porque sus claves son textos y en
+cada página interior caben menos: unos 160 hijos.</li>
+  <li>Insertar las filas con el <code class="language-plaintext highlighter-rouge">id</code> en orden, el caso que degeneraba el árbol binario del post anterior, no supone
+ningún problema.</li>
+</ul>
+
+<p>La raíz y los niveles superiores son tan pocas páginas que en la práctica están siempre en la memoria caché de la
+base de datos, de modo que una consulta por clave suele costar una sola lectura de disco, la de la hoja.</p>
+
+<p>No es una particularidad de SQLite. En PostgreSQL, el índice que crea <code class="language-plaintext highlighter-rouge">CREATE INDEX</code> si no se indica otra cosa es un
+árbol B (“by default, the CREATE INDEX command creates B-tree indexes”, dice su
+<a href="https://www.postgresql.org/docs/current/indexes-types.html" target="_blank" rel="noopener noreferrer">documentación</a>), con páginas que normalmente son de 8
+kB. Y en MySQL, salvo los índices espaciales, todos los índices de InnoDB son árboles B
+(<a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html" target="_blank" rel="noopener noreferrer">con páginas de 16 KB por defecto</a>). Cuando
+se dice que una consulta “usa el índice”, lo que ocurre es una búsqueda como la que acabamos de contar.</p>
+
+<p>Un árbol B conserva además la ventaja que distingue a los árboles de búsqueda de las tablas hash: sus claves están
+ordenadas. Por eso un mismo índice sirve para un <code class="language-plaintext highlighter-rouge">WHERE id = 7</code>, para un <code class="language-plaintext highlighter-rouge">WHERE id BETWEEN 7 AND 90</code> y para un
+<code class="language-plaintext highlighter-rouge">ORDER BY id</code>, que consisten en localizar una hoja y, en los dos últimos casos, seguir leyendo hojas consecutivas.</p>
+
+<h2 id="costes">Costes</h2>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">BST sin equilibrar</th>
+      <th style="text-align: center">AVL</th>
+      <th style="text-align: center">Rojinegro</th>
+      <th style="text-align: center">Árbol B con $m$ hijos por nodo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Altura máxima</td>
+      <td style="text-align: center">$n - 1$</td>
+      <td style="text-align: center">$1{,}44 \log_2 n$</td>
+      <td style="text-align: center">$2 \log_2 (n + 1)$</td>
+      <td style="text-align: center">$\log_{m/2} n$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Buscar, insertar y eliminar</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nodos visitados con $10^7$ claves</td>
+      <td style="text-align: center">hasta $10^7$</td>
+      <td style="text-align: center">hasta 33</td>
+      <td style="text-align: center">hasta 46</td>
+      <td style="text-align: center">3 o 4, con $m \approx 400$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Todas las cotas son del peor caso. La última fila es la que explica el reparto de papeles: en memoria, donde seguir
+una referencia cuesta poco, se usan árboles binarios, y en disco, donde cada nodo es una lectura, árboles B. (Como
+los fallos de caché del <a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a> hacen que tampoco en memoria
+todas las referencias cuesten lo mismo, hay bibliotecas que usan árboles B también en memoria, con nodos de unas
+pocas decenas de claves.)</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Un árbol balanceado mantiene su altura en $O(\log n)$ reparándose en cada inserción y en cada borrado, y por tanto
+garantiza $O(\log n)$ en el peor caso para buscar, insertar y eliminar.</li>
+  <li>Una rotación cambia la forma de un árbol binario de búsqueda sin alterar el orden de sus claves, en $O(1)$.</li>
+  <li>En un árbol AVL las alturas de los dos subárboles de cada nodo difieren como mucho en 1, y su altura no supera
+$1{,}44 \log_2 n$. Un millón de claves insertadas en orden dan un árbol de altura 19 con una rotación por inserción.</li>
+  <li>Un árbol rojinegro permite más desequilibrio (hasta el doble de la altura mínima) a cambio de repararse menos.</li>
+  <li>Un árbol B guarda cientos de claves en cada nodo para que cada nodo sea una página de disco. Todas sus hojas están
+a la misma profundidad y crece por la raíz.</li>
+  <li>SQLite, que se puede usar directamente desde Node y desde PHP, guarda cada tabla y cada índice en un árbol B: diez millones de filas en tres
+niveles.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures IX</em>, veremos los montículos, unos árboles binarios que no sirven para buscar
+pero que devuelven siempre el elemento mínimo (o el máximo) en $O(\log n)$, y que además se guardan en un <em>array</em>,
+sin nodos ni referencias.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

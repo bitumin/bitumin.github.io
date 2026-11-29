@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Camino a los transformers (I): Embeddings | Mitxel Moriana</title>
+  <meta name="description" content="Embeddings desde cero: de los vectores one-hot a una tabla de vectores aprendida prediciendo palabras vecinas, con código en Python y numpy.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/11/08/camino-a-los-transformers-I.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Camino a los transformers (I): Embeddings">
+  <meta property="og:description" content="Embeddings desde cero: de los vectores one-hot a una tabla de vectores aprendida prediciendo palabras vecinas, con código en Python y numpy.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/11/08/camino-a-los-transformers-I.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-08T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-1.jpg">
+  
+  <meta name="twitter:title" content="Camino a los transformers (I): Embeddings">
+  <meta name="twitter:description" content="Embeddings desde cero: de los vectores one-hot a una tabla de vectores aprendida prediciendo palabras vecinas, con código en Python y numpy.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Camino a los transformers (I): Embeddings",
+    "description": "Embeddings desde cero: de los vectores one-hot a una tabla de vectores aprendida prediciendo palabras vecinas, con código en Python y numpy.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-08T00:00:00+01:00",
+    "dateModified": "2026-11-08T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/11/08/camino-a-los-transformers-I.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/11/08/camino-a-los-transformers-I.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Camino a los transformers (I)
+            
+            <br><span class="post-subtitle">Embeddings</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-08T00:00:00+01:00" itemprop="datePublished">8 de noviembre de 2026</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="de-qué-va-esta-serie">De qué va esta serie</h2>
+
+<p>Con este post empiezo una serie nueva, más corta que la de <em>Machine learning desde cero</em> y con un destino concreto: el
+<strong>Transformer</strong>, la arquitectura sobre la que están construidos los modelos de lenguaje actuales. Llegaremos a él en
+cuatro pasos: cómo convertir texto en vectores (hoy), los modelos de secuencia, el mecanismo de atención y, por último,
+el Transformer completo.</p>
+
+<p>Doy por sabido lo que vimos en la serie anterior, sobre todo en sus últimos posts: la red neuronal y <em>backpropagation</em>
+del <a href="/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html">post VIII</a>, las activaciones y la inicialización del
+<a href="/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html">post IX</a> y el entrenamiento por <em>minibatches</em> del <a href="/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html">post XI</a>.
+Usaré la misma notación y el mismo código: todos los bloques de hoy necesitan el bloque principal del post VIII (el
+<code class="language-plaintext highlighter-rouge">import numpy as np</code>, la clase <code class="language-plaintext highlighter-rouge">NeuralNetwork</code> y la función <code class="language-plaintext highlighter-rouge">one_hot</code>), así que cópialo antes de nada si quieres
+ejecutarlos.</p>
+
+<h2 id="una-red-sólo-entiende-vectores">Una red sólo entiende vectores</h2>
+
+<p>Todos los modelos que hemos construido reciben un vector de números: una edad y una frecuencia cardíaca, la posición
+de dos mandos. Un texto, en cambio, es una secuencia de símbolos. A cada uno de esos símbolos lo llamaremos <strong>token</strong>
+y, por ahora, un token será una palabra; al conjunto de tokens distintos que conoce el modelo lo llamaremos
+<strong>vocabulario</strong>, y a su tamaño, $V$.</p>
+
+<p>Trabajaremos con un corpus diminuto que he escrito a mano: 48 frases sobre un rey, una reina, dos niños y tres animales.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+</pre></td><td class="code"><pre><span class="c1"># (hace falta el bloque principal del post VIII: numpy, NeuralNetwork y one_hot)
+</span>
+<span class="n">CORPUS</span> <span class="o">=</span> <span class="sh">"""</span><span class="s">
+el gato come pescado
+el gato bebe leche
+el gato duerme en la cocina
+el gato corre en el jardín
+el gato juega con el ratón
+el perro come carne
+el perro bebe agua
+el perro duerme en el jardín
+el perro corre en el jardín
+el perro juega con el gato
+el ratón come queso
+el ratón bebe agua
+el ratón duerme en la cocina
+el ratón corre en la cocina
+el rey come carne
+el rey bebe vino
+el rey duerme en el palacio
+el rey manda en el palacio
+el rey habla con la reina
+la reina come pescado
+la reina bebe vino
+la reina duerme en el palacio
+la reina manda en el palacio
+la reina habla con el rey
+el niño come pan
+el niño bebe leche
+el niño duerme en la casa
+el niño juega en el jardín
+el niño juega con el perro
+el niño habla con la niña
+la niña come queso
+la niña bebe agua
+la niña duerme en la casa
+la niña juega en la casa
+la niña juega con el gato
+la niña habla con el niño
+el rey come pan y queso
+la reina come pan y pescado
+el niño come pan y carne
+la niña come carne y queso
+el perro come pan y carne
+el gato come queso y pescado
+el ratón come pan y queso
+el rey bebe agua y vino
+la reina bebe leche y vino
+el niño bebe agua y leche
+la niña bebe leche y agua
+el gato bebe agua y leche
+</span><span class="sh">"""</span>
+
+<span class="n">FRASES</span> <span class="o">=</span> <span class="p">[</span><span class="n">frase</span><span class="p">.</span><span class="nf">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">frase</span> <span class="ow">in</span> <span class="n">CORPUS</span><span class="p">.</span><span class="nf">strip</span><span class="p">().</span><span class="nf">split</span><span class="p">(</span><span class="sh">"</span><span class="se">\n</span><span class="sh">"</span><span class="p">)]</span>
+<span class="n">VOCABULARIO</span> <span class="o">=</span> <span class="nf">sorted</span><span class="p">(</span><span class="nf">set</span><span class="p">(</span><span class="n">palabra</span> <span class="k">for</span> <span class="n">frase</span> <span class="ow">in</span> <span class="n">FRASES</span> <span class="k">for</span> <span class="n">palabra</span> <span class="ow">in</span> <span class="n">frase</span><span class="p">))</span>
+<span class="n">INDICE</span> <span class="o">=</span> <span class="p">{</span><span class="n">palabra</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">palabra</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">)}</span>
+<span class="n">V</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">frases =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">FRASES</span><span class="p">),</span> <span class="sh">"</span><span class="s">  tokens =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">sum</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">FRASES</span><span class="p">),</span> <span class="sh">"</span><span class="s">  V =</span><span class="sh">"</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s"> </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">gato =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">one_hot</span><span class="p">([</span><span class="n">INDICE</span><span class="p">[</span><span class="sh">"</span><span class="s">gato</span><span class="sh">"</span><span class="p">]],</span> <span class="n">V</span><span class="p">)[</span><span class="mi">0</span><span class="p">].</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+<span class="c1"># frases = 48   tokens = 260   V = 30
+# agua bebe carne casa cocina come con corre duerme el en gato habla jardín juega la leche manda niña niño palacio pan perro pescado queso ratón reina rey vino y
+# gato = [0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>La última línea es la forma más directa de convertir una palabra en un vector, y ya la conocemos: el vector <em>one-hot</em>
+con el que codificábamos las clases en el
+<a href="/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html">post IV</a>. Numeramos el vocabulario y a la palabra número $i$
+le asignamos un vector de $V$ componentes, todo ceros salvo un 1 en la posición $i$. Como entrada de una red tiene dos
+problemas:</p>
+
+<ul>
+  <li>El tamaño. Cada palabra ocupa $V$ números, y un vocabulario de verdad tiene decenas de miles de palabras.</li>
+  <li>Todas las palabras están igual de lejos unas de otras. Dos vectores one-hot distintos tienen su 1 en posiciones
+distintas, así que su producto punto es $0$ y su distancia es $\sqrt{1^2 + 1^2} = \sqrt2$, sean las palabras que sean:
+<code class="language-plaintext highlighter-rouge">gato</code> está tan lejos de <code class="language-plaintext highlighter-rouge">perro</code> como de <code class="language-plaintext highlighter-rouge">vino</code>. Lo que la red aprenda sobre una palabra no le sirve de nada para las
+demás.</li>
+</ul>
+
+<p>Queremos lo contrario: vectores cortos, en los que las palabras que se usan de forma parecida queden cerca.</p>
+
+<h2 id="un-embedding-es-una-tabla">Un embedding es una tabla</h2>
+
+<p>Un <strong>embedding</strong> asigna a cada palabra del vocabulario un vector de $d$ números reales, con $d$ mucho menor que $V$.
+Los $V$ vectores se guardan en una tabla $E$ de $V$ filas y $d$ columnas, y convertir la palabra número $i$ en su
+vector es leer la fila $i$ (en numpy, <code class="language-plaintext highlighter-rouge">E[i]</code>). Los valores de la tabla no los elegimos nosotros: son parámetros, y se
+aprenden con descenso de gradiente como cualquier otro peso.</p>
+
+<p>De hecho son los pesos de una capa que ya conocemos. Tomemos la primera capa de la red del post VIII, con $d$ unidades,
+y démosle como entrada el one-hot $x$ de la palabra $i$. Al multiplicar una matriz por un vector, cada componente del
+vector multiplica a una columna de la matriz, y aquí todas las componentes son cero menos una, que vale 1. Por tanto:</p>
+
+\[W^1 x = \text{columna } i \text{ de } W^1\]
+
+<p>Es decir, multiplicar por un one-hot es seleccionar una columna. Si llamamos $E = (W^1)^T$, la matriz $W^1$ de
+$d \times V$ es nuestra tabla puesta de lado, y una capa de embedding es la primera capa de la red, sin sesgo y sin
+función de activación, alimentada con vectores one-hot. Las implementaciones reales no construyen el one-hot ni hacen
+la multiplicación (sería multiplicar por cero casi todo): leen la fila directamente. El resultado es el mismo.</p>
+
+<p>Lo mismo ocurre en el camino de vuelta. Según la ecuación (4) del post VIII, el gradiente de la primera capa para una
+observación es $\delta^1 x^T$, una matriz en la que la única columna distinta de cero es la de la palabra de entrada.
+Cada ejemplo, por tanto, sólo modifica el vector de su palabra.</p>
+
+<p>En el <a href="/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html">post IX</a> decíamos que la capa oculta de una red es un
+mapa de features $\phi$ aprendido. Un embedding es ese mismo mapa cuando la entrada es un símbolo: una lista de $d$
+features por palabra que nadie ha diseñado. Lo que falta es decidir con qué tarea las entrenamos.</p>
+
+<h2 id="aprender-la-tabla-a-partir-del-contexto">Aprender la tabla a partir del contexto</h2>
+
+<p>La idea es que una palabra queda bastante bien descrita por las palabras que suelen acompañarla (para los curiosos, se
+conoce como <a href="https://es.wikipedia.org/wiki/Sem%C3%A1ntica_distribucional" target="_blank" rel="noopener noreferrer">hipótesis distribucional</a>). En nuestro corpus,
+<code class="language-plaintext highlighter-rouge">gato</code> y <code class="language-plaintext highlighter-rouge">perro</code> aparecen detrás de <code class="language-plaintext highlighter-rouge">el</code> y delante de <code class="language-plaintext highlighter-rouge">come</code>, <code class="language-plaintext highlighter-rouge">bebe</code> o <code class="language-plaintext highlighter-rouge">duerme</code>, mientras que <code class="language-plaintext highlighter-rouge">vino</code> aparece detrás de
+<code class="language-plaintext highlighter-rouge">bebe</code>. Si entrenamos un modelo para que, dada una palabra, prediga cuáles tiene alrededor, las palabras con los mismos
+vecinos tendrán que producir la misma predicción.</p>
+
+<p>El modelo que hace exactamente eso se llama <strong>skip-gram</strong> (es uno de los dos de
+<a href="https://es.wikipedia.org/wiki/Word2vec" target="_blank" rel="noopener noreferrer">word2vec</a>), y es una red $V \to d \to V$ como las del post VIII:</p>
+
+<ul>
+  <li>La entrada es el one-hot $x$ de una palabra del texto, la palabra central.</li>
+  <li>La capa oculta es la tabla: $a^1 = W^1 x = e_i$, el vector de la palabra central. No lleva activación (es decir,
+$g(z) = z$) ni sesgo.</li>
+  <li>La capa de salida es el softmax de siempre sobre las $V$ palabras del vocabulario, y el objetivo $y$ es el one-hot de
+una palabra vecina.</li>
+</ul>
+
+<p>Los datos de entrenamiento salen del propio texto, sin etiquetar nada a mano: recorremos cada frase y, por cada
+palabra, anotamos un par (central, vecina) con cada una de las palabras que tiene a dos posiciones o menos. La función
+objetivo es la entropía cruzada del post IV, promediada sobre todos los pares.</p>
+
+<p>Fijémonos en la capa de salida. $W^2$ tiene $V$ filas de $d$ componentes, una por palabra; llamemos $u_k$ a la fila
+$k$. El marcador de la palabra $k$ es entonces:</p>
+
+\[z^2_k = u_k^T e_i + b^2_k\]
+
+<p>un producto punto entre el vector de la palabra central y el vector $u_k$ de la candidata a vecina, y el softmax
+reparte la probabilidad según esos productos. Aquí se ve por qué las palabras con los mismos vecinos acaban con
+vectores parecidos: la predicción depende de la palabra central únicamente a través de \(e_i\), así que dos palabras
+que necesitan la misma predicción necesitan, salvo casualidad, el mismo vector.</p>
+
+<p>También se ve en el gradiente. Con $g(z) = z$ tenemos \(g' = 1\), y las ecuaciones (2) y (3) del post VIII dan
+$\delta^1 = (W^2)^T(p - y)$. Como $y$ es el one-hot de la vecina observada, llamémosla $v$, el paso de descenso de
+gradiente sobre el vector de la palabra central es:</p>
+
+\[e_i \leftarrow e_i + \eta\Bigl(u_v - \sum_{k=1}^{V} p_k\,u_k\Bigr)\]
+
+<p>Es decir, \(e_i\) se acerca al vector de salida de la vecina que ha visto y se aleja de la media de los vectores de
+salida, ponderada por las probabilidades que el modelo había predicho.</p>
+
+<p>En código, el modelo es la clase <code class="language-plaintext highlighter-rouge">NeuralNetwork</code> con tres cambios: la activación identidad, su derivada y el sesgo de
+la primera capa fijo en cero.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase NeuralNetwork del post VIII y el corpus de arriba)
+</span>
+<span class="k">def</span> <span class="nf">pares</span><span class="p">(</span><span class="n">frases</span><span class="p">,</span> <span class="n">ventana</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="n">centros</span><span class="p">,</span> <span class="n">vecinos</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">frase</span> <span class="ow">in</span> <span class="n">frases</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">palabra</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">frase</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="nf">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span> <span class="o">-</span> <span class="n">ventana</span><span class="p">),</span> <span class="nf">min</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">frase</span><span class="p">),</span> <span class="n">i</span> <span class="o">+</span> <span class="n">ventana</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)):</span>
+                <span class="k">if</span> <span class="n">j</span> <span class="o">!=</span> <span class="n">i</span><span class="p">:</span>
+                    <span class="n">centros</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">INDICE</span><span class="p">[</span><span class="n">palabra</span><span class="p">])</span>
+                    <span class="n">vecinos</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">INDICE</span><span class="p">[</span><span class="n">frase</span><span class="p">[</span><span class="n">j</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">centros</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">vecinos</span><span class="p">)</span>
+
+
+<span class="k">class</span> <span class="nc">SkipGram</span><span class="p">(</span><span class="n">NeuralNetwork</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">La red V -&gt; d -&gt; V del post VIII, con la capa oculta lineal y sin sesgo.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">g</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">z</span>
+
+    <span class="k">def</span> <span class="nf">g_prima</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">ones_like</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">gradients</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
+        <span class="n">dW</span><span class="p">,</span> <span class="n">db</span> <span class="o">=</span> <span class="nf">super</span><span class="p">().</span><span class="nf">gradients</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+        <span class="n">db</span><span class="p">[</span><span class="mi">0</span><span class="p">][:]</span> <span class="o">=</span> <span class="mf">0.0</span>                        <span class="c1"># la tabla no lleva sesgo
+</span>        <span class="k">return</span> <span class="n">dW</span><span class="p">,</span> <span class="n">db</span>
+
+    <span class="k">def</span> <span class="nf">embeddings</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">T</span>                    <span class="c1"># E: una fila por palabra
+</span>
+
+<span class="n">CENTROS</span><span class="p">,</span> <span class="n">VECINOS</span> <span class="o">=</span> <span class="nf">pares</span><span class="p">(</span><span class="n">FRASES</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">CENTROS</span><span class="p">,</span> <span class="n">V</span><span class="p">),</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">VECINOS</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">pares =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">CENTROS</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">los de la primera frase:</span><span class="sh">"</span><span class="p">,</span>
+      <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%s&gt;%s</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">v</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nf">zip</span><span class="p">(</span><span class="n">CENTROS</span><span class="p">[:</span><span class="mi">10</span><span class="p">],</span> <span class="n">VECINOS</span><span class="p">[:</span><span class="mi">10</span><span class="p">])))</span>
+
+<span class="n">red</span> <span class="o">=</span> <span class="nc">SkipGram</span><span class="p">([</span><span class="n">V</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">V</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J antes de entrenar = %.4f   (log V = %.4f)</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">V</span><span class="p">)))</span>
+<span class="n">red</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J tras entrenar     = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">red</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">))</span>
+
+<span class="n">E</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">embeddings</span><span class="p">()</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">E tiene forma</span><span class="sh">"</span><span class="p">,</span> <span class="n">E</span><span class="p">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">vector de </span><span class="sh">'</span><span class="s">gato</span><span class="sh">'</span><span class="s"> =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">INDICE</span><span class="p">[</span><span class="sh">"</span><span class="s">gato</span><span class="sh">"</span><span class="p">]],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="c1"># pares = 752
+# los de la primera frase: el&gt;gato, el&gt;come, gato&gt;el, gato&gt;come, gato&gt;pescado, come&gt;el, come&gt;gato, come&gt;pescado, pescado&gt;gato, pescado&gt;come
+# J antes de entrenar = 3.4036   (log V = 3.4012)
+# J tras entrenar     = 2.2219
+# E tiene forma (30, 8)
+# vector de 'gato' = [ 0.88 -0.41 -0.03 -0.35  0.17  1.56 -0.1  -1.64]</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>De 260 tokens salen 752 pares, y con $d = 8$ la red tiene $30\cdot8 + 8\cdot30 + 30 = 510$ parámetros. Con tan pocos
+datos nos podemos permitir el descenso de gradiente con todos los pares en cada paso; con un corpus de verdad harían
+falta los <em>minibatches</em> del <a href="/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html">post XI</a>.</p>
+
+<p>Antes de entrenar, la <em>loss</em> vale prácticamente $\log V$, que es lo que cuesta repartir la probabilidad a partes
+iguales entre las 30 palabras. Después baja a $2{,}22$ y no puede acercarse a cero: una misma palabra central aparece
+con vecinas distintas (detrás de <code class="language-plaintext highlighter-rouge">el</code> vienen <code class="language-plaintext highlighter-rouge">gato</code>, <code class="language-plaintext highlighter-rouge">rey</code>, <code class="language-plaintext highlighter-rouge">jardín</code>…), así que lo mejor que puede hacer el modelo es
+repartir la probabilidad entre ellas según su frecuencia. Nótese que aquí no nos interesa la predicción, que es sólo el
+pretexto para entrenar; lo que nos quedamos es la tabla $E$.</p>
+
+<h2 id="qué-han-aprendido-los-vectores">Qué han aprendido los vectores</h2>
+
+<p>Los ocho números de <code class="language-plaintext highlighter-rouge">gato</code> no dicen nada por sí solos. Lo que podemos mirar es qué palabras han quedado cerca de
+cuáles, y para eso hace falta una medida de parecido entre vectores. La habitual es la <strong>similitud coseno</strong>, el
+producto punto dividido por las normas:</p>
+
+\[\cos(a, b) = \frac{a^T b}{\lVert a\rVert\,\lVert b\rVert}\]
+
+<p>Es el coseno del ángulo que forman los dos vectores: vale $1$ si apuntan en la misma dirección, $0$ si son
+perpendiculares y $-1$ si son opuestos. Se divide por las normas para comparar sólo la dirección y no la longitud. Con
+vectores one-hot, el coseno entre dos palabras distintas era siempre $0$.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos E, VOCABULARIO e INDICE de los bloques anteriores)
+</span>
+<span class="k">def</span> <span class="nf">mas_parecidas</span><span class="p">(</span><span class="n">palabra</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">U</span> <span class="o">=</span> <span class="n">E</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>      <span class="c1"># filas de norma 1
+</span>    <span class="n">cosenos</span> <span class="o">=</span> <span class="n">U</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">U</span><span class="p">[</span><span class="n">INDICE</span><span class="p">[</span><span class="n">palabra</span><span class="p">]])</span>
+    <span class="n">cosenos</span><span class="p">[</span><span class="n">INDICE</span><span class="p">[</span><span class="n">palabra</span><span class="p">]]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="p">.</span><span class="n">inf</span>                    <span class="c1"># la propia palabra no cuenta
+</span>    <span class="k">return</span> <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%s (%.2f)</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">cosenos</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+                     <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">np</span><span class="p">.</span><span class="nf">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">cosenos</span><span class="p">)[:</span><span class="n">k</span><span class="p">])</span>
+
+
+<span class="k">for</span> <span class="n">palabra</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">gato</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">rey</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">reina</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">queso</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">vino</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">bebe</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">jardín</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">casa</span><span class="sh">"</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%7s: %s</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">palabra</span><span class="p">,</span> <span class="nf">mas_parecidas</span><span class="p">(</span><span class="n">palabra</span><span class="p">,</span> <span class="n">E</span><span class="p">)))</span>
+<span class="c1">#    gato: ratón (0.94), perro (0.91), niño (0.68)
+#     rey: niño (0.96), perro (0.66), reina (0.61)
+#   reina: rey (0.61), niño (0.60), cocina (0.47)
+#   queso: carne (0.71), pan (0.67), pescado (0.64)
+#    vino: leche (0.66), agua (0.50), bebe (0.48)
+#    bebe: agua (0.52), duerme (0.51), vino (0.48)
+#  jardín: palacio (1.00), corre (0.56), duerme (0.54)
+#    casa: cocina (1.00), duerme (0.54), palacio (0.46)</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Nadie le ha dicho al modelo qué es un animal ni qué es una bebida, y sin embargo <code class="language-plaintext highlighter-rouge">gato</code> ha quedado junto a <code class="language-plaintext highlighter-rouge">ratón</code> y
+<code class="language-plaintext highlighter-rouge">perro</code>, <code class="language-plaintext highlighter-rouge">queso</code> junto a las otras comidas y <code class="language-plaintext highlighter-rouge">vino</code> junto a <code class="language-plaintext highlighter-rouge">leche</code> y <code class="language-plaintext highlighter-rouge">agua</code>. Hay tres cosas más que conviene mirar:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">jardín</code> y <code class="language-plaintext highlighter-rouge">palacio</code> tienen coseno $1{,}00$, igual que <code class="language-plaintext highlighter-rouge">casa</code> y <code class="language-plaintext highlighter-rouge">cocina</code>. En el corpus, <code class="language-plaintext highlighter-rouge">jardín</code> y <code class="language-plaintext highlighter-rouge">palacio</code> aparecen
+siempre al final de la frase y detrás de <code class="language-plaintext highlighter-rouge">en el</code>, de modo que sus vecinas a dos posiciones son exactamente las mismas, y
+el modelo no tiene forma de distinguirlas. Lo mismo les pasa a <code class="language-plaintext highlighter-rouge">casa</code> y <code class="language-plaintext highlighter-rouge">cocina</code> con <code class="language-plaintext highlighter-rouge">en la</code>.</li>
+  <li>La palabra más parecida a <code class="language-plaintext highlighter-rouge">rey</code> es <code class="language-plaintext highlighter-rouge">niño</code> ($0{,}96$), muy por delante de <code class="language-plaintext highlighter-rouge">reina</code> ($0{,}61$). <code class="language-plaintext highlighter-rouge">rey</code> y <code class="language-plaintext highlighter-rouge">niño</code> comparten
+el artículo <code class="language-plaintext highlighter-rouge">el</code> y casi todos los verbos, mientras que <code class="language-plaintext highlighter-rouge">reina</code> lleva <code class="language-plaintext highlighter-rouge">la</code>. El modelo ha recogido el género gramatical,
+porque el artículo es una vecina más.</li>
+  <li>Entre las parecidas a <code class="language-plaintext highlighter-rouge">bebe</code> están <code class="language-plaintext highlighter-rouge">agua</code> y <code class="language-plaintext highlighter-rouge">vino</code>, que no son verbos: comparten con <code class="language-plaintext highlighter-rouge">bebe</code> los sujetos que tienen al
+lado. Parecido significa aquí “aparece en los mismos contextos”, que no siempre coincide con “significa algo parecido”.</li>
+</ul>
+
+<p>Para verlos dibujados entreno la misma red con $d = 2$, de modo que cada palabra sea un punto del plano:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase SkipGram y los pares X, Y)
+</span>
+<span class="n">red2</span> <span class="o">=</span> <span class="nc">SkipGram</span><span class="p">([</span><span class="n">V</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">V</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">red2</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>
+<span class="n">E2</span> <span class="o">=</span> <span class="n">red2</span><span class="p">.</span><span class="nf">embeddings</span><span class="p">()</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J con d = 2: %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">red2</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">palabra</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">gato</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">perro</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">reina</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">niña</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">queso</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">vino</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">jardín</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">palacio</span><span class="sh">"</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%8s  (%5.2f, %5.2f)</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">palabra</span><span class="p">,</span> <span class="n">E2</span><span class="p">[</span><span class="n">INDICE</span><span class="p">[</span><span class="n">palabra</span><span class="p">]][</span><span class="mi">0</span><span class="p">],</span> <span class="n">E2</span><span class="p">[</span><span class="n">INDICE</span><span class="p">[</span><span class="n">palabra</span><span class="p">]][</span><span class="mi">1</span><span class="p">]))</span>
+<span class="c1"># J con d = 2: 2.6775
+#     gato  ( 0.15,  0.31)
+#    perro  ( 0.13,  0.33)
+#    reina  (-0.45,  0.33)
+#     niña  (-0.48,  0.34)
+#    queso  ( 0.82, -2.35)
+#     vino  ( 0.66, -0.89)
+#   jardín  (-0.61,  3.22)
+#  palacio  (-0.61,  3.22)</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Con sólo dos números por palabra la <em>loss</em> se queda más arriba ($2{,}68$ frente a $2{,}22$), pero la estructura se
+sigue viendo. En la figura están todas las palabras menos <code class="language-plaintext highlighter-rouge">el</code>, <code class="language-plaintext highlighter-rouge">la</code>, <code class="language-plaintext highlighter-rouge">en</code>, <code class="language-plaintext highlighter-rouge">con</code> e <code class="language-plaintext highlighter-rouge">y</code>:</p>
+
+<div id="embeddings_2d" class="jxgbox" style="width:100%; min-height:520px;"></div>
+<script type="text/javascript">
+var QUIEN  = [[0.15,0.31],[0.13,0.33],[0.18,0.30],[0.19,0.28],[0.16,0.30],[-0.45,0.33],[-0.48,0.34]];
+var VERBOS = [[0.58,-0.02],[0.56,0.00],[-0.12,0.61],[-0.26,0.63],[-0.17,0.48],[-0.06,0.51],[-0.15,0.62]];
+var COMIDA = [[0.74,-2.05],[0.76,-2.22],[0.82,-2.35],[0.78,-3.12]];
+var BEBIDA = [[0.67,-0.77],[0.66,-0.89],[0.56,-1.22]];
+var LUGAR  = [[-0.61,3.22],[-0.61,3.22],[-1.00,1.16],[-1.00,1.16]];
+var bE = JXG.JSXGraph.initBoard('embeddings_2d', {boundingbox:[-1.9, 4.0, 2.7, -3.7], axis:false,
+                                showCopyright:false, showNavigation:false, keepaspectratio:false});
+bE.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bE.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+var nube = function(puntos, color){
+  _.each(puntos, function(p){
+    bE.create('point', p, {face:'o', size:3, withLabel:false, fixed:true, strokeColor:color, fillColor:color, fillOpacity:0.5});
+  });
+};
+var rotulo = function(x, y, texto, color, ancla){
+  bE.create('text', [x, y, texto], {fontSize:12, color:color, anchorX: ancla || 'left'});
+};
+nube(QUIEN, '#0072B2'); nube(VERBOS, '#555555'); nube(COMIDA, '#D55E00'); nube(BEBIDA, '#009E73'); nube(LUGAR, '#CC79A7');
+rotulo(-0.52, 3.22, 'jardín, palacio', '#CC79A7');
+rotulo(-1.09, 1.30, 'casa, cocina', '#CC79A7', 'right');
+rotulo(-0.57, 0.33, 'reina, niña', '#0072B2', 'right');
+rotulo(0.28, 0.48, 'gato, perro, ratón, rey, niño', '#0072B2');
+rotulo(-0.16, 1.02, 'corre, duerme, habla, juega, manda', '#555555', 'middle');
+rotulo(0.67, -0.12, 'come, bebe', '#555555');
+rotulo(0.76, -0.68, 'leche', '#009E73');
+rotulo(0.75, -0.98, 'vino', '#009E73');
+rotulo(0.65, -1.27, 'agua', '#009E73');
+rotulo(0.83, -1.93, 'pescado', '#D55E00');
+rotulo(0.67, -2.22, 'carne', '#D55E00', 'right');
+rotulo(0.91, -2.42, 'queso', '#D55E00');
+rotulo(0.87, -3.12, 'pan', '#D55E00');
+</script>
+
+<p><br />
+Los lugares han quedado arriba, las comidas abajo y las bebidas entre las comidas y los verbos <code class="language-plaintext highlighter-rouge">come</code> y <code class="language-plaintext highlighter-rouge">bebe</code>. Los que
+comen, beben y duermen forman dos grupitos a la misma altura, separados por el artículo: <code class="language-plaintext highlighter-rouge">reina</code> y <code class="language-plaintext highlighter-rouge">niña</code> a la
+izquierda, y los cinco que llevan <code class="language-plaintext highlighter-rouge">el</code> a la derecha. Varias palabras caen prácticamente en el mismo punto (<code class="language-plaintext highlighter-rouge">jardín</code> y
+<code class="language-plaintext highlighter-rouge">palacio</code>, o los cinco de <code class="language-plaintext highlighter-rouge">el</code>), y por eso comparten rótulo.</p>
+
+<p>En los modelos reales $d$ va de unos cientos a unos miles, y los vectores no se pueden dibujar, pero se comparan igual,
+con productos punto y cosenos.</p>
+
+<h2 id="los-límites">Los límites</h2>
+
+<p>Una tabla así, entrenada con un corpus enorme, funciona como primera capa de casi cualquier modelo que trabaje con
+texto. Pero tiene varias limitaciones:</p>
+
+<ul>
+  <li>Hay un único vector por palabra, sea cual sea la frase. La palabra <code class="language-plaintext highlighter-rouge">banco</code> tiene la misma fila en “me senté en el
+banco” que en “pedí un préstamo al banco”, y esa fila tiene que servir para los dos sentidos a la vez.</li>
+  <li>El modelo con el que la hemos entrenado no mira el orden. “El perro persigue al gato” y “el gato persigue al perro”
+producen exactamente los mismos pares.</li>
+  <li>Una palabra que no estaba en el corpus no tiene fila. Si mañana aparece <code class="language-plaintext highlighter-rouge">gatito</code>, no hay vector que darle. Por eso
+los modelos actuales no usan palabras como tokens sino trozos de palabra (<em>subword tokens</em>): un vocabulario de unas
+decenas de miles de fragmentos frecuentes con los que se puede componer cualquier palabra, como <code class="language-plaintext highlighter-rouge">gat</code> + <code class="language-plaintext highlighter-rouge">ito</code>. La tabla
+tiene entonces una fila por fragmento, y todo lo demás funciona igual.</li>
+  <li>La capa de salida calcula un marcador por cada palabra del vocabulario en cada paso. Con $V = 30$ da igual; con un
+vocabulario grande es lo más caro del entrenamiento, y hay técnicas para evitarlo (por ejemplo, el <em>negative
+sampling</em>).</li>
+</ul>
+
+<p>Las dos primeras son las que marcan el camino de esta serie. Para que el vector de una palabra dependa de las que tiene
+alrededor, y del orden en que aparecen, hace falta un modelo que lea la frase entera.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>Una red necesita vectores, y el one-hot de una palabra es demasiado largo y está a la misma distancia de todos los
+demás.</li>
+  <li>Un embedding es una tabla $E$ de $V \times d$ con un vector por palabra. Multiplicar un one-hot por una matriz de
+pesos es leer una de sus columnas, así que la tabla es la primera capa de la red, sin sesgo ni activación.</li>
+  <li>La tabla se aprende con una tarea que sale del propio texto: predecir, con softmax, las palabras vecinas de cada
+palabra. Las palabras que aparecen en los mismos contextos acaban con vectores parecidos.</li>
+  <li>El parecido entre vectores se mide con el producto punto o con la similitud coseno.</li>
+  <li>Cada palabra tiene un único vector, independiente de la frase y del orden.</li>
+</ul>
+
+<p><strong>Próximamente</strong></p>
+
+<p>En el próximo post veremos los modelos de secuencia: las redes recurrentes (RNN) y las LSTM, que leen la frase palabra a
+palabra guardando un resumen de lo leído, y los límites que acabaron motivando el mecanismo de atención.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

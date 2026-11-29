@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Aprendizaje no supervisado: k-means y análisis de componentes principales | Mitxel Moriana</title>
+  <meta name="description" content="Aprendizaje no supervisado desde cero: k-means para agrupar observaciones y análisis de componentes principales (PCA) para resumir variables, con sus límites.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/08/09/aprendizaje-no-supervisado.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Aprendizaje no supervisado: k-means y análisis de componentes principales">
+  <meta property="og:description" content="Aprendizaje no supervisado desde cero: k-means para agrupar observaciones y análisis de componentes principales (PCA) para resumir variables, con sus límites.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/08/09/aprendizaje-no-supervisado.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-08-09T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-6.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-6.jpg">
+  
+  <meta name="twitter:title" content="Aprendizaje no supervisado: k-means y análisis de componentes principales">
+  <meta name="twitter:description" content="Aprendizaje no supervisado desde cero: k-means para agrupar observaciones y análisis de componentes principales (PCA) para resumir variables, con sus límites.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Aprendizaje no supervisado: k-means y análisis de componentes principales",
+    "description": "Aprendizaje no supervisado desde cero: k-means para agrupar observaciones y análisis de componentes principales (PCA) para resumir variables, con sus límites.",
+    "inLanguage": "es",
+    "datePublished": "2026-08-09T00:00:00+02:00",
+    "dateModified": "2026-08-09T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/08/09/aprendizaje-no-supervisado.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/08/09/aprendizaje-no-supervisado.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-6.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-6.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Aprendizaje no supervisado
+            
+            <br><span class="post-subtitle">k-means y análisis de componentes principales</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-08-09T00:00:00+02:00" itemprop="datePublished">9 de agosto de 2026</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="sin-etiquetas">Sin etiquetas</h2>
+
+<p>En toda la serie <a href="/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">Machine learning desde cero</a> los datos
+han venido en parejas: unas variables $x$ y, al lado, lo que queríamos predecir (un precio, un diagnóstico, si la
+pieza sale bien). Eso es el aprendizaje supervisado. En el <strong>aprendizaje no supervisado</strong> sólo tenemos las $x$, y lo
+que se busca es un resumen de ellas.</p>
+
+<p>Veremos los dos resúmenes más usados. <strong>k-means</strong> resume las filas: sustituye cada observación por el representante
+de su grupo. El <strong>análisis de componentes principales</strong> (PCA) resume las columnas: sustituye las $d$ variables de
+cada observación por unas pocas combinaciones de ellas. En los dos casos el criterio es el del post I, la suma de
+distancias al cuadrado entre los datos y su resumen.</p>
+
+<p>Este artículo no pertenece a la serie, pero reutiliza sus datos: los 36 pacientes del
+<a href="/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html">post IV</a> (los arrays <code class="language-plaintext highlighter-rouge">EDAD</code>, <code class="language-plaintext highlighter-rouge">FC</code> y <code class="language-plaintext highlighter-rouge">DIAG</code>), las piezas
+del <a href="/machine-learning/2020/01/19/machine-learning-desde-cero-VI.html">post VI</a> (la función <code class="language-plaintext highlighter-rouge">generar_piezas</code>) y, al final,
+la red del <a href="/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html">post IX</a> (la clase <code class="language-plaintext highlighter-rouge">NeuralNetwork</code> y la
+función <code class="language-plaintext highlighter-rouge">one_hot</code> del <a href="/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html">post VIII</a>, y <code class="language-plaintext highlighter-rouge">generar_ajustes</code>).
+Como en todos esos casos conocemos las etiquetas, podremos comprobar después qué tiene que ver lo que encuentran
+estos métodos con lo que nosotros sabemos de los datos.</p>
+
+<h2 id="k-means">k-means</h2>
+
+<p>Tenemos $n$ observaciones $x_1, \dots, x_n$ y queremos repartirlas en $k$ grupos (<em>clusters</em>). Cada grupo $j$ tendrá
+un representante, su <strong>centroide</strong> $\mu_j$, y cada observación pertenecerá al grupo $c(i)$. Lo que se pierde al
+sustituir cada observación por el centroide de su grupo es</p>
+
+\[J = \sum_{i=1}^{n} \lVert x_i - \mu_{c(i)} \rVert^2 \tag{1}\]
+
+<p>y queremos los grupos y los centroides que hagan $J$ lo menor posible. Hay dos cosas que elegir, y cada una es fácil
+si la otra está fijada:</p>
+
+<ol>
+  <li><strong>Asignar.</strong> Con los centroides fijos, a cada observación le conviene el centroide más cercano.</li>
+  <li><strong>Mover.</strong> Con los grupos fijos, el mejor centroide de cada grupo es la media de sus observaciones (la media es el
+punto que minimiza la suma de distancias al cuadrado; es la misma cuenta que daba la $w_0$ del post I cuando no hay
+pendiente).</li>
+</ol>
+
+<p>El algoritmo (el de <a href="https://en.wikipedia.org/wiki/K-means_clustering#Standard_algorithm_(naive_k-means)" target="_blank" rel="noopener noreferrer">Lloyd</a>)
+alterna los dos pasos hasta que ninguna observación cambia de grupo. Ninguno de los dos pasos puede aumentar $J$, y
+el número de repartos posibles es finito, así que siempre termina. Para empezar hacen falta $k$ centroides
+iniciales. Lo más simple es tomar $k$ observaciones al azar; el método que usan las librerías, <strong>k-means++</strong>, toma
+la primera al azar y cada una de las siguientes con probabilidad proporcional a su distancia al cuadrado al
+centroide más cercano de los ya elegidos, para que salgan repartidos.</p>
+
+<p>Lo probamos con los pacientes del post IV, de los que conocíamos la edad, la frecuencia cardíaca máxima y un
+diagnóstico (sano, isquemia o taquiarritmia). Aquí le damos a k-means sólo las dos primeras columnas, y cruzamos
+después los grupos que encuentra con los diagnósticos.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">class</span> <span class="nc">KMeans</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="sh">"</span><span class="s">++</span><span class="sh">"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">k</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">init</span> <span class="o">=</span> <span class="n">k</span><span class="p">,</span> <span class="n">init</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">centroids</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">J</span> <span class="o">=</span> <span class="bp">None</span><span class="p">,</span> <span class="bp">None</span>
+
+    <span class="k">def</span> <span class="nf">distances</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">Matriz n x k con la distancia al cuadrado de cada observacion a cada centroide.</span><span class="sh">"""</span>
+        <span class="nf">return </span><span class="p">((</span><span class="n">X</span><span class="p">[:,</span> <span class="bp">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">centroids</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">start</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">init</span> <span class="o">==</span> <span class="sh">"</span><span class="s">azar</span><span class="sh">"</span><span class="p">:</span>                      <span class="c1"># k observaciones cualesquiera
+</span>            <span class="k">return</span> <span class="n">X</span><span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">rng</span><span class="p">.</span><span class="nf">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">k</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="bp">False</span><span class="p">)]</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="p">[</span><span class="n">X</span><span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">rng</span><span class="p">.</span><span class="nf">integers</span><span class="p">(</span><span class="n">n</span><span class="p">)]]</span>                <span class="c1"># k-means++: la primera, al azar...
+</span>        <span class="k">while</span> <span class="nf">len</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">self</span><span class="p">.</span><span class="n">k</span><span class="p">:</span>                       <span class="c1"># ...y las demas, lejos de las ya elegidas
+</span>            <span class="n">self</span><span class="p">.</span><span class="n">centroids</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+            <span class="n">d2</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">distances</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="nf">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">C</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">rng</span><span class="p">.</span><span class="nf">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">d2</span> <span class="o">/</span> <span class="n">d2</span><span class="p">.</span><span class="nf">sum</span><span class="p">())])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">centroids</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">start</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">grupo</span> <span class="o">=</span> <span class="bp">None</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+            <span class="n">nuevo</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">distances</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="nf">argmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>             <span class="c1"># paso 1: asignar
+</span>            <span class="k">if</span> <span class="n">grupo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">nuevo</span> <span class="o">==</span> <span class="n">grupo</span><span class="p">).</span><span class="nf">all</span><span class="p">():</span>
+                <span class="k">break</span>                                            <span class="c1"># nadie ha cambiado de grupo
+</span>            <span class="n">grupo</span> <span class="o">=</span> <span class="n">nuevo</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">k</span><span class="p">):</span>                              <span class="c1"># paso 2: mover los centroides
+</span>                <span class="nf">if </span><span class="p">(</span><span class="n">grupo</span> <span class="o">==</span> <span class="n">j</span><span class="p">).</span><span class="nf">any</span><span class="p">():</span>
+                    <span class="n">self</span><span class="p">.</span><span class="n">centroids</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">grupo</span> <span class="o">==</span> <span class="n">j</span><span class="p">].</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">J</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">distances</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="nf">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">).</span><span class="nf">sum</span><span class="p">()</span>             <span class="c1"># (1)
+</span>        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="nf">distances</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)).</span><span class="nf">argmin</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">cruzar</span><span class="p">(</span><span class="n">grupo</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Tabla de grupos (filas) contra clases conocidas (columnas), y cuantas observaciones
+    caen en la clase mayoritaria de su grupo.</span><span class="sh">"""</span>
+    <span class="n">tabla</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([[</span><span class="nf">int</span><span class="p">(((</span><span class="n">grupo</span> <span class="o">==</span> <span class="n">g</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">t</span> <span class="o">==</span> <span class="n">c</span><span class="p">)).</span><span class="nf">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">np</span><span class="p">.</span><span class="nf">unique</span><span class="p">(</span><span class="n">t</span><span class="p">)]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">np</span><span class="p">.</span><span class="nf">unique</span><span class="p">(</span><span class="n">grupo</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">tabla</span><span class="p">,</span> <span class="nf">int</span><span class="p">(</span><span class="n">tabla</span><span class="p">.</span><span class="nf">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">).</span><span class="nf">sum</span><span class="p">())</span>
+
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">([</span><span class="n">EDAD</span><span class="p">,</span> <span class="n">FC</span><span class="p">]).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>       <span class="c1"># los 36 pacientes del post IV, SIN el diagnostico
+</span><span class="n">Z</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="n">X</span><span class="p">.</span><span class="nf">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>            <span class="c1"># los mismos, con las dos columnas normalizadas
+</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">datos</span> <span class="ow">in</span> <span class="p">((</span><span class="sh">"</span><span class="s">en anos y pulsaciones</span><span class="sh">"</span><span class="p">,</span> <span class="n">X</span><span class="p">),</span> <span class="p">(</span><span class="sh">"</span><span class="s">normalizados</span><span class="sh">"</span><span class="p">,</span> <span class="n">Z</span><span class="p">)):</span>
+    <span class="n">km</span> <span class="o">=</span> <span class="nc">KMeans</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span>
+    <span class="n">tabla</span><span class="p">,</span> <span class="n">coinciden</span> <span class="o">=</span> <span class="nf">cruzar</span><span class="p">(</span><span class="n">km</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">datos</span><span class="p">),</span> <span class="n">DIAG</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">--- pacientes %s: J = %.3f</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">km</span><span class="p">.</span><span class="n">J</span><span class="p">))</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">centroides =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">km</span><span class="p">.</span><span class="n">centroids</span><span class="p">,</span> <span class="mi">2</span><span class="p">).</span><span class="nf">tolist</span><span class="p">())</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">grupo   sano  isquemia  taquiarritmia</span><span class="sh">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">fila</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">tabla</span><span class="p">):</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%5d %6d %9d %14d</span><span class="sh">"</span> <span class="o">%</span> <span class="p">((</span><span class="n">g</span><span class="p">,)</span> <span class="o">+</span> <span class="nf">tuple</span><span class="p">(</span><span class="n">fila</span><span class="p">)))</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">coinciden con el diagnostico mayoritario de su grupo: %d / 36</span><span class="sh">"</span> <span class="o">%</span> <span class="n">coinciden</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">init</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">azar</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">++</span><span class="sh">"</span><span class="p">):</span>
+        <span class="n">finales</span> <span class="o">=</span> <span class="p">[</span><span class="nf">round</span><span class="p">(</span><span class="nc">KMeans</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">init</span><span class="p">,</span> <span class="n">seed</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">datos</span><span class="p">).</span><span class="n">J</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)]</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J final con 20 semillas, inicio %-4s:</span><span class="sh">"</span> <span class="o">%</span> <span class="n">init</span><span class="p">,</span>
+              <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%g (x%d)</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">finales</span><span class="p">.</span><span class="nf">count</span><span class="p">(</span><span class="n">j</span><span class="p">))</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nf">sorted</span><span class="p">(</span><span class="nf">set</span><span class="p">(</span><span class="n">finales</span><span class="p">))))</span>
+<span class="c1"># --- pacientes en anos y pulsaciones: J = 3508.152
+# centroides = [[52.67, 199.17], [62.91, 129.09], [46.23, 171.85]]
+# grupo   sano  isquemia  taquiarritmia
+#     0      1         0             11
+#     1      0        11              0
+#     2     11         1              1
+# coinciden con el diagnostico mayoritario de su grupo: 33 / 36
+# J final con 20 semillas, inicio azar: 3508.15 (x20)
+# J final con 20 semillas, inicio ++  : 3508.15 (x20)
+# --- pacientes normalizados: J = 14.878
+# centroides = [[0.15, 0.88], [-1.07, 0.41], [1.02, -1.25]]
+# grupo   sano  isquemia  taquiarritmia
+#     0      3         0              8
+#     1      9         0              4
+#     2      0        12              0
+# coinciden con el diagnostico mayoritario de su grupo: 29 / 36
+# J final con 20 semillas, inicio azar: 14.839 (x11), 14.878 (x4), 15.468 (x1), 15.533 (x1), 22.021 (x1), 22.298 (x1), 22.374 (x1)
+# J final con 20 semillas, inicio ++  : 14.839 (x10), 14.878 (x9), 22.507 (x1)</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Empecemos por la primera mitad de la salida, con los datos tal cual (edad en años y frecuencia en pulsaciones por
+minuto). k-means encuentra un grupo con centroide en 63 años y 129 pulsaciones, otro en 53 años y 199 pulsaciones y
+otro en 46 años y 172. Al cruzarlos con los diagnósticos, que el algoritmo no ha visto, el primero contiene 11 de
+los 12 pacientes con isquemia, el segundo 11 de los 12 con taquiarritmia y el tercero 11 de los 12 sanos: 33 de los
+36 pacientes están en el grupo de su diagnóstico.</p>
+
+<p>La tabla de grupos contra diagnósticos se lee como la matriz de confusión del
+<a href="/machine-learning/2025/11/15/machine-learning-desde-cero-X.html">post X</a>, con una diferencia: los grupos no tienen nombre.
+k-means devuelve “grupo 0, 1 y 2” en un orden arbitrario, y somos nosotros quienes, mirando la tabla, decidimos que
+el grupo 1 es “isquemia”.</p>
+
+<p>En la figura se puede seguir el algoritmo paso a paso, partiendo de tres pacientes elegidos al azar como centroides.
+La forma de cada punto es su diagnóstico (que k-means no usa) y el color, el grupo al que está asignado en ese paso:</p>
+
+<div id="ns_kmeans" class="jxgbox" style="width:100%; min-height:540px;"></div>
+<script type="text/javascript">
+var NS_EDAD = [38,42,45,40,48,52,35,50,44,55,47,54, 58,62,65,60,68,63,57,70,66,56,64,59, 45,50,55,48,60,52,58,43,56,62,49,49];
+var NS_FC = [170,165,178,182,168,175,185,160,172,166,180,192, 130,120,140,125,115,145,135,128,118,155,122,142, 200,195,205,198,192,208,201,203,196,190,210,178];
+// cada paso: [centroides, grupo de cada paciente, J]; los pares asignan y los impares mueven los centroides
+var NS_PASOS = [[[[45.0,178.0],[35.0,185.0],[48.0,198.0]],[0,0,0,1,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,0],33983.0],[[[55.36,149.41],[37.5,183.5],[52.67,199.17]],[0,0,0,1,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,0],13341.7],[[[55.36,149.41],[37.5,183.5],[52.67,199.17]],[1,1,1,1,1,1,1,0,1,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,1],9404.5],[[[60.93,135.79],[44.0,175.3],[52.67,199.17]],[1,1,1,1,1,1,1,0,1,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,1],5277.7],[[[60.93,135.79],[44.0,175.3],[52.67,199.17]],[1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,1],4101.5],[[[62.33,131.25],[45.42,173.25],[52.67,199.17]],[1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,1],3756.4],[[[62.33,131.25],[45.42,173.25],[52.67,199.17]],[1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,0,0,0,0,0,0,1,0,0,2,2,2,2,2,2,2,2,2,2,2,1],3597.3],[[[62.91,129.09],[46.23,171.85],[52.67,199.17]],[1,1,1,1,1,1,1,1,1,1,1,2,0,0,0,0,0,0,0,0,0,1,0,0,2,2,2,2,2,2,2,2,2,2,2,1],3508.2]];
+var NS_COLOR = ['#0072B2', '#D55E00', '#009E73'];
+var bK = JXG.JSXGraph.initBoard('ns_kmeans', {boundingbox:[-22, 224, 133, 100], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bK.create('segment', [[30, 110], [75, 110]], {strokeColor:'#999999', strokeWidth:1, fixed:true, highlight:false});
+bK.create('segment', [[30, 110], [30, 215]], {strokeColor:'#999999', strokeWidth:1, fixed:true, highlight:false});
+_.each([30, 40, 50, 60, 70], function (x) { bK.create('text', [x - 1.5, 107, '' + x], {fontSize:11, color:'#777777', fixed:true}); });
+_.each([120, 140, 160, 180, 200], function (y) { bK.create('text', [24.5, y, '' + y], {fontSize:11, color:'#777777', fixed:true}); });
+bK.create('text', [58, 103, 'edad (años)'], {fontSize:12, color:'#555555', fixed:true});
+bK.create('text', [8, 219, 'frecuencia cardíaca máxima'], {fontSize:12, color:'#555555', fixed:true});
+var sK = bK.create('slider', [[84, 120], [118, 120], [0, 0, NS_PASOS.length - 1]], {name:'', snapWidth:1, withLabel:false});
+function nsPaso() { return Math.round(sK.Value()); }
+var NS_PUNTOS = _.map(NS_EDAD, function (e, i) {
+    return bK.create('point', [e, NS_FC[i]], {face: i < 12 ? 'o' : (i < 24 ? '[]' : '^'), size:3, withLabel:false,
+                                               strokeWidth:2, fillColor:'#ffffff', fixed:true, highlight:false});
+});
+_.each([0, 1, 2], function (j) {
+    bK.create('point', [function () { return NS_PASOS[nsPaso()][0][j][0]; }, function () { return NS_PASOS[nsPaso()][0][j][1]; }],
+              {face:'x', size:8, strokeWidth:4, withLabel:false, strokeColor:NS_COLOR[j], fixed:true, highlight:false});
+});
+function nsPintar() {
+    _.each(NS_PUNTOS, function (p, i) { p.setAttribute({strokeColor: NS_COLOR[NS_PASOS[nsPaso()][1][i]]}); });
+}
+sK.on('drag', nsPintar);
+nsPintar();
+bK.create('text', [84, 127, function () {
+    return 'paso ' + nsPaso() + ': ' + (nsPaso() % 2 === 0 ? 'asignar' : 'mover los centroides'); }],
+    {fontSize:14, cssStyle:'font-weight:bold', fixed:true});
+bK.create('text', [84, 113, function () { return 'J = ' + NS_PASOS[nsPaso()][2].toFixed(1).replace('.', ','); }], {fontSize:14, fixed:true});
+bK.create('text', [84, 205, 'o sano'], {fontSize:12, color:'#555555', fixed:true});
+bK.create('text', [84, 199, '□ isquemia'], {fontSize:12, color:'#555555', fixed:true});
+bK.create('text', [84, 193, '△ taquiarritmia'], {fontSize:12, color:'#555555', fixed:true});
+bK.create('text', [84, 184, 'las aspas son los centroides;'], {fontSize:12, color:'#555555', fixed:true});
+bK.create('text', [84, 178, 'el color, el grupo de cada paciente'], {fontSize:12, color:'#555555', fixed:true});
+</script>
+
+<p><br />
+En ocho pasos $J$ baja de $33.983$ a $3.508$, y en ninguno sube.</p>
+
+<h3 id="la-escala-de-las-variables">La escala de las variables</h3>
+
+<p>La segunda mitad de la salida repite el experimento con las dos columnas normalizadas (media 0 y desviación típica
+1), que es lo que han hecho por dentro casi todos los modelos de la serie. El resultado cambia: el grupo de la
+isquemia ahora es perfecto (los 12), pero los sanos y los pacientes con taquiarritmia quedan mezclados en los otros
+dos, y sólo 29 de 36 están en el grupo de su diagnóstico.</p>
+
+<p>La razón es que $J$ se calcula con distancias, y una distancia suma cantidades de columnas distintas. Con los datos
+tal cual, un año de diferencia cuenta lo mismo que una pulsación; como la frecuencia cardíaca varía en estos
+pacientes entre 115 y 210 y la edad entre 35 y 70, la frecuencia domina la distancia. Al normalizar, las dos pesan
+lo mismo. Los sanos y los pacientes con taquiarritmia se distinguen por la frecuencia y tienen edades parecidas, así
+que darle más peso a la edad los mezcla.</p>
+
+<p>En los modelos supervisados la escala era una cuestión práctica (normalizábamos para que el descenso de gradiente
+convergiera bien) y el modelo final era el mismo. Aquí cambia la respuesta, porque la escala forma parte de la
+definición de “parecido”. Y no hay un error de validación que diga cuál de las dos es la correcta: sabemos que la
+primera coincide mejor con los diagnósticos sólo porque los teníamos guardados. Cuando no hay motivo para dar más
+peso a una variable que a otra, lo habitual es normalizar.</p>
+
+<h3 id="el-punto-de-partida">El punto de partida</h3>
+
+<p>Las dos últimas líneas de cada mitad repiten k-means con 20 semillas. Con los datos sin normalizar, las 20
+terminan en el mismo sitio, $J = 3.508{,}15$. Con los datos normalizados no: 11 de las 20 salidas al azar llegan a
+$J = 14{,}839$ y las demás se quedan en otros repartos, tres de ellos mucho peores ($J \approx 22$). Cada paso baja
+$J$, pero sólo hasta un reparto que ningún paso puede mejorar, que es un mínimo local: como con las redes del post
+IX, el resultado depende de dónde se empiece. La inicialización k-means++ reduce los resultados malos (uno de 20
+en lugar de tres) sin eliminarlos. Por eso k-means se ejecuta siempre varias veces, con distintas semillas, y se
+conserva el resultado de menor $J$. (El k-means con <code class="language-plaintext highlighter-rouge">seed=0</code> de arriba se había quedado en $14{,}878$, el segundo
+mejor.)</p>
+
+<h2 id="cuántos-grupos">Cuántos grupos</h2>
+
+<p>Hasta aquí hemos pedido tres grupos porque sabíamos que había tres diagnósticos. Sin esa información, $k$ es un
+hiperparámetro, y no se puede elegir como los demás: $J$ baja siempre al aumentar $k$ (con $k = n$, cada
+observación es su propio centroide y $J = 0$), igual que el error de entrenamiento bajaba siempre al aumentar el
+grado del polinomio en el <a href="/machine-learning/2018/11/27/machine-learning-desde-cero-V.html">post V</a>. Y aquí no hay un error de validación que vuelva a subir.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase KMeans, la funcion cruzar y los datos del bloque anterior)
+</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s"> k   J (anos y pulsaciones)   J (normalizados)</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%2d %18.1f %18.3f</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nf">min</span><span class="p">(</span><span class="nc">KMeans</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="n">J</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)),</span>
+                                 <span class="nf">min</span><span class="p">(</span><span class="nc">KMeans</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">Z</span><span class="p">).</span><span class="n">J</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">20</span><span class="p">))))</span>
+
+<span class="c1"># las piezas del post VI: validas dentro de una elipse, rechazadas alrededor
+</span><span class="n">PIEZAS</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="nf">generar_piezas</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">RECHAZADA</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">PIEZAS_Z</span> <span class="o">=</span> <span class="p">(</span><span class="n">PIEZAS</span> <span class="o">-</span> <span class="n">PIEZAS</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="n">PIEZAS</span><span class="p">.</span><span class="nf">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">RADIO</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">((</span><span class="n">PIEZAS</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">PIEZAS</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="mf">20.0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">).</span><span class="nf">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">datos</span> <span class="ow">in</span> <span class="p">((</span><span class="sh">"</span><span class="s">longitud y masa normalizadas</span><span class="sh">"</span><span class="p">,</span> <span class="n">PIEZAS_Z</span><span class="p">),</span> <span class="p">(</span><span class="sh">"</span><span class="s">desviacion en tolerancias</span><span class="sh">"</span><span class="p">,</span> <span class="n">RADIO</span><span class="p">)):</span>
+    <span class="n">mejor</span> <span class="o">=</span> <span class="nf">min</span><span class="p">((</span><span class="nc">KMeans</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">km</span><span class="p">:</span> <span class="n">km</span><span class="p">.</span><span class="n">J</span><span class="p">)</span>
+    <span class="n">tabla</span><span class="p">,</span> <span class="n">coinciden</span> <span class="o">=</span> <span class="nf">cruzar</span><span class="p">(</span><span class="n">mejor</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">datos</span><span class="p">),</span> <span class="n">RECHAZADA</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">piezas, %-28s: tabla = %s, coinciden %d / 400</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">tabla</span><span class="p">.</span><span class="nf">tolist</span><span class="p">(),</span> <span class="n">coinciden</span><span class="p">))</span>
+<span class="c1">#  k   J (anos y pulsaciones)   J (normalizados)
+#  1            33678.5             72.000
+#  2             8101.8             25.166
+#  3             3508.2             14.839
+#  4             2444.4             10.953
+#  5             1863.2              8.142
+#  6             1401.8              6.074
+#  7             1158.5              5.161
+#  8              960.3              4.286
+# piezas, longitud y masa normalizadas: tabla = [[90, 111], [110, 89]], coinciden 221 / 400
+# piezas, desviacion en tolerancias   : tabla = [[0, 146], [200, 54]], coinciden 346 / 400</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Lo que se suele hacer es mirar cuánto baja $J$ con cada grupo que se añade y quedarse donde la bajada se frena (el
+“codo” de la curva). Con los datos sin normalizar, pasar de uno a dos grupos quita tres cuartas partes de $J$ (de
+$33.678$ a $8.102$), el tercero quita algo más de la mitad de lo que queda, y a partir del cuarto cada grupo quita menos de
+un tercio. El codo está en dos o en tres, y la tabla no permite afinar más. No es un defecto del método: en estos datos
+hay un grupo muy separado de los demás (la isquemia) y otros dos que se tocan, así que “dos grupos” es una
+respuesta tan defendible como “tres”. El número de grupos acaba dependiendo de para qué se quieran.</p>
+
+<h3 id="lo-que-k-means-no-ve">Lo que k-means no ve</h3>
+
+<p>La segunda parte del bloque usa las piezas del post VI: 200 válidas, dentro de una elipse alrededor del nominal, y
+200 rechazadas, en una corona alrededor de las primeras. Pidiéndole dos grupos, k-means no encuentra nada parecido
+a “válidas” y “rechazadas”: cada grupo tiene aproximadamente la mitad de cada clase (221 coincidencias de 400, cuando
+repartiendo al azar saldrían unas 200).</p>
+
+<p>No podía ser de otra manera. Cada observación va al centroide más cercano, y los puntos que están igual de cerca de
+dos centroides forman una recta (la mediatriz del segmento que los une). Así pues, k-means con dos grupos parte el
+plano con una recta, como los clasificadores lineales del <a href="/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">post III</a>, y con más grupos lo parte en regiones convexas.
+Un grupo que rodea a otro no se puede aislar así.</p>
+
+<p>La solución es la misma que en el post VI: cambiar las variables. Si en lugar de la longitud y la masa le damos a
+k-means una sola columna, la desviación respecto al nominal medida en tolerancias, los dos grupos son “cerca” y
+“lejos”, y 346 de las 400 piezas coinciden con su clase (las 54 que no, son piezas rechazadas de la parte interior de la
+corona, que quedan más cerca del centroide de las válidas). k-means agrupa por cercanía en las variables que le damos, y elegir esas variables
+sigue siendo cosa nuestra.</p>
+
+<h2 id="componentes-principales">Componentes principales</h2>
+
+<p>k-means resume cada observación con un número entero, el grupo al que pertenece. PCA la resume con unos pocos
+números reales: sus coordenadas a lo largo de unas pocas direcciones bien elegidas.</p>
+
+<p>Partimos de las observaciones centradas, es decir, con la media de cada columna restada. Sea $w$ un vector de
+longitud 1, que marca una dirección. La coordenada de la observación $x_i$ a lo largo de esa dirección es el
+producto punto $s_i = w^Tx_i$, y si sustituimos $x_i$ por su proyección $s_i w$, lo que se pierde es la distancia de
+$x_i$ a la recta. Por el teorema de Pitágoras,</p>
+
+\[\lVert x_i \rVert^2 = s_i^2 + \lVert x_i - s_i w \rVert^2\]
+
+<p>Sumando sobre todas las observaciones, el lado izquierdo no depende de $w$. Por tanto, la dirección que hace mínima
+la suma de distancias al cuadrado a la recta es la que hace máxima la suma de los $s_i^2$, es decir, la varianza de
+las coordenadas. Esa dirección es la <strong>primera componente principal</strong>.</p>
+
+<p>En la figura están los 36 pacientes con las dos columnas normalizadas. El deslizador gira la recta, y los segmentos
+grises son las distancias de cada paciente a ella:</p>
+
+<div id="ns_pca" class="jxgbox" style="width:100%; min-height:520px;"></div>
+<script type="text/javascript">
+var NS_Z = (function () {
+    function norm(v) {
+        var m = _.reduce(v, function (a, b) { return a + b; }, 0) / v.length;
+        var sd = Math.sqrt(_.reduce(v, function (a, b) { return a + (b - m) * (b - m); }, 0) / v.length);
+        return _.map(v, function (x) { return (x - m) / sd; });
+    }
+    return _.zip(norm(NS_EDAD), norm(NS_FC));
+})();
+var bP = JXG.JSXGraph.initBoard('ns_pca', {boundingbox:[-3.6, 3.3, 3.6, -3.3], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bP.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bP.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+var sP = bP.create('slider', [[-3.3, -2.9], [-0.6, -2.9], [0, 20, 180]], {name:'', snapWidth:1, withLabel:false});
+function nsW() { var a = sP.Value() * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
+function nsS(p) { var w = nsW(); return p[0] * w[0] + p[1] * w[1]; }
+bP.create('line', [[0, 0], [function () { return nsW()[0]; }, function () { return nsW()[1]; }]],
+          {strokeColor:'#D55E00', strokeWidth:2, fixed:true, highlight:false});
+_.each(NS_Z, function (p) {
+    bP.create('segment', [p, [function () { return nsS(p) * nsW()[0]; }, function () { return nsS(p) * nsW()[1]; }]],
+              {strokeColor:'#999999', strokeWidth:1, fixed:true, highlight:false});
+    bP.create('point', [function () { return nsS(p) * nsW()[0]; }, function () { return nsS(p) * nsW()[1]; }],
+              {face:'o', size:1, withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00', fixed:true, highlight:false});
+    bP.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', fixed:true, highlight:false});
+});
+function nsVar() { return _.reduce(NS_Z, function (a, p) { return a + nsS(p) * nsS(p); }, 0) / NS_Z.length; }
+function nsComa(x) { return x.toFixed(3).replace('.', ','); }
+bP.create('text', [-0.3, -2.9, function () { return 'ángulo = ' + Math.round(sP.Value()) + '°'; }], {fontSize:14, cssStyle:'font-weight:bold', fixed:true});
+bP.create('text', [-3.4, 3.05, function () { return 'varianza a lo largo de la recta = ' + nsComa(nsVar()); }], {fontSize:13, color:'#D55E00', fixed:true});
+bP.create('text', [-3.4, 2.75, function () { return 'distancia al cuadrado media a la recta = ' + nsComa(2 - nsVar()); }], {fontSize:13, color:'#777777', fixed:true});
+bP.create('text', [-3.4, 2.45, 'la suma de las dos es siempre 2'], {fontSize:12, color:'#555555', fixed:true});
+bP.create('text', [1.9, -0.25, 'edad'], {fontSize:12, color:'#555555', fixed:true});
+bP.create('text', [0.1, 3.05, 'frecuencia cardíaca'], {fontSize:12, color:'#555555', fixed:true});
+</script>
+
+<p><br />
+La varianza a lo largo de la recta es máxima ($1{,}597$) a 135 grados, y mínima ($0{,}403$) en la dirección
+perpendicular, a 45. Esa recta no es la de regresión del post I: allí medíamos las distancias en vertical, porque
+una de las dos variables era la que queríamos predecir; aquí ninguna variable es especial, y las distancias se miden
+en perpendicular a la recta.</p>
+
+<h3 id="de-dónde-sale-la-dirección">De dónde sale la dirección</h3>
+
+<p>La varianza de las coordenadas se puede escribir con una matriz. Si $X$ es la matriz de datos centrados, con una
+observación por fila,</p>
+
+\[\frac{1}{n}\sum_{i=1}^{n} (w^Tx_i)^2 = w^T C\, w, \qquad C = \frac{1}{n}X^TX \tag{2}\]
+
+<p>donde $C$ es la <strong>matriz de covarianzas</strong>: una matriz $d \times d$ con las varianzas de las columnas en la diagonal
+y las covarianzas entre cada par de columnas fuera de ella (es pariente de la $X^TX$ de las ecuaciones normales del
+<a href="/machine-learning/2016/12/01/machine-learning-desde-cero-II.html">post II</a>, ahora con los datos centrados). Buscamos el $w$ de longitud 1 que maximiza $w^TCw$. Para maximizar con una
+restricción se usa un <a href="https://en.wikipedia.org/wiki/Lagrange_multiplier" target="_blank" rel="noopener noreferrer">multiplicador de Lagrange</a>: se deriva
+$w^TCw - \lambda\,(w^Tw - 1)$ respecto a $w$ y se iguala a cero, $2Cw - 2\lambda w = 0$. Queda</p>
+
+\[C\,w = \lambda\,w \tag{3}\]
+
+<p>es decir, $w$ tiene que ser un <a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors" target="_blank" rel="noopener noreferrer">autovector</a> de $C$. Y
+como entonces $w^TCw = \lambda\,w^Tw = \lambda$, la varianza a lo largo de un autovector es su autovalor. La primera
+componente principal es el autovector de mayor autovalor.</p>
+
+<p>La segunda componente es la dirección de máxima varianza entre las perpendiculares a la primera, y resulta ser el
+autovector del segundo autovalor más grande; y así sucesivamente. Como $C$ es simétrica, sus $d$ autovectores son
+perpendiculares entre sí, y la suma de los autovalores es la suma de las varianzas de las columnas. De modo que PCA
+es un giro de los ejes: en los ejes nuevos, la varianza total es la misma, pero está repartida de mayor a menor, y
+quedarse con las $q$ primeras coordenadas es el resumen de $q$ números que menos distancia al cuadrado pierde.</p>
+
+<p>Para calcular el autovector hay un procedimiento muy simple, el
+<a href="https://en.wikipedia.org/wiki/Power_iteration" target="_blank" rel="noopener noreferrer">método de las potencias</a>: se parte de un vector cualquiera y se
+multiplica por $C$ una y otra vez, normalizándolo cada vez. Si escribimos el vector de partida como combinación de
+los autovectores, cada multiplicación por $C$ multiplica cada sumando por su autovalor, así que tras $m$
+multiplicaciones el sumando del mayor autovalor ha crecido como $\lambda_1^m$ y domina a todos los demás. Para la
+segunda componente se hace lo mismo, quitándole al vector en cada vuelta lo que tenga de la primera.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos los datos Z de los bloques anteriores)
+</span>
+<span class="k">class</span> <span class="nc">PCA</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">q</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">q</span> <span class="o">=</span> <span class="n">q</span>                                   <span class="c1"># numero de componentes
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">mean</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">components</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">variances</span> <span class="o">=</span> <span class="bp">None</span><span class="p">,</span> <span class="bp">None</span><span class="p">,</span> <span class="bp">None</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mean</span> <span class="o">=</span> <span class="n">X</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">Xc</span> <span class="o">=</span> <span class="n">X</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mean</span>
+        <span class="n">C</span> <span class="o">=</span> <span class="n">Xc</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">Xc</span><span class="p">)</span> <span class="o">/</span> <span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>                    <span class="c1"># matriz de covarianzas, d x d
+</span>        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">q</span><span class="p">):</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>              <span class="c1"># metodo de las potencias
+</span>                <span class="n">w</span> <span class="o">=</span> <span class="n">C</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+                <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">-</span> <span class="n">W</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">W</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>            <span class="c1"># fuera lo que apunte hacia componentes anteriores
+</span>                <span class="n">w</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+            <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">vstack</span><span class="p">([</span><span class="n">W</span><span class="p">,</span> <span class="n">w</span><span class="p">])</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">components</span> <span class="o">=</span> <span class="n">W</span>                          <span class="c1"># una componente por fila
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">variances</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="n">w</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">C</span><span class="p">).</span><span class="nf">dot</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">W</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">transform</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">Las q coordenadas de cada observacion.</span><span class="sh">"""</span>
+        <span class="nf">return </span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mean</span><span class="p">).</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">components</span><span class="p">.</span><span class="n">T</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">inverse</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">S</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">La reconstruccion a partir de las q coordenadas.</span><span class="sh">"""</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">mean</span> <span class="o">+</span> <span class="n">S</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">components</span><span class="p">)</span>
+
+
+<span class="n">pca</span> <span class="o">=</span> <span class="nc">PCA</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">componentes =</span><span class="se">\n</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">pca</span><span class="p">.</span><span class="n">components</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">varianzas =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">pca</span><span class="p">.</span><span class="n">variances</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="sh">"</span><span class="s"> suma =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">round</span><span class="p">(</span><span class="n">pca</span><span class="p">.</span><span class="n">variances</span><span class="p">.</span><span class="nf">sum</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">correlacion entre edad y fc =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">round</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">corrcoef</span><span class="p">(</span><span class="n">Z</span><span class="p">.</span><span class="n">T</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">con np.linalg.eigh =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">eigh</span><span class="p">(</span><span class="n">Z</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">/</span> <span class="nf">len</span><span class="p">(</span><span class="n">Z</span><span class="p">))[</span><span class="mi">0</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">uno</span> <span class="o">=</span> <span class="nc">PCA</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">uno</span><span class="p">.</span><span class="nf">transform</span><span class="p">(</span><span class="n">Z</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">media de la primera coordenada por diagnostico =</span><span class="sh">"</span><span class="p">,</span>
+      <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">([</span><span class="n">S</span><span class="p">[</span><span class="n">DIAG</span> <span class="o">==</span> <span class="n">c</span><span class="p">].</span><span class="nf">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">error de reconstruccion con una componente = %.4f por paciente</span><span class="sh">"</span>
+      <span class="o">%</span> <span class="p">(((</span><span class="n">Z</span> <span class="o">-</span> <span class="n">uno</span><span class="p">.</span><span class="nf">inverse</span><span class="p">(</span><span class="n">uno</span><span class="p">.</span><span class="nf">transform</span><span class="p">(</span><span class="n">Z</span><span class="p">)))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">).</span><span class="nf">sum</span><span class="p">()</span> <span class="o">/</span> <span class="nf">len</span><span class="p">(</span><span class="n">Z</span><span class="p">)))</span>
+<span class="c1"># componentes =
+#  [[ 0.7071 -0.7071]
+#  [ 0.7071  0.7071]]
+# varianzas = [1.5974 0.4026]  suma = 2.0
+# correlacion entre edad y fc = -0.5974
+# con np.linalg.eigh = [1.5974 0.4026]
+# media de la primera coordenada por diagnostico = [-0.78  1.6  -0.83]
+# error de reconstruccion con una componente = 0.4026 por paciente</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>La primera componente es $(0{,}7071;\ -0{,}7071)$, la recta a 135 grados de la figura (un autovector vale igual con
+el signo cambiado), con varianza $1{,}5974$, y coincide con lo que da <code class="language-plaintext highlighter-rouge">np.linalg.eigh</code>, la función de numpy para
+autovalores de matrices simétricas. Con dos columnas normalizadas siempre sale así: la matriz de covarianzas es
+\(\begin{pmatrix}1 &amp; \rho\\ \rho &amp; 1\end{pmatrix}\), con $\rho$ la correlación entre las dos, sus autovectores son
+las dos diagonales y sus autovalores, $1 + \rho$ y $1 - \rho$. Aquí $\rho = -0{,}5974$.</p>
+
+<p>La coordenada de un paciente en esa componente es $(\text{edad} - \text{fc})/\sqrt{2}$, con las dos variables
+normalizadas: es alta en los pacientes mayores con frecuencia máxima baja y baja en los jóvenes con frecuencia alta.
+Ese único número conserva el $80\ \%$ de la varianza ($1{,}5974$ de $2$), y lo que se pierde al reconstruir los dos
+datos de cada paciente a partir de él es exactamente la varianza de la otra componente, $0{,}4026$. Los pacientes
+con isquemia quedan en un extremo (media $1{,}60$) y los otros dos diagnósticos, juntos en el otro ($-0{,}78$ y
+$-0{,}83$): la componente recoge lo mismo que veía k-means, un grupo separado y dos que se tocan.</p>
+
+<h2 id="la-capa-oculta-de-la-red-vista-con-pca">La capa oculta de la red, vista con PCA</h2>
+
+<p>Con dos variables PCA no hace falta, porque se pueden dibujar. Su uso habitual es con muchas. Para tener un ejemplo
+de la serie, tomemos la red del post IX, la de los dos mandos: para cada pieza, su capa oculta calcula 16
+activaciones, y la capa de salida decide a partir de ellas. Esas 16 columnas son una tabla que no podemos dibujar.
+¿Cuántas direcciones usa de verdad?</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase PCA y, de los posts VIII y IX, NeuralNetwork, one_hot y generar_ajustes)
+</span>
+<span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">X_TEST</span><span class="p">,</span> <span class="n">T_TEST</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">red</span> <span class="o">=</span> <span class="nc">NeuralNetwork</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">red</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">T_TRAIN</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">40000</span><span class="p">)</span>
+
+<span class="n">H_TRAIN</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>                 <span class="c1"># a^1: las 16 activaciones ocultas de cada pieza
+</span><span class="n">H_TEST</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X_TEST</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="n">pca</span> <span class="o">=</span> <span class="nc">PCA</span><span class="p">(</span><span class="mi">13</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">H_TRAIN</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">H_TRAIN</span><span class="p">.</span><span class="nf">var</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">sum</span><span class="p">()</span>                 <span class="c1"># la varianza total: la suma de las 16 columnas
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">varianza total = %.3f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">total</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">13 primeras varianzas =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">pca</span><span class="p">.</span><span class="n">variances</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">con np.linalg.eigh =</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">eigh</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">cov</span><span class="p">(</span><span class="n">H_TRAIN</span><span class="p">.</span><span class="n">T</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="bp">True</span><span class="p">))[</span><span class="mi">0</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="n">S</span> <span class="o">=</span> <span class="n">pca</span><span class="p">.</span><span class="nf">transform</span><span class="p">(</span><span class="n">H_TRAIN</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">componente   corr. con x1   corr. con x2   corr. con la etiqueta</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%10d %14.3f %14.3f %23.3f</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">corrcoef</span><span class="p">(</span><span class="n">S</span><span class="p">[:,</span> <span class="n">j</span><span class="p">],</span> <span class="n">X_TRAIN</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                                          <span class="n">np</span><span class="p">.</span><span class="nf">corrcoef</span><span class="p">(</span><span class="n">S</span><span class="p">[:,</span> <span class="n">j</span><span class="p">],</span> <span class="n">X_TRAIN</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                                          <span class="n">np</span><span class="p">.</span><span class="nf">corrcoef</span><span class="p">(</span><span class="n">S</span><span class="p">[:,</span> <span class="n">j</span><span class="p">],</span> <span class="n">T_TRAIN</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+
+
+<span class="k">def</span> <span class="nf">capa_de_salida</span><span class="p">(</span><span class="n">H</span><span class="p">):</span>
+    <span class="nf">return </span><span class="p">(</span><span class="n">H</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">red</span><span class="p">.</span><span class="n">W</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">red</span><span class="p">.</span><span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]).</span><span class="nf">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s"> q   varianza acumulada   error de reconstruccion (test)   errores en test</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">):</span>
+    <span class="n">pca</span> <span class="o">=</span> <span class="nc">PCA</span><span class="p">(</span><span class="n">q</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">H_TRAIN</span><span class="p">)</span>
+    <span class="n">reconstruida</span> <span class="o">=</span> <span class="n">pca</span><span class="p">.</span><span class="nf">inverse</span><span class="p">(</span><span class="n">pca</span><span class="p">.</span><span class="nf">transform</span><span class="p">(</span><span class="n">H_TEST</span><span class="p">))</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%2d %14.2f %% %24.4f %24d/400</span><span class="sh">"</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">pca</span><span class="p">.</span><span class="n">variances</span><span class="p">.</span><span class="nf">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">total</span><span class="p">,</span> <span class="p">((</span><span class="n">H_TEST</span> <span class="o">-</span> <span class="n">reconstruida</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">).</span><span class="nf">sum</span><span class="p">()</span> <span class="o">/</span> <span class="nf">len</span><span class="p">(</span><span class="n">H_TEST</span><span class="p">),</span>
+             <span class="p">(</span><span class="nf">capa_de_salida</span><span class="p">(</span><span class="n">reconstruida</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_TEST</span><span class="p">).</span><span class="nf">sum</span><span class="p">()))</span>
+<span class="c1"># varianza total = 9.014
+# 13 primeras varianzas = [4.518 2.918 0.475 0.334 0.213 0.184 0.133 0.068 0.063 0.042 0.031 0.021
+#  0.014]
+# con np.linalg.eigh = [4.518 2.918 0.475 0.334 0.213 0.184 0.133 0.068 0.063 0.042 0.031 0.021
+#  0.014 0.    0.    0.   ]
+# componente   corr. con x1   corr. con x2   corr. con la etiqueta
+#          1         -0.210         -0.946                  -0.112
+#          2          0.944         -0.205                  -0.003
+#          3         -0.034          0.015                  -0.576
+#          4         -0.055          0.061                   0.226
+#  q   varianza acumulada   error de reconstruccion (test)   errores en test
+#  0           0.00 %                   9.0185                      188/400
+#  1          50.13 %                   4.4418                      188/400
+#  2          82.49 %                   1.5160                      237/400
+#  3          87.77 %                   1.0958                       98/400
+#  4          91.47 %                   0.7946                      101/400
+#  6          95.87 %                   0.3640                       55/400
+#  8          98.11 %                   0.1812                       41/400
+# 10          99.27 %                   0.0654                       36/400
+# 12          99.85 %                   0.0137                       27/400
+# 13         100.00 %                   0.0001                       27/400</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Las 16 columnas tienen en total una varianza de $9{,}014$, y las 13 primeras componentes se la llevan toda: los tres
+autovalores que faltan son cero con tres decimales. En el post IX vimos que el <em>weight decay</em> había
+apagado dos de las dieciséis unidades (una columna constante no aporta varianza), lo que deja catorce; y la
+decimocuarta dirección apenas tiene varianza (con 13 componentes el error de reconstrucción es ya de $0{,}0001$). Además, las dos primeras
+componentes suman el $82\ \%$. Si lo que queremos es guardar las activaciones ocupando menos, PCA lo hace muy bien:
+con 6 números por pieza en lugar de 16 se conserva el $96\ \%$ de la varianza.</p>
+
+<p>La tabla de correlaciones dice qué son esas dos primeras componentes: la primera es, con el signo cambiado, el
+mando $x_2$ (correlación $-0{,}946$), y la segunda el mando $x_1$ ($0{,}944$). Sin haber visto las entradas, sólo
+con las 16 activaciones, PCA ha recuperado los dos mandos de la máquina. Este es el dibujo de las 400 piezas de
+entrenamiento en esas dos coordenadas:</p>
+
+<div id="ns_oculta" class="jxgbox" style="width:100%; min-height:500px;"></div>
+<script type="text/javascript">
+// las dos primeras coordenadas (PCA) de las 16 activaciones ocultas de las 400 piezas de entrenamiento
+var NS_H0 = [[-0.43,-2.43],[-2.3,-1.82],[1.47,2.51],[1.82,1.14],[1.6,0.1],[2.89,0.8],[0.0,-2.39],[2.59,-0.45],[-2.29,-1.91],[-2.71,-1.54],[1.46,0.51],[1.11,2.6],[1.46,1.71],[-1.34,-2.14],[2.64,0.2],[1.56,1.07],[-1.75,-1.38],[1.52,0.65],[-1.05,-2.58],[2.33,-0.07],[1.32,2.02],[1.56,0.53],[-1.48,2.09],[-2.38,-1.87],[-1.09,-2.12],[0.24,-2.62],[-0.95,-0.98],[1.41,2.55],[1.96,2.08],[1.41,1.1],[2.55,1.37],[1.83,0.94],[1.55,1.36],[2.67,0.86],[0.73,-2.49],[1.07,-2.19],[-0.19,-0.95],[-0.63,-2.34],[-1.51,-1.93],[1.43,0.97],[1.27,2.62],[1.11,2.62],[2.68,0.86],[0.79,2.29],[-1.55,-2.23],[1.45,0.4],[-1.97,-2.02],[1.84,2.33],[1.77,2.36],[1.64,2.38],[1.23,2.42],[-0.58,-2.19],[2.62,1.22],[1.61,1.37],[0.65,-2.39],[-0.52,-1.21],[0.49,1.52],[1.47,2.51],[-1.53,-2.2],[0.54,-2.34],[-2.48,-1.8],[2.66,0.27],[-1.22,-2.07],[-0.18,2.66],[1.36,2.59],[-2.21,-1.98],[-2.7,-1.53],[-2.51,-1.47],[2.45,0.73],[2.95,-0.03],[-2.11,-2.06],[-0.68,-1.56],[2.08,1.77],[-0.81,-2.54],[-3.44,0.4],[-2.73,-0.9],[0.56,2.55],[0.22,2.15],[1.19,2.13],[1.08,-2.52],[1.73,0.47],[-2.11,-2.0],[1.52,2.44],[0.59,-1.48],[-1.81,-1.82],[-2.56,-0.93],[1.52,-1.85],[-2.46,-1.78],[-1.6,-1.78],[1.01,2.04],[0.38,2.34],[-0.45,-2.49],[-1.64,-2.22],[-1.14,-2.42],[-0.38,-2.67],[1.0,-2.06],[2.56,0.81],[0.86,2.64],[1.9,2.22],[1.25,2.63],[0.12,2.34],[1.46,2.54],[1.0,2.57],[-0.76,-2.28],[1.15,-2.49],[-2.47,-1.81],[2.7,0.36],[1.04,2.21],[1.64,0.81],[-2.3,-1.88],[-0.44,-2.63],[-1.75,-1.97],[-0.97,-2.56],[-2.29,-1.91],[2.85,0.48],[-2.2,-1.99],[2.59,-1.53],[1.25,2.32],[0.62,2.01],[0.06,2.29],[1.77,1.97],[1.64,2.45],[-0.72,-2.36],[2.88,-0.57],[-1.67,-1.7],[-1.49,-1.76],[-2.27,-1.92],[-2.36,-1.83],[-2.28,-1.9],[-2.26,-1.96],[1.86,2.21],[1.91,0.53],[1.26,2.55],[1.15,2.59],[-2.53,-1.5],[1.24,2.64],[-0.81,-0.89],[2.81,0.03],[-1.38,-1.91],[-2.53,-1.76],[-2.45,-1.83],[2.12,1.73],[2.82,-0.01],[-3.07,-0.6],[2.43,1.51],[1.83,2.29],[-2.74,-1.28],[-3.12,-0.45],[2.5,0.35],[1.01,2.58],[-1.7,-2.11],[2.89,0.01],[-1.05,-2.41],[2.86,0.86],[-0.17,-2.45],[-0.59,-1.71],[-2.04,-2.06],[-0.74,-1.41],[1.27,2.62],[0.98,2.27],[1.82,2.32],[1.86,-0.07],[1.29,2.58],[1.78,2.34],[-2.61,-1.35],[0.55,2.36],[-2.02,-1.96],[0.96,2.67],[-0.08,-2.24],[0.88,2.35],[0.15,-2.34],[0.82,2.61],[2.13,1.87],[1.44,-0.15],[1.32,2.58],[2.4,-0.03],[1.79,2.37],[-2.47,-1.81],[1.16,2.64],[-2.8,1.71],[0.59,2.4],[0.07,-2.55],[0.79,2.26],[0.09,2.6],[-0.42,-1.73],[2.0,-0.0],[-2.33,-1.92],[-1.91,-2.19],[1.37,-2.43],[-1.94,1.6],[2.68,1.05],[-2.99,1.01],[-2.18,1.97],[2.93,0.66],[-1.15,-2.1],[1.15,2.66],[0.99,2.37],[2.65,1.14],[1.97,2.1],[2.47,1.11],[1.39,2.49],[-2.48,-1.81],[0.44,-2.55],[0.78,1.07],[0.2,-2.23],[-2.17,-1.92],[1.36,-2.45],[-2.39,-1.72]];
+var NS_H1 = [[2.22,-0.35],[-3.29,1.27],[-2.65,0.31],[-2.91,-0.91],[2.42,-0.43],[2.71,-0.86],[2.28,-0.46],[-1.37,1.92],[1.42,-2.12],[-0.48,1.98],[1.11,-1.09],[2.86,-0.22],[-3.37,1.17],[2.15,-2.21],[-3.37,0.78],[2.2,-2.23],[2.86,-0.28],[-3.16,-0.68],[-2.73,1.63],[-1.97,0.71],[-3.19,-0.72],[-0.14,-2.33],[-3.13,-0.42],[2.94,-0.6],[-3.23,-0.0],[2.5,-0.84],[2.89,-0.59],[-3.02,0.3],[-2.06,2.01],[-3.25,0.8],[-3.11,0.74],[2.14,-2.19],[2.12,-2.18],[2.23,-2.15],[2.48,0.27],[2.92,-0.54],[1.8,-2.2],[2.16,-2.01],[-3.29,-0.64],[-2.41,1.07],[-3.36,1.09],[2.18,-1.62],[-1.86,1.6],[-2.79,1.14],[2.29,-2.1],[-3.24,1.23],[1.93,-1.97],[2.21,-2.23],[1.13,-1.0],[-0.04,1.35],[2.56,-0.51],[-3.33,-0.62],[-3.14,-0.72],[2.26,-2.2],[-0.87,2.25],[2.18,-0.23],[1.79,-1.37],[-3.35,0.84],[2.91,-0.78],[2.88,-0.23],[2.29,-2.05],[-2.56,0.22],[-0.82,2.49],[-0.39,2.61],[-0.61,2.33],[-2.26,2.01],[2.42,-1.98],[1.95,-1.56],[-3.25,1.22],[2.37,-0.61],[2.62,-1.5],[-2.21,-0.97],[2.19,-2.04],[2.91,-0.35],[-3.06,-0.85],[2.71,-1.33],[-3.09,1.21],[-3.01,1.35],[-3.32,1.24],[-3.29,1.21],[-0.2,2.08],[2.69,-0.13],[2.08,-2.2],[1.6,-1.93],[-2.87,1.13],[2.89,-0.53],[2.91,-0.29],[2.58,-0.46],[-2.13,0.64],[-1.4,0.7],[2.44,-1.54],[2.92,-0.5],[-2.02,1.92],[2.93,-0.49],[-0.73,2.03],[0.53,-2.51],[1.93,-2.28],[-2.94,-0.2],[2.72,-0.82],[2.92,-0.57],[-3.23,1.28],[1.98,-0.83],[2.8,-0.7],[-1.32,0.61],[-2.33,1.74],[2.9,-0.69],[-0.87,2.21],[-0.43,2.46],[2.86,-0.74],[2.14,-2.23],[-3.25,1.13],[2.01,-2.04],[1.58,-2.18],[1.48,-2.42],[0.09,0.83],[-2.24,1.33],[-2.93,1.24],[2.47,-1.78],[2.2,-2.21],[2.88,-0.52],[1.13,-1.16],[-3.31,-0.69],[-3.31,0.46],[-1.06,2.31],[-3.36,1.21],[-3.2,0.75],[-1.26,1.67],[-0.42,2.11],[2.13,-2.08],[-2.99,-0.89],[0.64,-0.33],[1.26,-1.05],[-1.92,2.09],[-3.36,-0.05],[-3.4,0.29],[-1.13,0.96],[2.71,-0.85],[2.08,-1.9],[2.7,-1.22],[-2.65,-0.82],[-0.1,2.27],[-1.7,0.38],[-2.07,1.6],[-1.35,2.08],[2.93,-0.6],[-3.02,0.98],[-2.37,1.16],[-1.33,2.12],[-3.3,1.27],[-2.32,1.07],[2.14,-2.1],[2.92,-0.65],[-3.31,1.08],[-3.3,1.22],[-3.24,1.3],[-1.99,-0.72],[-0.87,2.04],[2.94,-0.48],[2.2,-1.05],[2.67,-1.45],[1.36,-2.05],[-1.13,1.94],[-2.86,-0.78],[-3.28,-0.49],[-3.12,0.94],[-0.36,2.13],[-2.34,1.13],[2.93,-0.51],[2.67,-0.86],[-1.77,1.93],[-3.37,1.2],[0.13,1.05],[-1.53,-0.65],[2.02,-2.15],[0.21,1.24],[-3.03,-0.84],[2.65,-1.51],[-3.13,1.07],[-2.56,1.57],[-3.32,1.19],[-1.49,-0.42],[-0.44,2.52],[-2.39,1.8],[-0.69,1.95],[-3.4,0.68],[-2.32,0.55],[-0.69,2.27],[-3.37,1.0],[1.48,-2.37],[2.73,-0.34],[-2.3,1.99],[2.4,-1.51]];
+var bO = JXG.JSXGraph.initBoard('ns_oculta', {boundingbox:[-4.4, 3.7, 4.4, -3.3], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bO.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bO.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+_.each(NS_H0, function (p) { bO.create('point', p, {face:'o', size:2, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', fixed:true, highlight:false}); });
+_.each(NS_H1, function (p) { bO.create('point', p, {face:'x', size:2, withLabel:false, strokeColor:'#D55E00', fixed:true, highlight:false}); });
+bO.create('text', [-4.3, 3.45, 'x pieza buena / o pieza mala'], {fontSize:12, color:'#555555', fixed:true});
+bO.create('text', [3.15, -0.3, 'componente 1'], {fontSize:12, color:'#555555', fixed:true});
+bO.create('text', [0.1, 3.1, 'componente 2'], {fontSize:12, color:'#555555', fixed:true});
+</script>
+
+<p><br />
+Es el plano de los dos mandos, girado y deformado (las <code class="language-plaintext highlighter-rouge">tanh</code> aplastan los extremos y el cuadrado se convierte en
+un anillo), con sus cuatro cuadrantes alternando de clase. Es decir, en las dos direcciones de más varianza las
+piezas buenas y malas siguen tan mezcladas como en los datos originales: no hay recta que las separe.</p>
+
+<p>La última tabla lo confirma. Comprimimos las 16 activaciones de cada pieza de test a $q$ coordenadas, las
+reconstruimos y se las damos a la capa de salida de la red, que no hemos tocado. Con las 16 activaciones originales
+la red fallaba 27 piezas de 400. Con dos componentes, que conservan el $82\ \%$ de la varianza, falla 237, peor que
+contestar siempre lo mismo. La tercera componente tiene sólo el $5\ \%$ de la varianza y es la primera que tiene
+que ver con la etiqueta (correlación $-0{,}576$): con ella los errores bajan a 98. Y hacen falta 12 componentes para
+recuperar los 27 errores, cuando las dos últimas que se añaden no llegan al $0{,}6\ \%$ de la varianza.</p>
+
+<p>La explicación está en lo que la red tenía que aprender. La capa de salida es un clasificador lineal sobre las
+activaciones, así que la red necesita que en ellas haya una dirección que separe las clases, y la construye
+combinando pequeñas diferencias entre unidades. La mayor parte de lo que varía en las activaciones, en cambio, es
+simplemente la posición de los mandos. PCA ordena las direcciones por varianza, y no tiene forma de saber que la
+dirección que nos interesa es otra, porque no ha visto las etiquetas.</p>
+
+<p>Así pues, la varianza que explica una componente no mide lo útil que es para una tarea concreta. Cuando PCA se usa
+como paso previo de un modelo supervisado (para reducir columnas o para quitar correlaciones entre ellas), el número
+de componentes es un hiperparámetro más, y se elige con la validación del modelo completo, no con el porcentaje de
+varianza.</p>
+
+<h2 id="el-coste-computacional">El coste computacional</h2>
+
+<p>Sea $n$ el número de observaciones, $d$ el de variables y $k$ el de grupos. Cada iteración de k-means calcula las
+$n \cdot k$ distancias, cada una con $d$ restas y productos:</p>
+
+\[O(n \cdot k \cdot d) \text{ por iteración}\]
+
+<p>El número de iteraciones no se conoce de antemano (con nuestros 36 pacientes han sido entre dos y once), y todo se
+multiplica por el número de semillas que se prueben. Asignar una observación nueva a su grupo cuesta $O(k \cdot d)$.</p>
+
+<p>En PCA, construir la matriz de covarianzas cuesta $O(n \cdot d^2)$. Con el método de las potencias, cada
+multiplicación por $C$ cuesta $O(d^2)$, y el número de vueltas depende de lo parecidos que sean dos autovalores
+consecutivos: el sumando que estorba se reduce en cada vuelta en un factor $\lambda_2/\lambda_1$. Calcular todos los
+autovectores con un método directo, como hace <code class="language-plaintext highlighter-rouge">np.linalg.eigh</code>, cuesta $O(d^3)$. Cuando $d$ es muy grande y sólo se
+quieren unas pocas componentes, $C$ ni siquiera se construye: el producto $Cw$ se calcula como
+$X^T(Xw)/n$, que cuesta $O(n \cdot d)$. Una vez entrenado, proyectar una observación sobre $q$ componentes cuesta
+$O(q \cdot d)$, y el modelo ocupa $q \cdot d$ números.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>En el aprendizaje no supervisado no hay etiquetas: se busca un resumen de las $x$ que pierda poca distancia al
+cuadrado.</li>
+  <li>k-means resume cada observación con el centroide de su grupo. Alterna dos pasos, asignar cada observación al
+centroide más cercano y mover cada centroide a la media de su grupo, y ninguno de los dos aumenta $J$.</li>
+  <li>El resultado depende de la escala de las variables (33 o 29 pacientes de 36 en el grupo de su diagnóstico, según
+se normalice o no) y del punto de partida, así que se ejecuta con varias semillas. $J$ siempre baja al añadir
+grupos, y $k$ se elige mirando dónde deja de bajar deprisa.</li>
+  <li>k-means parte el espacio en regiones convexas. Con las piezas del post VI no distingue la elipse de la corona
+hasta que le damos la variable adecuada.</li>
+  <li>PCA gira los ejes para que la varianza quede ordenada de mayor a menor. Las direcciones son los autovectores de la
+matriz de covarianzas y sus varianzas, los autovalores; quedarse con las $q$ primeras es la mejor reconstrucción
+posible con $q$ números.</li>
+  <li>Las 16 activaciones ocultas de la red del post IX caben en 13 direcciones, y las dos primeras resultan ser los
+dos mandos de la máquina. Pero lo que la red usa para clasificar está en direcciones de poca varianza: mucha
+varianza no significa mucha utilidad.</li>
+</ul>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

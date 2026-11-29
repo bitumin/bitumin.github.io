@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures XII: Estructuras probabilísticas | Mitxel Moriana</title>
+  <meta name="description" content="Filtro de Bloom en JavaScript y PHP: cómo funciona, cuántos bits necesita, su tasa de falsos positivos medida y dónde lo usan las bases de datos; y una mención a HyperLogLog.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/29/data-structures-XII.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures XII: Estructuras probabilísticas">
+  <meta property="og:description" content="Filtro de Bloom en JavaScript y PHP: cómo funciona, cuántos bits necesita, su tasa de falsos positivos medida y dónde lo usan las bases de datos; y una mención a HyperLogLog.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/29/data-structures-XII.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-29T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures XII: Estructuras probabilísticas">
+  <meta name="twitter:description" content="Filtro de Bloom en JavaScript y PHP: cómo funciona, cuántos bits necesita, su tasa de falsos positivos medida y dónde lo usan las bases de datos; y una mención a HyperLogLog.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures XII: Estructuras probabilísticas",
+    "description": "Filtro de Bloom en JavaScript y PHP: cómo funciona, cuántos bits necesita, su tasa de falsos positivos medida y dónde lo usan las bases de datos; y una mención a HyperLogLog.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-29T00:00:00+01:00",
+    "dateModified": "2026-11-29T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/29/data-structures-XII.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/29/data-structures-XII.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures XII
+            
+            <br><span class="post-subtitle">Estructuras probabilísticas</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-29T00:00:00+01:00" itemprop="datePublished">29 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="aceptar-un-error-a-cambio-de-memoria">Aceptar un error a cambio de memoria</h2>
+
+<p>Todas las estructuras de la serie responden siempre bien. Si una <a href="/data-structures/2026/11/02/data-structures-V.html">tabla hash</a> dice que una clave no está,
+no está, y para poder asegurarlo tiene que guardar todas las claves completas. En el
+<a href="/data-structures/2026/11/24/data-structures-XI.html">post anterior</a> medimos lo que eso ocupa: unos 57 bytes por palabra en
+un <code class="language-plaintext highlighter-rouge">Set</code> de Node y 83 en las claves de un <code class="language-plaintext highlighter-rouge">array</code> de PHP.</p>
+
+<p>Las <strong>estructuras probabilísticas</strong> renuncian a responder siempre bien. A cambio de equivocarse algunas veces, con
+una probabilidad que se conoce y que elegimos nosotros, ocupan una fracción de esa memoria, y además una cantidad
+que no depende de lo largas que sean las claves. Veremos con detalle la más utilizada, el filtro de Bloom, y al
+final hablaremos de HyperLogLog. Las dos se apoyan en las funciones hash de ese mismo post, y la notación es la del
+<a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a>.</p>
+
+<h2 id="el-filtro-de-bloom">El filtro de Bloom</h2>
+
+<p>Un <a href="https://en.wikipedia.org/wiki/Bloom_filter" target="_blank" rel="noopener noreferrer">filtro de Bloom</a> representa un conjunto de claves y sólo admite dos
+operaciones: añadir una clave y preguntar si una clave está. No guarda las claves. Lo único que guarda es un
+<em>array</em> de $m$ bits, todos a 0 al principio, y usa $k$ funciones hash distintas, cada una de las cuales convierte
+una clave en una posición entre 0 y $m - 1$.</p>
+
+<ul>
+  <li><strong>Añadir</strong> una clave: se calculan sus $k$ posiciones y se ponen a 1 esos $k$ bits.</li>
+  <li><strong>Preguntar</strong> por una clave: se calculan sus $k$ posiciones. Si alguno de esos bits está a 0, la clave no se ha
+añadido nunca, con total seguridad (si se hubiera añadido, estarían todos a 1). Si todos están a 1, la clave
+probablemente está.</li>
+</ul>
+
+<p>El “probablemente” viene de que esos $k$ bits pueden haberlos puesto a 1 otras claves. Este es un filtro de
+$m = 16$ bits y $k = 2$ funciones hash (las mismas del código de más abajo) después de añadir <code class="language-plaintext highlighter-rouge">casa</code>, <code class="language-plaintext highlighter-rouge">sol</code> y
+<code class="language-plaintext highlighter-rouge">mesa</code>, con dos preguntas:</p>
+
+<div id="bloom-bits" class="jxgbox" style="width:100%; min-height:330px;"></div>
+<script type="text/javascript">
+(function () {
+    var b = JXG.JSXGraph.initBoard('bloom-bits', {boundingbox:[-0.6, 4.4, 16.6, -4.2], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var bits = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0];
+    var text = function (x, y, t, color, size) {
+        b.create('text', [x, y, t], {fontSize:size || 14, color:color || '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    };
+    for (var i = 0; i < 16; i++) {
+        b.create('polygon', [[i, -0.5], [i + 1, -0.5], [i + 1, 0.5], [i, 0.5]],
+                 {fillColor: bits[i] ? '#0072B2' : '#ffffff', fillOpacity:1, fixed:true, highlight:false, hasInnerPoints:false,
+                  borders:{strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false}, vertices:{visible:false, fixed:true}});
+        text(i + 0.5, 0, '' + bits[i], bits[i] ? '#ffffff' : '#333333');
+        text(i + 0.5, -0.85, '' + i, '#999999', 11);
+    }
+    var word = function (x, y, label, positions, color, dash) {
+        text(x, y, label, color, 15);
+        for (var j = 0; j < positions.length; j++) {
+            b.create('arrow', [[x, y + (y > 0 ? -0.35 : 0.35)], [positions[j] + 0.5, y > 0 ? 0.55 : -1.15]],
+                     {strokeColor:color, strokeWidth:1.5, dash:dash || 0, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+        }
+    };
+    text(1.2, 4.0, 'añadidas', '#555555', 12);
+    word(3.5, 3.2, 'sol', [0, 1], '#0072B2');
+    word(8.5, 3.2, 'mesa', [7, 14], '#0072B2');
+    word(12.5, 3.2, 'casa', [10, 13], '#0072B2');
+    text(1.4, -3.9, 'preguntas', '#555555', 12);
+    word(4.5, -3.1, 'caso: no está', [2, 3], '#009E73', 2);
+    word(11.5, -3.1, 'sola: "probablemente está"', [0, 13], '#D55E00', 2);
+})();
+</script>
+
+<p><br />
+<code class="language-plaintext highlighter-rouge">caso</code> cae en las posiciones 2 y 3, que están a 0: seguro que no se ha añadido. <code class="language-plaintext highlighter-rouge">sola</code> cae en las posiciones 0 y
+13, que están a 1, la primera por <code class="language-plaintext highlighter-rouge">sol</code> y la segunda por <code class="language-plaintext highlighter-rouge">casa</code>, y el filtro contesta que probablemente está. Es
+un <strong>falso positivo</strong>. Lo que no puede ocurrir es lo contrario, un falso negativo: una clave añadida siempre
+encuentra sus bits a 1, porque los bits nunca vuelven a 0.</p>
+
+<h2 id="implementación">Implementación</h2>
+
+<p>Necesitamos el <em>array</em> de bits y las $k$ funciones hash. Para lo primero, en JS usaremos un <code class="language-plaintext highlighter-rouge">Uint8Array</code>, que
+guarda un byte por posición (8 bits cada uno), y localizaremos cada bit con un desplazamiento y una máscara. PHP no
+tiene <em>arrays</em> tipados, y un <code class="language-plaintext highlighter-rouge">array</code> de enteros gastaría 16 bytes por elemento, como vimos en el post de las tablas hash; lo
+más compacto es un <em>string</em>, que en PHP es una secuencia de bytes que se puede leer y escribir por posición.</p>
+
+<p>Para lo segundo no hacen falta $k$ funciones hash distintas. Basta con dos, $h_1$ y $h_2$, y tomar como posición
+$i$-ésima $h_1 + i \cdot h_2$ (módulo $m$): está
+<a href="https://www.eecs.harvard.edu/~michaelm/postscripts/rsa2008.pdf" target="_blank" rel="noopener noreferrer">demostrado</a> que así la tasa de falsos positivos es,
+asintóticamente, la misma que con $k$ funciones independientes. Como función hash usaremos
+<a href="https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function" target="_blank" rel="noopener noreferrer">FNV-1a</a> de 32 bits, que son tres
+líneas, con dos valores iniciales distintos.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="c1">// FNV-1a de 32 bits; `seed` sustituye al valor inicial para obtener funciones distintas</span>
+<span class="kd">function</span> <span class="nf">fnv1a</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span> <span class="nx">seed</span> <span class="o">=</span> <span class="mh">0x811c9dc5</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">hash</span> <span class="o">=</span> <span class="nx">seed</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">byte</span> <span class="k">of</span> <span class="nx">Buffer</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="nx">text</span><span class="p">,</span> <span class="dl">'</span><span class="s1">utf8</span><span class="dl">'</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nx">hash</span> <span class="o">^=</span> <span class="nx">byte</span><span class="p">;</span>
+        <span class="nx">hash</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">imul</span><span class="p">(</span><span class="nx">hash</span><span class="p">,</span> <span class="mh">0x01000193</span><span class="p">)</span> <span class="o">&gt;&gt;&gt;</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">hash</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">BloomFilter</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">bits</span><span class="p">,</span> <span class="nx">hashes</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">bits</span> <span class="o">=</span> <span class="nx">bits</span><span class="p">;</span>                                  <span class="c1">// m</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">hashes</span> <span class="o">=</span> <span class="nx">hashes</span><span class="p">;</span>                              <span class="c1">// k</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">data</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Uint8Array</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nf">ceil</span><span class="p">(</span><span class="nx">bits</span> <span class="o">/</span> <span class="mi">8</span><span class="p">));</span>
+    <span class="p">}</span>
+
+    <span class="c1">// las k posiciones de una clave: h1 + i·h2, con dos hashes en lugar de k</span>
+    <span class="nf">positions</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">h1</span> <span class="o">=</span> <span class="nf">fnv1a</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">h2</span> <span class="o">=</span> <span class="nf">fnv1a</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="mh">0x9747b28c</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="kd">const</span> <span class="nx">positions</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="k">this</span><span class="p">.</span><span class="nx">hashes</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">positions</span><span class="p">.</span><span class="nf">push</span><span class="p">((</span><span class="nx">h1</span> <span class="o">+</span> <span class="nx">i</span> <span class="o">*</span> <span class="p">(</span><span class="nx">h2</span> <span class="o">&gt;&gt;&gt;</span> <span class="mi">0</span><span class="p">))</span> <span class="o">%</span> <span class="k">this</span><span class="p">.</span><span class="nx">bits</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">positions</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">add</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">position</span> <span class="k">of</span> <span class="k">this</span><span class="p">.</span><span class="nf">positions</span><span class="p">(</span><span class="nx">key</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">data</span><span class="p">[</span><span class="nx">position</span> <span class="o">&gt;&gt;</span> <span class="mi">3</span><span class="p">]</span> <span class="o">|=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nx">position</span> <span class="o">&amp;</span> <span class="mi">7</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// false: seguro que no está; true: probablemente está</span>
+    <span class="nf">mightContain</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">position</span> <span class="k">of</span> <span class="k">this</span><span class="p">.</span><span class="nf">positions</span><span class="p">(</span><span class="nx">key</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">((</span><span class="k">this</span><span class="p">.</span><span class="nx">data</span><span class="p">[</span><span class="nx">position</span> <span class="o">&gt;&gt;</span> <span class="mi">3</span><span class="p">]</span> <span class="o">&amp;</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nx">position</span> <span class="o">&amp;</span> <span class="mi">7</span><span class="p">)))</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">filter</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">BloomFilter</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">word</span> <span class="k">of</span> <span class="p">[</span><span class="dl">'</span><span class="s1">casa</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">sol</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">mesa</span><span class="dl">'</span><span class="p">])</span> <span class="p">{</span>
+    <span class="nx">filter</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">word</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">filter</span><span class="p">.</span><span class="nf">mightContain</span><span class="p">(</span><span class="dl">'</span><span class="s1">casa</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// true</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">filter</span><span class="p">.</span><span class="nf">mightContain</span><span class="p">(</span><span class="dl">'</span><span class="s1">caso</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// false</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">filter</span><span class="p">.</span><span class="nf">mightContain</span><span class="p">(</span><span class="dl">'</span><span class="s1">sola</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// true (falso positivo)</span></code></pre></figure>
+
+<p>Y en PHP:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="c1">// FNV-1a de 32 bits; $seed sustituye al valor inicial para obtener funciones distintas</span>
+<span class="k">function</span> <span class="n">fnv1a</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$text</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$seed</span> <span class="o">=</span> <span class="mh">0x811c9dc5</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+    <span class="nv">$hash</span> <span class="o">=</span> <span class="nv">$seed</span><span class="p">;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">strlen</span><span class="p">(</span><span class="nv">$text</span><span class="p">);</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$hash</span> <span class="o">^=</span> <span class="nb">ord</span><span class="p">(</span><span class="nv">$text</span><span class="p">[</span><span class="nv">$i</span><span class="p">]);</span>
+        <span class="nv">$hash</span> <span class="o">=</span> <span class="p">(</span><span class="nv">$hash</span> <span class="o">*</span> <span class="mh">0x01000193</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0xffffffff</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$hash</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">BloomFilter</span> <span class="p">{</span>
+    <span class="k">private</span> <span class="kt">string</span> <span class="nv">$data</span><span class="p">;</span>   <span class="c1">// un string usado como array de bytes</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">int</span> <span class="nv">$bits</span><span class="p">,</span> <span class="k">public</span> <span class="kt">int</span> <span class="nv">$hashes</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">data</span> <span class="o">=</span> <span class="nb">str_repeat</span><span class="p">(</span><span class="s2">"</span><span class="se">\0</span><span class="s2">"</span><span class="p">,</span> <span class="nb">intdiv</span><span class="p">(</span><span class="nv">$bits</span> <span class="o">+</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">));</span>
+    <span class="p">}</span>
+
+    <span class="c1">// las k posiciones de una clave: h1 + i·h2, con dos hashes en lugar de k</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">positions</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+        <span class="nv">$h1</span> <span class="o">=</span> <span class="nf">fnv1a</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="nv">$h2</span> <span class="o">=</span> <span class="nf">fnv1a</span><span class="p">(</span><span class="nv">$key</span><span class="p">,</span> <span class="mh">0x9747b28c</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="nv">$positions</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">hashes</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$positions</span><span class="p">[]</span> <span class="o">=</span> <span class="p">(</span><span class="nv">$h1</span> <span class="o">+</span> <span class="nv">$i</span> <span class="o">*</span> <span class="nv">$h2</span><span class="p">)</span> <span class="o">%</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">bits</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$positions</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">add</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">positions</span><span class="p">(</span><span class="nv">$key</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$position</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$byte</span> <span class="o">=</span> <span class="nv">$position</span> <span class="o">&gt;&gt;</span> <span class="mi">3</span><span class="p">;</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="nv">$byte</span><span class="p">]</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="nv">$byte</span><span class="p">])</span> <span class="o">|</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nv">$position</span> <span class="o">&amp;</span> <span class="mi">7</span><span class="p">)));</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// false: seguro que no está; true: probablemente está</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">mightContain</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">positions</span><span class="p">(</span><span class="nv">$key</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$position</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">((</span><span class="nb">ord</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="nv">$position</span> <span class="o">&gt;&gt;</span> <span class="mi">3</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nv">$position</span> <span class="o">&amp;</span> <span class="mi">7</span><span class="p">)))</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$filter</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">BloomFilter</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="s1">'casa'</span><span class="p">,</span> <span class="s1">'sol'</span><span class="p">,</span> <span class="s1">'mesa'</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$word</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$filter</span><span class="o">-&gt;</span><span class="nf">add</span><span class="p">(</span><span class="nv">$word</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$filter</span><span class="o">-&gt;</span><span class="nf">mightContain</span><span class="p">(</span><span class="s1">'casa'</span><span class="p">));</span>   <span class="c1">// bool(true)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$filter</span><span class="o">-&gt;</span><span class="nf">mightContain</span><span class="p">(</span><span class="s1">'caso'</span><span class="p">));</span>   <span class="c1">// bool(false)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$filter</span><span class="o">-&gt;</span><span class="nf">mightContain</span><span class="p">(</span><span class="s1">'sola'</span><span class="p">));</span>   <span class="c1">// bool(true) (falso positivo)</span></code></pre></figure>
+
+<p>Algunas notas:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">position &gt;&gt; 3</code> es la posición dividida por 8, el byte en el que está el bit, y <code class="language-plaintext highlighter-rouge">position &amp; 7</code> el resto, el bit
+dentro de ese byte.</li>
+  <li>Las dos versiones dan exactamente las mismas posiciones, pero la aritmética de 32 bits se consigue de forma
+distinta. En JS los números son de coma flotante, y <code class="language-plaintext highlighter-rouge">Math.imul</code> hace la multiplicación entera de 32 bits que
+necesita FNV (el <code class="language-plaintext highlighter-rouge">&gt;&gt;&gt; 0</code> deja el resultado sin signo). En PHP los enteros son de 64 bits, la multiplicación cabe
+sin desbordarse, y el <code class="language-plaintext highlighter-rouge">&amp; 0xffffffff</code> se queda con los 32 bits bajos.</li>
+  <li>El <code class="language-plaintext highlighter-rouge">| 1</code> hace impar a $h_2$, para que nunca valga 0 (con $h_2 = 0$ las $k$ posiciones serían la misma).</li>
+</ul>
+
+<h2 id="cuántos-bits-y-cuántas-funciones">Cuántos bits y cuántas funciones</h2>
+
+<p>Supongamos que hemos añadido $n$ claves a un filtro de $m$ bits con $k$ funciones. Cada inserción elige $k$
+posiciones, así que se han elegido $kn$ posiciones en total. Si las funciones hash reparten bien, la probabilidad
+de que un bit concreto se libre de una elección es $1 - 1/m$, y la de que se haya librado de todas,</p>
+
+\[\left(1 - \frac{1}{m}\right)^{kn} \approx e^{-kn/m}\]
+
+<p>Un falso positivo ocurre cuando los $k$ bits de una clave que no está resultan estar todos a 1:</p>
+
+\[p \approx \left(1 - e^{-kn/m}\right)^k \tag{1}\]
+
+<p>Con $m$ y $n$ fijados, $k$ tira en dos sentidos: más funciones exigen más coincidencias para un falso positivo,
+pero también llenan el filtro más deprisa. El mínimo de (1) está en</p>
+
+\[k = \frac{m}{n}\ln 2 \tag{2}\]
+
+<p>que es el valor con el que la mitad de los bits acaban a 1. Con ese $k$, la tasa de falsos positivos es
+$(1/2)^k$, y despejando se obtiene lo que hay que reservar para conseguir una tasa $p$:</p>
+
+\[\frac{m}{n} = \frac{\log_2(1/p)}{\ln 2} \approx 1{,}44\,\log_2(1/p) \text{ bits por clave} \tag{3}\]
+
+<p>Para un $1\ \%$ de falsos positivos salen 9,6 bits por clave y 7 funciones; cada factor 10 que se quiera rebajar
+cuesta 4,8 bits más por clave. Nótese lo que no aparece en (3): ni el tamaño de las claves ni el número total. Diez
+bits por clave dan un $1\ \%$ tanto si las claves son palabras como si son URL de 200 caracteres.</p>
+
+<p>Para comprobarlo he usado la lista de 234.456 palabras del post anterior (la de <code class="language-plaintext highlighter-rouge">/usr/share/dict/words</code>, en
+minúsculas y sin repeticiones). Añado al filtro las 117.228 que ocupan posición par y pregunto por las otras
+117.228, que no están; cada “probablemente está” es un falso positivo. Con Node v24.13.1 y PHP 8.5.12, que dan
+exactamente los mismos recuentos:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">Bits por clave</th>
+      <th style="text-align: center">$k$</th>
+      <th style="text-align: center">Tamaño del filtro</th>
+      <th style="text-align: center">Falsos positivos</th>
+      <th style="text-align: center">Tasa medida</th>
+      <th style="text-align: center">Tasa según (1)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">58.614 bytes</td>
+      <td style="text-align: center">17.787</td>
+      <td style="text-align: center">15,17 %</td>
+      <td style="text-align: center">14,69 %</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8</td>
+      <td style="text-align: center">6</td>
+      <td style="text-align: center">117.228 bytes</td>
+      <td style="text-align: center">2.507</td>
+      <td style="text-align: center">2,14 %</td>
+      <td style="text-align: center">2,16 %</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">146.535 bytes</td>
+      <td style="text-align: center">2.283</td>
+      <td style="text-align: center">1,95 %</td>
+      <td style="text-align: center">1,74 %</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10</td>
+      <td style="text-align: center">7</td>
+      <td style="text-align: center">146.535 bytes</td>
+      <td style="text-align: center">1.017</td>
+      <td style="text-align: center">0,87 %</td>
+      <td style="text-align: center">0,82 %</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10</td>
+      <td style="text-align: center">14</td>
+      <td style="text-align: center">146.535 bytes</td>
+      <td style="text-align: center">2.214</td>
+      <td style="text-align: center">1,89 %</td>
+      <td style="text-align: center">1,90 %</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">16</td>
+      <td style="text-align: center">11</td>
+      <td style="text-align: center">234.456 bytes</td>
+      <td style="text-align: center">63</td>
+      <td style="text-align: center">0,054 %</td>
+      <td style="text-align: center">0,046 %</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">20</td>
+      <td style="text-align: center">14</td>
+      <td style="text-align: center">293.070 bytes</td>
+      <td style="text-align: center">9</td>
+      <td style="text-align: center">0,008 %</td>
+      <td style="text-align: center">0,007 %</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>En las siete filas, ninguna de las 117.228 palabras añadidas recibió un “no está”. Las tasas medidas siguen a la
+fórmula, y las tres filas de 10 bits muestran el efecto de $k$: con 3 funciones o con 14 la tasa es más del doble
+que con las 7 que indica (2), y con $k = 7$ el filtro acaba con el $50{,}3\ \%$ de los bits a 1.</p>
+
+<p>En el gráfico, la recta es (3) (con el $k$ óptimo, la tasa cae a un ritmo constante con cada bit añadido) y los
+puntos son las medidas de la tabla con ese $k$:</p>
+
+<div id="bloom-tasa" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+(function () {
+    // eje vertical: log10 de la tasa de falsos positivos
+    var b = JXG.JSXGraph.initBoard('bloom-tasa', {boundingbox:[-3.2, 0.5, 23, -5.2], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    b.create('segment', [[0, -4.6], [22, -4.6]], {strokeColor:'#999999', strokeWidth:1, fixed:true, highlight:false});
+    b.create('segment', [[0, -4.6], [0, 0]], {strokeColor:'#999999', strokeWidth:1, fixed:true, highlight:false});
+    var etiquetas = [[0, '100 %'], [-1, '10 %'], [-2, '1 %'], [-3, '0,1 %'], [-4, '0,01 %']];
+    for (var i = 0; i < etiquetas.length; i++) {
+        b.create('segment', [[0, etiquetas[i][0]], [22, etiquetas[i][0]]], {strokeColor:'#e5e5e5', strokeWidth:1, fixed:true, highlight:false});
+        b.create('text', [-0.3, etiquetas[i][0], etiquetas[i][1]], {fontSize:12, color:'#777777', anchorX:'right', anchorY:'middle', fixed:true, highlight:false});
+    }
+    for (var c = 4; c <= 20; c += 4) {
+        b.create('text', [c, -4.85, '' + c], {fontSize:12, color:'#777777', anchorX:'middle', fixed:true, highlight:false});
+    }
+    b.create('text', [11, -5.05, 'bits por clave'], {fontSize:12, color:'#555555', anchorX:'middle', fixed:true, highlight:false});
+    b.create('text', [0.3, 0.3, 'tasa de falsos positivos'], {fontSize:12, color:'#555555', fixed:true, highlight:false});
+    var pendiente = Math.log(2) * Math.log(0.5) / Math.LN10;   // log10 de (1/2)^(c ln 2), por bit
+    b.create('segment', [[0, 0], [22, 22 * pendiente]], {strokeColor:'#0072B2', strokeWidth:2, fixed:true, highlight:false});
+    var medidas = [[4, 0.15173], [8, 0.02139], [10, 0.00868], [16, 0.00054], [20, 0.00008]];
+    for (var j = 0; j < medidas.length; j++) {
+        b.create('point', [medidas[j][0], Math.log(medidas[j][1]) / Math.LN10], {face:'o', size:4, withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00', fixed:true, highlight:false});
+    }
+})();
+</script>
+
+<p><br />
+En cuanto a la memoria, el filtro de 10 bits por clave ocupa 146.535 bytes. Un <code class="language-plaintext highlighter-rouge">Set</code> de Node con esas mismas
+117.228 palabras ocupa 6,1 MB y las claves de un <code class="language-plaintext highlighter-rouge">array</code> de PHP, 9,7 MB: 42 y 66 veces más, respectivamente.</p>
+
+<h2 id="costes-y-límites">Costes y límites</h2>
+
+<p>Añadir y preguntar calculan $k$ posiciones y tocan $k$ bits, sea cual sea el número de claves añadidas:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">Tabla hash</th>
+      <th style="text-align: center">Filtro de Bloom</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Añadir</td>
+      <td style="text-align: center">$O(L)$ amortizado</td>
+      <td style="text-align: center">$O(L + k)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Preguntar</td>
+      <td style="text-align: center">$O(L)$</td>
+      <td style="text-align: center">$O(L + k)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Memoria</td>
+      <td style="text-align: center">$O(n \cdot L)$, las claves completas</td>
+      <td style="text-align: center">$1{,}44\,\log_2(1/p)$ bits por clave</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Falsos positivos</td>
+      <td style="text-align: center">no</td>
+      <td style="text-align: center">sí, con probabilidad $p$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Falsos negativos</td>
+      <td style="text-align: center">no</td>
+      <td style="text-align: center">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eliminar</td>
+      <td style="text-align: center">sí</td>
+      <td style="text-align: center">no</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Listar las claves</td>
+      <td style="text-align: center">sí</td>
+      <td style="text-align: center">no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>($L$ es la longitud de la clave, como en el post anterior: hay que leerla entera para calcular sus hashes.) Dos
+detalles sobre las constantes. Los $k$ bits de una clave están repartidos por todo el <em>array</em>, así que una pregunta
+con respuesta “probablemente está” lee $k$ posiciones de memoria sin relación entre sí, lo contrario de la
+localidad del segundo post. Y una pregunta con respuesta “no está” suele terminar antes, porque se detiene en el
+primer bit a 0: con el filtro medio lleno, la mitad de las veces en el primero.</p>
+
+<p>Lo que se pierde respecto a una tabla hash es bastante:</p>
+
+<ul>
+  <li><strong>No se puede eliminar.</strong> Poner a 0 los bits de una clave podría borrar bits que comparten otras, y aparecerían
+falsos negativos. Existe una variante, el filtro de Bloom con contadores, que guarda un contador pequeño en lugar
+de cada bit y permite borrar, a cambio de ocupar varias veces más.</li>
+  <li><strong>No se pueden listar las claves</strong> ni saber cuántas hay: sólo hay bits.</li>
+  <li><strong>El tamaño se decide al principio.</strong> $m$ se calcula para un $n$ previsto. Si se añaden más claves, el filtro no
+falla, pero la tasa de falsos positivos crece según (1), y no se puede ampliar sin volver a añadir todas las
+claves, que el filtro no tiene.</li>
+</ul>
+
+<h2 id="para-qué-sirve-un-probablemente">Para qué sirve un “probablemente”</h2>
+
+<p>Un filtro de Bloom casi nunca se usa solo. Se pone delante de una operación cara (leer del disco, consultar un
+servicio remoto) para evitarla cuando la respuesta va a ser “no está”. Si el filtro dice que no, nos ahorramos la
+operación con total seguridad. Si dice que probablemente sí, la hacemos, y una de cada cien veces (o lo que hayamos
+elegido) habrá sido en vano. Los falsos positivos cuestan tiempo, pero nunca dan una respuesta incorrecta.</p>
+
+<p>Ni JS ni PHP traen un filtro de Bloom en su biblioteca estándar. Donde es una pieza habitual es en las bases de
+datos que guardan sus datos en muchos ficheros inmutables:</p>
+
+<ul>
+  <li><a href="https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter" target="_blank" rel="noopener noreferrer">RocksDB</a> construye un filtro por cada fichero de
+datos, y antes de leer un fichero en busca de una clave consulta su filtro. Su documentación da la misma cuenta
+que hemos hecho aquí: con unos 10 bits por clave, un $1\ \%$ de falsos positivos.</li>
+  <li><a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/bloom_filters.html" target="_blank" rel="noopener noreferrer">Cassandra</a> hace lo
+mismo con cada una de sus tablas en disco (<em>SSTables</em>), y la tasa de falsos positivos es un parámetro de cada
+tabla, <code class="language-plaintext highlighter-rouge">bloom_filter_fp_chance</code>.</li>
+  <li>PostgreSQL incluye una extensión, <a href="https://www.postgresql.org/docs/current/bloom.html" target="_blank" rel="noopener noreferrer">bloom</a>, con un tipo de
+índice basado en filtros de Bloom, pensado para tablas con muchas columnas en las que se consulta por
+combinaciones arbitrarias de ellas.</li>
+  <li>Redis tiene un <a href="https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/" target="_blank" rel="noopener noreferrer">filtro de Bloom</a>
+entre sus tipos de datos probabilísticos, con las órdenes <code class="language-plaintext highlighter-rouge">BF.ADD</code> y <code class="language-plaintext highlighter-rouge">BF.EXISTS</code>. Era un módulo aparte y, según el
+<a href="https://redis.io/blog/redis-8-ga/" target="_blank" rel="noopener noreferrer">anuncio de Redis 8</a>, desde esa versión viene incluido.</li>
+</ul>
+
+<h2 id="contar-distintos-hyperloglog">Contar distintos: HyperLogLog</h2>
+
+<p>La otra estructura probabilística que conviene conocer responde a una pregunta diferente: ¿cuántos elementos
+distintos han pasado por aquí? (visitantes únicos de una página, direcciones IP distintas en un registro). La forma
+exacta de contarlos es guardarlos en un conjunto, y eso es memoria proporcional al número de elementos distintos.</p>
+
+<p><a href="https://en.wikipedia.org/wiki/HyperLogLog" target="_blank" rel="noopener noreferrer">HyperLogLog</a> lo estima con una memoria fija y muy pequeña. La idea es
+esta. Se calcula el hash de cada elemento y se mira con cuántos ceros seguidos empieza, en binario. La mitad de los
+hashes empiezan por 0, una cuarta parte por 00, una octava por 000, de modo que ver un hash que empieza por 20
+ceros es señal de que han pasado del orden de $2^{20}$ hashes distintos. Basta recordar el máximo número de ceros
+que se ha visto, que cabe en unos pocos bits. Y los elementos repetidos no cuentan, porque el mismo elemento da
+siempre el mismo hash.</p>
+
+<p>Un solo máximo es una estimación muy mala (un hash con mucha suerte la estropea), así que los hashes se reparten
+en $m$ grupos según sus primeros bits, se guarda un máximo por grupo y se combinan todos con una media. El error
+típico de la estimación es de aproximadamente $1{,}04/\sqrt{m}$. (Lo he comprobado con una simulación en Node: con
+16.384 grupos y un millón de elementos distintos, el error típico de 200 repeticiones fue del $0{,}81\ \%$, y con
+1.024 grupos, del $3{,}03\ \%$, cuando la fórmula da $3{,}25\ \%$.)</p>
+
+<p>Redis lo ofrece como tipo de dato, con las órdenes <code class="language-plaintext highlighter-rouge">PFADD</code> y <code class="language-plaintext highlighter-rouge">PFCOUNT</code>. Según su
+<a href="https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/" target="_blank" rel="noopener noreferrer">documentación</a>, usa como mucho 12 KB
+por contador y tiene un error estándar del $0{,}81\ \%$: son 16.384 grupos con un registro de 6 bits cada uno
+($16.384 \cdot 6$ bits son 12 KB, y $1{,}04/\sqrt{16.384} = 0{,}81\ \%$). Con esos 12 KB cuenta miles de millones
+de elementos distintos, allí donde un conjunto exacto necesitaría gigabytes.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Una estructura probabilística ocupa mucho menos que una exacta a cambio de equivocarse con una probabilidad
+conocida.</li>
+  <li>Un filtro de Bloom es un <em>array</em> de $m$ bits y $k$ funciones hash. Añadir pone $k$ bits a 1 y preguntar los
+comprueba. Puede dar falsos positivos, nunca falsos negativos.</li>
+  <li>La tasa de falsos positivos es $(1 - e^{-kn/m})^k$, mínima con $k = (m/n)\ln 2$. Para una tasa $p$ hacen falta
+$1{,}44\,\log_2(1/p)$ bits por clave, con independencia del tamaño de las claves: unos 10 bits para un $1\ \%$.</li>
+  <li>Con 117.228 palabras y 10 bits por clave, medimos un $0{,}87\ \%$ de falsos positivos en 146.535 bytes, 42 veces
+menos que el <code class="language-plaintext highlighter-rouge">Set</code> de Node equivalente y 66 veces menos que el <code class="language-plaintext highlighter-rouge">array</code> de PHP.</li>
+  <li>No permite eliminar ni listar, y su tamaño se fija de antemano. Se usa delante de una operación cara, para
+ahorrársela cuando la respuesta es “no está”; así lo usan RocksDB y Cassandra con sus ficheros en disco.</li>
+  <li>HyperLogLog estima cuántos elementos distintos se han visto con una memoria fija (12 KB en Redis, con un error
+del $0{,}81\ \%$), a partir del número de ceros con que empiezan sus hashes.</li>
+</ul>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

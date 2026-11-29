@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures VII: Árboles y árboles binarios de búsqueda | Mitxel Moriana</title>
+  <meta name="description" content="Árboles y árboles binarios de búsqueda en JavaScript y PHP: vocabulario, recorridos, búsqueda, inserción y borrado, y por qué su coste depende de la altura.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/10/data-structures-VII.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures VII: Árboles y árboles binarios de búsqueda">
+  <meta property="og:description" content="Árboles y árboles binarios de búsqueda en JavaScript y PHP: vocabulario, recorridos, búsqueda, inserción y borrado, y por qué su coste depende de la altura.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/10/data-structures-VII.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-10T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures VII: Árboles y árboles binarios de búsqueda">
+  <meta name="twitter:description" content="Árboles y árboles binarios de búsqueda en JavaScript y PHP: vocabulario, recorridos, búsqueda, inserción y borrado, y por qué su coste depende de la altura.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures VII: Árboles y árboles binarios de búsqueda",
+    "description": "Árboles y árboles binarios de búsqueda en JavaScript y PHP: vocabulario, recorridos, búsqueda, inserción y borrado, y por qué su coste depende de la altura.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-10T00:00:00+01:00",
+    "dateModified": "2026-11-10T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/10/data-structures-VII.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/10/data-structures-VII.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures VII
+            
+            <br><span class="post-subtitle">Árboles y árboles binarios de búsqueda</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-10T00:00:00+01:00" itemprop="datePublished">10 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="de-la-fila-a-la-jerarquía">De la fila a la jerarquía</h2>
+
+<p>Las estructuras que hemos visto hasta ahora son lineales: en un <em>array</em> y en una
+<a href="/data-structures/2026/10/25/data-structures-III.html">lista enlazada</a> cada elemento tiene, como mucho, un anterior y un
+siguiente. En un <strong>árbol</strong> cada elemento puede tener varios siguientes, y eso lo convierte en la estructura natural
+para representar jerarquías (un sistema de ficheros, el DOM de una página, la sintaxis de un programa). Pero el motivo
+por el que le dedico este post es otro: un árbol bien organizado permite buscar, insertar y eliminar en $O(\log n)$,
+cosa que no consiguen ni el <em>array</em> ni la lista. Recordemos del
+<a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a> que un <em>array</em> ordenado permite buscar en $O(\log n)$
+con la búsqueda binaria, pero insertar en él cuesta $O(n)$ por los desplazamientos; y que la lista inserta en $O(1)$,
+pero no permite la búsqueda binaria porque no tiene índices.</p>
+
+<h2 id="vocabulario">Vocabulario</h2>
+
+<p>Un árbol está formado por <strong>nodos</strong>, igual que una lista enlazada, sólo que cada nodo guarda referencias a varios
+nodos en lugar de a uno. El vocabulario mezcla la botánica con la genealogía:</p>
+
+<ul>
+  <li>El nodo del que cuelgan todos los demás es la <strong>raíz</strong> (<em>root</em>). Es el único que guardamos, como la cabeza de una
+lista.</li>
+  <li>Los nodos a los que un nodo apunta son sus <strong>hijos</strong>, y él es su <strong>padre</strong>. Todos los nodos tienen exactamente un
+padre, salvo la raíz, que no tiene.</li>
+  <li>Un nodo sin hijos es una <strong>hoja</strong> (<em>leaf</em>).</li>
+  <li>Un nodo cualquiera, junto con todo lo que cuelga de él, es a su vez un árbol: un <strong>subárbol</strong>. Esta propiedad es la
+que hace que casi todas las operaciones sobre árboles se escriban de forma recursiva.</li>
+  <li>La <strong>profundidad</strong> de un nodo es el número de referencias que hay que seguir para llegar a él desde la raíz, y la
+<strong>altura</strong> del árbol es la mayor de las profundidades.</li>
+</ul>
+
+<p>En un <strong>árbol binario</strong> cada nodo tiene como mucho dos hijos, que se distinguen entre sí: el izquierdo y el derecho.
+El de la figura tiene 9 nodos, 4 hojas y altura 3:</p>
+
+<div id="arbol-vocabulario" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+// dibuja un árbol: nodes = {clave: [x, y]}, edges = [[padre, hijo], ...]
+var dsTree = function(b, nodes, edges, options) {
+    options = options || {};
+    var marked = options.marked || [], faded = options.faded || [];
+    var has = function(list, key) { return list.indexOf(key) !== -1; };
+    edges.forEach(function(e) {
+        var on = has(marked, e[0]) && has(marked, e[1]);
+        b.create('segment', [nodes[e[0]], nodes[e[1]]], {strokeColor: on ? '#D55E00' : '#555555', strokeWidth: on ? 3 : 1.5, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+    });
+    Object.keys(nodes).forEach(function(key) {
+        var k = isNaN(Number(key)) ? key : Number(key);
+        var on = has(marked, k), off = has(faded, k);
+        b.create('point', nodes[key], {size:13, face:'o', name:'', fixed:true, highlight:false, showInfobox:false,
+            strokeColor: on ? '#D55E00' : (off ? '#bbbbbb' : '#555555'), strokeWidth: on ? 3 : 1.5, fillColor: on ? '#fbe3d4' : '#ffffff'});
+        b.create('text', [nodes[key][0], nodes[key][1], String(key).replace(/[a-z]+$/, '')], {fontSize:14, color: off ? '#bbbbbb' : '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    });
+};
+var dsLabel = function(b, x, y, text, color, anchor) {
+    return b.create('text', [x, y, text], {fontSize:13, color:color || '#777777', anchorX:anchor || 'left', anchorY:'middle', fixed:true, highlight:false});
+};
+var DS_NODES = {8:[11, 7], 3:[5, 5], 10:[14, 5], 1:[2, 3], 6:[8, 3], 14:[17, 3], 4:[6.5, 1], 7:[9.5, 1], 13:[15.5, 1]};
+var DS_EDGES = [[8, 3], [8, 10], [3, 1], [3, 6], [10, 14], [6, 4], [6, 7], [14, 13]];
+(function() {
+    var b = JXG.JSXGraph.initBoard('arbol-vocabulario', {boundingbox:[-1, 8.2, 24, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    dsTree(b, DS_NODES, DS_EDGES);
+    dsLabel(b, 12, 7.3, 'raíz', '#0072B2');
+    dsLabel(b, 0.2, 2.2, 'hoja', '#009E73');
+    dsLabel(b, 3.2, 5.6, 'padre de 1 y de 6', '#0072B2', 'right');
+    [0, 1, 2, 3].forEach(function(d) {
+        b.create('segment', [[19, 7 - 2 * d], [19.6, 7 - 2 * d]], {strokeColor:'#bbbbbb', strokeWidth:1, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+        dsLabel(b, 19.9, 7 - 2 * d, 'profundidad ' + d);
+    });
+})();
+</script>
+
+<p><br />
+En JS y en PHP el nodo de un árbol binario es el nodo de la lista doble con otros nombres para sus dos referencias:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">key</span> <span class="o">=</span> <span class="nx">key</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$left</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$right</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">int</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Llamo <code class="language-plaintext highlighter-rouge">key</code> (clave) al valor que guarda el nodo porque es el dato por el que vamos a buscar. En un uso real, junto a
+la clave se guardaría el resto de la información asociada a ella.</p>
+
+<h2 id="recorridos">Recorridos</h2>
+
+<p>En una lista sólo hay una forma razonable de visitar todos los elementos. En un árbol hay varias, según el momento en
+que visitemos cada nodo respecto a sus dos subárboles:</p>
+
+<ul>
+  <li><strong>Preorden</strong>: primero el nodo, después su subárbol izquierdo y después el derecho.</li>
+  <li><strong>Inorden</strong>: el subárbol izquierdo, el nodo y el subárbol derecho.</li>
+  <li><strong>Postorden</strong>: los dos subárboles y, al final, el nodo.</li>
+  <li><strong>Por niveles</strong>: todos los nodos de profundidad 0, después los de profundidad 1, y así sucesivamente.</li>
+</ul>
+
+<p>Los tres primeros son la misma función recursiva con la visita colocada en un sitio distinto, y se dice de ellos que
+recorren el árbol <strong>en profundidad</strong>, porque bajan hasta una hoja antes de pasar a la rama siguiente. El cuarto lo
+recorre <strong>en anchura</strong>, y en lugar de recursión necesita una cola (la estructura de la que sale primero lo que primero
+entró, que veremos en <em>Data structures IV</em>) en la que ir apuntando los hijos pendientes de visitar.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">function</span> <span class="nf">preOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">visit</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">visit</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+        <span class="nf">preOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span> <span class="nx">visit</span><span class="p">);</span>
+        <span class="nf">preOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">visit</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">inOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">visit</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">inOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span> <span class="nx">visit</span><span class="p">);</span>
+        <span class="nf">visit</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+        <span class="nf">inOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">visit</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">postOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">visit</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">postOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span> <span class="nx">visit</span><span class="p">);</span>
+        <span class="nf">postOrder</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">visit</span><span class="p">);</span>
+        <span class="nf">visit</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">levelOrder</span><span class="p">(</span><span class="nx">root</span><span class="p">,</span> <span class="nx">visit</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">queue</span> <span class="o">=</span> <span class="nx">root</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="p">[]</span> <span class="p">:</span> <span class="p">[</span><span class="nx">root</span><span class="p">];</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">queue</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="nx">queue</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+        <span class="nf">visit</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">queue</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">queue</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="n">inOrder</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">callable</span> <span class="nv">$visit</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">inOrder</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">,</span> <span class="nv">$visit</span><span class="p">);</span>
+        <span class="nv">$visit</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">);</span>
+        <span class="nf">inOrder</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">,</span> <span class="nv">$visit</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="n">levelOrder</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$root</span><span class="p">,</span> <span class="kt">callable</span> <span class="nv">$visit</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+    <span class="nv">$queue</span> <span class="o">=</span> <span class="nv">$root</span> <span class="o">===</span> <span class="kc">null</span> <span class="o">?</span> <span class="p">[]</span> <span class="o">:</span> <span class="p">[</span><span class="nv">$root</span><span class="p">];</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$queue</span><span class="p">);</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$queue</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
+        <span class="nv">$visit</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$queue</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$queue</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>(En PHP, <code class="language-plaintext highlighter-rouge">preOrder</code> y <code class="language-plaintext highlighter-rouge">postOrder</code> se obtienen moviendo de sitio la llamada a <code class="language-plaintext highlighter-rouge">$visit</code>, igual que en JS.) Sobre el
+árbol de la figura, los cuatro recorridos visitan los nodos en este orden:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Recorrido</th>
+      <th style="text-align: left">Orden de visita</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Preorden</td>
+      <td style="text-align: left">8, 3, 1, 6, 4, 7, 10, 14, 13</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Inorden</td>
+      <td style="text-align: left">1, 3, 4, 6, 7, 8, 10, 13, 14</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Postorden</td>
+      <td style="text-align: left">1, 4, 7, 6, 3, 13, 14, 10, 8</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Por niveles</td>
+      <td style="text-align: left">8, 3, 10, 1, 6, 14, 4, 7, 13</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Los cuatro visitan cada nodo una sola vez, es decir, son $O(n)$ en tiempo. En memoria, los recorridos en profundidad
+necesitan una llamada pendiente por cada nivel, $O(h)$ siendo $h$ la altura, y el recorrido por niveles necesita
+guardar en la cola un nivel entero, que puede tener hasta la mitad de los nodos del árbol.</p>
+
+<p>Cada uno tiene sus usos. El preorden visita a cada padre antes que a sus hijos, y es el orden en el que se copia o se
+imprime una jerarquía (es también el orden en que aparecen las etiquetas en un documento HTML, y por eso
+<code class="language-plaintext highlighter-rouge">document.querySelectorAll</code> devuelve los elementos en preorden). El postorden visita a los hijos antes que al padre, y
+es el orden en que hay que calcular el tamaño de un directorio o liberar un árbol. Nótese que el inorden de nuestra
+figura ha salido ordenado de menor a mayor. No es casualidad, y es de lo que trata el resto del post.</p>
+
+<h2 id="el-árbol-binario-de-búsqueda">El árbol binario de búsqueda</h2>
+
+<p>Un <strong>árbol binario de búsqueda</strong> (<em>binary search tree</em>, BST) es un árbol binario en el que todos los nodos cumplen
+una condición: las claves de su subárbol izquierdo son menores que la suya y las de su subárbol derecho son mayores.
+El árbol de la figura lo es. Por ejemplo, todo lo que cuelga a la izquierda del 8 (1, 3, 4, 6 y 7) es menor que 8, y
+dentro de ese subárbol, lo que cuelga a la derecha del 3 (4, 6 y 7) es mayor que 3.</p>
+
+<p>De la condición se sigue lo que acabamos de observar: el recorrido en inorden visita primero las claves menores que
+el nodo, después el nodo y después las mayores, y como eso ocurre en todos los subárboles, las claves salen ordenadas.</p>
+
+<h3 id="buscar">Buscar</h3>
+
+<p>La condición convierte cada comparación en un descarte. Para buscar una clave empezamos en la raíz: si la clave es
+la del nodo, hemos terminado; si es menor, sólo puede estar en el subárbol izquierdo, y si es mayor, sólo en el
+derecho. Repetimos en el hijo correspondiente hasta encontrarla o hasta llegar a una referencia nula, que significa
+que la clave no está. Es la misma idea de la búsqueda binaria, con la diferencia de que allí la mitad descartada la
+calculábamos con los índices y aquí viene dada por la forma del árbol.</p>
+
+<div id="arbol-busqueda" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('arbol-busqueda', {boundingbox:[-1, 8.2, 24, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    dsTree(b, DS_NODES, DS_EDGES, {marked:[8, 3, 6, 7]});
+    dsLabel(b, 12, 7.3, '7 < 8: a la izquierda', '#D55E00');
+    dsLabel(b, 3.9, 5.6, '7 > 3: a la derecha', '#D55E00', 'right');
+    dsLabel(b, 9.1, 3.3, '7 > 6: a la derecha', '#D55E00');
+    dsLabel(b, 10.6, 1, 'encontrado', '#D55E00');
+})();
+</script>
+
+<p><br />
+Para encontrar el 7 hemos visitado 4 de los 9 nodos, uno por nivel. En general, una búsqueda visita como mucho
+$h + 1$ nodos.</p>
+
+<h3 id="insertar">Insertar</h3>
+
+<p>Insertar es buscar. Bajamos por el árbol como si buscásemos la clave nueva y, si no está, la búsqueda termina en una
+referencia nula, que es justo el lugar donde la clave tendría que haber estado. Colgamos ahí un nodo nuevo, que por
+tanto siempre entra como hoja. Si la clave ya estaba, no hacemos nada (nuestro árbol no admite claves repetidas).</p>
+
+<h3 id="eliminar">Eliminar</h3>
+
+<p>Eliminar es la única operación con algo de dificultad, porque al quitar un nodo hay que recolocar lo que colgaba de
+él sin romper la condición. Hay tres casos:</p>
+
+<ul>
+  <li>El nodo es una hoja: se quita sin más.</li>
+  <li>El nodo tiene un solo hijo: ese hijo ocupa su lugar. Todo lo que cuelga del hijo estaba ya en el lado correcto del
+padre del nodo eliminado.</li>
+  <li>El nodo tiene dos hijos: buscamos su <strong>sucesor</strong>, la menor de las claves mayores que la suya, que es el nodo al que
+se llega bajando una vez a la derecha y después a la izquierda mientras se pueda. Copiamos la clave del sucesor en
+el nodo y eliminamos el sucesor de su posición original. Como el sucesor no tiene hijo izquierdo (si lo tuviera, no
+sería el menor), eliminarlo es uno de los dos casos anteriores.</li>
+</ul>
+
+<p>En la figura eliminamos el 3, que tiene dos hijos. Su sucesor es el 4: sigue siendo mayor que todo lo que queda a la
+izquierda (el 1) y menor que todo lo que queda a la derecha (el 6 y el 7), así que puede ocupar su sitio.</p>
+
+<div id="arbol-borrado" class="jxgbox" style="width:100%; min-height:320px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('arbol-borrado', {boundingbox:[0, 8.4, 25, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    dsTree(b, {8:[7.5, 7], 3:[4, 5], 10:[9.5, 5], 1:[2, 3], 6:[6, 3], 14:[11, 3], 4:[5, 1], 7:[7, 1], 13:[10, 1]}, DS_EDGES, {marked:[3, 4]});
+    dsTree(b, {8:[20, 7], 4:[16.5, 5], 10:[22, 5], 1:[14.5, 3], 6:[18.5, 3], 14:[23.5, 3], 7:[19.5, 1], 13:[22.5, 1]},
+           [[8, 4], [8, 10], [4, 1], [4, 6], [10, 14], [6, 7], [14, 13]], {marked:[4]});
+    b.create('arrow', [[11.8, 5], [13.6, 5]], {strokeColor:'#999999', strokeWidth:2, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+    dsLabel(b, 0.3, 7.8, 'antes: el 3 y su sucesor, el 4', '#D55E00');
+    dsLabel(b, 14, 7.8, 'después', '#D55E00');
+})();
+</script>
+
+<p><br /></p>
+
+<h3 id="la-implementación">La implementación</h3>
+
+<p>La búsqueda y la inserción bajan por una sola rama y se escriben cómodamente con un bucle. Para el borrado uso una
+función recursiva, <code class="language-plaintext highlighter-rouge">removeFrom</code>, que elimina la clave del subárbol que recibe y devuelve la raíz que le queda a ese
+subárbol, de modo que quien la llama sólo tiene que guardar el resultado en la referencia por la que bajó.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">BinarySearchTree</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(h)</span>
+    <span class="nf">has</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">===</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">key</span> <span class="o">&lt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="p">?</span> <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="p">:</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(h)</span>
+    <span class="nf">insert</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">created</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="nx">created</span><span class="p">;</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">++</span><span class="p">;</span>
+            <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">===</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="kd">const</span> <span class="nx">side</span> <span class="o">=</span> <span class="nx">key</span> <span class="o">&lt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="p">?</span> <span class="dl">'</span><span class="s1">left</span><span class="dl">'</span> <span class="p">:</span> <span class="dl">'</span><span class="s1">right</span><span class="dl">'</span><span class="p">;</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">[</span><span class="nx">side</span><span class="p">]</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">node</span><span class="p">[</span><span class="nx">side</span><span class="p">]</span> <span class="o">=</span> <span class="nx">created</span><span class="p">;</span>
+                <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">++</span><span class="p">;</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">[</span><span class="nx">side</span><span class="p">];</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(h)</span>
+    <span class="nf">remove</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">before</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">&lt;</span> <span class="nx">before</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// elimina key del subárbol que cuelga de node y devuelve la nueva raíz de ese subárbol</span>
+    <span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">&lt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+            <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">key</span> <span class="o">&gt;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">key</span><span class="p">);</span>
+            <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="kd">let</span> <span class="nx">successor</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">successor</span><span class="p">.</span><span class="nx">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">successor</span> <span class="o">=</span> <span class="nx">successor</span><span class="p">.</span><span class="nx">left</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="o">=</span> <span class="nx">successor</span><span class="p">.</span><span class="nx">key</span><span class="p">;</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span> <span class="nx">successor</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">BinarySearchTree</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$root</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$size</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="c1">// O(h)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">has</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">===</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$key</span> <span class="o">&lt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">?</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">:</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(h)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">insert</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$created</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span> <span class="o">=</span> <span class="nv">$created</span><span class="p">;</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">++</span><span class="p">;</span>
+            <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">===</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$side</span> <span class="o">=</span> <span class="nv">$key</span> <span class="o">&lt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">?</span> <span class="s1">'left'</span> <span class="o">:</span> <span class="s1">'right'</span><span class="p">;</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="nv">$side</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$node</span><span class="o">-&gt;</span><span class="nv">$side</span> <span class="o">=</span> <span class="nv">$created</span><span class="p">;</span>
+                <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">++</span><span class="p">;</span>
+                <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="nv">$side</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(h)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">remove</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$before</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span> <span class="o">&lt;</span> <span class="nv">$before</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// elimina $key del subárbol que cuelga de $node y devuelve la nueva raíz de ese subárbol</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">removeFrom</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">?Node</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">&lt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+            <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$key</span> <span class="o">&gt;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">,</span> <span class="nv">$key</span><span class="p">);</span>
+            <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">--</span><span class="p">;</span>
+            <span class="k">return</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$successor</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$successor</span> <span class="o">=</span> <span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">left</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">=</span> <span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">;</span>
+        <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">removeFrom</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">right</span><span class="p">,</span> <span class="nv">$successor</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Las tres operaciones devuelven un booleano (si la clave estaba, si se ha insertado, si se ha eliminado), y <code class="language-plaintext highlighter-rouge">size</code>
+lleva la cuenta de los nodos. En el caso de los dos hijos, <code class="language-plaintext highlighter-rouge">removeFrom</code> no decrementa <code class="language-plaintext highlighter-rouge">size</code> directamente: lo hace la
+llamada que elimina al sucesor.</p>
+
+<h2 id="el-coste-depende-de-la-altura">El coste depende de la altura</h2>
+
+<p>Las tres operaciones recorren un camino desde la raíz hacia abajo y hacen un trabajo constante en cada nodo, luego su
+coste es $O(h)$. La cuestión es cuánto vale $h$ para un árbol de $n$ nodos, y la respuesta depende de la forma del
+árbol.</p>
+
+<p>En el mejor caso todos los niveles están llenos. En la profundidad $d$ caben $2^d$ nodos, así que un árbol de altura
+$h$ tiene como mucho</p>
+
+\[1 + 2 + 4 + \dots + 2^h = 2^{h+1} - 1\]
+
+<p>nodos (la misma suma de potencias de 2 que nos salió con el <code class="language-plaintext highlighter-rouge">push</code> en el post II), y despejando, la altura mínima de
+un árbol de $n$ nodos es $\lfloor \log_2 n \rfloor$: 19 para un millón de claves. En el peor caso cada nodo tiene un
+solo hijo, el árbol es una lista enlazada con una referencia desaprovechada en cada nodo, y su altura es $n - 1$.</p>
+
+<p>Y la forma del árbol depende únicamente del orden en que se insertan las claves. Las mismas siete claves dan estos
+dos árboles:</p>
+
+<div id="arbol-formas" class="jxgbox" style="width:100%; min-height:380px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('arbol-formas', {boundingbox:[0, 14.6, 25, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    dsTree(b, {4:[6, 12.2], 2:[3, 10.2], 6:[9, 10.2], 1:[1.5, 8.2], 3:[4.5, 8.2], 5:[7.5, 8.2], 7:[10.5, 8.2]},
+           [[4, 2], [4, 6], [2, 1], [2, 3], [6, 5], [6, 7]]);
+    dsTree(b, {1:[14, 12.2], 2:[15.5, 10.4], 3:[17, 8.6], 4:[18.5, 6.8], 5:[20, 5], 6:[21.5, 3.2], 7:[23, 1.4]},
+           [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]]);
+    dsLabel(b, 0.5, 13.9, 'insertando 4, 2, 6, 1, 3, 5, 7: altura 2');
+    dsLabel(b, 13, 13.9, 'insertando 1, 2, 3, 4, 5, 6, 7: altura 6');
+})();
+</script>
+
+<p><br />
+El segundo caso no es rebuscado. Insertar claves que ya vienen ordenadas (identificadores correlativos, fechas, un
+fichero ordenado alfabéticamente) es de lo más habitual, y es exactamente lo que degenera el árbol.</p>
+
+<p>Para ver qué ocurre entre los dos extremos construyo el árbol con $n$ claves barajadas y con las mismas claves en
+orden, y mido su altura y el número medio de nodos que visita <code class="language-plaintext highlighter-rouge">has</code> para encontrar cada una de las claves (la
+profundidad media más uno):</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="c1">// generador de Park-Miller: da la misma secuencia en JS y en PHP</span>
+<span class="kd">let</span> <span class="nx">seed</span> <span class="o">=</span> <span class="mi">2027</span><span class="p">;</span>
+<span class="kd">function</span> <span class="nf">random</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nx">seed</span> <span class="o">=</span> <span class="nx">seed</span> <span class="o">*</span> <span class="mi">48271</span> <span class="o">%</span> <span class="mi">2147483647</span><span class="p">;</span>
+    <span class="k">return</span> <span class="nx">seed</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">shuffled</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">keys</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">n</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">keys</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="nx">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">j</span> <span class="o">=</span> <span class="nf">random</span><span class="p">()</span> <span class="o">%</span> <span class="p">(</span><span class="nx">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+        <span class="p">[</span><span class="nx">keys</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span> <span class="nx">keys</span><span class="p">[</span><span class="nx">j</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="nx">keys</span><span class="p">[</span><span class="nx">j</span><span class="p">],</span> <span class="nx">keys</span><span class="p">[</span><span class="nx">i</span><span class="p">]];</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">keys</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// altura y nodos visitados de media por búsqueda, nivel a nivel y sin recursión</span>
+<span class="kd">function</span> <span class="nf">measure</span><span class="p">(</span><span class="nx">tree</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">height</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+    <span class="kd">let</span> <span class="nx">depths</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kd">let</span> <span class="nx">level</span> <span class="o">=</span> <span class="nx">tree</span><span class="p">.</span><span class="nx">root</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="p">[]</span> <span class="p">:</span> <span class="p">[</span><span class="nx">tree</span><span class="p">.</span><span class="nx">root</span><span class="p">];</span>
+    <span class="k">while </span><span class="p">(</span><span class="nx">level</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">height</span><span class="o">++</span><span class="p">;</span>
+        <span class="nx">depths</span> <span class="o">+=</span> <span class="nx">height</span> <span class="o">*</span> <span class="nx">level</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
+        <span class="kd">const</span> <span class="nx">next</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">node</span> <span class="k">of</span> <span class="nx">level</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="nx">next</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">);</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="nx">next</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nx">level</span> <span class="o">=</span> <span class="nx">next</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span> <span class="nx">height</span><span class="p">,</span> <span class="na">visited</span><span class="p">:</span> <span class="nx">depths</span> <span class="o">/</span> <span class="nx">tree</span><span class="p">.</span><span class="nx">size</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">};</span>
+<span class="p">}</span>
+
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">n</span> <span class="k">of</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">100000</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">])</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">tree</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">BinarySearchTree</span><span class="p">();</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">key</span> <span class="k">of</span> <span class="nf">shuffled</span><span class="p">(</span><span class="nx">n</span><span class="p">))</span> <span class="p">{</span>
+        <span class="nx">tree</span><span class="p">.</span><span class="nf">insert</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span> <span class="nf">measure</span><span class="p">(</span><span class="nx">tree</span><span class="p">));</span>
+<span class="p">}</span></code></pre></figure>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$n$</th>
+      <th style="text-align: center">altura mínima</th>
+      <th style="text-align: center">barajadas: altura</th>
+      <th style="text-align: center">barajadas: nodos visitados</th>
+      <th style="text-align: center">en orden: altura</th>
+      <th style="text-align: center">en orden: nodos visitados</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">9</td>
+      <td style="text-align: center">19</td>
+      <td style="text-align: center">11,62</td>
+      <td style="text-align: center">999</td>
+      <td style="text-align: center">500,5</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10.000</td>
+      <td style="text-align: center">13</td>
+      <td style="text-align: center">28</td>
+      <td style="text-align: center">16,19</td>
+      <td style="text-align: center">9.999</td>
+      <td style="text-align: center">5.000,5</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">16</td>
+      <td style="text-align: center">41</td>
+      <td style="text-align: center">21,27</td>
+      <td style="text-align: center">99.999</td>
+      <td style="text-align: center">50.000,5</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">19</td>
+      <td style="text-align: center">51</td>
+      <td style="text-align: center">25,29</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Son recuentos y no tiempos, así que no dependen de la máquina. Los he obtenido con Node v24.13.1, y la traducción
+directa a PHP 8.5.12, con el mismo generador, da exactamente las mismas cifras (en PHP las columnas “en orden” sólo las
+he ejecutado hasta $n = 10.000$). La casilla del millón de claves en orden está vacía porque construir ese árbol
+requiere $n(n-1)/2 \approx 5 \cdot 10^{11}$ comparaciones: cada inserción tiene que recorrer todos los nodos
+anteriores.</p>
+
+<p>De la tabla se pueden sacar dos conclusiones. La primera es que, con las claves barajadas, el árbol queda lejos de
+ser perfecto (altura 51 frente a 19 para un millón de claves) pero una búsqueda visita de media unos 25 nodos, apenas
+1,3 veces el mínimo. Está demostrado que insertando en orden aleatorio la profundidad media crece como
+$2 \ln n \approx 1{,}39 \log_2 n$ (ver <a href="https://en.wikipedia.org/wiki/Random_binary_tree" target="_blank" rel="noopener noreferrer">Random binary tree</a>), es
+decir, el caso medio es $O(\log n)$. La segunda es que con las claves en orden la búsqueda media visita la mitad de
+los nodos, igual que la búsqueda lineal del post II: el peor caso es $O(n)$.</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Operación</th>
+      <th style="text-align: center"><em>Array</em> ordenado</th>
+      <th style="text-align: center">Lista enlazada</th>
+      <th style="text-align: center">BST, caso medio</th>
+      <th style="text-align: center">BST, peor caso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Buscar</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$, dado el nodo</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eliminar</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$, dado el nodo</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mínimo y máximo</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrer en orden</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n \log n)$, ordenando antes</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(El mínimo de un BST es el nodo al que se llega bajando siempre a la izquierda, y el máximo, bajando siempre a la
+derecha.) El “caso medio” de la tabla supone inserciones en orden aleatorio. Con borrados de por medio el análisis se
+complica, porque sustituir siempre por el sucesor va descompensando el árbol hacia un lado, pero la conclusión
+práctica es la misma: un BST sin más garantías funciona bien mientras nadie le dé las claves ordenadas.</p>
+
+<h2 id="en-js-y-en-php">En JS y en PHP</h2>
+
+<p>Ninguno de nuestros dos lenguajes ofrece un árbol binario de búsqueda.</p>
+
+<p>En JS, las colecciones con clave son <code class="language-plaintext highlighter-rouge">Map</code> y <code class="language-plaintext highlighter-rouge">Set</code>, y en V8 son tablas hash que conservan el orden de inserción (la
+clase <a href="https://github.com/v8/v8/blob/main/src/objects/ordered-hash-table.h" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">OrderedHashTable</code></a>, que su propio código
+describe como “a HashTable with Object keys that preserves insertion order”). Recorrer un <code class="language-plaintext highlighter-rouge">Map</code> devuelve las claves en
+el orden en que se insertaron, no de menor a mayor.</p>
+
+<p>En PHP el <code class="language-plaintext highlighter-rouge">array</code> es, como vimos en el <a href="/data-structures/2017/09/24/data-structures-en-js-y-php.html">primer post</a>, un mapa ordenado por inserción, y las estructuras de la
+<a href="https://www.php.net/manual/es/spl.datastructures.php" target="_blank" rel="noopener noreferrer">SPL</a> son listas dobles, montículos, <em>arrays</em> de tamaño fijo y
+<code class="language-plaintext highlighter-rouge">SplObjectStorage</code>. Tampoco hay ninguna colección que mantenga sus claves ordenadas.</p>
+
+<p>Por tanto, quien necesita datos ordenados en estos lenguajes suele recurrir a una tabla hash para buscar por clave
+(la veremos en <em>Data structures V</em>) y a ordenar con <code class="language-plaintext highlighter-rouge">sort</code> cuando hace falta el orden, o a mantener un <em>array</em>
+ordenado si las inserciones son pocas. Lo que una tabla hash no puede hacer, y un árbol de búsqueda sí, son las
+consultas que dependen del orden: la clave mínima, la siguiente a una dada o todas las que caen en un intervalo.</p>
+
+<p>Los árboles sin la condición de búsqueda sí están por todas partes. El DOM es un árbol (cada nodo tiene <code class="language-plaintext highlighter-rouge">parentNode</code>
+y <code class="language-plaintext highlighter-rouge">children</code>), el JSON que devuelve <code class="language-plaintext highlighter-rouge">JSON.parse</code> o <code class="language-plaintext highlighter-rouge">json_decode</code> es un árbol de objetos y <em>arrays</em>, y lo primero que
+hacen V8 y PHP con nuestro código es convertirlo en un árbol de sintaxis.</p>
+
+<h3 id="la-recursión-y-la-pila">La recursión y la pila</h3>
+
+<p>Hay un detalle práctico que diferencia a los dos lenguajes. Un recorrido recursivo tiene tantas llamadas pendientes
+como niveles tiene el árbol, y con un árbol degenerado eso son $n$ llamadas anidadas. He construido árboles
+degenerados cada vez más altos y he ejecutado sobre ellos el <code class="language-plaintext highlighter-rouge">inOrder</code> recursivo de más arriba:</p>
+
+<ul>
+  <li>En Node v24.13.1, con el tamaño de pila por defecto, funciona hasta unos 8.900 nodos. A partir de ahí lanza
+<code class="language-plaintext highlighter-rouge">RangeError: Maximum call stack size exceeded</code> (la cifra exacta depende de lo que ocupe cada llamada: con
+<code class="language-plaintext highlighter-rouge">removeFrom</code>, que tiene más variables, el límite baja a unos 7.800).</li>
+  <li>En PHP 8.5.12 recorre sin problemas un árbol degenerado de un millón de nodos (con <code class="language-plaintext highlighter-rouge">memory_limit</code> a 2 GB), lo que
+indica que las llamadas entre funciones escritas en PHP no consumen la pila del proceso, y lo que las limita es la
+memoria. PHP sí protege su pila interna desde la versión 8.3: la directiva
+<a href="https://www.php.net/manual/en/migration83.other-changes.php" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">zend.max_allowed_stack_size</code></a> hace que se lance un
+<code class="language-plaintext highlighter-rouge">Error</code> cuando se agota, en lugar de terminar con el <em>segmentation fault</em> que vimos en el post de las listas
+enlazadas al liberar una lista muy larga.</li>
+</ul>
+
+<p>Con un árbol de altura logarítmica el problema no existe (51 llamadas anidadas para un millón de claves barajadas),
+pero es un motivo más para no dejar que el árbol degenere, y la razón por la que <code class="language-plaintext highlighter-rouge">has</code> e <code class="language-plaintext highlighter-rouge">insert</code> están escritos con
+un bucle.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Un árbol está formado por nodos con varias referencias a otros nodos, sus hijos. La raíz no tiene padre, las hojas
+no tienen hijos y la altura es la mayor profundidad.</li>
+  <li>Un árbol binario se puede recorrer en preorden, inorden y postorden (en profundidad, con recursión) o por niveles
+(en anchura, con una cola). Todos son $O(n)$.</li>
+  <li>En un árbol binario de búsqueda, las claves del subárbol izquierdo de cada nodo son menores que la suya y las del
+derecho, mayores. Su recorrido en inorden da las claves ordenadas.</li>
+  <li>Buscar, insertar y eliminar son $O(h)$. La altura $h$ va de $\lfloor \log_2 n \rfloor$ a $n - 1$ según el orden de
+inserción: con un millón de claves barajadas una búsqueda visita 25 nodos de media, y con las claves en orden el
+árbol degenera en una lista.</li>
+  <li>Ni JS ni PHP traen un árbol de búsqueda: <code class="language-plaintext highlighter-rouge">Map</code>, <code class="language-plaintext highlighter-rouge">Set</code> y el <code class="language-plaintext highlighter-rouge">array</code> de PHP son tablas hash ordenadas por inserción.</li>
+  <li>En Node un recorrido recursivo agota la pila a partir de unos 8.900 niveles; en PHP el límite es la memoria.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures VIII</em>, veremos los árboles balanceados, que se reorganizan en cada inserción y
+en cada borrado para garantizar una altura $O(\log n)$ sea cual sea el orden de las claves, y los árboles B que
+utilizan las bases de datos.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

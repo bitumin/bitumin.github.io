@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures X: Grafos | Mitxel Moriana</title>
+  <meta name="description" content="Grafos en JavaScript y PHP: lista y matriz de adyacencia, recorridos en anchura y en profundidad, orden topológico, el camino más corto con Dijkstra y los grafos que recorren los recolectores de basura de V8 y PHP.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/22/data-structures-X.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures X: Grafos">
+  <meta property="og:description" content="Grafos en JavaScript y PHP: lista y matriz de adyacencia, recorridos en anchura y en profundidad, orden topológico, el camino más corto con Dijkstra y los grafos que recorren los recolectores de basura de V8 y PHP.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/22/data-structures-X.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-22T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures X: Grafos">
+  <meta name="twitter:description" content="Grafos en JavaScript y PHP: lista y matriz de adyacencia, recorridos en anchura y en profundidad, orden topológico, el camino más corto con Dijkstra y los grafos que recorren los recolectores de basura de V8 y PHP.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures X: Grafos",
+    "description": "Grafos en JavaScript y PHP: lista y matriz de adyacencia, recorridos en anchura y en profundidad, orden topológico, el camino más corto con Dijkstra y los grafos que recorren los recolectores de basura de V8 y PHP.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-22T00:00:00+01:00",
+    "dateModified": "2026-11-22T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/22/data-structures-X.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/22/data-structures-X.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures X
+            
+            <br><span class="post-subtitle">Grafos</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-22T00:00:00+01:00" itemprop="datePublished">22 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="cuando-cualquiera-puede-apuntar-a-cualquiera">Cuando cualquiera puede apuntar a cualquiera</h2>
+
+<p>En una lista enlazada cada nodo apunta al siguiente, y en un árbol, a sus hijos, con la condición de que cada nodo
+tenga un único padre. Un <strong>grafo</strong> es lo que queda al quitar todas las condiciones: un conjunto de <strong>nodos</strong> (o
+vértices) y un conjunto de <strong>aristas</strong> que conectan pares de nodos, sin ninguna restricción sobre quién se conecta
+con quién. Las listas y los árboles son, por tanto, casos particulares de grafo.</p>
+
+<p>Con esa libertad se puede representar casi cualquier cosa hecha de relaciones: un mapa de carreteras, los enlaces
+entre páginas web, quién sigue a quién en una red social, qué paquetes necesita cada paquete o los objetos de un
+programa y las referencias que se guardan unos a otros. El vocabulario mínimo es este:</p>
+
+<ul>
+  <li>Un grafo es <strong>dirigido</strong> si sus aristas tienen sentido (A sigue a B no implica que B siga a A) y <strong>no dirigido</strong> si
+no lo tienen (si hay carretera de A a B, la hay de B a A).</li>
+  <li>Los nodos conectados con uno dado por una arista son sus <strong>vecinos</strong>.</li>
+  <li>Un <strong>camino</strong> es una secuencia de nodos en la que cada uno es vecino del anterior, y un <strong>ciclo</strong>, un camino que
+termina donde empezó.</li>
+  <li>Un grafo es <strong>ponderado</strong> si cada arista lleva un número, su <strong>peso</strong> (los kilómetros de la carretera).</li>
+</ul>
+
+<p>Llamaré $n$ al número de nodos y $m$ al de aristas. Este será nuestro ejemplo, un grafo no dirigido de 7 nodos y 8
+aristas (los números junto a las aristas son pesos, que no usaremos hasta el final):</p>
+
+<div id="grafo" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+var DS_PLACES = {A:[2, 4.6], B:[6, 7], C:[6, 1.8], D:[10.5, 5.6], E:[12.5, 1.6], F:[15.5, 4.6], G:[20, 4.6]};
+var DS_LINKS = [['A', 'B', 4], ['A', 'C', 1], ['A', 'D', 9], ['B', 'D', 1], ['C', 'E', 8], ['D', 'F', 3], ['E', 'F', 2], ['F', 'G', 6]];
+// dibuja el grafo de ejemplo: colors = {nodo: color}, marked = aristas resaltadas, como 'A-B'
+var dsGraph = function(id, colors, marked, weights) {
+    var b = JXG.JSXGraph.initBoard(id, {boundingbox:[0, 8.4, 22, 0.4], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    DS_LINKS.forEach(function(e) {
+        var on = marked.indexOf(e[0] + '-' + e[1]) !== -1;
+        var p = DS_PLACES[e[0]], q = DS_PLACES[e[1]];
+        b.create('segment', [p, q], {strokeColor: on ? '#D55E00' : '#777777', strokeWidth: on ? 3.5 : 1.5, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+        if (weights) {
+            b.create('text', [(p[0] + q[0]) / 2 + 0.25, (p[1] + q[1]) / 2 + 0.45, String(e[2])], {fontSize:12, color: on ? '#D55E00' : '#999999', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+        }
+    });
+    Object.keys(DS_PLACES).forEach(function(key) {
+        b.create('point', DS_PLACES[key], {size:13, face:'o', name:'', fixed:true, highlight:false, showInfobox:false, strokeColor:colors[key] || '#555555', strokeWidth:2, fillColor:'#ffffff'});
+        b.create('text', [DS_PLACES[key][0], DS_PLACES[key][1], key], {fontSize:14, color:'#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    });
+    return b;
+};
+dsGraph('grafo', {}, [], true);
+</script>
+
+<p><br /></p>
+
+<h2 id="dos-formas-de-guardarlo">Dos formas de guardarlo</h2>
+
+<p>Un grafo no tiene raíz ni cabeza desde la que alcanzar todo lo demás, así que hay que guardar la colección completa
+de nodos y, para cada uno, sus aristas. Hay dos formas clásicas de hacerlo.</p>
+
+<p>La <strong>matriz de adyacencia</strong> es una tabla de $n \times n$ en la que la casilla de la fila $i$ y la columna $j$ dice si
+hay arista del nodo $i$ al nodo $j$ (o su peso). Para nuestro grafo:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center"> </th>
+      <th style="text-align: center">A</th>
+      <th style="text-align: center">B</th>
+      <th style="text-align: center">C</th>
+      <th style="text-align: center">D</th>
+      <th style="text-align: center">E</th>
+      <th style="text-align: center">F</th>
+      <th style="text-align: center">G</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center"><strong>A</strong></td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>B</strong></td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>C</strong></td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>D</strong></td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>E</strong></td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>F</strong></td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>G</strong></td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">0</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">0</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(Es simétrica porque el grafo no es dirigido.) La <strong>lista de adyacencia</strong> guarda, para cada nodo, la lista de sus
+vecinos:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">adjacency</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">([</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">A</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">B</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">C</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">D</span><span class="dl">'</span><span class="p">]],</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">B</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">A</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">D</span><span class="dl">'</span><span class="p">]],</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">C</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">A</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">E</span><span class="dl">'</span><span class="p">]],</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">D</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">A</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">B</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">F</span><span class="dl">'</span><span class="p">]],</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">E</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">C</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">F</span><span class="dl">'</span><span class="p">]],</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">F</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">D</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">E</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">G</span><span class="dl">'</span><span class="p">]],</span>
+    <span class="p">[</span><span class="dl">'</span><span class="s1">G</span><span class="dl">'</span><span class="p">,</span> <span class="p">[</span><span class="dl">'</span><span class="s1">F</span><span class="dl">'</span><span class="p">]],</span>
+<span class="p">]);</span></code></pre></figure>
+
+<p>Lo que cuesta cada una:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">Matriz de adyacencia</th>
+      <th style="text-align: center">Lista de adyacencia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Memoria</td>
+      <td style="text-align: center">$O(n^2)$</td>
+      <td style="text-align: center">$O(n + m)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">¿Hay arista entre dos nodos dados?</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(\text{vecinos del nodo})$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrer los vecinos de un nodo</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\text{vecinos del nodo})$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Añadir una arista</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La matriz responde en $O(1)$ a la pregunta de si dos nodos están conectados, pero ocupa $n^2$ casillas haya las
+aristas que haya, y para conocer los vecinos de un nodo hay que leer su fila entera. La lista ocupa lo que ocupan las
+aristas. Y casi todos los grafos reales tienen muchas menos aristas de las $n^2$ posibles (se dice que son
+<strong>dispersos</strong>): un cruce de carreteras conecta con tres o cuatro cruces, no con todos los del país. Por eso la lista
+de adyacencia es la representación habitual, y es la que usaré. La matriz queda para grafos pequeños o muy densos.</p>
+
+<p>En JS la lista de adyacencia es un <code class="language-plaintext highlighter-rouge">Map</code> de nodo a <em>array</em> de vecinos, y en PHP, un <code class="language-plaintext highlighter-rouge">array</code> de <em>arrays</em>. Para poder
+guardar pesos, cada vecino va acompañado del peso de su arista:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">Graph</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">directed</span> <span class="o">=</span> <span class="kc">false</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">directed</span> <span class="o">=</span> <span class="nx">directed</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">adjacency</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">();</span>     <span class="c1">// nodo -&gt; lista de [vecino, peso]</span>
+    <span class="p">}</span>
+
+    <span class="nf">addNode</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">node</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="p">[]);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nf">addEdge</span><span class="p">(</span><span class="k">from</span><span class="p">,</span> <span class="nx">to</span><span class="p">,</span> <span class="nx">weight</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nf">addNode</span><span class="p">(</span><span class="k">from</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nf">addNode</span><span class="p">(</span><span class="nx">to</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="k">from</span><span class="p">).</span><span class="nf">push</span><span class="p">([</span><span class="nx">to</span><span class="p">,</span> <span class="nx">weight</span><span class="p">]);</span>
+        <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">directed</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">to</span><span class="p">).</span><span class="nf">push</span><span class="p">([</span><span class="k">from</span><span class="p">,</span> <span class="nx">weight</span><span class="p">]);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nf">neighbors</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">Graph</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">array</span> <span class="nv">$adjacency</span> <span class="o">=</span> <span class="p">[];</span>       <span class="c1">// nodo =&gt; lista de [vecino, peso]</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">bool</span> <span class="nv">$directed</span> <span class="o">=</span> <span class="kc">false</span><span class="p">)</span> <span class="p">{}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">addNode</span><span class="p">(</span><span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$node</span><span class="p">]</span> <span class="o">??=</span> <span class="p">[];</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">addEdge</span><span class="p">(</span><span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$from</span><span class="p">,</span> <span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$to</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$weight</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">addNode</span><span class="p">(</span><span class="nv">$from</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">addNode</span><span class="p">(</span><span class="nv">$to</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$from</span><span class="p">][]</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$to</span><span class="p">,</span> <span class="nv">$weight</span><span class="p">];</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">directed</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$to</span><span class="p">][]</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$from</span><span class="p">,</span> <span class="nv">$weight</span><span class="p">];</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>En un grafo no dirigido cada arista se guarda dos veces, una en la lista de cada extremo. Los nodos pueden ser
+cualquier valor que sirva de clave: en JS, cualquier cosa (un <code class="language-plaintext highlighter-rouge">Map</code> admite objetos como claves); en PHP, enteros o
+cadenas, que es lo que admite un <code class="language-plaintext highlighter-rouge">array</code> (para usar objetos como nodos está <code class="language-plaintext highlighter-rouge">SplObjectStorage</code>).</p>
+
+<h2 id="recorrer-un-grafo">Recorrer un grafo</h2>
+
+<p>Recorrer un grafo es visitar todos los nodos alcanzables desde uno dado siguiendo las aristas. Es lo mismo que
+hacíamos con los árboles en el post VII, con una diferencia que lo cambia todo: en un grafo hay ciclos y varios
+caminos hacia un mismo nodo, así que hay que llevar la cuenta de los nodos ya visitados para no entrar en un bucle
+infinito ni visitar dos veces lo mismo. Los dos recorridos de entonces, en anchura y en profundidad, siguen siendo
+los dos fundamentales.</p>
+
+<h3 id="en-anchura">En anchura</h3>
+
+<p>El <strong>recorrido en anchura</strong> (<em>breadth-first search</em>, BFS) visita primero el nodo de partida, después todos sus
+vecinos, después los vecinos de sus vecinos que no haya visto, y así sucesivamente, como una mancha de aceite. Es el
+recorrido por niveles de los árboles, y se hace con una cola: sacamos un nodo, miramos sus vecinos y añadimos al final
+de la cola los que no hubiéramos visto.</p>
+
+<p>Tiene una propiedad muy útil. Como visita los nodos por orden de distancia al origen, la primera vez que llega a un
+nodo lo hace por un camino con el menor número posible de aristas. Basta con apuntar esa distancia al encolar cada
+nodo para tener el camino más corto (en número de aristas) desde el origen a todos los demás.</p>
+
+<div id="grafo-bfs" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = dsGraph('grafo-bfs', {A:'#D55E00', B:'#0072B2', C:'#0072B2', D:'#0072B2', E:'#009E73', F:'#009E73', G:'#CC79A7'}, [], false);
+    var label = function(x, y, text, color) {
+        b.create('text', [x, y, text], {fontSize:12, color:color, anchorX:'left', anchorY:'middle', fixed:true, highlight:false});
+    };
+    label(0.4, 7.9, 'origen', '#D55E00');
+    label(3.4, 7.9, 'a 1 arista', '#0072B2');
+    label(7.6, 7.9, 'a 2 aristas', '#009E73');
+    label(12.2, 7.9, 'a 3 aristas', '#CC79A7');
+})();
+</script>
+
+<p><br /></p>
+
+<h3 id="en-profundidad">En profundidad</h3>
+
+<p>El <strong>recorrido en profundidad</strong> (<em>depth-first search</em>, DFS) hace lo contrario: desde cada nodo avanza hacia el
+primer vecino que no haya visitado, y desde ese hacia el primero de los suyos, hasta llegar a un nodo sin vecinos
+nuevos. Entonces retrocede hasta el último nodo al que le quedaba algún vecino por visitar y continúa por ahí. Es el
+preorden de los árboles, y la forma natural de escribirlo es recursiva. También se puede escribir con una pila
+explícita (la estructura de la que sale primero lo último que entró, la otra protagonista de <em>Data structures IV</em>),
+que es lo que he hecho, por un motivo que veremos más abajo.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="c1">// recorrido en anchura: aristas del camino más corto desde start a cada nodo</span>
+<span class="kd">function</span> <span class="nf">bfs</span><span class="p">(</span><span class="nx">graph</span><span class="p">,</span> <span class="nx">start</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">distance</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">([[</span><span class="nx">start</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]);</span>
+    <span class="kd">const</span> <span class="nx">queue</span> <span class="o">=</span> <span class="p">[</span><span class="nx">start</span><span class="p">];</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">queue</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="nx">queue</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">next</span><span class="p">]</span> <span class="k">of</span> <span class="nx">graph</span><span class="p">.</span><span class="nf">neighbors</span><span class="p">(</span><span class="nx">node</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">distance</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">next</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">distance</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">next</span><span class="p">,</span> <span class="nx">distance</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+                <span class="nx">queue</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">next</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">distance</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// recorrido en profundidad con una pila explícita: nodos en el orden de visita</span>
+<span class="kd">function</span> <span class="nf">dfs</span><span class="p">(</span><span class="nx">graph</span><span class="p">,</span> <span class="nx">start</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">visited</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">();</span>
+    <span class="kd">const</span> <span class="nx">order</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="kd">const</span> <span class="nx">stack</span> <span class="o">=</span> <span class="p">[</span><span class="nx">start</span><span class="p">];</span>
+    <span class="k">while </span><span class="p">(</span><span class="nx">stack</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="nx">stack</span><span class="p">.</span><span class="nf">pop</span><span class="p">();</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">visited</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">node</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">continue</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">visited</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="nx">order</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="kd">const</span> <span class="nx">neighbors</span> <span class="o">=</span> <span class="nx">graph</span><span class="p">.</span><span class="nf">neighbors</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="c1">// al revés, para visitar primero al primer vecino</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="nx">neighbors</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">visited</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">neighbors</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]))</span> <span class="p">{</span>
+                <span class="nx">stack</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">neighbors</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">order</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="c1">// recorrido en anchura: aristas del camino más corto desde $start a cada nodo</span>
+<span class="k">function</span> <span class="n">bfs</span><span class="p">(</span><span class="kt">Graph</span> <span class="nv">$graph</span><span class="p">,</span> <span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$start</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+    <span class="nv">$distance</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$start</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">];</span>
+    <span class="nv">$queue</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SplQueue</span><span class="p">();</span>
+    <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">enqueue</span><span class="p">(</span><span class="nv">$start</span><span class="p">);</span>
+    <span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">dequeue</span><span class="p">();</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$node</span><span class="p">]</span> <span class="k">as</span> <span class="p">[</span><span class="nv">$next</span><span class="p">])</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">isset</span><span class="p">(</span><span class="nv">$distance</span><span class="p">[</span><span class="nv">$next</span><span class="p">]))</span> <span class="p">{</span>
+                <span class="nv">$distance</span><span class="p">[</span><span class="nv">$next</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$distance</span><span class="p">[</span><span class="nv">$node</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+                <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">enqueue</span><span class="p">(</span><span class="nv">$next</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$distance</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// recorrido en profundidad con una pila explícita: nodos en el orden de visita</span>
+<span class="k">function</span> <span class="n">dfs</span><span class="p">(</span><span class="kt">Graph</span> <span class="nv">$graph</span><span class="p">,</span> <span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$start</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+    <span class="nv">$visited</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="nv">$stack</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$start</span><span class="p">];</span>
+    <span class="k">while</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$stack</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nb">array_pop</span><span class="p">(</span><span class="nv">$stack</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$visited</span><span class="p">[</span><span class="nv">$node</span><span class="p">]))</span> <span class="p">{</span>
+            <span class="k">continue</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$visited</span><span class="p">[</span><span class="nv">$node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+        <span class="c1">// al revés, para visitar primero al primer vecino</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nb">array_reverse</span><span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$node</span><span class="p">])</span> <span class="k">as</span> <span class="p">[</span><span class="nv">$next</span><span class="p">])</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">isset</span><span class="p">(</span><span class="nv">$visited</span><span class="p">[</span><span class="nv">$next</span><span class="p">]))</span> <span class="p">{</span>
+                <span class="nv">$stack</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$next</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nb">array_keys</span><span class="p">(</span><span class="nv">$visited</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Sobre nuestro grafo, y partiendo de A:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Recorrido</th>
+      <th style="text-align: left">Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">bfs</code></td>
+      <td style="text-align: left">A: 0, B: 1, C: 1, D: 1, E: 2, F: 2, G: 3</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">dfs</code></td>
+      <td style="text-align: left">A, B, D, F, E, C, G</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El <code class="language-plaintext highlighter-rouge">dfs</code> baja por A, B, D, F y E antes de retroceder, y por eso C, que es vecino directo de A, aparece casi al final.</p>
+
+<p>Algunas notas sobre el código:</p>
+
+<ul>
+  <li>En JS la cola del <code class="language-plaintext highlighter-rouge">bfs</code> es un <em>array</em> que recorremos con un índice, sin sacar nunca los elementos, porque <code class="language-plaintext highlighter-rouge">shift</code>
+desplaza todo el <em>array</em> y cuesta $O(n)$. En PHP uso <code class="language-plaintext highlighter-rouge">SplQueue</code>, que como vimos en el <a href="/data-structures/2026/10/25/data-structures-III.html">post de las listas enlazadas</a>
+es una lista doble con <code class="language-plaintext highlighter-rouge">enqueue</code> y <code class="language-plaintext highlighter-rouge">dequeue</code> en $O(1)$.</li>
+  <li>Los nodos visitados se guardan en un <code class="language-plaintext highlighter-rouge">Map</code> o un <code class="language-plaintext highlighter-rouge">Set</code> (en PHP, en las claves de un <code class="language-plaintext highlighter-rouge">array</code>), que responden en
+$O(1)$ de media a la pregunta de si un nodo ya está dentro.</li>
+  <li>Un nodo puede entrar varias veces en la pila del <code class="language-plaintext highlighter-rouge">dfs</code>, una por cada vecino que lo encuentra antes de que sea
+visitado. Por eso se comprueba de nuevo al sacarlo.</li>
+</ul>
+
+<p>Los dos recorridos visitan cada nodo una vez y miran cada arista una vez desde cada extremo, de modo que cuestan
+$O(n + m)$ con una lista de adyacencia. Con una matriz serían $O(n^2)$, porque para conocer los vecinos de cada nodo
+hay que leer una fila entera. La diferencia, contada sobre grafos generados al azar con cinco aristas por nodo:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$n$</th>
+      <th style="text-align: center">$m$</th>
+      <th style="text-align: center">vecinos examinados por <code class="language-plaintext highlighter-rouge">bfs</code> (lista)</th>
+      <th style="text-align: center">casillas que habría que leer (matriz)</th>
+      <th style="text-align: center">distancia media desde el origen</th>
+      <th style="text-align: center">distancia máxima</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">5.000</td>
+      <td style="text-align: center">10.000</td>
+      <td style="text-align: center">$10^6$</td>
+      <td style="text-align: center">3,13</td>
+      <td style="text-align: center">4</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10.000</td>
+      <td style="text-align: center">50.000</td>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">$10^8$</td>
+      <td style="text-align: center">4,00</td>
+      <td style="text-align: center">6</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">500.000</td>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">$10^{10}$</td>
+      <td style="text-align: center">4,89</td>
+      <td style="text-align: center">7</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(Los grafos se generan con el mismo generador pseudoaleatorio de los posts anteriores, y las distancias coinciden en
+Node v24.13.1 y en PHP 8.5.12.) Las dos últimas columnas son una curiosidad que merece un comentario: en un grafo con
+aristas al azar todo está muy cerca de todo. Con cien mil nodos y cinco aristas por nodo, ningún nodo queda a más de
+7 saltos del origen.</p>
+
+<h2 id="orden-topológico">Orden topológico</h2>
+
+<p>Muchos grafos dirigidos representan dependencias: una arista de A a B significa que A tiene que ir antes que B. Las
+tareas de un despliegue, por ejemplo:</p>
+
+<div id="grafo-tareas" class="jxgbox" style="width:100%; min-height:300px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('grafo-tareas', {boundingbox:[0, 8, 22, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var places = {clonar:[1.8, 4], instalar:[5.8, 4], lint:[10.3, 6.6], compilar:[10.3, 2.6], tests:[14.8, 4.2], empaquetar:[14.8, 1], desplegar:[19.8, 4]};
+    var links = [['clonar', 'instalar'], ['instalar', 'lint'], ['instalar', 'compilar'], ['compilar', 'tests'], ['compilar', 'empaquetar'], ['lint', 'desplegar'], ['tests', 'desplegar'], ['empaquetar', 'desplegar']];
+    links.forEach(function(e) {
+        var p = places[e[0]], q = places[e[1]];
+        var length = Math.sqrt((q[0] - p[0]) * (q[0] - p[0]) + (q[1] - p[1]) * (q[1] - p[1]));
+        var ux = (q[0] - p[0]) / length, uy = (q[1] - p[1]) / length;
+        b.create('arrow', [[p[0] + 0.5 * ux, p[1] + 0.5 * uy], [q[0] - 0.5 * ux, q[1] - 0.5 * uy]], {strokeColor:'#0072B2', strokeWidth:1.5, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+    });
+    Object.keys(places).forEach(function(key) {
+        b.create('point', places[key], {size:5, face:'o', name:'', fixed:true, highlight:false, showInfobox:false, strokeColor:'#555555', strokeWidth:2, fillColor:'#ffffff'});
+        b.create('text', [places[key][0], places[key][1] + 0.75, key], {fontSize:13, color:'#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    });
+})();
+</script>
+
+<p><br />
+Un <strong>orden topológico</strong> es una forma de poner todos los nodos en fila de modo que todas las aristas apunten hacia
+delante, es decir, un orden en el que se pueden ejecutar las tareas sin que ninguna empiece antes que aquellas de las
+que depende. Sólo existe si el grafo no tiene ciclos (un grafo dirigido sin ciclos se llama <strong>DAG</strong>, por <em>directed
+acyclic graph</em>): si A depende de B y B de A, no hay por dónde empezar.</p>
+
+<p>El algoritmo más directo (de Kahn) es el que seguiría cualquiera a mano. Contamos para cada nodo cuántas aristas le
+llegan, es decir, cuántas dependencias tiene pendientes. Los nodos con cero pueden ir ya, así que los ponemos en la
+fila. Al poner un nodo, descontamos una dependencia a cada uno de sus vecinos, y los que lleguen a cero pasan a su
+vez a la fila. Si al terminar la fila no contiene todos los nodos, es que los que faltan se están esperando unos a
+otros: el grafo tiene un ciclo.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="c1">// orden topológico (algoritmo de Kahn); devuelve null si el grafo tiene un ciclo</span>
+<span class="kd">function</span> <span class="nf">topologicalOrder</span><span class="p">(</span><span class="nx">graph</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">pending</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">();</span>          <span class="c1">// nodo -&gt; aristas entrantes sin descontar</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">node</span> <span class="k">of</span> <span class="nx">graph</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">keys</span><span class="p">())</span> <span class="p">{</span>
+        <span class="nx">pending</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">edges</span> <span class="k">of</span> <span class="nx">graph</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nf">values</span><span class="p">())</span> <span class="p">{</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">to</span><span class="p">]</span> <span class="k">of</span> <span class="nx">edges</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">pending</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">to</span><span class="p">,</span> <span class="nx">pending</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">to</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="kd">const</span> <span class="nx">order</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">node</span><span class="p">,</span> <span class="nx">count</span><span class="p">]</span> <span class="k">of</span> <span class="nx">pending</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">count</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">order</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">order</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">next</span><span class="p">]</span> <span class="k">of</span> <span class="nx">graph</span><span class="p">.</span><span class="nf">neighbors</span><span class="p">(</span><span class="nx">order</span><span class="p">[</span><span class="nx">i</span><span class="p">]))</span> <span class="p">{</span>
+            <span class="nx">pending</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">next</span><span class="p">,</span> <span class="nx">pending</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">next</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">pending</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">next</span><span class="p">)</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">order</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">next</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">order</span><span class="p">.</span><span class="nx">length</span> <span class="o">===</span> <span class="nx">graph</span><span class="p">.</span><span class="nx">adjacency</span><span class="p">.</span><span class="nx">size</span> <span class="p">?</span> <span class="nx">order</span> <span class="p">:</span> <span class="kc">null</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="c1">// orden topológico (algoritmo de Kahn); devuelve null si el grafo tiene un ciclo</span>
+<span class="k">function</span> <span class="n">topologicalOrder</span><span class="p">(</span><span class="kt">Graph</span> <span class="nv">$graph</span><span class="p">):</span> <span class="kt">?array</span> <span class="p">{</span>
+    <span class="nv">$pending</span> <span class="o">=</span> <span class="nb">array_fill_keys</span><span class="p">(</span><span class="nb">array_keys</span><span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">),</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span> <span class="k">as</span> <span class="nv">$edges</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$edges</span> <span class="k">as</span> <span class="p">[</span><span class="nv">$to</span><span class="p">])</span> <span class="p">{</span>
+            <span class="nv">$pending</span><span class="p">[</span><span class="nv">$to</span><span class="p">]</span><span class="o">++</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="nv">$order</span> <span class="o">=</span> <span class="nb">array_keys</span><span class="p">(</span><span class="nv">$pending</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$order</span><span class="p">);</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$order</span><span class="p">[</span><span class="nv">$i</span><span class="p">]]</span> <span class="k">as</span> <span class="p">[</span><span class="nv">$next</span><span class="p">])</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">--</span><span class="nv">$pending</span><span class="p">[</span><span class="nv">$next</span><span class="p">]</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$order</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$next</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$order</span><span class="p">)</span> <span class="o">===</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">)</span> <span class="o">?</span> <span class="nv">$order</span> <span class="o">:</span> <span class="kc">null</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Para las tareas de la figura devuelve <code class="language-plaintext highlighter-rouge">clonar</code>, <code class="language-plaintext highlighter-rouge">instalar</code>, <code class="language-plaintext highlighter-rouge">lint</code>, <code class="language-plaintext highlighter-rouge">compilar</code>, <code class="language-plaintext highlighter-rouge">tests</code>, <code class="language-plaintext highlighter-rouge">empaquetar</code>, <code class="language-plaintext highlighter-rouge">desplegar</code>
+(no es el único orden válido: <code class="language-plaintext highlighter-rouge">lint</code> podría ir en cualquier lugar entre <code class="language-plaintext highlighter-rouge">instalar</code> y <code class="language-plaintext highlighter-rouge">desplegar</code>). Y si añadimos una
+arista de <code class="language-plaintext highlighter-rouge">desplegar</code> a <code class="language-plaintext highlighter-rouge">instalar</code>, que crea un ciclo, devuelve <code class="language-plaintext highlighter-rouge">null</code>. Cada nodo y cada arista se tratan una vez:
+$O(n + m)$.</p>
+
+<p>Es lo que hacen, de una forma u otra, las herramientas que tienen que ordenar cosas que dependen de otras: un gestor
+de paquetes al decidir qué instalar primero, un sistema de compilación al decidir qué compilar antes, una hoja de
+cálculo al decidir en qué orden recalcular sus celdas.</p>
+
+<h2 id="el-camino-más-corto-dijkstra">El camino más corto: Dijkstra</h2>
+
+<p>El <code class="language-plaintext highlighter-rouge">bfs</code> encuentra el camino con menos aristas, que es el más corto si todas las aristas cuestan lo mismo. Con pesos
+deja de servir. En nuestro grafo, A y D están unidos por una arista de peso 9, pero pasando por B el camino cuesta
+$4 + 1 = 5$.</p>
+
+<p>El <strong>algoritmo de Dijkstra</strong> (de 1956) resuelve el problema cuando los pesos no son negativos, y sigue la misma idea
+de la mancha de aceite, sólo que la mancha avanza por orden de distancia y no por número de aristas. Mantiene para
+cada nodo la mejor distancia conocida desde el origen, y en cada paso:</p>
+
+<ol>
+  <li>Toma, de entre los nodos que aún no ha resuelto, el de menor distancia conocida. Esa distancia ya es la
+definitiva: cualquier otro camino hacia él tendría que pasar por algún nodo sin resolver, que está más lejos o
+igual de lejos, y a partir de ahí sólo puede sumar.</li>
+  <li>Mira sus aristas. Si llegar a un vecino a través de él es mejor que lo que se conocía para ese vecino, actualiza
+su distancia y apunta de dónde viene.</li>
+</ol>
+
+<p>“El de menor distancia de los que quedan” es exactamente lo que da una cola de prioridad, y aquí es donde entra el
+montículo del <a href="/data-structures/2026/11/17/data-structures-IX.html">post anterior</a>. En JS uso su clase <code class="language-plaintext highlighter-rouge">MinHeap</code>, cambiando
+la comparación para que guarde pares de distancia y nodo. En PHP uso <code class="language-plaintext highlighter-rouge">SplPriorityQueue</code>, que extrae primero la
+prioridad más alta, de modo que le doy como prioridad la distancia cambiada de signo.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="c1">// una cola de prioridad de pares [distancia, nodo], sobre el montículo del post anterior</span>
+<span class="kd">class</span> <span class="nc">DistanceQueue</span> <span class="kd">extends</span> <span class="nc">MinHeap</span> <span class="p">{</span>
+    <span class="nf">less</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">j</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">comparisons</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">j</span><span class="p">][</span><span class="mi">0</span><span class="p">];</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Dijkstra: distancia mínima desde start a cada nodo y nodo anterior en ese camino</span>
+<span class="kd">function</span> <span class="nf">dijkstra</span><span class="p">(</span><span class="nx">graph</span><span class="p">,</span> <span class="nx">start</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">distance</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">([[</span><span class="nx">start</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]);</span>
+    <span class="kd">const</span> <span class="nx">previous</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">();</span>
+    <span class="kd">const</span> <span class="nx">done</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Set</span><span class="p">();</span>
+    <span class="kd">const</span> <span class="nx">queue</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">DistanceQueue</span><span class="p">();</span>
+    <span class="nx">queue</span><span class="p">.</span><span class="nf">push</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="nx">start</span><span class="p">]);</span>
+    <span class="k">while </span><span class="p">(</span><span class="nx">queue</span><span class="p">.</span><span class="nx">size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="p">[</span><span class="nx">d</span><span class="p">,</span> <span class="nx">node</span><span class="p">]</span> <span class="o">=</span> <span class="nx">queue</span><span class="p">.</span><span class="nf">pop</span><span class="p">();</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">done</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">node</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">continue</span><span class="p">;</span>                   <span class="c1">// una entrada antigua de un nodo ya resuelto</span>
+        <span class="p">}</span>
+        <span class="nx">done</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">node</span><span class="p">);</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">next</span><span class="p">,</span> <span class="nx">weight</span><span class="p">]</span> <span class="k">of</span> <span class="nx">graph</span><span class="p">.</span><span class="nf">neighbors</span><span class="p">(</span><span class="nx">node</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">distance</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">next</span><span class="p">)</span> <span class="o">||</span> <span class="nx">d</span> <span class="o">+</span> <span class="nx">weight</span> <span class="o">&lt;</span> <span class="nx">distance</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">next</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">distance</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">next</span><span class="p">,</span> <span class="nx">d</span> <span class="o">+</span> <span class="nx">weight</span><span class="p">);</span>
+                <span class="nx">previous</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">next</span><span class="p">,</span> <span class="nx">node</span><span class="p">);</span>
+                <span class="nx">queue</span><span class="p">.</span><span class="nf">push</span><span class="p">([</span><span class="nx">d</span> <span class="o">+</span> <span class="nx">weight</span><span class="p">,</span> <span class="nx">next</span><span class="p">]);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="p">{</span> <span class="nx">distance</span><span class="p">,</span> <span class="nx">previous</span> <span class="p">};</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">path</span><span class="p">(</span><span class="nx">previous</span><span class="p">,</span> <span class="nx">target</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">nodes</span> <span class="o">=</span> <span class="p">[</span><span class="nx">target</span><span class="p">];</span>
+    <span class="k">while </span><span class="p">(</span><span class="nx">previous</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="p">{</span>
+        <span class="nx">nodes</span><span class="p">.</span><span class="nf">unshift</span><span class="p">(</span><span class="nx">previous</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">nodes</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="c1">// Dijkstra: distancia mínima desde $start a cada nodo y nodo anterior en ese camino</span>
+<span class="k">function</span> <span class="n">dijkstra</span><span class="p">(</span><span class="kt">Graph</span> <span class="nv">$graph</span><span class="p">,</span> <span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$start</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+    <span class="nv">$distance</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$start</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">];</span>
+    <span class="nv">$previous</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="nv">$done</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="c1">// extrae primero la prioridad más ALTA: usamos la distancia cambiada de signo</span>
+    <span class="nv">$queue</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SplPriorityQueue</span><span class="p">();</span>
+    <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">setExtractFlags</span><span class="p">(</span><span class="nc">SplPriorityQueue</span><span class="o">::</span><span class="no">EXTR_BOTH</span><span class="p">);</span>
+    <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="nv">$start</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+    <span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+        <span class="p">[</span><span class="s1">'data'</span> <span class="o">=&gt;</span> <span class="nv">$node</span><span class="p">,</span> <span class="s1">'priority'</span> <span class="o">=&gt;</span> <span class="nv">$priority</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nb">extract</span><span class="p">();</span>
+        <span class="k">if</span> <span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$done</span><span class="p">[</span><span class="nv">$node</span><span class="p">]))</span> <span class="p">{</span>
+            <span class="k">continue</span><span class="p">;</span>                   <span class="c1">// una entrada antigua de un nodo ya resuelto</span>
+        <span class="p">}</span>
+        <span class="nv">$done</span><span class="p">[</span><span class="nv">$node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+        <span class="nv">$d</span> <span class="o">=</span> <span class="o">-</span><span class="nv">$priority</span><span class="p">;</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$graph</span><span class="o">-&gt;</span><span class="n">adjacency</span><span class="p">[</span><span class="nv">$node</span><span class="p">]</span> <span class="k">as</span> <span class="p">[</span><span class="nv">$next</span><span class="p">,</span> <span class="nv">$weight</span><span class="p">])</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">isset</span><span class="p">(</span><span class="nv">$distance</span><span class="p">[</span><span class="nv">$next</span><span class="p">])</span> <span class="o">||</span> <span class="nv">$d</span> <span class="o">+</span> <span class="nv">$weight</span> <span class="o">&lt;</span> <span class="nv">$distance</span><span class="p">[</span><span class="nv">$next</span><span class="p">])</span> <span class="p">{</span>
+                <span class="nv">$distance</span><span class="p">[</span><span class="nv">$next</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$d</span> <span class="o">+</span> <span class="nv">$weight</span><span class="p">;</span>
+                <span class="nv">$previous</span><span class="p">[</span><span class="nv">$next</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$node</span><span class="p">;</span>
+                <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="nv">$next</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="nv">$d</span> <span class="o">+</span> <span class="nv">$weight</span><span class="p">));</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nv">$distance</span><span class="p">,</span> <span class="nv">$previous</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">function</span> <span class="n">path</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$previous</span><span class="p">,</span> <span class="kt">string</span><span class="o">|</span><span class="n">int</span> <span class="nv">$target</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+    <span class="nv">$nodes</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$target</span><span class="p">];</span>
+    <span class="k">while</span> <span class="p">(</span><span class="k">isset</span><span class="p">(</span><span class="nv">$previous</span><span class="p">[</span><span class="nv">$nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]]))</span> <span class="p">{</span>
+        <span class="nb">array_unshift</span><span class="p">(</span><span class="nv">$nodes</span><span class="p">,</span> <span class="nv">$previous</span><span class="p">[</span><span class="nv">$nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">]]);</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$nodes</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Un detalle de la implementación: nuestro montículo no tiene forma de cambiar la prioridad de un elemento que ya está
+dentro. Cuando mejora la distancia de un nodo insertamos una entrada nueva y dejamos la antigua donde está; al
+salir, las entradas de nodos ya resueltos se descartan (es la comprobación de <code class="language-plaintext highlighter-rouge">done</code>).</p>
+
+<p>Desde A, las distancias son A: 0, C: 1, B: 4, D: 5, F: 8, E: 9 y G: 14, y el camino a G es A, B, D, F, G:</p>
+
+<div id="grafo-dijkstra" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = dsGraph('grafo-dijkstra', {}, ['A-B', 'A-C', 'B-D', 'C-E', 'D-F', 'F-G'], true);
+    var distances = {A:0, B:4, C:1, D:5, E:9, F:8, G:14};
+    Object.keys(distances).forEach(function(key) {
+        b.create('text', [DS_PLACES[key][0], DS_PLACES[key][1] - 1, String(distances[key])], {fontSize:13, color:'#D55E00', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false, cssStyle:'font-weight:bold'});
+    });
+})();
+</script>
+
+<p><br />
+(En naranja, bajo cada nodo, su distancia desde A, y las aristas por las que llega el camino más corto a cada nodo.
+Nótese que forman un árbol con raíz en A.) El camino a G tiene 4 aristas, una más que el que encuentra el <code class="language-plaintext highlighter-rouge">bfs</code> (A,
+D, F, G), y cuesta 14 en lugar de 18.</p>
+
+<p>Cada arista puede provocar una inserción en la cola, y cada inserción y cada extracción cuestan $O(\log n)$, así que
+el algoritmo es $O((n + m) \log n)$. Sin cola de prioridad habría que buscar el nodo más cercano recorriéndolos
+todos en cada paso, $n$ veces $n$. Sobre los mismos grafos al azar de antes, ahora con pesos entre 1 y 100:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$n$</th>
+      <th style="text-align: center">$m$</th>
+      <th style="text-align: center">inserciones en la cola</th>
+      <th style="text-align: center">comparaciones del montículo</th>
+      <th style="text-align: center">pasos buscando el mínimo sin cola</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">5.000</td>
+      <td style="text-align: center">1.961</td>
+      <td style="text-align: center">36.123</td>
+      <td style="text-align: center">$10^6$</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">10.000</td>
+      <td style="text-align: center">50.000</td>
+      <td style="text-align: center">19.525</td>
+      <td style="text-align: center">487.735</td>
+      <td style="text-align: center">$10^8$</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">500.000</td>
+      <td style="text-align: center">195.703</td>
+      <td style="text-align: center">6.168.098</td>
+      <td style="text-align: center">$10^{10}$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(Las dos primeras filas de la última columna las he ejecutado, y dan las mismas distancias; la tercera es la cuenta
+$n^2$.) Los recuentos del montículo son de la versión en JS. La versión en PHP, con <code class="language-plaintext highlighter-rouge">SplPriorityQueue</code>, llega a las
+mismas distancias en los tres grafos.</p>
+
+<h2 id="en-js-y-en-php">En JS y en PHP</h2>
+
+<p>Ninguno de los dos lenguajes tiene un tipo “grafo”, y no hace falta: como hemos visto, un grafo es un <code class="language-plaintext highlighter-rouge">Map</code> (o un
+<code class="language-plaintext highlighter-rouge">array</code> de PHP) de listas, y los recorridos se apoyan en estructuras que ya tenemos. Resumiendo lo que hemos usado:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Para</th>
+      <th style="text-align: left">JS</th>
+      <th style="text-align: left">PHP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Lista de adyacencia</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Map</code> de <em>arrays</em></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">array</code> de <em>arrays</em></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nodos visitados</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Set</code> o <code class="language-plaintext highlighter-rouge">Map</code></td>
+      <td style="text-align: left">claves de un <code class="language-plaintext highlighter-rouge">array</code> (o <code class="language-plaintext highlighter-rouge">SplObjectStorage</code> para objetos)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cola del recorrido en anchura</td>
+      <td style="text-align: left"><em>array</em> recorrido con un índice</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">SplQueue</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Pila del recorrido en profundidad</td>
+      <td style="text-align: left"><em>array</em> con <code class="language-plaintext highlighter-rouge">push</code> y <code class="language-plaintext highlighter-rouge">pop</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">array</code> con <code class="language-plaintext highlighter-rouge">[]</code> y <code class="language-plaintext highlighter-rouge">array_pop</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cola de prioridad de Dijkstra</td>
+      <td style="text-align: left">la clase <code class="language-plaintext highlighter-rouge">MinHeap</code> del post IX</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">SplPriorityQueue</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="la-recursión-otra-vez">La recursión, otra vez</h3>
+
+<p>El recorrido en profundidad recursivo ocupa cuatro líneas, pero tiene el mismo problema que vimos con los árboles
+degenerados en el <a href="/data-structures/2026/11/10/data-structures-VII.html">post VII</a>: la profundidad de la recursión puede
+llegar a ser el número de nodos, y en un grafo eso no es un caso raro (basta un camino largo). Sobre un grafo que es
+una simple cadena de nodos, el <code class="language-plaintext highlighter-rouge">dfs</code> recursivo funciona en Node v24.13.1 hasta unos 7.700 nodos y a partir de ahí
+lanza <code class="language-plaintext highlighter-rouge">RangeError: Maximum call stack size exceeded</code>. La versión con pila explícita de más arriba recorre una cadena
+de un millón de nodos sin problema, porque su pila es un <em>array</em> y está limitada por la memoria.</p>
+
+<h3 id="el-grafo-que-los-dos-recorren-constantemente">El grafo que los dos recorren constantemente</h3>
+
+<p>El grafo más importante para un programa en JS o en PHP es uno que no vemos: el que forman sus propios objetos, con
+una arista por cada referencia que un objeto guarda a otro. Saber qué memoria se puede liberar es un problema de
+recorrido de ese grafo, y los dos lenguajes lo resuelven de forma distinta.</p>
+
+<p>V8 parte de un conjunto de raíces (el objeto global, las variables de las funciones en ejecución) y marca como vivo
+todo lo que se puede alcanzar desde ellas; lo que queda sin marcar es basura. Su
+<a href="https://v8.dev/blog/concurrent-marking" target="_blank" rel="noopener noreferrer">propia descripción</a> lo dice así: “we can think of marking as a graph
+traversal”. El recolector marca las raíces y sigue sus punteros, apuntando en una lista de trabajo los objetos
+descubiertos cuyas referencias todavía no ha examinado, que es justo la cola o la pila de nuestros recorridos.</p>
+
+<p>PHP no recorre nada en el caso normal. Cada valor lleva la cuenta de cuántas referencias apuntan a él y se libera en
+cuanto la cuenta llega a cero (lo vimos con las listas enlazadas). Lo que ese mecanismo no puede liberar son los
+ciclos: dos objetos que se apuntan mutuamente tienen siempre al menos una referencia cada uno, aunque nadie más los
+alcance. Para eso PHP tiene un segundo mecanismo, el recolector de ciclos. Según
+<a href="https://www.php.net/manual/en/features.gc.collecting-cycles.php" target="_blank" rel="noopener noreferrer">el manual</a>, los valores que pierden una referencia
+sin llegar a cero se anotan como posibles raíces en un <em>buffer</em>, y cuando se acumulan 10.000, PHP hace un recorrido
+en profundidad a partir de ellas para comprobar si lo que cuelga de cada una sólo se mantiene vivo por referencias
+internas a su propio grupo. Un árbol con referencias de los hijos al padre, o la lista doble del post III, son
+grafos con ciclos, y dependen de este recolector para liberarse.</p>
+
+<h2 id="costes">Costes</h2>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Algoritmo</th>
+      <th style="text-align: left">Qué resuelve</th>
+      <th style="text-align: left">Estructura auxiliar</th>
+      <th style="text-align: center">Coste con lista de adyacencia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Recorrido en anchura</td>
+      <td style="text-align: left">Alcanzables desde un nodo; camino con menos aristas</td>
+      <td style="text-align: left">Cola</td>
+      <td style="text-align: center">$O(n + m)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrido en profundidad</td>
+      <td style="text-align: left">Alcanzables desde un nodo</td>
+      <td style="text-align: left">Pila (o la recursión)</td>
+      <td style="text-align: center">$O(n + m)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Orden topológico</td>
+      <td style="text-align: left">Ordenar un grafo dirigido sin ciclos; detectar ciclos</td>
+      <td style="text-align: left">Cola</td>
+      <td style="text-align: center">$O(n + m)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Dijkstra</td>
+      <td style="text-align: left">Camino de menor peso, sin pesos negativos</td>
+      <td style="text-align: left">Cola de prioridad</td>
+      <td style="text-align: center">$O((n + m) \log n)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Un grafo es un conjunto de nodos y un conjunto de aristas entre ellos, dirigidas o no, con pesos o sin ellos. Las
+listas y los árboles son casos particulares.</li>
+  <li>Se guarda como matriz de adyacencia ($O(n^2)$ de memoria, consulta de una arista en $O(1)$) o como lista de
+adyacencia ($O(n + m)$). Los grafos reales suelen ser dispersos, y la lista es la opción habitual.</li>
+  <li>El recorrido en anchura usa una cola y visita los nodos por orden de distancia, por lo que da el camino con menos
+aristas. El recorrido en profundidad usa una pila. Los dos necesitan recordar los nodos visitados y cuestan
+$O(n + m)$.</li>
+  <li>Un orden topológico pone en fila los nodos de un grafo dirigido sin ciclos respetando todas las aristas.</li>
+  <li>El algoritmo de Dijkstra encuentra los caminos de menor peso con una cola de prioridad, en $O((n + m) \log n)$.</li>
+  <li>Los objetos de un programa forman un grafo. V8 lo recorre desde las raíces para saber qué sigue vivo, y PHP, que
+cuenta referencias, sólo lo recorre para encontrar ciclos.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures XI</em>, volveremos a los árboles para ver los tries, unos árboles en los que la
+clave no está en los nodos sino en el camino que lleva hasta ellos, y que son la estructura que hay detrás del
+autocompletado.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

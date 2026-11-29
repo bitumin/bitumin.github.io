@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Árboles de decisión y ensembles: Árboles, random forests y gradient boosting | Mitxel Moriana</title>
+  <meta name="description" content="Árboles de decisión desde cero: cómo se elige cada corte, por qué un árbol solo sobreajusta, y cómo lo arreglan el bagging, los random forests y el gradient boosting.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Árboles de decisión y ensembles: Árboles, random forests y gradient boosting">
+  <meta property="og:description" content="Árboles de decisión desde cero: cómo se elige cada corte, por qué un árbol solo sobreajusta, y cómo lo arreglan el bagging, los random forests y el gradient boosting.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-06-27T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-5.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-5.jpg">
+  
+  <meta name="twitter:title" content="Árboles de decisión y ensembles: Árboles, random forests y gradient boosting">
+  <meta name="twitter:description" content="Árboles de decisión desde cero: cómo se elige cada corte, por qué un árbol solo sobreajusta, y cómo lo arreglan el bagging, los random forests y el gradient boosting.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Árboles de decisión y ensembles: Árboles, random forests y gradient boosting",
+    "description": "Árboles de decisión desde cero: cómo se elige cada corte, por qué un árbol solo sobreajusta, y cómo lo arreglan el bagging, los random forests y el gradient boosting.",
+    "inLanguage": "es",
+    "datePublished": "2026-06-27T00:00:00+02:00",
+    "dateModified": "2026-06-27T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-5.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-5.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Árboles de decisión y ensembles
+            
+            <br><span class="post-subtitle">Árboles, random forests y gradient boosting</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-06-27T00:00:00+02:00" itemprop="datePublished">27 de junio de 2026</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="otra-forma-de-partir-el-plano">Otra forma de partir el plano</h2>
+
+<p>Todos los clasificadores de la serie <a href="/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">Machine learning desde cero</a>
+hacen lo mismo en el fondo: calculan un marcador $w^T\phi(x)$ y miran su signo. Lo que ha ido cambiando es de dónde
+sale $\phi$: lo elegíamos nosotros en el <a href="/machine-learning/2020/01/19/machine-learning-desde-cero-VI.html">post VI</a> y lo
+aprendía la red en los posts <a href="/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html">VIII</a> y
+<a href="/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html">IX</a>.</p>
+
+<p>Un <strong>árbol de decisión</strong> funciona de otra manera. Hace una pregunta sobre una sola variable (“¿el mando 1 está por
+debajo de $0{,}3$?”), según la respuesta hace otra, y así hasta llegar a una respuesta. No hay pesos, ni descenso de
+gradiente, ni hace falta normalizar las columnas. Un árbol solo es un modelo bastante flojo, pero promediando muchos
+(<em>random forests</em>) o sumando muchos pequeños (<em>gradient boosting</em>) salen los modelos que mejor suelen funcionar con
+datos en forma de tabla.</p>
+
+<p>Este artículo no pertenece a la serie, pero se apoya en ella. Usaré los datos de los dos mandos del post IX, para
+poder comparar con la red que entrenamos allí, y las herramientas de evaluación del
+<a href="/machine-learning/2025/11/15/machine-learning-desde-cero-X.html">post X</a>. Los bloques de código dan por hecho, del post IX,
+la función <code class="language-plaintext highlighter-rouge">generar_ajustes</code>; del post X, las funciones <code class="language-plaintext highlighter-rouge">trozos</code> y <code class="language-plaintext highlighter-rouge">error_estandar</code>; y para la comparación final, la
+clase <code class="language-plaintext highlighter-rouge">NeuralNetwork</code> y la función <code class="language-plaintext highlighter-rouge">one_hot</code> del post VIII.</p>
+
+<p>Recordemos los datos. Una máquina tiene dos mandos, $x_1$ y $x_2$, cada uno entre $-3$ y $3$. La pieza sale bien
+(clase 1) cuando los dos mandos van en el mismo sentido y mal (clase 0) cuando se compensan, y un $5\ \%$ de las
+etiquetas viene equivocado. Hay 400 piezas de entrenamiento, 400 de validación y 400 de test.</p>
+
+<h2 id="un-árbol-de-decisión">Un árbol de decisión</h2>
+
+<p>Un árbol es una lista de preguntas encadenadas. Cada <strong>nodo</strong> compara una variable con un umbral, $x_j \le u$, y
+manda la observación a la izquierda si se cumple y a la derecha si no. Los nodos del final, las <strong>hojas</strong>, no
+preguntan nada: guardan la respuesta. Por ejemplo, este es el árbol de profundidad 2 que saldrá más abajo con
+nuestros datos:</p>
+
+<ul>
+  <li>¿$x_2 \le 2{,}267$?
+    <ul>
+      <li>Sí: ¿$x_1 \le 1{,}709$?
+        <ul>
+          <li>Sí: hoja con valor $0{,}491$.</li>
+          <li>No: hoja con valor $0{,}333$.</li>
+        </ul>
+      </li>
+      <li>No: ¿$x_1 \le -0{,}400$?
+        <ul>
+          <li>Sí: hoja con valor $0$.</li>
+          <li>No: hoja con valor $0{,}971$.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Geométricamente, cada pregunta parte una región del plano en dos con un corte paralelo a uno de los ejes, así que
+las hojas son rectángulos que cubren el plano sin solaparse. El valor de cada hoja es la media de las $y$ de las
+observaciones de entrenamiento que caen en ella. Con etiquetas 0 y 1, esa media es la proporción de piezas buenas en
+el rectángulo, y la leeremos como una probabilidad: predecimos clase 1 cuando pasa de $0{,}5$. Con una $y$ continua
+el mismo árbol hace regresión (lo necesitaremos en el <em>gradient boosting</em>).</p>
+
+<h2 id="cómo-se-elige-cada-corte">Cómo se elige cada corte</h2>
+
+<p>Supongamos que en un nodo han caído $n$ observaciones. Si lo dejáramos como hoja, predeciría su media $\bar{y}$, y
+la suma de distancias al cuadrado (la función de error del post I) sería</p>
+
+\[E = \sum_{i=1}^{n}(y_i - \bar{y})^2 = \sum_{i=1}^{n} y_i^2 - \frac{S^2}{n}, \qquad S = \sum_{i=1}^{n} y_i \tag{1}\]
+
+<p>Con etiquetas 0 y 1, si $p$ es la proporción de unos, $S = np$ y $\sum y_i^2 = np$, de modo que $E = n\,p(1-p)$. El
+factor $p(1-p)$ es la varianza de una variable que vale 1 con probabilidad $p$ (la misma del error estándar del
+post X): vale cero cuando en el nodo sólo hay una clase y es máximo cuando hay mitad y mitad. Se le llama
+<strong>impureza</strong> del nodo, y multiplicado por 2 es el <a href="https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity" target="_blank" rel="noopener noreferrer">índice de Gini</a>
+que usan casi todas las librerías.</p>
+
+<p>Un corte reparte las $n$ observaciones en dos grupos, con $n_I$ y $n_D$ observaciones y sumas $S_I$ y $S_D$. Como
+$\sum y_i^2$ no cambia al repartir, lo que baja el error al sustituir la hoja por sus dos hijas es</p>
+
+\[G = \frac{S_I^2}{n_I} + \frac{S_D^2}{n_D} - \frac{S^2}{n} \tag{2}\]
+
+<p>y el mejor corte es el de mayor <strong>ganancia</strong> $G$. Para encontrarlo se prueban todos. Para cada variable ordenamos
+las observaciones del nodo; los únicos umbrales que hay que probar son los puntos medios entre dos valores
+consecutivos (cualquier otro umbral entre los mismos dos valores reparte igual), y la suma acumulada de las $y$
+ordenadas da $S_I$ para todos ellos de una vez. Nos quedamos con la variable y el umbral de mayor ganancia, partimos,
+y repetimos lo mismo en cada una de las dos mitades.</p>
+
+<p>Nótese que este procedimiento es voraz: elige cada corte mirando sólo la ganancia inmediata, sin plantearse si otro
+corte peor ahora permitiría mejores cortes después. Encontrar el mejor árbol posible de un tamaño dado es un problema
+<a href="https://en.wikipedia.org/wiki/Decision_tree_learning#Limitations" target="_blank" rel="noopener noreferrer">NP-completo</a>, así que todos los algoritmos
+habituales hacen esto mismo.</p>
+
+<p>El crecimiento se detiene cuando ningún corte tiene ganancia (por ejemplo, porque el nodo ya es puro) o cuando lo
+decimos nosotros, con un hiperparámetro: una profundidad máxima o un número mínimo de observaciones por hoja.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">class</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Arbol binario que minimiza la suma de cuadrados. Con etiquetas 0/1, el valor de
+    cada hoja es la proporcion de unos y el criterio equivale al indice de Gini.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">min_leaf</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_features</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">max_depth</span> <span class="o">=</span> <span class="n">max_depth</span>            <span class="c1"># profundidad maxima (None = sin limite)
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">min_leaf</span> <span class="o">=</span> <span class="n">min_leaf</span>              <span class="c1"># observaciones minimas en cada hoja
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">max_features</span> <span class="o">=</span> <span class="n">max_features</span>      <span class="c1"># variables que se prueban en cada corte (None = todas)
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">root</span> <span class="o">=</span> <span class="bp">None</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">root</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">grow</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">best_split</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">X</span><span class="p">.</span><span class="n">shape</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">y</span><span class="p">.</span><span class="nf">sum</span><span class="p">()</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>                   <span class="c1"># observaciones que quedan a la izquierda del corte
+</span>        <span class="n">mejor</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1e-12</span><span class="p">,</span> <span class="bp">None</span><span class="p">,</span> <span class="bp">None</span><span class="p">)</span>           <span class="c1"># (ganancia, variable, umbral)
+</span>        <span class="n">variables</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">max_features</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">None</span><span class="p">:</span>
+            <span class="n">variables</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">rng</span><span class="p">.</span><span class="nf">choice</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">max_features</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+            <span class="n">orden</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">argsort</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="n">j</span><span class="p">])</span>
+            <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">orden</span><span class="p">,</span> <span class="n">j</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">orden</span><span class="p">]</span>
+            <span class="n">izq</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">cumsum</span><span class="p">(</span><span class="n">ys</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>          <span class="c1"># suma de y a la izquierda de cada corte
+</span>            <span class="n">ganancia</span> <span class="o">=</span> <span class="n">izq</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">k</span> <span class="o">+</span> <span class="p">(</span><span class="n">total</span> <span class="o">-</span> <span class="n">izq</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span> <span class="o">-</span> <span class="n">total</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">n</span>    <span class="c1"># (2)
+</span>            <span class="n">ganancia</span><span class="p">[(</span><span class="n">xs</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">xs</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">|</span> <span class="p">(</span><span class="n">k</span> <span class="o">&lt;</span> <span class="n">self</span><span class="p">.</span><span class="n">min_leaf</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">self</span><span class="p">.</span><span class="n">min_leaf</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">i</span> <span class="o">=</span> <span class="n">ganancia</span><span class="p">.</span><span class="nf">argmax</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">ganancia</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">mejor</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">mejor</span> <span class="o">=</span> <span class="p">(</span><span class="n">ganancia</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">j</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">xs</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">mejor</span>
+
+    <span class="k">def</span> <span class="nf">grow</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">depth</span><span class="p">):</span>
+        <span class="nf">if </span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">max_depth</span> <span class="ow">is</span> <span class="bp">None</span> <span class="ow">or</span> <span class="n">depth</span> <span class="o">&lt;</span> <span class="n">self</span><span class="p">.</span><span class="n">max_depth</span><span class="p">)</span> <span class="ow">and</span> <span class="nf">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">min_leaf</span><span class="p">:</span>
+            <span class="n">ganancia</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">umbral</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">best_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">j</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">None</span><span class="p">:</span>
+                <span class="n">izq</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">umbral</span>
+                <span class="nf">return </span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">umbral</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="nf">grow</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">izq</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">izq</span><span class="p">],</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
+                        <span class="n">self</span><span class="p">.</span><span class="nf">grow</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="o">~</span><span class="n">izq</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">izq</span><span class="p">],</span> <span class="n">depth</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">y</span><span class="p">.</span><span class="nf">mean</span><span class="p">()</span>                       <span class="c1"># una hoja: la media de sus observaciones
+</span>
+    <span class="k">def</span> <span class="nf">descend</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">out</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nf">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">node</span>
+            <span class="k">return</span>
+        <span class="n">j</span><span class="p">,</span> <span class="n">umbral</span><span class="p">,</span> <span class="n">izq</span><span class="p">,</span> <span class="n">der</span> <span class="o">=</span> <span class="n">node</span>
+        <span class="n">va_izq</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">umbral</span>
+        <span class="n">self</span><span class="p">.</span><span class="nf">descend</span><span class="p">(</span><span class="n">izq</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">idx</span><span class="p">[</span><span class="n">va_izq</span><span class="p">],</span> <span class="n">out</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="nf">descend</span><span class="p">(</span><span class="n">der</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">idx</span><span class="p">[</span><span class="o">~</span><span class="n">va_izq</span><span class="p">],</span> <span class="n">out</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">El valor de la hoja en la que cae cada observacion.</span><span class="sh">"""</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">empty</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+        <span class="n">self</span><span class="p">.</span><span class="nf">descend</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">root</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span> <span class="n">out</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span> <span class="nf">leaves</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">node</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">root</span> <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="bp">None</span> <span class="k">else</span> <span class="n">node</span>
+        <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="ow">not</span> <span class="nf">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="n">self</span><span class="p">.</span><span class="nf">leaves</span><span class="p">(</span><span class="n">node</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="nf">leaves</span><span class="p">(</span><span class="n">node</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+
+
+<span class="k">def</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nf">int</span><span class="p">(((</span><span class="n">modelo</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T</span><span class="p">).</span><span class="nf">sum</span><span class="p">())</span>
+
+
+<span class="k">def</span> <span class="nf">errores_cv</span><span class="p">(</span><span class="n">crear_modelo</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Validacion cruzada del post X, contando errores.</span><span class="sh">"""</span>
+    <span class="n">fallos</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">fuera</span> <span class="ow">in</span> <span class="nf">trozos</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">k</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+        <span class="n">dentro</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">setdiff1d</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">T</span><span class="p">)),</span> <span class="n">fuera</span><span class="p">)</span>
+        <span class="n">fallos</span> <span class="o">+=</span> <span class="nf">errores</span><span class="p">(</span><span class="nf">crear_modelo</span><span class="p">().</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">dentro</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="n">dentro</span><span class="p">]),</span> <span class="n">X</span><span class="p">[</span><span class="n">fuera</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="n">fuera</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">fallos</span>
+
+
+<span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">X_TEST</span><span class="p">,</span> <span class="n">T_TEST</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">profundidad  hojas   err train   err CV (k=5)   err val</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">profundidad</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="bp">None</span><span class="p">):</span>
+    <span class="n">arbol</span> <span class="o">=</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="n">profundidad</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%11s %6d %7d/400 %10d/400 %7d/400</span><span class="sh">"</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">profundidad</span> <span class="k">if</span> <span class="n">profundidad</span> <span class="k">else</span> <span class="sh">"</span><span class="s">sin limite</span><span class="sh">"</span><span class="p">,</span> <span class="n">arbol</span><span class="p">.</span><span class="nf">leaves</span><span class="p">(),</span>
+             <span class="nf">errores</span><span class="p">(</span><span class="n">arbol</span><span class="p">,</span> <span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span>
+             <span class="nf">errores_cv</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="n">profundidad</span><span class="p">),</span> <span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span>
+             <span class="nf">errores</span><span class="p">(</span><span class="n">arbol</span><span class="p">,</span> <span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">)))</span>
+
+<span class="n">raiz</span> <span class="o">=</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">1</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">).</span><span class="n">root</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">primer corte: x%d &lt;= %.3f, con valores %.3f y %.3f a cada lado</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">raiz</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">raiz</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">raiz</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">raiz</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span>
+<span class="c1"># profundidad  hojas   err train   err CV (k=5)   err val
+#           1      2     176/400        190/400     198/400
+#           2      4     160/400        118/400     183/400
+#           3      7     113/400        101/400     108/400
+#           4     11      32/400         61/400      46/400
+#           5     16      15/400         40/400      26/400
+#           6     21      14/400         30/400      28/400
+#           7     28       8/400         32/400      33/400
+#           8     35       4/400         39/400      33/400
+#  sin limite     39       0/400         39/400      33/400
+# primer corte: x2 &lt;= 2.267, con valores 0.454 y 0.660 a cada lado</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Algunas notas sobre la implementación:</p>
+
+<ul>
+  <li>El árbol se guarda como tuplas anidadas <code class="language-plaintext highlighter-rouge">(variable, umbral, izquierda, derecha)</code>, y una hoja es simplemente un
+número. <code class="language-plaintext highlighter-rouge">max_features</code> y <code class="language-plaintext highlighter-rouge">seed</code> no hacen nada todavía; los usaremos en los bosques.</li>
+  <li>La línea marcada con (2) calcula la ganancia de todos los cortes posibles de una variable a la vez. La línea
+siguiente descarta los cortes entre dos valores iguales y los que dejarían una hoja con menos de <code class="language-plaintext highlighter-rouge">min_leaf</code>
+observaciones.</li>
+  <li>El árbol sólo usa el orden de los valores de cada columna. Si cambiamos una variable de unidades, o le aplicamos
+un logaritmo, los cortes caen entre las mismas observaciones y el árbol es el mismo. Por eso no hace falta
+normalizar.</li>
+</ul>
+
+<h2 id="la-profundidad">La profundidad</h2>
+
+<p>La tabla repite lo que vimos en el <a href="/machine-learning/2018/11/27/machine-learning-desde-cero-V.html">post V</a> con el grado del polinomio y en el IX con el número de unidades ocultas. Al
+aumentar la profundidad, el error de entrenamiento baja hasta cero: el árbol sin límite tiene 39 hojas y no falla
+ninguna de las 400 piezas, es decir, se ha aprendido de memoria también las etiquetas equivocadas. El error de
+validación baja hasta la profundidad 5 (26 de 400) y después vuelve a subir, hasta 33.</p>
+
+<p>Con el deslizador se puede ver qué hace el árbol en cada profundidad. Cada rectángulo es una hoja, coloreada según
+la clase que predice:</p>
+
+<div id="ar_hojas" class="jxgbox" style="width:100%; min-height:520px;"></div>
+<script type="text/javascript">
+// las hojas del arbol para cada profundidad (1 a 8 y sin limite): [x_min, y_min, x_max, y_max, clase]
+var AR_HOJAS = [[[-3,-3,3,2.267,0],[-3,2.267,3,3,1]],[[-3,-3,1.709,2.267,0],[1.709,-3,3,2.267,0],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,3,1]],[[-3,-3,1.709,0.294,1],[-3,0.294,1.709,2.267,0],[1.709,-3,3,0.005,0],[1.709,0.005,3,2.267,1],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,3,1]],[[-3,-3,0.008,0.294,1],[0.008,-3,1.709,0.294,0],[-3,0.294,0.015,2.267,0],[0.015,0.294,1.709,2.267,1],[1.709,-3,3,0.005,0],[1.709,0.005,1.749,2.267,0],[1.749,0.005,3,2.267,1],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,2.914,0],[-0.4,2.914,3,3,1]],[[-3,-3,0.008,0.006,1],[-3,0.006,0.008,0.294,0],[0.008,-3,1.709,0.041,0],[0.008,0.041,1.709,0.294,1],[-3,0.294,0.015,0.602,0],[-3,0.602,0.015,2.267,0],[0.015,0.294,1.709,1.463,1],[0.015,1.463,1.709,2.267,1],[1.709,-3,3,0.005,0],[1.709,0.005,1.749,2.267,0],[1.749,0.005,2.998,2.267,1],[2.998,0.005,3,2.267,0],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,2.914,0],[-0.4,2.914,3,3,1]],[[-3,-3,-1.113,0.006,1],[-1.113,-3,0.008,0.006,1],[-3,0.006,0.008,0.294,0],[0.008,-3,0.522,0.041,0],[0.522,-3,1.709,0.041,0],[0.008,0.041,1.709,0.294,1],[-3,0.294,0.015,0.583,0],[-3,0.583,0.015,0.602,1],[-3,0.602,0.015,2.267,0],[0.015,0.294,1.709,1.463,1],[0.015,1.463,0.628,2.267,1],[0.628,1.463,1.709,2.267,1],[1.709,-3,3,0.005,0],[1.709,0.005,1.749,2.267,0],[1.749,0.005,2.307,2.267,1],[2.307,0.005,2.998,2.267,1],[2.998,0.005,3,2.267,0],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,2.914,0],[-0.4,2.914,3,3,1]],[[-3,-3,-1.113,-2.072,1],[-3,-2.072,-1.113,0.006,1],[-1.113,-3,-1.014,0.006,0],[-1.014,-3,0.008,0.006,1],[-3,0.006,0.008,0.294,0],[0.008,-3,0.506,0.041,0],[0.506,-3,0.522,0.041,1],[0.522,-3,1.709,0.041,0],[0.008,0.041,1.709,0.294,1],[-3,0.294,-2.501,0.583,0],[-2.501,0.294,0.015,0.583,0],[-3,0.583,0.015,0.602,1],[-3,0.602,0.015,2.267,0],[0.015,0.294,1.709,1.463,1],[0.015,1.463,0.358,2.267,1],[0.358,1.463,0.628,2.267,0],[0.628,1.463,1.514,2.267,1],[1.514,1.463,1.709,2.267,1],[1.709,-3,3,0.005,0],[1.709,0.005,1.749,2.267,0],[1.749,0.005,2.307,2.267,1],[2.307,0.005,2.344,2.267,0],[2.344,0.005,2.998,2.267,1],[2.998,0.005,3,2.267,0],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,2.914,0],[-0.4,2.914,3,3,1]],[[-3,-3,-1.113,-2.127,1],[-3,-2.127,-1.113,-2.072,0],[-3,-2.072,-1.113,0.006,1],[-1.113,-3,-1.014,0.006,0],[-1.014,-3,-0.392,0.006,1],[-0.392,-3,0.008,0.006,1],[-3,0.006,0.008,0.294,0],[0.008,-3,0.506,-1.49,0],[0.008,-1.49,0.506,0.041,0],[0.506,-3,0.522,0.041,1],[0.522,-3,1.709,0.041,0],[0.008,0.041,1.709,0.294,1],[-3,0.294,-2.601,0.583,0],[-2.601,0.294,-2.501,0.583,1],[-2.501,0.294,0.015,0.583,0],[-3,0.583,0.015,0.602,1],[-3,0.602,0.015,2.267,0],[0.015,0.294,1.709,1.463,1],[0.015,1.463,0.358,1.713,0],[0.015,1.713,0.358,2.267,1],[0.358,1.463,0.628,2.267,0],[0.628,1.463,1.514,2.267,1],[1.514,1.463,1.579,2.267,0],[1.579,1.463,1.709,2.267,1],[1.709,-3,3,0.005,0],[1.709,0.005,1.749,2.267,0],[1.749,0.005,2.307,2.267,1],[2.307,0.005,2.344,2.267,0],[2.344,0.005,2.759,2.267,1],[2.759,0.005,2.998,2.267,1],[2.998,0.005,3,2.267,0],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,2.914,0],[-0.4,2.914,3,3,1]],[[-3,-3,-1.113,-2.127,1],[-3,-2.127,-1.113,-2.072,0],[-3,-2.072,-1.113,0.006,1],[-1.113,-3,-1.014,0.006,0],[-1.014,-3,-0.392,0.006,1],[-0.392,-3,-0.351,0.006,0],[-0.351,-3,0.008,0.006,1],[-3,0.006,0.008,0.294,0],[0.008,-3,0.506,-1.829,0],[0.008,-1.829,0.506,-1.49,1],[0.008,-1.49,0.506,0.041,0],[0.506,-3,0.522,0.041,1],[0.522,-3,1.709,0.041,0],[0.008,0.041,1.709,0.294,1],[-3,0.294,-2.601,0.583,0],[-2.601,0.294,-2.501,0.583,1],[-2.501,0.294,0.015,0.583,0],[-3,0.583,0.015,0.602,1],[-3,0.602,0.015,2.267,0],[0.015,0.294,1.709,1.463,1],[0.015,1.463,0.161,1.713,0],[0.161,1.463,0.358,1.713,1],[0.015,1.713,0.358,2.267,1],[0.358,1.463,0.628,2.267,0],[0.628,1.463,1.514,2.267,1],[1.514,1.463,1.579,2.267,0],[1.579,1.463,1.709,2.267,1],[1.709,-3,3,0.005,0],[1.709,0.005,1.749,2.267,0],[1.749,0.005,2.307,2.267,1],[2.307,0.005,2.344,2.267,0],[2.344,0.005,2.759,2.267,1],[2.759,0.005,2.811,2.267,0],[2.811,0.005,2.998,2.267,1],[2.998,0.005,3,2.267,0],[-3,2.267,-0.4,3,0],[-0.4,2.267,3,2.89,1],[-0.4,2.89,3,2.914,0],[-0.4,2.914,3,3,1]]];
+var AR_P0 = [[-1.93,0.84],[-0.87,1.74],[2.43,-1.94],[0.92,-1.21],[0.15,-0.41],[0.98,-2.92],[-1.83,0.57],[-0.39,-1.2],[-1.74,2.25],[-0.93,2.68],[0.38,-0.4],[2.4,-1.08],[1.18,-1.12],[-1.43,1.21],[0.48,-1.87],[0.73,-0.77],[-0.18,1.05],[0.46,-0.5],[-2.99,1.76],[0.12,-1.04],[1.38,-1.11],[0.4,-0.5],[2.33,0.73],[-2.04,2.68],[-1.31,1.03],[-2.92,0.63],[-0.05,0.61],[2.51,-1.87],[1.89,-2.19],[0.69,-0.58],[1.6,-2.59],[0.77,-1.07],[0.93,-0.97],[1.01,-2.23],[-2.5,0.33],[-1.61,0.1],[-0.16,0.35],[-1.71,0.9],[-0.94,1.13],[0.63,-0.54],[2.78,-1.7],[2.49,-1.09],[1.01,-2.23],[1.74,-0.46],[-1.9,1.55],[0.33,-0.37],[-1.56,1.69],[2.79,-2.82],[2.62,-2.56],[2.12,-1.99],[1.87,-1.22],[-1.35,0.77],[1.44,-2.52],[0.98,-1.07],[-2.03,0.3],[-0.23,0.46],[0.85,-0.01],[2.43,-1.93],[-1.76,1.47],[-1.77,0.31],[-1.38,2.51],[0.53,-1.93],[-1.23,1.07],[2.96,-0.09],[2.95,-2.03],[-2.34,2.5],[-0.87,2.6],[-0.36,1.71],[0.87,-1.8],[0.09,-2.9],[-2.72,2.63],[-0.41,0.55],[1.54,-1.98],[-2.3,1.18],[1.45,2.9],[0.13,1.65],[2.46,-0.42],[1.48,-0.02],[1.45,-0.99],[-2.94,0.2],[0.4,-0.65],[-1.9,2.05],[2.14,-1.84],[-0.6,0.15],[-0.7,1.24],[0.11,1.49],[-1.11,-0.16],[-1.14,2.29],[-0.61,1.09],[1.27,-0.59],[1.96,-0.21],[-2.12,0.89],[-2.04,1.7],[-2.1,1.37],[-2.86,0.96],[-1.28,0.09],[0.95,-2.0],[2.65,-0.72],[2.24,-2.44],[2.96,-1.73],[2.01,-0.08],[2.77,-2.13],[2.35,-0.84],[-1.58,0.94],[-2.82,0.15],[-1.51,2.58],[0.59,-2.08],[1.54,-0.78],[0.59,-0.72],[-1.3,1.99],[-2.67,0.98],[-1.1,1.32],[-2.55,1.44],[-1.71,2.22],[0.61,-2.55],[-2.5,2.59],[-2.25,-2.13],[1.71,-1.19],[1.2,-0.17],[1.87,-0.02],[1.53,-1.68],[2.78,-2.46],[-1.75,0.97],[-1.01,-2.23],[-0.49,1.1],[-0.58,1.03],[-1.83,2.26],[-1.05,1.96],[-1.45,2.04],[-2.55,2.74],[2.03,-2.2],[0.5,-0.9],[2.23,-1.4],[2.36,-1.16],[-0.42,1.79],[2.99,-1.71],[-0.03,0.55],[0.28,-2.31],[-0.88,1.05],[-1.3,2.61],[-2.0,2.86],[1.52,-2.0],[0.24,-2.33],[0.47,2.08],[1.62,-2.45],[2.29,-2.39],[-0.35,2.06],[0.61,2.13],[0.58,-1.66],[2.36,-0.87],[-1.59,1.49],[0.19,-2.65],[-1.99,1.25],[1.07,-2.83],[-2.02,0.71],[-0.55,0.53],[-2.23,2.17],[-0.3,0.56],[2.88,-1.74],[1.65,-0.71],[2.56,-2.6],[0.04,-0.56],[2.44,-1.57],[2.44,-2.44],[-0.28,1.78],[1.97,-0.31],[-1.27,1.59],[2.79,-0.89],[-1.36,0.5],[1.86,-0.6],[-1.66,0.46],[2.54,-0.65],[1.74,-2.23],[0.02,-0.27],[2.45,-1.63],[0.2,-1.19],[2.94,-2.85],[-1.49,2.57],[2.71,-1.33],[3.0,1.88],[2.09,-0.36],[-2.52,0.65],[1.66,-0.44],[2.7,-0.19],[-0.6,0.47],[0.11,-0.71],[-2.53,2.88],[-2.91,2.52],[-2.81,0.03],[1.71,0.98],[1.23,-2.42],[1.53,1.83],[2.77,1.32],[0.75,-2.99],[-1.27,1.05],[2.94,-1.4],[1.86,-0.77],[1.34,-2.47],[1.97,-2.29],[1.17,-2.04],[2.12,-1.61],[-1.56,2.63],[-2.7,0.5],[0.63,-0.08],[-1.36,0.38],[-1.27,1.76],[-2.87,0.04],[-0.68,1.77]];
+var AR_P1 = [[-0.2,-0.78],[2.8,2.52],[0.82,1.52],[0.09,1.96],[-0.31,-0.97],[-1.33,-1.64],[-0.31,-0.81],[1.78,0.64],[-1.63,-0.04],[1.39,0.29],[-0.48,-0.03],[-0.0,-2.44],[2.43,2.94],[-2.65,-0.85],[1.65,2.75],[-2.86,-1.21],[-0.08,-2.44],[0.38,2.34],[2.65,1.73],[0.83,0.96],[0.28,2.5],[-1.6,0.6],[0.64,2.14],[-1.32,-2.8],[0.96,2.29],[-0.87,-1.09],[-1.12,-2.29],[0.98,1.92],[2.75,1.19],[1.47,2.34],[1.3,2.05],[-2.39,-0.88],[-2.32,-0.79],[-2.39,-1.4],[0.52,-1.57],[-0.81,-2.74],[-2.28,-0.21],[-1.75,-0.99],[0.41,2.75],[1.31,1.31],[2.1,2.88],[-1.27,-0.86],[1.65,0.91],[1.63,1.62],[-2.53,-1.73],[2.37,2.28],[-1.42,-0.5],[-2.87,-1.31],[-0.43,-0.04],[0.82,0.19],[-0.47,-1.14],[0.45,2.85],[0.32,2.32],[-2.91,-1.78],[2.19,0.42],[-0.07,-0.79],[-0.81,-0.39],[1.66,2.68],[-2.17,-2.85],[-0.03,-2.54],[-2.29,-1.59],[0.73,1.44],[2.86,0.35],[2.92,0.03],[2.25,0.25],[3.0,1.42],[-2.94,-2.35],[-1.01,-0.53],[2.33,2.28],[-0.5,-0.88],[-2.33,-2.24],[0.06,1.25],[-1.86,-1.08],[-0.25,-2.7],[0.07,2.31],[-2.41,-2.49],[2.05,1.96],[2.36,1.9],[2.76,2.62],[2.4,2.45],[1.45,0.17],[0.18,-1.79],[-2.54,-0.53],[-1.24,-0.19],[1.66,1.7],[-0.76,-2.44],[-0.16,-2.71],[-0.39,-1.17],[0.83,1.09],[0.71,0.63],[-1.69,-1.48],[-0.63,-2.8],[2.44,1.14],[-0.63,-2.85],[1.57,0.38],[-2.51,0.42],[-2.96,-0.29],[0.68,1.82],[-1.26,-1.61],[-1.01,-2.64],[2.59,2.28],[-0.53,-0.54],[-1.26,-1.83],[0.65,0.61],[2.37,1.39],[-1.66,-2.43],[2.05,0.42],[2.58,0.1],[-1.61,-2.2],[-2.97,-0.63],[1.97,2.31],[-1.62,-0.6],[-1.93,-0.1],[-2.92,-0.02],[0.58,0.19],[1.55,1.19],[1.95,1.76],[-2.36,-2.02],[-2.66,-1.26],[-0.69,-2.38],[-0.52,-0.04],[0.26,2.93],[1.3,2.47],[2.56,0.52],[2.67,2.87],[1.38,2.23],[1.35,0.57],[1.57,0.25],[-1.87,-0.92],[0.06,2.15],[0.02,0.09],[-0.48,-0.09],[2.86,1.05],[1.03,2.6],[1.3,2.73],[0.8,0.52],[-1.29,-1.62],[-1.45,-0.75],[-2.03,-2.13],[0.19,1.54],[1.87,0.05],[0.59,0.81],[1.83,1.1],[2.16,0.65],[-1.29,-2.67],[1.5,1.87],[1.4,1.28],[2.27,0.65],[2.82,2.54],[1.26,1.24],[-1.93,-0.95],[-1.63,-2.62],[1.94,2.57],[2.52,2.51],[2.75,2.35],[0.15,1.09],[1.66,0.43],[-0.63,-2.94],[-0.81,-0.75],[-2.51,-2.49],[-1.42,-0.03],[1.64,0.53],[0.25,1.78],[0.64,2.53],[1.5,2.04],[1.59,0.22],[1.35,1.26],[-0.7,-2.87],[-1.21,-1.5],[2.18,0.9],[2.65,2.97],[0.67,0.16],[0.14,0.84],[-2.1,-0.5],[0.74,0.12],[0.13,2.18],[-2.56,-2.49],[1.71,2.04],[2.28,1.53],[2.36,2.57],[0.22,0.79],[2.72,0.09],[2.58,1.47],[1.43,0.37],[1.6,2.8],[0.84,1.25],[2.1,0.32],[1.95,2.88],[-2.63,-0.02],[-0.14,-1.68],[3.0,1.46],[-1.52,-1.29]];
+var bA = JXG.JSXGraph.initBoard('ar_hojas', {boundingbox:[-3.3, 3.75, 3.3, -3.9], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+var AR_POLIGONOS = _.map(AR_HOJAS, function (hojas) {
+    return _.map(hojas, function (h) {
+        return bA.create('polygon', [[h[0], h[1]], [h[2], h[1]], [h[2], h[3]], [h[0], h[3]]],
+                         {fillColor: h[4] === 1 ? '#D55E00' : '#0072B2', fillOpacity:0.22, fixed:true, visible:false,
+                          highlight:false, borders:{strokeColor:'#666666', strokeWidth:1, fixed:true, highlight:false},
+                          vertices:{visible:false, fixed:true}});
+    });
+});
+_.each(AR_P0, function (p) { bA.create('point', p, {face:'o', size:2, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', fixed:true, highlight:false}); });
+_.each(AR_P1, function (p) { bA.create('point', p, {face:'x', size:2, withLabel:false, strokeColor:'#D55E00', fixed:true, highlight:false}); });
+var sA = bA.create('slider', [[-3.0, -3.55], [0.2, -3.55], [1, 5, 9]], {name:'', snapWidth:1, withLabel:false});
+function arNivel() { return Math.round(sA.Value()); }
+function arMostrar() {
+    _.each(AR_POLIGONOS, function (poligonos, i) {
+        _.each(poligonos, function (pol) {
+            pol.setAttribute({visible: i === arNivel() - 1});
+            _.each(pol.borders, function (b) { b.setAttribute({visible: i === arNivel() - 1}); });
+        });
+    });
+}
+sA.on('drag', arMostrar);
+arMostrar();
+bA.create('text', [0.5, -3.55, function () {
+    return (arNivel() === 9 ? 'sin límite' : 'profundidad ' + arNivel()) + ': ' + AR_HOJAS[arNivel() - 1].length + ' hojas'; }],
+    {fontSize:14, cssStyle:'font-weight:bold', fixed:true});
+bA.create('text', [-3.2, 3.55, 'x pieza buena / o pieza mala (las 400 de entrenamiento)'], {fontSize:12, color:'#555555', fixed:true});
+bA.create('text', [-3.2, 3.25, 'naranja: la hoja predice buena; azul: predice mala'], {fontSize:12, color:'#555555', fixed:true});
+</script>
+
+<p><br />
+Las tres primeras filas de la tabla merecen un comentario, porque estos datos son un caso difícil para un algoritmo
+voraz. Los cortes que harían falta son $x_1 \le 0$ y $x_2 \le 0$, pero ninguno de los dos sirve de nada por sí solo:
+a cada lado de cualquiera de los ejes sigue habiendo mitad de piezas buenas y mitad de malas. En la raíz, la impureza
+es $400 \cdot 0{,}48 \cdot 0{,}52 = 99{,}84$; el corte $x_1 \le 0$ la dejaría en $99{,}82$, y el que elige el árbol,
+$x_2 \le 2{,}267$, en $97{,}99$. Es decir, el primer corte aprovecha una casualidad de la muestra (arriba del todo
+hay algunas piezas buenas de más), y por eso con profundidad 1 se fallan 176 piezas de 400. Hasta el tercer nivel
+no aparece un corte junto a un eje ($x_2 \le 0{,}005$), y hasta el cuarto no aparece el otro
+($x_1 \le 0{,}008$): para entonces el árbol ya ha separado trozos del plano en los que un solo corte sí tiene
+ganancia.</p>
+
+<p>En la profundidad 5 ya se ve la cruz, y en el árbol sin límite aparecen rectángulos estrechos alrededor de piezas
+sueltas: son las etiquetas equivocadas, cada una con su hoja.</p>
+
+<p>En cuanto a la elección de la profundidad, la validación cruzada de $k = 5$ sobre las 400 piezas de entrenamiento
+señala la 6 (30 errores) y el conjunto de validación, la 5 (26 errores, por 28 de la 6). Por la cuenta del post X,
+con 400 piezas y estas tasas un error estándar son unos 5 errores, así que no hay diferencia entre las dos, y nos
+quedamos con la más pequeña: profundidad 5.</p>
+
+<p>Nótese, eso sí, lo irregular que es la columna de validación cruzada (118 errores con profundidad 2, cuando el árbol
+entrenado con las 400 piezas falla 183 en validación). Cada uno de los cinco modelos se entrena con 320 piezas
+distintas, y a un árbol le basta eso para elegir otros primeros cortes y acabar siendo otro árbol. Los árboles son
+modelos de mucha varianza, en el sentido del post V, y de ahí sale la idea siguiente.</p>
+
+<h2 id="bagging-y-random-forests">Bagging y random forests</h2>
+
+<p>Si pudiéramos entrenar muchos árboles, cada uno con un conjunto de entrenamiento distinto, y promediar sus
+predicciones, los errores que cada árbol comete por las casualidades de su muestra se compensarían. Sólo tenemos un
+conjunto de entrenamiento, pero podemos fabricar otros parecidos con el
+<a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)" target="_blank" rel="noopener noreferrer">bootstrap</a>: de las $n$ observaciones sacamos $n$ al azar
+con repetición. En cada muestra unas observaciones salen repetidas y otras no salen. La probabilidad de que una
+observación concreta no salga en ninguna de las $n$ extracciones es $(1 - 1/n)^n \approx e^{-1} \approx 0{,}37$, así
+que cada muestra contiene aproximadamente el $63\ \%$ de las observaciones originales.</p>
+
+<p>Entrenar un árbol sin límite con cada muestra bootstrap y promediar sus predicciones se llama <strong>bagging</strong> (de
+<em>bootstrap aggregating</em>). ¿Cuánto se gana promediando? Si la predicción de cada árbol en un punto tiene varianza
+$\sigma^2$ y la correlación entre las predicciones de dos árboles es $\rho$, la varianza de la media de $B$ árboles
+es</p>
+
+\[\rho\,\sigma^2 + \frac{1-\rho}{B}\,\sigma^2 \tag{3}\]
+
+<p>(sale de desarrollar la varianza de la suma: $B$ varianzas y $B(B-1)$ covarianzas iguales a $\rho\sigma^2$, todo
+dividido por $B^2$). El segundo sumando desaparece al añadir árboles; el primero no. Por tanto, más árboles nunca
+perjudican, pero la mejora tiene un tope que depende de lo que se parezcan los árboles entre sí.</p>
+
+<p>Un <strong>random forest</strong> es bagging con un cambio pensado para bajar $\rho$: en cada nodo, el árbol sólo puede elegir el
+corte entre unas pocas variables sacadas al azar (lo habitual en clasificación es $\sqrt{d}$ de las $d$). Cuando hay
+una variable mucho más informativa que las demás, todos los árboles del bagging empiezan cortando por ella y se
+parecen mucho; obligándoles a prescindir de ella de vez en cuando, salen árboles más distintos. Es el parámetro
+<code class="language-plaintext highlighter-rouge">max_features</code> que habíamos dejado preparado.</p>
+
+<p>El bootstrap regala además una forma de validar. Cada árbol ha dejado fuera en torno al $37\ \%$ de las
+observaciones, de modo que para cada observación podemos promediar sólo los árboles que no la han visto. El error de
+esas predicciones se llama <strong>out-of-bag</strong> (OOB), y hace el papel de la validación cruzada sin entrenar nada más.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase DecisionTree, la funcion errores y los datos del bloque anterior)
+</span>
+<span class="k">class</span> <span class="nc">RandomForest</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">trees</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_features</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">min_leaf</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">n_trees</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">max_features</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">min_leaf</span> <span class="o">=</span> <span class="n">trees</span><span class="p">,</span> <span class="n">max_features</span><span class="p">,</span> <span class="n">min_leaf</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">trees</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">oob</span> <span class="o">=</span> <span class="p">[],</span> <span class="bp">None</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+        <span class="n">suma</span><span class="p">,</span> <span class="n">veces</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">trees</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">n_trees</span><span class="p">):</span>
+            <span class="n">muestra</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">rng</span><span class="p">.</span><span class="nf">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>              <span class="c1"># bootstrap: n indices CON repeticion
+</span>            <span class="n">arbol</span> <span class="o">=</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="bp">None</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">min_leaf</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">max_features</span><span class="p">,</span>
+                                 <span class="n">seed</span><span class="o">=</span><span class="n">self</span><span class="p">.</span><span class="n">rng</span><span class="p">.</span><span class="nf">integers</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="mi">31</span><span class="p">)).</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">muestra</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">muestra</span><span class="p">])</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">trees</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">arbol</span><span class="p">)</span>
+            <span class="n">fuera</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">setdiff1d</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">muestra</span><span class="p">)</span>       <span class="c1"># las que este arbol no ha visto
+</span>            <span class="n">suma</span><span class="p">[</span><span class="n">fuera</span><span class="p">]</span> <span class="o">+=</span> <span class="n">arbol</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">fuera</span><span class="p">])</span>
+            <span class="n">veces</span><span class="p">[</span><span class="n">fuera</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">oob</span> <span class="o">=</span> <span class="n">suma</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">maximum</span><span class="p">(</span><span class="n">veces</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                <span class="c1"># prediccion "out-of-bag" de cada observacion
+</span>        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">trees</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">La media de los arboles (de los primeros `trees`, si se indica).</span><span class="sh">"""</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">([</span><span class="n">arbol</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="k">for</span> <span class="n">arbol</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">trees</span><span class="p">[:</span><span class="n">trees</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+
+<span class="c1"># 1. veinte arboles sin limite, cada uno con su muestra bootstrap
+</span><span class="n">bosque</span> <span class="o">=</span> <span class="nc">RandomForest</span><span class="p">(</span><span class="n">trees</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+<span class="n">votos</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="n">arbol</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X_VAL</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="k">for</span> <span class="n">arbol</span> <span class="ow">in</span> <span class="n">bosque</span><span class="p">.</span><span class="n">trees</span><span class="p">])</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">errores en validacion de cada arbol =</span><span class="sh">"</span><span class="p">,</span> <span class="p">(</span><span class="n">votos</span> <span class="o">!=</span> <span class="n">T_VAL</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">piezas de validacion en las que no hay unanimidad = %d / 400</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">votos</span><span class="p">.</span><span class="nf">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="n">votos</span><span class="p">.</span><span class="nf">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)).</span><span class="nf">sum</span><span class="p">())</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">observaciones distintas en una muestra bootstrap = %d / 400</span><span class="sh">"</span>
+      <span class="o">%</span> <span class="nf">len</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">unique</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="nf">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">))))</span>
+
+<span class="c1"># 2. el bosque: variables por corte y tamano minimo de hoja
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">variables por corte   min_leaf   err train   err OOB   err val</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">max_features</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">None</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">min_leaf</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+        <span class="n">bosque</span> <span class="o">=</span> <span class="nc">RandomForest</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">max_features</span><span class="p">,</span> <span class="n">min_leaf</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%19s %10d %7d/400 %5d/400 %5d/400</span><span class="sh">"</span>
+              <span class="o">%</span> <span class="p">(</span><span class="sh">"</span><span class="s">todas</span><span class="sh">"</span> <span class="k">if</span> <span class="n">max_features</span> <span class="ow">is</span> <span class="bp">None</span> <span class="k">else</span> <span class="n">max_features</span><span class="p">,</span> <span class="n">min_leaf</span><span class="p">,</span>
+                 <span class="nf">errores</span><span class="p">(</span><span class="n">bosque</span><span class="p">,</span> <span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span> <span class="nf">int</span><span class="p">(((</span><span class="n">bosque</span><span class="p">.</span><span class="n">oob</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_TRAIN</span><span class="p">).</span><span class="nf">sum</span><span class="p">()),</span>
+                 <span class="nf">errores</span><span class="p">(</span><span class="n">bosque</span><span class="p">,</span> <span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">)))</span>
+
+<span class="c1"># 3. cuantos arboles hacen falta
+</span><span class="n">bosque</span> <span class="o">=</span> <span class="nc">RandomForest</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">arboles   err val</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">500</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%7d %5d/400</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nf">int</span><span class="p">(((</span><span class="n">bosque</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X_VAL</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_VAL</span><span class="p">).</span><span class="nf">sum</span><span class="p">())))</span>
+<span class="c1"># errores en validacion de cada arbol = [35 46 35 48 45 40 38 49 53 55 47 41 53 50 47 41 42 47 41 45]
+# piezas de validacion en las que no hay unanimidad = 123 / 400
+# observaciones distintas en una muestra bootstrap = 251 / 400
+# variables por corte   min_leaf   err train   err OOB   err val
+#               todas          1       0/400    27/400    28/400
+#               todas          3      17/400    21/400    27/400
+#               todas          5      18/400    20/400    27/400
+#               todas         10      18/400    21/400    27/400
+#                   1          1       0/400    22/400    28/400
+#                   1          3      16/400    21/400    27/400
+#                   1          5      18/400    21/400    27/400
+#                   1         10      18/400    21/400    27/400
+# arboles   err val
+#       1    35/400
+#       5    37/400
+#      25    31/400
+#     100    27/400
+#     200    28/400
+#     500    28/400</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>El primer experimento muestra la varianza de la que hablábamos. Veinte árboles sin límite, entrenados con veinte
+muestras bootstrap de las mismas 400 piezas, fallan entre 35 y 55 piezas de validación, y en 123 de las 400 no se
+ponen de acuerdo. La muestra bootstrap de la última línea contiene 251 piezas distintas, el $63\ \%$ que decía la
+cuenta.</p>
+
+<p>El segundo es el bosque. Con 200 árboles, el error de validación está en 27 o 28 en las ocho filas, cuando cada
+árbol por separado andaba por los 45 y el mejor árbol podado de la sección anterior fallaba 26. Nótese que el bosque
+con <code class="language-plaintext highlighter-rouge">min_leaf = 1</code> tiene cero errores de entrenamiento, igual que el árbol sin límite, y aun así no sobreajusta como
+él: cada árbol se aprende de memoria las etiquetas equivocadas de su muestra, pero una etiqueta equivocada sólo
+arrastra a los árboles que la han visto y que además le han dado una hoja propia, y en la media pesan más los
+vecinos. Por eso en un bosque los árboles se suelen dejar crecer sin límite.</p>
+
+<p>De la tabla se pueden sacar dos cosas más. La primera es que el error OOB y el de validación cuentan la misma
+historia sin coincidir en la cifra (el OOB está medido sobre las piezas de entrenamiento, que traen 18 etiquetas
+equivocadas, y el de validación sobre otras 400, que traen 23). Según el OOB, pedir hojas de al menos 3 a 10 piezas
+mejora un poco (de 27 errores a 20 o 21); según la validación, da igual. Nos quedamos con <code class="language-plaintext highlighter-rouge">min_leaf = 5</code>, que tiene
+el menor OOB.</p>
+
+<p>La segunda es que sortear las variables no cambia nada: las filas con una variable por corte son prácticamente
+iguales a las de arriba. Con sólo dos variables, y las dos igual de informativas, no hay árboles demasiado
+parecidos que separar. El sorteo se nota en tablas con muchas columnas de calidad desigual, y <code class="language-plaintext highlighter-rouge">max_features</code> es
+entonces un hiperparámetro más que hay que elegir con el OOB o con validación.</p>
+
+<p>El tercer experimento es la ecuación (3): el error baja deprisa con los primeros árboles (de 35 con uno a 27 con
+cien) y luego se queda donde está. Pasar de 100 a 500 árboles no mejora ni empeora, sólo cuesta cinco veces más.</p>
+
+<h2 id="gradient-boosting">Gradient boosting</h2>
+
+<p>El bosque entrena árboles grandes e independientes y los promedia. El <strong>boosting</strong> hace lo contrario: entrena
+árboles pequeños, uno detrás de otro, y cada uno intenta corregir lo que todavía hacen mal los anteriores. El modelo
+es un marcador $F(x)$ que se construye sumando árboles,</p>
+
+\[F_m(x) = F_{m-1}(x) + \eta\, h_m(x) \tag{4}\]
+
+<p>y que se convierte en probabilidad con la sigmoide del <a href="/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">post III</a>, $p = \sigma(F(x))$. Lo que hay que decidir es con
+qué se entrena cada árbol $h_m$.</p>
+
+<p>La función de error es la entropía cruzada de siempre, $J = -\frac{1}{n}\sum_i \bigl[t_i \log p_i + (1-t_i)\log(1-p_i)\bigr]$.
+En el post III vimos que su derivada respecto al marcador de la observación $i$ es $p_i - t_i$ (salvo el $1/n$).
+Olvidémonos por un momento de los árboles y pensemos en los $n$ marcadores $F(x_1), \dots, F(x_n)$ como si fueran
+los parámetros. Un paso de descenso de gradiente los movería así:</p>
+
+\[F(x_i) \leftarrow F(x_i) + \eta\,(t_i - p_i)\]
+
+<p>El problema es que ese paso sólo dice qué hacer con las observaciones de entrenamiento, y necesitamos un marcador
+para cualquier $x$. La solución es entrenar un árbol de regresión que prediga los <strong>residuos</strong> $r_i = t_i - p_i$ a
+partir de $x_i$, y dar el paso con las predicciones del árbol en lugar de con los residuos. Eso es la ecuación (4),
+y es lo que significa el nombre: es un descenso de gradiente en el que cada paso, en lugar de un vector de números,
+es una función (un árbol). La $\eta$ es el <em>learning rate</em> de siempre.</p>
+
+<p>El primer marcador, $F_0$, es una constante: la que hace que $\sigma(F_0)$ sea la proporción de piezas buenas. Y el
+árbol de regresión ya lo tenemos, porque nuestra clase minimiza la suma de cuadrados sea cual sea la $y$.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase DecisionTree y los datos de los bloques anteriores)
+</span>
+<span class="k">def</span> <span class="nf">sigmoid</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+
+
+<span class="k">class</span> <span class="nc">GradientBoosting</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">trees</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">n_trees</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">max_depth</span> <span class="o">=</span> <span class="n">trees</span><span class="p">,</span> <span class="n">learning_rate</span><span class="p">,</span> <span class="n">max_depth</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">f0</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">trees</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">[]</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">f0</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="nf">mean</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">t</span><span class="p">.</span><span class="nf">mean</span><span class="p">()))</span>        <span class="c1"># marcador inicial: el mismo para todas
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">trees</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">full</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">self</span><span class="p">.</span><span class="n">f0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">n_trees</span><span class="p">):</span>
+            <span class="n">residuo</span> <span class="o">=</span> <span class="n">t</span> <span class="o">-</span> <span class="nf">sigmoid</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>                         <span class="c1"># menos el gradiente de la loss: t - p
+</span>            <span class="n">arbol</span> <span class="o">=</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">max_depth</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">residuo</span><span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">trees</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">arbol</span><span class="p">)</span>
+            <span class="n">F</span> <span class="o">=</span> <span class="n">F</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">learning_rate</span> <span class="o">*</span> <span class="n">arbol</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>    <span class="c1"># (4)
+</span>        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">trees</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">P(clase 1) con todos los arboles (o con los primeros `trees`).</span><span class="sh">"""</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">full</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">self</span><span class="p">.</span><span class="n">f0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">arbol</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">trees</span><span class="p">[:</span><span class="n">trees</span><span class="p">]:</span>
+            <span class="n">F</span> <span class="o">=</span> <span class="n">F</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">learning_rate</span> <span class="o">*</span> <span class="n">arbol</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nf">sigmoid</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">loss</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">clip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">1e-15</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1e-15</span><span class="p">)</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">))</span>
+
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">profundidad   eta   arboles   J train   err train    J val   err val</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">profundidad</span><span class="p">,</span> <span class="n">eta</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)):</span>
+    <span class="n">gb</span> <span class="o">=</span> <span class="nc">GradientBoosting</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">profundidad</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">):</span>
+        <span class="n">p_train</span><span class="p">,</span> <span class="n">p_val</span> <span class="o">=</span> <span class="n">gb</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="n">gb</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X_VAL</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%11d %5.1f %9d %9.4f %7d/400 %8.4f %5d/400</span><span class="sh">"</span>
+              <span class="o">%</span> <span class="p">(</span><span class="n">profundidad</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="nf">loss</span><span class="p">(</span><span class="n">p_train</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span> <span class="p">((</span><span class="n">p_train</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_TRAIN</span><span class="p">).</span><span class="nf">sum</span><span class="p">(),</span>
+                 <span class="nf">loss</span><span class="p">(</span><span class="n">p_val</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">),</span> <span class="p">((</span><span class="n">p_val</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_VAL</span><span class="p">).</span><span class="nf">sum</span><span class="p">()))</span>
+<span class="c1"># profundidad   eta   arboles   J train   err train    J val   err val
+#           1   0.1         1    0.6919     192/400   0.6948   205/400
+#           1   0.1        10    0.6886     176/400   0.6950   198/400
+#           1   0.1        50    0.6815     176/400   0.6998   198/400
+#           1   0.1       100    0.6763     175/400   0.7013   207/400
+#           1   0.1       500    0.6548     127/400   0.7050   174/400
+#           2   0.1         1    0.6890     192/400   0.6926   205/400
+#           2   0.1        10    0.6220      50/400   0.6279    44/400
+#           2   0.1        50    0.4001      28/400   0.3986    22/400
+#           2   0.1       100    0.3580      27/400   0.3597    22/400
+#           2   0.1       500    0.1981      21/400   0.2580    22/400
+#           2   1.0         1    0.6625     160/400   0.6745   183/400
+#           2   1.0        10    0.3117      27/400   0.3127    22/400
+#           2   1.0        50    0.1850      17/400   0.2514    22/400
+#           2   1.0       100    0.1263      11/400   0.2484    25/400
+#           2   1.0       500    0.0325       0/400   0.2933    29/400
+#           3   0.1         1    0.6847     192/400   0.6887   205/400
+#           3   0.1        10    0.5961      34/400   0.6061    34/400
+#           3   0.1        50    0.3238      20/400   0.3504    29/400
+#           3   0.1       100    0.2409      17/400   0.2786    27/400
+#           3   0.1       500    0.1212      10/400   0.2506    31/400</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Empecemos por el segundo grupo de filas: árboles de profundidad 2 y $\eta = 0{,}1$. La <em>loss</em> de entrenamiento baja
+con cada árbol, como en cualquier descenso de gradiente, y con 50 árboles el error de validación ya es de 22 piezas
+de 400, por debajo de todo lo que habíamos visto hasta ahora (y por debajo de las 23 etiquetas equivocadas que trae
+ese conjunto, cosa que sólo puede ser suerte). Cada árbol tiene cuatro hojas y por sí solo no vale nada; el modelo
+es la suma.</p>
+
+<p>El primer grupo, con profundidad 1, no aprende: con 100 árboles falla 207 piezas de validación, más de la mitad. No
+es cuestión de añadir árboles. Un árbol de profundidad 1 pregunta por una sola variable, así que una suma de
+árboles de profundidad 1 tiene la forma $F(x) = f_1(x_1) + f_2(x_2)$, y una función así no puede representar
+nuestra regla. Es el argumento del XOR del post VIII: para acertar en $(1, 1)$ y en $(-1, -1)$ haría falta
+$f_1(1) + f_2(1) &gt; 0$ y $f_1(-1) + f_2(-1) &gt; 0$, y para acertar en $(1, -1)$ y en $(-1, 1)$, que
+$f_1(1) + f_2(-1) &lt; 0$ y $f_1(-1) + f_2(1) &lt; 0$; sumando las dos primeras y las dos segundas sale la misma cantidad
+con signos opuestos. En general, la profundidad de los árboles de un boosting es el número de variables que pueden
+interactuar en cada sumando, y aquí hacen falta dos.</p>
+
+<p>El tercer grupo muestra el sobreajuste. Con $\eta = 1$ la <em>loss</em> de entrenamiento baja mucho más deprisa y con 500
+árboles el error de entrenamiento es cero; la <em>loss</em> de validación, en cambio, toca fondo y vuelve a subir, y el
+error de validación pasa de 22 a 29. A diferencia del bosque, en el boosting sí se puede uno pasar de árboles,
+porque cada árbol nuevo sigue persiguiendo los residuos que quedan, y al final lo que queda son las etiquetas
+equivocadas. Con $\eta = 0{,}1$ ocurre lo mismo mucho más despacio (con 500 árboles la validación sigue en 22). De
+ahí la receta habitual: un <em>learning rate</em> pequeño y el número de árboles elegido con validación, parando cuando el
+error de validación deja de bajar (<em>early stopping</em>). El cuarto grupo, con profundidad 3, sobreajusta antes.</p>
+
+<p>Nos quedamos con profundidad 2, $\eta = 0{,}1$ y 100 árboles.</p>
+
+<p>(Las librerías que se usan en la práctica, como <a href="https://en.wikipedia.org/wiki/XGBoost" target="_blank" rel="noopener noreferrer">XGBoost</a> o
+<a href="https://en.wikipedia.org/wiki/LightGBM" target="_blank" rel="noopener noreferrer">LightGBM</a>, parten de esta misma idea y le añaden refinamientos: usan también
+la segunda derivada de la <em>loss</em> para calcular el valor de cada hoja, penalizan el tamaño de esos valores como
+hacíamos con el <em>weight decay</em>, y entrenan cada árbol con una parte de las filas y de las columnas, como en los
+bosques.)</p>
+
+<h2 id="la-comparación-en-test">La comparación en test</h2>
+
+<p>Elegido todo con validación, miramos el test. Como en el post X, cada recuento va con su error estándar. Y como los
+datos son sintéticos, podemos permitirnos algo que con datos reales no existe: generar un test cien veces mayor
+(40.000 piezas) y comparar las predicciones con la regla verdadera, sin el ruido de las etiquetas.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos todo lo anterior y, de los posts VIII, IX y X, NeuralNetwork, one_hot y error_estandar)
+</span>
+<span class="k">class</span> <span class="nc">RedIX</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">La red elegida en el post IX, con el mismo train/predict que los modelos de hoy.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">red</span> <span class="o">=</span> <span class="nc">NeuralNetwork</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">red</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">40000</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">red</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="n">X</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="n">MODELOS</span> <span class="o">=</span> <span class="p">((</span><span class="sh">"</span><span class="s">arbol, profundidad 5</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="nc">DecisionTree</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">5</span><span class="p">)),</span>
+           <span class="p">(</span><span class="sh">"</span><span class="s">arbol sin limite</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="nc">DecisionTree</span><span class="p">()),</span>
+           <span class="p">(</span><span class="sh">"</span><span class="s">bosque, 200 arboles</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="nc">RandomForest</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="bp">None</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)),</span>
+           <span class="p">(</span><span class="sh">"</span><span class="s">boosting, 100 arboles</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="nc">GradientBoosting</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
+           <span class="p">(</span><span class="sh">"</span><span class="s">red del post IX</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="nc">RedIX</span><span class="p">()))</span>
+
+<span class="n">X_GRANDE</span><span class="p">,</span> <span class="n">T_GRANDE</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span> <span class="mi">40000</span><span class="p">)</span>              <span class="c1"># un test cien veces mayor
+</span>
+
+<span class="k">def</span> <span class="nf">comparar</span><span class="p">(</span><span class="n">girar</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">modelo                   err test     tasa (2 EE)        err en 40.000   frente a la regla</span><span class="sh">"</span><span class="p">)</span>
+    <span class="n">regla</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">crear</span> <span class="ow">in</span> <span class="n">MODELOS</span><span class="p">:</span>
+        <span class="n">modelo</span> <span class="o">=</span> <span class="nf">crear</span><span class="p">().</span><span class="nf">train</span><span class="p">(</span><span class="nf">girar</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">),</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="nf">girar</span><span class="p">(</span><span class="n">X_TEST</span><span class="p">),</span> <span class="n">T_TEST</span><span class="p">)</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">ee</span> <span class="o">=</span> <span class="nf">error_estandar</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+        <span class="n">pred</span> <span class="o">=</span> <span class="n">modelo</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="nf">girar</span><span class="p">(</span><span class="n">X_GRANDE</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-24s %4d/400   %5.2f +- %4.2f %%   %7d (%5.2f %%)   %5d (%5.2f %%)</span><span class="sh">"</span>
+              <span class="o">%</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="mi">200</span> <span class="o">*</span> <span class="n">ee</span><span class="p">,</span> <span class="p">(</span><span class="n">pred</span> <span class="o">!=</span> <span class="n">T_GRANDE</span><span class="p">).</span><span class="nf">sum</span><span class="p">(),</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">pred</span> <span class="o">!=</span> <span class="n">T_GRANDE</span><span class="p">).</span><span class="nf">mean</span><span class="p">(),</span>
+                 <span class="p">(</span><span class="n">pred</span> <span class="o">!=</span> <span class="nf">regla</span><span class="p">(</span><span class="n">X_GRANDE</span><span class="p">)).</span><span class="nf">sum</span><span class="p">(),</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">pred</span> <span class="o">!=</span> <span class="nf">regla</span><span class="p">(</span><span class="n">X_GRANDE</span><span class="p">)).</span><span class="nf">mean</span><span class="p">()))</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-24s %4d/400 %30d (%5.2f %%)</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="sh">"</span><span class="s">la regla verdadera</span><span class="sh">"</span><span class="p">,</span> <span class="p">(</span><span class="nf">regla</span><span class="p">(</span><span class="n">X_TEST</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_TEST</span><span class="p">).</span><span class="nf">sum</span><span class="p">(),</span>
+                                            <span class="p">(</span><span class="nf">regla</span><span class="p">(</span><span class="n">X_GRANDE</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_GRANDE</span><span class="p">).</span><span class="nf">sum</span><span class="p">(),</span>
+                                            <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="nf">regla</span><span class="p">(</span><span class="n">X_GRANDE</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T_GRANDE</span><span class="p">).</span><span class="nf">mean</span><span class="p">()))</span>
+
+
+<span class="nf">comparar</span><span class="p">(</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">X</span><span class="p">)</span>
+
+<span class="c1"># los mismos datos con los ejes girados 45 grados: la frontera pasa a ser las dos diagonales
+</span><span class="n">GIRO</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="nf">comparar</span><span class="p">(</span><span class="k">lambda</span> <span class="n">X</span><span class="p">:</span> <span class="n">X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">GIRO</span><span class="p">.</span><span class="n">T</span><span class="p">))</span>
+<span class="c1"># modelo                   err test     tasa (2 EE)        err en 40.000   frente a la regla
+# arbol, profundidad 5       25/400    6.25 +- 2.42 %      2560 ( 6.40 %)     667 ( 1.67 %)
+# arbol sin limite           41/400   10.25 +- 3.03 %      3884 ( 9.71 %)    2119 ( 5.30 %)
+# bosque, 200 arboles        22/400    5.50 +- 2.28 %      2133 ( 5.33 %)     188 ( 0.47 %)
+# boosting, 100 arboles      23/400    5.75 +- 2.33 %      2345 ( 5.86 %)     412 ( 1.03 %)
+# red del post IX            27/400    6.75 +- 2.51 %      3076 ( 7.69 %)    1243 ( 3.11 %)
+# la regla verdadera         21/400                           1961 ( 4.90 %)
+# modelo                   err test     tasa (2 EE)        err en 40.000   frente a la regla
+# arbol, profundidad 5       62/400   15.50 +- 3.62 %      6226 (15.57 %)    4773 (11.93 %)
+# arbol sin limite           47/400   11.75 +- 3.22 %      5494 (13.73 %)    3913 ( 9.78 %)
+# bosque, 200 arboles        38/400    9.50 +- 2.93 %      3908 ( 9.77 %)    2153 ( 5.38 %)
+# boosting, 100 arboles      53/400   13.25 +- 3.39 %      5504 (13.76 %)    3961 ( 9.90 %)
+# red del post IX            29/400    7.25 +- 2.59 %      3094 ( 7.74 %)    1257 ( 3.14 %)
+# la regla verdadera         21/400                           1961 ( 4.90 %)</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Miremos de momento la primera tabla. Sobre las 400 piezas de test, el árbol podado falla 25, el bosque 22, el
+boosting 23 y la red del post IX las 27 que ya conocíamos. Todos los intervalos se solapan: con 400 piezas no se
+puede decir cuál de los cuatro es mejor, y lo único que queda claro es que el árbol sin límite (41 errores) es peor
+que el bosque y el boosting. La propia regla verdadera falla 21, las etiquetas equivocadas del test, así que los
+cuatro están cerca de lo máximo que se puede pedir.</p>
+
+<p>Con 40.000 piezas el error estándar es diez veces menor (en torno a $0{,}12$ puntos) y las diferencias sí se ven. El
+bosque falla el $5{,}33\ \%$, el boosting el $5{,}86\ \%$, el árbol podado el $6{,}40\ \%$ y la red el $7{,}69\ \%$,
+con un suelo del $4{,}90\ \%$ que pone el ruido. La última columna dice lo mismo sin ese ruido: el bosque discrepa de
+la regla verdadera en el $0{,}47\ \%$ de las piezas y la red en el $3{,}11\ \%$. El árbol sin límite discrepa en el
+$5{,}30\ \%$: por cada etiqueta equivocada que se aprendió de memoria, se equivoca en un trozo del plano.</p>
+
+<h2 id="cuando-la-frontera-no-sigue-los-ejes">Cuando la frontera no sigue los ejes</h2>
+
+<p>Antes de concluir que los árboles ganan a la red, hay que tener en cuenta que este problema les viene hecho a
+medida: la frontera verdadera son dos cortes paralelos a los ejes, justo lo único que un árbol sabe hacer. La
+segunda tabla repite la comparación con los mismos datos girados 45 grados. Las piezas y las etiquetas son las
+mismas; sólo cambian las coordenadas en las que las ve el modelo, y la frontera verdadera pasa a ser las dos
+diagonales. (Los hiperparámetros son los que elegimos antes del giro, para los cinco modelos.)</p>
+
+<p>A la red le da igual: falla el $7{,}74\ \%$ de las 40.000 piezas, prácticamente lo mismo que antes, porque sus
+unidades ocultas son rectas con cualquier orientación. Los árboles, en cambio, tienen que aproximar cada diagonal
+con una escalera de cortes horizontales y verticales, y cada peldaño cuesta datos: el bosque pasa del $5{,}33\ \%$
+al $9{,}77\ \%$ y el boosting del $5{,}86\ \%$ al $13{,}76\ \%$. Ahora gana la red.</p>
+
+<p>Esta es la frontera del bosque entrenado con los datos girados, con las dos diagonales verdaderas a rayas:</p>
+
+<div id="ar_giro" class="jxgbox" style="width:100%; min-height:520px;"></div>
+<script type="text/javascript">
+// la frontera del bosque sobre los datos girados, como segmentos [x1, y1, x2, y2], y las 400 piezas giradas
+var AR_GIRO_BOSQUE = [[-1.98,-2.24,-1.98,-2.02],[-1.93,-2.02,-1.93,-1.68],[-1.89,-1.68,-1.89,-1.55],[-1.76,-1.55,-1.76,-1.5],[-1.72,-1.5,-1.72,-1.46],[-1.68,-1.46,-1.68,-1.42],[-1.59,-1.42,-1.59,-1.38],[-1.55,-1.38,-1.55,-1.33],[-1.46,-1.33,-1.46,-1.2],[-1.38,-1.2,-1.38,-1.12],[-1.29,-1.12,-1.29,-1.07],[-1.2,1.33,-1.2,1.38],[-1.12,-1.07,-1.12,-0.99],[-1.12,1.33,-1.12,1.38],[-1.03,-0.99,-1.03,-0.95],[-1.03,1.25,-1.03,1.33],[-0.95,1.16,-0.95,1.25],[-0.9,-0.95,-0.9,-0.9],[-0.9,0.86,-0.9,1.16],[-0.86,0.65,-0.86,0.86],[-0.73,-0.77,-0.73,-0.73],[-0.73,0.6,-0.73,0.65],[-0.69,-0.9,-0.69,-0.77],[-0.69,-0.73,-0.69,-0.64],[-0.69,0.56,-0.69,0.6],[-0.64,-0.64,-0.64,-0.6],[-0.52,-0.6,-0.52,-0.39],[-0.39,-0.39,-0.39,-0.34],[-0.39,0.47,-0.39,0.56],[-0.34,-0.34,-0.34,-0.3],[-0.21,-0.3,-0.21,-0.26],[0.09,-0.3,0.09,-0.26],[0.13,-0.34,0.13,-0.3],[0.47,-0.39,0.47,-0.34],[0.47,0.47,0.47,0.52],[0.52,-0.69,0.52,-0.39],[0.52,0.52,0.52,0.6],[0.56,-0.99,0.56,-0.69],[0.56,0.6,0.56,0.69],[0.69,0.73,0.69,0.77],[0.77,0.73,0.77,0.77],[0.82,0.69,0.82,0.86],[0.9,0.86,0.9,1.08],[0.95,-1.07,0.95,-0.99],[0.95,1.08,0.95,1.25],[1.08,-1.07,1.08,-1.03],[1.12,-1.03,1.12,-0.99],[1.33,1.25,1.33,1.33],[1.46,-1.12,1.46,-0.99],[1.46,1.33,1.46,1.38],[1.55,-1.25,1.55,-1.12],[1.59,-1.33,1.59,-1.25],[1.63,-1.38,1.63,-1.33],[1.72,-1.42,1.72,-1.38],[1.76,-1.55,1.76,-1.42],[1.81,-2.02,1.81,-1.55],[1.85,-2.36,1.85,-2.02],[1.85,1.38,1.85,1.42],[1.89,1.42,1.89,1.46],[1.94,1.46,1.94,2.28],[-1.98,-2.02,-1.93,-2.02],[1.81,-2.02,1.85,-2.02],[-1.93,-1.68,-1.89,-1.68],[-1.89,-1.55,-1.76,-1.55],[1.76,-1.55,1.81,-1.55],[-1.76,-1.5,-1.72,-1.5],[-1.72,-1.46,-1.68,-1.46],[-1.68,-1.42,-1.59,-1.42],[1.72,-1.42,1.76,-1.42],[-1.59,-1.38,-1.55,-1.38],[1.63,-1.38,1.72,-1.38],[-1.55,-1.33,-1.46,-1.33],[1.59,-1.33,1.63,-1.33],[1.55,-1.25,1.59,-1.25],[-1.46,-1.2,-1.38,-1.2],[-1.38,-1.12,-1.29,-1.12],[1.46,-1.12,1.55,-1.12],[-1.29,-1.07,-1.12,-1.07],[0.95,-1.07,1.08,-1.07],[1.08,-1.03,1.12,-1.03],[-1.12,-0.99,-1.03,-0.99],[0.56,-0.99,0.95,-0.99],[1.12,-0.99,1.46,-0.99],[-1.03,-0.95,-0.9,-0.95],[-0.9,-0.9,-0.69,-0.9],[-0.73,-0.77,-0.69,-0.77],[-0.73,-0.73,-0.69,-0.73],[0.52,-0.69,0.56,-0.69],[-0.69,-0.64,-0.64,-0.64],[-0.64,-0.6,-0.52,-0.6],[-0.52,-0.39,-0.39,-0.39],[0.47,-0.39,0.52,-0.39],[-0.39,-0.34,-0.34,-0.34],[0.13,-0.34,0.47,-0.34],[-0.34,-0.3,-0.21,-0.3],[0.09,-0.3,0.13,-0.3],[-0.21,-0.26,0.09,-0.26],[-0.39,0.47,0.47,0.47],[0.47,0.52,0.52,0.52],[-0.69,0.56,-0.39,0.56],[-0.73,0.6,-0.69,0.6],[0.52,0.6,0.56,0.6],[-0.86,0.65,-0.73,0.65],[0.56,0.69,0.82,0.69],[0.69,0.73,0.77,0.73],[0.69,0.77,0.77,0.77],[-0.9,0.86,-0.86,0.86],[0.82,0.86,0.9,0.86],[0.9,1.08,0.95,1.08],[-0.95,1.16,-0.9,1.16],[-1.03,1.25,-0.95,1.25],[0.95,1.25,1.33,1.25],[-2.88,1.33,-1.2,1.33],[-1.12,1.33,-1.03,1.33],[1.33,1.33,1.46,1.33],[-1.2,1.38,-1.12,1.38],[1.46,1.38,1.85,1.38],[1.85,1.42,1.89,1.42],[1.89,1.46,1.94,1.46]];
+var AR_G0 = [[-1.96,-0.77],[-1.85,0.62],[3.09,0.35],[1.5,-0.21],[0.4,-0.18],[2.76,-1.37],[-1.69,-0.89],[0.57,-1.12],[-2.82,0.36],[-2.55,1.24],[0.55,-0.02],[2.47,0.93],[1.62,0.04],[-1.86,-0.16],[1.66,-0.98],[1.06,-0.03],[-0.87,0.62],[0.68,-0.03],[-3.36,-0.87],[0.82,-0.65],[1.76,0.19],[0.64,-0.07],[1.13,2.16],[-3.34,0.46],[-1.66,-0.2],[-2.51,-1.62],[-0.47,0.39],[3.1,0.45],[2.88,-0.22],[0.9,0.08],[2.96,-0.71],[1.3,-0.21],[1.35,-0.03],[2.29,-0.86],[-2.0,-1.53],[-1.21,-1.07],[-0.36,0.13],[-1.84,-0.57],[-1.46,0.14],[0.83,0.06],[3.17,0.76],[2.53,0.99],[2.29,-0.87],[1.56,0.9],[-2.44,-0.25],[0.49,-0.03],[-2.29,0.09],[3.97,-0.02],[3.66,0.04],[2.91,0.09],[2.19,0.46],[-1.5,-0.41],[2.8,-0.77],[1.45,-0.07],[-1.65,-1.23],[-0.49,0.17],[0.61,0.6],[3.09,0.35],[-2.28,-0.21],[-1.47,-1.03],[-2.75,0.81],[1.74,-0.99],[-1.63,-0.11],[2.16,2.03],[3.52,0.65],[-3.42,0.11],[-2.46,1.22],[-1.47,0.96],[1.88,-0.66],[2.11,-1.99],[-3.78,-0.07],[-0.68,0.1],[2.48,-0.31],[-2.47,-0.79],[-1.03,3.08],[-1.07,1.26],[2.04,1.45],[1.06,1.03],[1.73,0.33],[-2.22,-1.94],[0.74,-0.18],[-2.8,0.11],[2.82,0.21],[-0.54,-0.32],[-1.37,0.38],[-0.97,1.13],[-0.67,-0.89],[-2.43,0.81],[-1.2,0.34],[1.31,0.48],[1.53,1.24],[-2.13,-0.87],[-2.64,-0.24],[-2.45,-0.52],[-2.7,-1.34],[-0.97,-0.84],[2.08,-0.74],[2.38,1.37],[3.31,-0.14],[3.32,0.87],[1.48,1.36],[3.47,0.45],[2.26,1.07],[-1.79,-0.45],[-2.1,-1.89],[-2.89,0.76],[1.88,-1.05],[1.64,0.54],[0.93,-0.09],[-2.32,0.49],[-2.58,-1.2],[-1.71,0.16],[-2.82,-0.79],[-2.78,0.36],[2.24,-1.37],[-3.6,0.07],[-0.09,-3.09],[2.05,0.37],[0.97,0.73],[1.34,1.31],[2.27,-0.11],[3.71,0.22],[-1.93,-0.56],[0.86,-2.29],[-1.13,0.43],[-1.13,0.32],[-2.89,0.3],[-2.13,0.64],[-2.47,0.42],[-3.74,0.14],[2.99,-0.12],[0.99,-0.29],[2.57,0.58],[2.49,0.85],[-1.56,0.97],[3.32,0.91],[-0.41,0.37],[1.83,-1.43],[-1.37,0.12],[-2.77,0.93],[-3.43,0.61],[2.49,-0.34],[1.82,-1.48],[-1.14,1.81],[2.88,-0.59],[3.31,-0.07],[-1.7,1.21],[-1.07,1.94],[1.59,-0.76],[2.28,1.06],[-2.18,-0.07],[2.0,-1.74],[-2.29,-0.52],[2.76,-1.24],[-1.93,-0.93],[-0.77,-0.01],[-3.11,-0.04],[-0.61,0.18],[3.27,0.81],[1.66,0.67],[3.65,-0.03],[0.43,-0.37],[2.83,0.62],[3.45,0.0],[-1.45,1.06],[1.62,1.17],[-2.02,0.23],[2.6,1.34],[-1.32,-0.61],[1.74,0.89],[-1.5,-0.85],[2.26,1.34],[2.8,-0.35],[0.2,-0.18],[2.89,0.58],[0.98,-0.7],[4.1,0.07],[-2.87,0.76],[2.86,0.98],[0.79,3.45],[1.73,1.22],[-2.24,-1.32],[1.48,0.86],[2.05,1.77],[-0.76,-0.1],[0.58,-0.42],[-3.83,0.25],[-3.84,-0.27],[-2.01,-1.96],[0.52,1.91],[2.58,-0.83],[-0.21,2.38],[1.03,2.89],[2.64,-1.59],[-1.64,-0.16],[3.08,1.09],[1.86,0.77],[2.69,-0.8],[3.01,-0.22],[2.27,-0.61],[2.64,0.36],[-2.96,0.76],[-2.26,-1.55],[0.51,0.39],[-1.23,-0.7],[-2.14,0.35],[-2.06,-2.0],[-1.73,0.77]];
+var AR_G1 = [[0.41,-0.69],[0.2,3.76],[-0.5,1.65],[-1.32,1.45],[0.46,-0.9],[0.22,-2.1],[0.35,-0.79],[0.81,1.71],[-1.13,-1.18],[0.78,1.19],[-0.32,-0.36],[1.72,-1.73],[-0.36,3.79],[-1.27,-2.47],[-0.78,3.11],[-1.16,-2.88],[1.67,-1.78],[-1.38,1.93],[0.66,3.1],[-0.09,1.27],[-1.57,1.97],[-1.55,-0.71],[-1.06,1.97],[1.05,-2.92],[-0.94,2.29],[0.15,-1.38],[0.83,-2.41],[-0.66,2.05],[1.1,2.79],[-0.61,2.69],[-0.53,2.37],[-1.07,-2.31],[-1.08,-2.2],[-0.71,-2.68],[1.47,-0.74],[1.37,-2.51],[-1.47,-1.76],[-0.54,-1.94],[-1.66,2.23],[-0.0,1.85],[-0.55,3.52],[-0.29,-1.51],[0.52,1.81],[0.01,2.3],[-0.57,-3.01],[0.07,3.29],[-0.65,-1.36],[-1.11,-2.96],[-0.28,-0.34],[0.45,0.72],[0.47,-1.14],[-1.7,2.34],[-1.42,1.87],[-0.8,-3.32],[1.25,1.84],[0.5,-0.61],[-0.29,-0.84],[-0.72,3.07],[0.48,-3.55],[1.77,-1.82],[-0.5,-2.75],[-0.5,1.54],[1.77,2.27],[2.04,2.09],[1.41,1.77],[1.11,3.13],[-0.42,-3.74],[-0.34,-1.09],[0.04,3.26],[0.27,-0.97],[-0.06,-3.23],[-0.84,0.92],[-0.55,-2.08],[1.73,-2.08],[-1.58,1.68],[0.05,-3.47],[0.06,2.83],[0.32,3.01],[0.1,3.81],[-0.03,3.43],[0.9,1.14],[1.39,-1.14],[-1.42,-2.17],[-0.74,-1.02],[-0.02,2.37],[1.19,-2.26],[1.8,-2.03],[0.55,-1.11],[-0.18,1.36],[0.05,0.95],[-0.15,-2.24],[1.53,-2.42],[0.92,2.53],[1.56,-2.46],[0.84,1.37],[-2.07,-1.47],[-1.89,-2.3],[-0.8,1.76],[0.25,-2.03],[1.15,-2.59],[0.22,3.45],[0.01,-0.76],[0.41,-2.18],[0.03,0.89],[0.7,2.66],[0.54,-2.89],[1.16,1.75],[1.75,1.9],[0.41,-2.7],[-1.66,-2.55],[-0.24,3.02],[-0.72,-1.57],[-1.3,-1.43],[-2.05,-2.08],[0.28,0.54],[0.25,1.94],[0.13,2.62],[-0.24,-3.09],[-0.99,-2.77],[1.19,-2.17],[-0.34,-0.39],[-1.88,2.26],[-0.83,2.67],[1.44,2.18],[-0.14,3.91],[-0.6,2.55],[0.55,1.36],[0.94,1.29],[-0.67,-1.97],[-1.48,1.56],[-0.05,0.08],[-0.27,-0.41],[1.28,2.76],[-1.11,2.57],[-1.01,2.85],[0.19,0.94],[0.23,-2.06],[-0.49,-1.56],[0.07,-2.94],[-0.96,1.23],[1.28,1.36],[-0.15,0.99],[0.52,2.08],[1.07,1.99],[0.97,-2.8],[-0.26,2.39],[0.08,1.89],[1.14,2.06],[0.2,3.79],[0.02,1.77],[-0.69,-2.04],[0.7,-3.01],[-0.44,3.18],[0.01,3.56],[0.28,3.6],[-0.66,0.88],[0.87,1.48],[1.63,-2.53],[-0.04,-1.1],[-0.01,-3.54],[-0.98,-1.03],[0.79,1.54],[-1.08,1.43],[-1.33,2.24],[-0.38,2.5],[0.97,1.28],[0.06,1.84],[1.54,-2.53],[0.2,-1.91],[0.91,2.18],[-0.23,3.98],[0.36,0.59],[-0.5,0.69],[-1.13,-1.84],[0.44,0.61],[-1.45,1.63],[-0.05,-3.57],[-0.24,2.65],[0.54,2.69],[-0.14,3.49],[-0.4,0.72],[1.86,1.98],[0.79,2.86],[0.75,1.27],[-0.85,3.11],[-0.29,1.47],[1.26,1.71],[-0.66,3.41],[-1.85,-1.88],[1.09,-1.28],[1.09,3.15],[-0.16,-1.99]];
+var bG = JXG.JSXGraph.initBoard('ar_giro', {boundingbox:[-4.4, 5.1, 4.4, -4.4], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+_.each(AR_G0, function (p) { bG.create('point', p, {face:'o', size:2, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', fixed:true, highlight:false}); });
+_.each(AR_G1, function (p) { bG.create('point', p, {face:'x', size:2, withLabel:false, strokeColor:'#D55E00', fixed:true, highlight:false}); });
+bG.create('segment', [[-2.12, -2.12], [2.12, 2.12]], {strokeColor:'#009E73', strokeWidth:2, dash:2, fixed:true, highlight:false});
+bG.create('segment', [[-2.12, 2.12], [2.12, -2.12]], {strokeColor:'#009E73', strokeWidth:2, dash:2, fixed:true, highlight:false});
+_.each(AR_GIRO_BOSQUE, function (s) {
+    bG.create('segment', [[s[0], s[1]], [s[2], s[3]]], {strokeColor:'#333333', strokeWidth:2, fixed:true, highlight:false});
+});
+bG.create('text', [-4.3, 4.9, 'x pieza buena / o pieza mala (entrenamiento, ejes girados 45 grados)'], {fontSize:12, color:'#555555', fixed:true});
+bG.create('text', [-4.3, 4.55, 'en negro, la frontera del bosque; a rayas, la verdadera'], {fontSize:12, color:'#333333', fixed:true});
+</script>
+
+<p><br />
+La lección vale para los dos lados. Los árboles funcionan muy bien cuando cada variable significa algo por sí
+misma y las reglas tienen la forma “esta columna por encima de tal valor”, que es lo normal en una tabla de datos
+(edades, importes, categorías). Las redes funcionan mejor cuando lo que importa son combinaciones de muchas
+variables que por separado no dicen nada, como los píxeles de una imagen. Y en cualquier caso, la comparación hay
+que hacerla con los datos que uno tiene, con un test suficientemente grande.</p>
+
+<h2 id="el-coste-computacional">El coste computacional</h2>
+
+<p>Sea $n$ el número de observaciones y $d$ el de variables. Elegir el corte de un nodo con $m$ observaciones cuesta
+ordenar cada variable, $O(d\,m \log m)$. Los nodos de un mismo nivel del árbol se reparten las $n$ observaciones, así
+que cada nivel cuesta como mucho $O(d\,n \log n)$, y el árbol entero</p>
+
+\[O(d \cdot n \log n \cdot \text{profundidad})\]
+
+<p>donde la profundidad es del orden de $\log n$ si el árbol sale equilibrado. (Las librerías ordenan cada variable
+una sola vez, o agrupan sus valores en unos cientos de intervalos, y se ahorran el logaritmo.) Predecir una
+observación cuesta una comparación por nivel, $O(\text{profundidad})$.</p>
+
+<p>Un bosque de $B$ árboles cuesta $B$ veces eso, con $d$ sustituido por el número de variables que se sortean en cada
+corte. Los árboles son independientes y se pueden entrenar en paralelo, como los modelos de la validación cruzada.
+Un boosting de $M$ árboles cuesta $M$ árboles pequeños más una pasada por los datos para recalcular los residuos, y
+no se puede paralelizar del mismo modo, porque cada árbol necesita los anteriores.</p>
+
+<p>Como referencia, con nuestras 400 piezas y sin optimizar nada, el bosque de 200 árboles se entrena en unas décimas
+de segundo y el boosting de 100 árboles en unas centésimas, mientras que las 40.000 iteraciones de la red del post
+IX tardan varios segundos. A cambio, el modelo ocupa más: la red son 82 números y el bosque, 200 árboles de varias
+decenas de nodos cada uno.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>Un árbol de decisión parte el plano en rectángulos con cortes paralelos a los ejes y predice en cada uno la media
+de las observaciones que contiene. Cada corte se elige probándolos todos y quedándose con el que más baja la
+impureza $n\,p(1-p)$.</li>
+  <li>El procedimiento es voraz, y un problema como el de los dos mandos, donde ningún corte sirve por sí solo, le
+cuesta: hacen falta cuatro o cinco niveles para encontrar dos cortes.</li>
+  <li>Un árbol sin límite se aprende los datos de memoria (0 errores de entrenamiento y 41 de 400 en test). Limitar la
+profundidad lo arregla en parte, pero el árbol sigue siendo un modelo de mucha varianza.</li>
+  <li>El bagging promedia árboles entrenados con muestras bootstrap, y un random forest sortea además las variables de
+cada corte para que los árboles se parezcan menos. Más árboles nunca perjudican, y el error <em>out-of-bag</em> da una
+validación sin coste añadido.</li>
+  <li>El gradient boosting suma árboles pequeños, cada uno entrenado con los residuos $t - p$ de los anteriores: un
+descenso de gradiente cuyos pasos son árboles. La profundidad de los árboles limita las interacciones entre
+variables, y el número de árboles se elige con validación.</li>
+  <li>En el problema de los dos mandos, el bosque y el boosting quedan cerca del suelo que pone el ruido y por delante
+de la red del post IX. Con los mismos datos girados 45 grados, gana la red.</li>
+</ul>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

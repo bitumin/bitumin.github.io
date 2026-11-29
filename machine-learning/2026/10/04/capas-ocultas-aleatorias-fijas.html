@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Capas ocultas aleatorias fijas: Redes en las que sólo se entrena la capa de salida | Mitxel Moriana</title>
+  <meta name="description" content="Redes con la capa oculta aleatoria y sin entrenar (random features, extreme learning machines): qué se aprende, qué se guarda y qué se paga al generar los pesos desde una semilla.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Capas ocultas aleatorias fijas: Redes en las que sólo se entrena la capa de salida">
+  <meta property="og:description" content="Redes con la capa oculta aleatoria y sin entrenar (random features, extreme learning machines): qué se aprende, qué se guarda y qué se paga al generar los pesos desde una semilla.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-10-04T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-7.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-7.jpg">
+  
+  <meta name="twitter:title" content="Capas ocultas aleatorias fijas: Redes en las que sólo se entrena la capa de salida">
+  <meta name="twitter:description" content="Redes con la capa oculta aleatoria y sin entrenar (random features, extreme learning machines): qué se aprende, qué se guarda y qué se paga al generar los pesos desde una semilla.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Capas ocultas aleatorias fijas: Redes en las que sólo se entrena la capa de salida",
+    "description": "Redes con la capa oculta aleatoria y sin entrenar (random features, extreme learning machines): qué se aprende, qué se guarda y qué se paga al generar los pesos desde una semilla.",
+    "inLanguage": "es",
+    "datePublished": "2026-10-04T00:00:00+02:00",
+    "dateModified": "2026-10-04T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-7.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-7.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Capas ocultas aleatorias fijas
+            
+            <br><span class="post-subtitle">Redes en las que sólo se entrena la capa de salida</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-10-04T00:00:00+02:00" itemprop="datePublished">4 de octubre de 2026</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="una-capa-oculta-que-nadie-entrena">Una capa oculta que nadie entrena</h2>
+
+<p>En el <a href="/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html">post IX</a> de la serie Machine learning desde cero
+entrenamos una red con una capa oculta para el problema de los dos mandos, y vimos que esa capa es un mapa de
+features $\phi$ que la red aprende con el mismo descenso de gradiente que todo lo demás. También vimos el precio:
+la función objetivo deja de ser convexa, el resultado depende de la inicialización y hacen falta decenas de miles
+de iteraciones.</p>
+
+<p>Hay una familia de modelos que se ahorra todo eso de la manera más directa: los pesos de la capa oculta se sacan al
+azar y no se tocan nunca más, y sólo se entrena la capa de salida. La idea ha aparecido varias veces con nombres
+distintos (<em>random features</em>, <a href="https://en.wikipedia.org/wiki/Extreme_learning_machine" target="_blank" rel="noopener noreferrer">extreme learning machines</a> y,
+en redes recurrentes, <a href="https://en.wikipedia.org/wiki/Reservoir_computing" target="_blank" rel="noopener noreferrer">reservoir computing</a>). Tiene además una
+consecuencia curiosa: como los números aleatorios de un ordenador salen de una semilla, la capa oculta entera se
+puede regenerar a partir de un solo entero, sin guardarla.</p>
+
+<p>De vez en cuando se presenta esto último como una forma de tener modelos que casi no ocupan. En este artículo
+veremos, con los datos de la serie, qué hay de cierto: cuánto clasifica una capa oculta salida de una semilla,
+cuánto se ahorra de verdad y qué se paga a cambio.</p>
+
+<p>Los bloques de código dan por hecho, de los posts <a href="/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html">VIII</a>
+y IX, la clase <code class="language-plaintext highlighter-rouge">NeuralNetwork</code> y las funciones <code class="language-plaintext highlighter-rouge">one_hot</code> y <code class="language-plaintext highlighter-rouge">generar_ajustes</code>, y del
+<a href="/machine-learning/2025/11/15/machine-learning-desde-cero-X.html">post X</a>, la función <code class="language-plaintext highlighter-rouge">error_estandar</code>.</p>
+
+<h2 id="el-modelo">El modelo</h2>
+
+<p>Recordemos los datos: una máquina con dos mandos, $x_1$ y $x_2$, entre $-3$ y $3$; la pieza sale bien (clase 1)
+cuando los dos van en el mismo sentido, y un $5\ \%$ de las etiquetas viene equivocado. Hay 400 piezas de
+entrenamiento, 400 de validación y 400 de test.</p>
+
+<p>La capa oculta es la misma del post VIII, con $m$ unidades:</p>
+
+\[h(x) = \tanh(Wx + b) \tag{1}\]
+
+<p>La diferencia es que las filas de $W$ y los sesgos $b$ se sacan de una distribución normal de media cero y
+desviación típica $s$, y se quedan como están. Cada unidad oculta sigue siendo lo que era en el post IX, una recta
+$w_j^Tx + b_j = 0$ con un escalón suave a cada lado, sólo que ahora la recta está puesta al azar.</p>
+
+<p>Con la capa oculta fija, $h(x)$ es un mapa de features como el del
+<a href="/machine-learning/2020/01/19/machine-learning-desde-cero-VI.html">post VI</a>: una lista de $m$ columnas calculadas a partir
+de $x$ que no dependen de los datos. Allí las columnas eran monomios elegidos por nosotros y aquí son escalones
+elegidos por sorteo. Lo que queda por aprender es un modelo lineal sobre esas columnas, y para eso no hace falta
+descenso de gradiente. Codificamos las etiquetas como $y = \pm 1$ y usamos la regresión ridge del
+<a href="/machine-learning/2018/11/27/machine-learning-desde-cero-V.html">post V</a>, que tiene solución cerrada:</p>
+
+\[\hat{w} = (H^TH + \lambda I)^{-1}H^Ty \tag{2}\]
+
+<p>donde $H$ es la matriz de $n$ filas con las features de cada observación (más la columna de unos). La predicción es
+el signo de $\hat{w}^Th(x)$. Así pues, vuelve todo lo que perdimos en el post IX: el problema es convexo, la
+solución es única y se obtiene resolviendo un sistema de ecuaciones.</p>
+
+<p>¿Por qué iba a funcionar con rectas puestas al azar? Porque la capa de salida no necesita que cada recta esté bien
+colocada, sino que entre todas haya material suficiente para combinar. En el post IX la red entrenada reconstruía la
+cruz de los dos ejes sumando catorce rectas, de las que sólo cuatro se parecían a un eje. Con rectas al azar habrá
+que poner más, porque muchas caerán donde no hacen falta, y esa es la cuenta que vamos a hacer: cuántas más.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">class</span> <span class="nc">RandomHiddenNetwork</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Red de una capa oculta que no se entrena: sus pesos salen de una semilla.
+    Solo se aprende la capa de salida, con la ridge en forma cerrada del post V.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">hidden</span> <span class="o">=</span> <span class="n">hidden</span>                  <span class="c1"># numero de unidades ocultas
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">scale</span> <span class="o">=</span> <span class="n">scale</span>                    <span class="c1"># desviacion tipica de los pesos aleatorios
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span>                <span class="c1"># la lambda de la ridge
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="bp">None</span>                         <span class="c1"># los unicos numeros aprendidos: hidden + 1
+</span>
+    <span class="k">def</span> <span class="nf">hidden_weights</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">Los pesos y sesgos de la capa oculta. No se guardan: se regeneran desde la semilla.</span><span class="sh">"""</span>
+        <span class="n">Wb</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">seed</span><span class="p">).</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">scale</span><span class="p">,</span> <span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">hidden</span><span class="p">,</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Wb</span><span class="p">[:,</span> <span class="p">:</span><span class="n">d</span><span class="p">],</span> <span class="n">Wb</span><span class="p">[:,</span> <span class="n">d</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">features</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">W</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">hidden_weights</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">([</span><span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span> <span class="n">np</span><span class="p">.</span><span class="nf">tanh</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">W</span><span class="p">.</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="p">)])</span>     <span class="c1"># (1), con la columna de unos
+</span>
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="n">H</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">features</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+        <span class="n">I</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">eye</span><span class="p">(</span><span class="n">H</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">I</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>                         <span class="c1"># el termino independiente no se penaliza
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">solve</span><span class="p">(</span><span class="n">H</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">H</span><span class="p">)</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">*</span> <span class="n">I</span><span class="p">,</span> <span class="n">H</span><span class="p">.</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">t</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">))</span>    <span class="c1"># (2)
+</span>        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="nf">return </span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">features</span><span class="p">(</span><span class="n">X</span><span class="p">).</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">T</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nf">int</span><span class="p">((</span><span class="n">modelo</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">!=</span> <span class="n">T</span><span class="p">).</span><span class="nf">sum</span><span class="p">())</span>
+
+
+<span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">X_TEST</span><span class="p">,</span> <span class="n">T_TEST</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">ocultas  escala  lambda   err train (media de 20 semillas)   err val (media, minimo y maximo)</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ocultas</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">1024</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">escala</span><span class="p">,</span> <span class="n">lam</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)):</span>
+        <span class="n">train</span><span class="p">,</span> <span class="n">val</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">semilla</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+            <span class="n">red</span> <span class="o">=</span> <span class="nc">RandomHiddenNetwork</span><span class="p">(</span><span class="n">ocultas</span><span class="p">,</span> <span class="n">escala</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">semilla</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+            <span class="n">train</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">))</span>
+            <span class="n">val</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">))</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%7d %7.1f %7.2f %20.1f/400 %22.1f/400  [%d, %d]</span><span class="sh">"</span>
+              <span class="o">%</span> <span class="p">(</span><span class="n">ocultas</span><span class="p">,</span> <span class="n">escala</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">train</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="nf">min</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="nf">max</span><span class="p">(</span><span class="n">val</span><span class="p">)))</span>
+<span class="c1"># ocultas  escala  lambda   err train (media de 20 semillas)   err val (media, minimo y maximo)
+#       4     0.3    0.01                119.8/400                  124.7/400  [81, 175]
+#       4     1.0    0.01                117.1/400                  123.3/400  [67, 179]
+#       4     1.0    1.00                116.5/400                  122.7/400  [66, 180]
+#       4     3.0    1.00                123.0/400                  133.2/400  [82, 183]
+#      16     0.3    0.01                 43.0/400                   43.7/400  [36, 57]
+#      16     1.0    0.01                 37.5/400                   40.5/400  [32, 51]
+#      16     1.0    1.00                 42.7/400                   44.0/400  [29, 72]
+#      16     3.0    1.00                 52.9/400                   55.8/400  [43, 83]
+#      64     0.3    0.01                 27.9/400                   36.2/400  [30, 43]
+#      64     1.0    0.01                 22.5/400                   31.7/400  [29, 34]
+#      64     1.0    1.00                 25.0/400                   32.6/400  [28, 40]
+#      64     3.0    1.00                 24.6/400                   32.4/400  [28, 37]
+#     256     0.3    0.01                 25.3/400                   33.9/400  [29, 38]
+#     256     1.0    0.01                 18.1/400                   32.3/400  [29, 35]
+#     256     1.0    1.00                 20.4/400                   30.8/400  [27, 34]
+#     256     3.0    1.00                 17.6/400                   33.1/400  [30, 36]
+#    1024     0.3    0.01                 24.1/400                   31.4/400  [29, 34]
+#    1024     1.0    0.01                 14.2/400                   37.1/400  [33, 41]
+#    1024     1.0    1.00                 18.2/400                   30.4/400  [29, 31]
+#    1024     3.0    1.00                 10.3/400                   40.0/400  [35, 43]</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Algunas notas sobre la implementación:</p>
+
+<ul>
+  <li>La clase no guarda $W$ ni $b$. Cada vez que necesita la capa oculta llama a <code class="language-plaintext highlighter-rouge">hidden_weights</code>, que crea un
+generador con la semilla y vuelve a sacar los mismos números. Lo único que queda guardado después de entrenar es
+<code class="language-plaintext highlighter-rouge">self.w</code>, con $m + 1$ números.</li>
+  <li>Los sesgos también son aleatorios. La clase <code class="language-plaintext highlighter-rouge">NeuralNetwork</code> los inicializaba a cero porque después los entrenaba;
+aquí, con sesgos nulos, todas las rectas pasarían por el origen.</li>
+  <li>Las unidades se generan fila a fila, de modo que, con la misma semilla, las 16 primeras unidades de una red de 64
+son las de la red de 16.</li>
+</ul>
+
+<p>De la tabla se pueden sacar tres cosas.</p>
+
+<p>La primera es que funciona. Con 64 unidades ocultas que nadie ha entrenado, el error de validación medio es de unas
+32 piezas de 400, que es lo que fallaba en validación la red del post IX (32 de 400), y con 256 o 1.024, en la mejor fila, baja a 30
+o 31. Recuérdese que ese conjunto trae 23 etiquetas equivocadas.</p>
+
+<p>La segunda es que hacen falta más unidades que entrenándolas. Con 16, las mismas que tenía la red del post IX, el
+error medio de validación está entre 40 y 56 según la fila, y con 4 la red no sirve.</p>
+
+<p>La tercera es que la semilla no es el único parámetro de la capa oculta. La escala $s$ de los pesos decide cómo de
+bruscos son los escalones, y hay que elegirla con validación, igual que $\lambda$: con 1.024 unidades, la misma
+$\lambda = 1$ da 30 errores con $s = 1$ y 40 con $s = 3$. Y con pocas unidades importa mucho qué semilla toque (con
+16, entre 29 y 72 errores en la tercera fila); con muchas, casi nada (entre 29 y 31 con 1.024).</p>
+
+<p>En la figura se ve qué hace la red con la semilla 0, $s = 1$ y $\lambda = 1$ al ir añadiendo unidades. Las rectas
+grises son las unidades ocultas (con 256 se dibujan sólo las 64 primeras) y la curva negra, la frontera:</p>
+
+<div id="co_frontera" class="jxgbox" style="width:100%; min-height:520px;"></div>
+<script type="text/javascript">
+// para 4, 16, 64 y 256 unidades: [unidades, errores de entrenamiento, rectas de las unidades, segmentos de la frontera]
+var CO_REDES = [[4,88,[[-3.0,1.99,-1.94,3.0],[-3.0,0.09,3.0,1.26],[2.72,-3.0,-1.64,3.0],[1.51,-3.0,-1.44,3.0]],[[0.93,-2.94,0.93,-2.93],[0.97,-3.0,0.93,-2.94],[0.93,-2.93,0.89,-2.87],[0.87,-2.83,0.85,-2.8],[0.89,-2.87,0.87,-2.83],[0.85,-2.8,0.81,-2.73],[0.8,-2.71,0.77,-2.67],[0.81,-2.73,0.8,-2.71],[0.77,-2.67,0.74,-2.6],[3.0,-2.64,2.97,-2.6],[0.73,-2.59,0.7,-2.53],[0.74,-2.6,0.73,-2.59],[2.93,-2.55,2.92,-2.53],[2.97,-2.6,2.93,-2.55],[0.67,-2.48,0.66,-2.47],[0.7,-2.53,0.67,-2.48],[2.92,-2.53,2.88,-2.47],[0.66,-2.47,0.62,-2.4],[2.87,-2.45,2.83,-2.4],[2.88,-2.47,2.87,-2.45],[0.6,-2.37,0.58,-2.33],[0.62,-2.4,0.6,-2.37],[2.8,-2.35,2.79,-2.33],[2.83,-2.4,2.8,-2.35],[0.58,-2.33,0.54,-2.27],[2.79,-2.33,2.74,-2.27],[0.53,-2.25,0.5,-2.2],[0.54,-2.27,0.53,-2.25],[2.73,-2.25,2.7,-2.2],[2.74,-2.27,2.73,-2.25],[0.47,-2.14,0.46,-2.13],[0.5,-2.2,0.47,-2.14],[2.67,-2.15,2.65,-2.13],[2.7,-2.2,2.67,-2.15],[0.46,-2.13,0.42,-2.07],[2.65,-2.13,2.61,-2.07],[0.4,-2.03,0.38,-2.0],[0.42,-2.07,0.4,-2.03],[2.6,-2.05,2.57,-2.0],[2.61,-2.07,2.6,-2.05],[0.38,-2.0,0.34,-1.93],[2.53,-1.95,2.52,-1.93],[2.57,-2.0,2.53,-1.95],[0.33,-1.92,0.3,-1.87],[0.34,-1.93,0.33,-1.92],[2.52,-1.93,2.48,-1.87],[0.27,-1.81,0.26,-1.8],[0.3,-1.87,0.27,-1.81],[2.47,-1.85,2.43,-1.8],[2.48,-1.87,2.47,-1.85],[0.26,-1.8,0.22,-1.73],[2.4,-1.75,2.39,-1.73],[2.43,-1.8,2.4,-1.75],[0.2,-1.7,0.18,-1.67],[0.22,-1.73,0.2,-1.7],[2.39,-1.73,2.34,-1.67],[-2.96,-1.6,-3.0,-1.65],[0.18,-1.67,0.14,-1.6],[2.33,-1.65,2.3,-1.6],[2.34,-1.67,2.33,-1.65],[-2.96,-1.6,-2.93,-1.56],[-2.92,-1.53,-2.93,-1.56],[0.13,-1.6,0.09,-1.53],[0.14,-1.6,0.13,-1.6],[2.27,-1.55,2.25,-1.53],[2.3,-1.6,2.27,-1.55],[-2.92,-1.53,-2.87,-1.47],[0.07,-1.49,0.05,-1.47],[0.09,-1.53,0.07,-1.49],[2.25,-1.53,2.21,-1.47],[-2.87,-1.47,-2.87,-1.46],[-2.82,-1.4,-2.87,-1.46],[0.05,-1.47,0.01,-1.4],[2.2,-1.45,2.17,-1.4],[2.21,-1.47,2.2,-1.45],[-2.82,-1.4,-2.8,-1.37],[-2.78,-1.33,-2.8,-1.37],[0.0,-1.38,-0.03,-1.33],[0.01,-1.4,0.0,-1.38],[2.13,-1.35,2.12,-1.33],[2.17,-1.4,2.13,-1.35],[-2.78,-1.33,-2.73,-1.27],[-2.73,-1.27,-2.73,-1.27],[-0.07,-1.28,-0.08,-1.27],[-0.03,-1.33,-0.07,-1.28],[2.12,-1.33,2.08,-1.27],[-2.73,-1.27,-2.69,-1.2],[-0.08,-1.27,-0.12,-1.2],[2.07,-1.25,2.03,-1.2],[2.08,-1.27,2.07,-1.25],[-2.69,-1.2,-2.67,-1.17],[-2.64,-1.13,-2.67,-1.17],[-0.13,-1.18,-0.16,-1.13],[-0.12,-1.2,-0.13,-1.18],[2.0,-1.15,1.99,-1.13],[2.03,-1.2,2.0,-1.15],[-2.64,-1.13,-2.6,-1.07],[-0.2,-1.07,-0.2,-1.07],[-0.16,-1.13,-0.2,-1.07],[1.99,-1.13,1.94,-1.07],[-2.6,-1.07,-2.6,-1.06],[-2.56,-1.0,-2.6,-1.06],[-0.2,-1.07,-0.25,-1.0],[1.93,-1.05,1.9,-1.0],[1.94,-1.07,1.93,-1.05],[-2.56,-1.0,-2.53,-0.95],[-2.52,-0.93,-2.53,-0.95],[-0.27,-0.97,-0.29,-0.93],[-0.25,-1.0,-0.27,-0.97],[1.87,-0.95,1.85,-0.93],[1.9,-1.0,1.87,-0.95],[-2.52,-0.93,-2.48,-0.87],[-0.33,-0.87,-0.34,-0.87],[-0.29,-0.93,-0.33,-0.87],[1.85,-0.93,1.81,-0.87],[-2.48,-0.87,-2.47,-0.84],[-2.44,-0.8,-2.47,-0.84],[-0.34,-0.87,-0.38,-0.8],[1.8,-0.85,1.77,-0.8],[1.81,-0.87,1.8,-0.85],[-2.44,-0.8,-2.41,-0.73],[-0.4,-0.77,-0.43,-0.73],[-0.38,-0.8,-0.4,-0.77],[1.73,-0.75,1.72,-0.73],[1.77,-0.8,1.73,-0.75],[-2.41,-0.73,-2.4,-0.72],[-2.37,-0.67,-2.4,-0.72],[-0.47,-0.67,-0.47,-0.67],[-0.43,-0.73,-0.47,-0.67],[1.72,-0.73,1.67,-0.67],[-2.37,-0.67,-2.33,-0.6],[-2.33,-0.6,-2.33,-0.6],[-0.47,-0.67,-0.52,-0.6],[1.67,-0.65,1.63,-0.6],[1.67,-0.67,1.67,-0.65],[-2.33,-0.6,-2.3,-0.53],[-0.53,-0.57,-0.56,-0.53],[-0.52,-0.6,-0.53,-0.57],[1.6,-0.56,1.58,-0.53],[1.63,-0.6,1.6,-0.56],[-2.3,-0.53,-2.27,-0.48],[-2.26,-0.47,-2.27,-0.48],[-0.6,-0.48,-0.61,-0.47],[-0.56,-0.53,-0.6,-0.48],[1.58,-0.53,1.54,-0.47],[-2.26,-0.47,-2.22,-0.4],[-0.61,-0.47,-0.66,-0.4],[1.53,-0.46,1.49,-0.4],[1.54,-0.47,1.53,-0.46],[-2.22,-0.4,-2.2,-0.35],[-2.19,-0.33,-2.2,-0.35],[-0.67,-0.38,-0.7,-0.33],[-0.66,-0.4,-0.67,-0.38],[1.47,-0.36,1.45,-0.33],[1.49,-0.4,1.47,-0.36],[-2.19,-0.33,-2.15,-0.27],[-0.73,-0.29,-0.75,-0.27],[-0.7,-0.33,-0.73,-0.29],[1.45,-0.33,1.4,-0.27],[-2.15,-0.27,-2.13,-0.23],[-2.12,-0.2,-2.13,-0.23],[-0.8,-0.2,-0.8,-0.2],[-0.75,-0.27,-0.8,-0.2],[1.4,-0.26,1.36,-0.2],[1.4,-0.27,1.4,-0.26],[-2.12,-0.2,-2.08,-0.13],[-0.8,-0.2,-0.85,-0.13],[1.33,-0.17,1.31,-0.13],[1.36,-0.2,1.33,-0.17],[-2.08,-0.13,-2.07,-0.11],[-2.04,-0.07,-2.07,-0.11],[-0.87,-0.11,-0.91,-0.07],[-0.85,-0.13,-0.87,-0.11],[1.27,-0.07,1.26,-0.07],[1.31,-0.13,1.27,-0.07],[-2.04,-0.07,-2.0,-0.0],[-2.0,0.0,-2.0,-0.0],[-0.93,-0.03,-0.96,0.0],[-0.91,-0.07,-0.93,-0.03],[1.26,-0.07,1.22,0.0],[-2.0,0.0,-1.96,0.07],[-1.0,0.05,-1.02,0.07],[-0.96,0.0,-1.0,0.05],[1.2,0.02,1.17,0.07],[1.22,0.0,1.2,0.02],[-1.96,0.07,-1.93,0.1],[-1.91,0.13,-1.93,0.1],[-1.07,0.12,-1.08,0.13],[-1.02,0.07,-1.07,0.12],[1.13,0.12,1.12,0.13],[1.17,0.07,1.13,0.12],[-1.91,0.13,-1.87,0.19],[-1.85,0.2,-1.87,0.19],[-1.13,0.19,-1.15,0.2],[-1.08,0.13,-1.13,0.19],[1.12,0.13,1.07,0.2],[-1.85,0.2,-1.8,0.26],[-1.79,0.27,-1.8,0.26],[-1.2,0.25,-1.23,0.27],[-1.15,0.2,-1.2,0.25],[1.07,0.21,1.02,0.27],[1.07,0.2,1.07,0.21],[-1.79,0.27,-1.73,0.31],[-1.7,0.33,-1.73,0.31],[-1.27,0.3,-1.33,0.33],[-1.23,0.27,-1.27,0.3],[1.0,0.3,0.98,0.33],[1.02,0.27,1.0,0.3],[-1.7,0.33,-1.67,0.35],[-1.6,0.38,-1.67,0.35],[-1.53,0.39,-1.6,0.38],[-1.47,0.38,-1.53,0.39],[-1.4,0.37,-1.47,0.38],[-1.33,0.34,-1.4,0.37],[-1.33,0.33,-1.33,0.34],[0.93,0.39,0.93,0.4],[0.98,0.33,0.93,0.39],[0.93,0.4,0.88,0.47],[0.87,0.48,0.83,0.53],[0.88,0.47,0.87,0.48],[0.8,0.57,0.78,0.6],[0.83,0.53,0.8,0.57],[0.73,0.66,0.73,0.67],[0.78,0.6,0.73,0.66],[0.73,0.67,0.68,0.73],[0.67,0.75,0.63,0.8],[0.68,0.73,0.67,0.75],[0.6,0.84,0.58,0.87],[0.63,0.8,0.6,0.84],[0.58,0.87,0.53,0.93],[0.53,0.93,0.48,1.0],[0.53,0.93,0.53,0.93],[0.47,1.02,0.44,1.07],[0.48,1.0,0.47,1.02],[0.4,1.11,0.39,1.13],[0.44,1.07,0.4,1.11],[0.39,1.13,0.34,1.2],[0.33,1.21,0.29,1.27],[0.34,1.2,0.33,1.21],[0.27,1.3,0.24,1.33],[0.29,1.27,0.27,1.3],[0.2,1.39,0.19,1.4],[0.24,1.33,0.2,1.39],[0.19,1.4,0.15,1.47],[0.13,1.48,0.1,1.53],[0.15,1.47,0.13,1.48],[0.07,1.58,0.05,1.6],[0.1,1.53,0.07,1.58],[0.05,1.6,0.01,1.67],[0.0,1.68,-0.03,1.73],[0.01,1.67,0.0,1.68],[-0.07,1.79,-0.08,1.8],[-0.03,1.73,-0.07,1.79],[-0.08,1.8,-0.12,1.87],[-0.13,1.9,-0.15,1.93],[-0.12,1.87,-0.13,1.9],[-0.15,1.93,-0.18,2.0],[-0.2,2.04,-0.21,2.07],[-0.18,2.0,-0.2,2.04],[-0.21,2.07,-0.23,2.13],[-0.23,2.13,-0.24,2.2],[-0.24,2.2,-0.23,2.27],[-0.23,2.27,-0.2,2.32],[-0.19,2.33,-0.2,2.32],[-0.19,2.33,-0.13,2.4],[-0.13,2.4,-0.13,2.4],[-0.13,2.4,-0.07,2.45],[-0.05,2.47,-0.07,2.45],[-0.05,2.47,0.0,2.5],[0.04,2.53,0.0,2.5],[0.04,2.53,0.07,2.55],[0.13,2.6,0.07,2.55],[0.13,2.6,0.13,2.6],[0.2,2.66,0.13,2.6],[0.21,2.67,0.2,2.66],[0.21,2.67,0.27,2.71],[0.29,2.73,0.27,2.71],[-1.27,2.79,-1.28,2.8],[-1.2,2.79,-1.27,2.79],[-1.18,2.8,-1.2,2.79],[0.29,2.73,0.33,2.77],[0.37,2.8,0.33,2.77],[-1.4,2.85,-1.42,2.87],[-1.33,2.82,-1.4,2.85],[-1.28,2.8,-1.33,2.82],[-1.18,2.8,-1.15,2.87],[0.37,2.8,0.4,2.83],[0.44,2.87,0.4,2.83],[-1.47,2.9,-1.51,2.93],[-1.42,2.87,-1.47,2.9],[-1.15,2.87,-1.16,2.93],[0.44,2.87,0.47,2.89],[0.51,2.93,0.47,2.89],[-1.53,2.95,-1.59,3.0],[-1.51,2.93,-1.53,2.95],[-1.16,2.93,-1.18,3.0],[0.51,2.93,0.53,2.95],[0.58,3.0,0.53,2.95]]],[16,49,[[-3.0,1.99,-1.94,3.0],[-3.0,0.09,3.0,1.26],[2.72,-3.0,-1.64,3.0],[1.51,-3.0,-1.44,3.0],[-0.25,-3.0,-0.82,3.0],[1.8,-3.0,-2.66,3.0],[-3.0,1.31,3.0,-1.06],[-1.72,-3.0,1.2,3.0],[1.14,-3.0,0.51,3.0],[1.73,-3.0,-1.25,3.0],[0.46,-3.0,-0.78,3.0],[0.53,-3.0,-1.85,3.0],[1.79,-3.0,0.6,3.0],[-3.0,-2.36,1.52,3.0],[1.55,-3.0,-1.94,3.0],[-3.0,-1.99,3.0,-0.7]],[[0.32,-3.0,0.29,-2.93],[0.27,-2.88,0.26,-2.87],[0.29,-2.93,0.27,-2.88],[0.26,-2.87,0.23,-2.8],[0.2,-2.74,0.2,-2.73],[0.23,-2.8,0.2,-2.74],[0.2,-2.73,0.17,-2.67],[0.17,-2.67,0.14,-2.6],[0.13,-2.58,0.11,-2.53],[0.14,-2.6,0.13,-2.58],[0.11,-2.53,0.09,-2.47],[0.07,-2.42,0.06,-2.4],[0.09,-2.47,0.07,-2.42],[0.06,-2.4,0.04,-2.33],[0.04,-2.33,0.01,-2.27],[0.0,-2.22,-0.01,-2.2],[0.01,-2.27,0.0,-2.22],[-0.01,-2.2,-0.02,-2.13],[-0.02,-2.13,-0.04,-2.07],[-0.04,-2.07,-0.06,-2.0],[-0.07,-1.95,-0.07,-1.93],[-0.06,-2.0,-0.07,-1.95],[-0.07,-1.93,-0.08,-1.87],[-2.99,-1.8,-3.0,-1.83],[-0.08,-1.87,-0.09,-1.8],[-2.99,-1.8,-2.96,-1.73],[-0.09,-1.8,-0.1,-1.73],[-2.96,-1.73,-2.94,-1.67],[-0.1,-1.73,-0.1,-1.67],[-2.94,-1.67,-2.93,-1.65],[-2.91,-1.6,-2.93,-1.65],[-0.1,-1.67,-0.11,-1.6],[-2.91,-1.6,-2.89,-1.53],[-0.11,-1.6,-0.11,-1.53],[-2.89,-1.53,-2.87,-1.47],[-2.87,-1.47,-2.87,-1.47],[-0.11,-1.53,-0.11,-1.47],[-2.87,-1.47,-2.84,-1.4],[-0.11,-1.47,-0.12,-1.4],[-2.84,-1.4,-2.82,-1.33],[-0.12,-1.4,-0.12,-1.33],[-2.82,-1.33,-2.8,-1.28],[-2.79,-1.27,-2.8,-1.28],[-0.12,-1.33,-0.12,-1.27],[-2.79,-1.27,-2.77,-1.2],[-0.12,-1.27,-0.12,-1.2],[-2.77,-1.2,-2.75,-1.13],[-0.12,-1.2,-0.13,-1.13],[-2.75,-1.13,-2.73,-1.1],[-2.72,-1.07,-2.73,-1.1],[-0.13,-1.09,-0.14,-1.07],[-0.13,-1.13,-0.13,-1.09],[-2.72,-1.07,-2.7,-1.0],[-0.14,-1.07,-0.14,-1.0],[-2.7,-1.0,-2.68,-0.93],[-0.14,-1.0,-0.15,-0.93],[-2.68,-0.93,-2.67,-0.9],[-2.65,-0.87,-2.67,-0.9],[-0.15,-0.93,-0.16,-0.87],[-2.65,-0.87,-2.63,-0.8],[-0.16,-0.87,-0.17,-0.8],[-2.63,-0.8,-2.61,-0.73],[-0.17,-0.8,-0.19,-0.73],[-2.61,-0.73,-2.6,-0.68],[-2.6,-0.67,-2.6,-0.68],[-0.19,-0.73,-0.2,-0.67],[-2.6,-0.67,-2.59,-0.6],[-0.2,-0.66,-0.21,-0.6],[-0.2,-0.67,-0.2,-0.66],[-2.59,-0.6,-2.59,-0.53],[-0.21,-0.6,-0.23,-0.53],[-2.6,-0.49,-2.62,-0.47],[-2.59,-0.53,-2.6,-0.49],[-0.23,-0.53,-0.25,-0.47],[-2.93,-0.45,-3.0,-0.46],[-2.87,-0.45,-2.93,-0.45],[-2.8,-0.45,-2.87,-0.45],[-2.73,-0.45,-2.8,-0.45],[-2.67,-0.45,-2.73,-0.45],[-2.62,-0.47,-2.67,-0.45],[-0.25,-0.47,-0.26,-0.4],[1.53,-0.41,1.5,-0.4],[1.6,-0.42,1.53,-0.41],[1.67,-0.42,1.6,-0.42],[1.73,-0.43,1.67,-0.42],[1.8,-0.43,1.73,-0.43],[1.87,-0.42,1.8,-0.43],[1.93,-0.42,1.87,-0.42],[2.0,-0.41,1.93,-0.42],[2.07,-0.41,2.0,-0.41],[2.1,-0.4,2.07,-0.41],[-0.27,-0.39,-0.28,-0.33],[-0.26,-0.4,-0.27,-0.39],[1.27,-0.34,1.26,-0.33],[1.33,-0.36,1.27,-0.34],[1.4,-0.38,1.33,-0.36],[1.47,-0.39,1.4,-0.38],[1.5,-0.4,1.47,-0.39],[2.1,-0.4,2.13,-0.4],[2.2,-0.38,2.13,-0.4],[2.27,-0.37,2.2,-0.38],[2.33,-0.36,2.27,-0.37],[2.4,-0.35,2.33,-0.36],[2.47,-0.33,2.4,-0.35],[2.47,-0.33,2.47,-0.33],[-0.28,-0.33,-0.31,-0.27],[1.13,-0.29,1.09,-0.27],[1.2,-0.31,1.13,-0.29],[1.26,-0.33,1.2,-0.31],[2.47,-0.33,2.53,-0.32],[2.6,-0.31,2.53,-0.32],[2.67,-0.3,2.6,-0.31],[2.73,-0.28,2.67,-0.3],[2.8,-0.27,2.73,-0.28],[2.83,-0.27,2.8,-0.27],[-2.27,-0.23,-2.33,-0.2],[-2.2,-0.23,-2.27,-0.23],[-2.13,-0.23,-2.2,-0.23],[-2.07,-0.21,-2.13,-0.23],[-2.0,-0.2,-2.07,-0.21],[-2.0,-0.2,-2.0,-0.2],[-0.33,-0.21,-0.34,-0.2],[-0.31,-0.27,-0.33,-0.21],[1.0,-0.23,0.95,-0.2],[1.07,-0.26,1.0,-0.23],[1.09,-0.27,1.07,-0.26],[2.83,-0.27,2.87,-0.26],[2.93,-0.25,2.87,-0.26],[3.0,-0.24,2.93,-0.25],[-2.33,-0.19,-2.35,-0.13],[-2.33,-0.2,-2.33,-0.19],[-2.0,-0.2,-1.93,-0.18],[-1.87,-0.17,-1.93,-0.18],[-1.8,-0.15,-1.87,-0.17],[-1.74,-0.13,-1.8,-0.15],[-0.34,-0.2,-0.37,-0.13],[0.87,-0.16,0.82,-0.13],[0.93,-0.19,0.87,-0.16],[0.95,-0.2,0.93,-0.19],[-2.35,-0.13,-2.35,-0.07],[-1.74,-0.13,-1.73,-0.13],[-1.67,-0.11,-1.73,-0.13],[-1.6,-0.09,-1.67,-0.11],[-1.53,-0.07,-1.6,-0.09],[-1.51,-0.07,-1.53,-0.07],[-0.4,-0.09,-0.42,-0.07],[-0.37,-0.13,-0.4,-0.09],[0.73,-0.08,0.71,-0.07],[0.8,-0.12,0.73,-0.08],[0.82,-0.13,0.8,-0.12],[-2.35,-0.07,-2.35,0.0],[-1.51,-0.07,-1.47,-0.05],[-1.4,-0.03,-1.47,-0.05],[-1.33,-0.01,-1.4,-0.03],[-1.28,0.0,-1.33,-0.01],[-0.47,-0.02,-0.49,0.0],[-0.42,-0.07,-0.47,-0.02],[0.6,-0.0,0.6,0.0],[0.67,-0.04,0.6,-0.0],[0.71,-0.07,0.67,-0.04],[-2.35,0.0,-2.35,0.07],[-1.28,0.0,-1.27,0.0],[-1.2,0.02,-1.27,0.0],[-1.13,0.04,-1.2,0.02],[-1.07,0.05,-1.13,0.04],[-1.0,0.07,-1.07,0.05],[-1.0,0.07,-1.0,0.07],[-0.6,0.06,-0.63,0.07],[-0.53,0.03,-0.6,0.06],[-0.49,0.0,-0.53,0.03],[0.53,0.04,0.5,0.07],[0.6,0.0,0.53,0.04],[-2.35,0.07,-2.35,0.13],[-1.0,0.07,-0.93,0.08],[-0.87,0.08,-0.93,0.08],[-0.8,0.09,-0.87,0.08],[-0.73,0.08,-0.8,0.09],[-0.67,0.08,-0.73,0.08],[-0.63,0.07,-0.67,0.08],[0.4,0.13,0.4,0.13],[0.47,0.09,0.4,0.13],[0.5,0.07,0.47,0.09],[-2.35,0.13,-2.34,0.2],[0.33,0.18,0.31,0.2],[0.4,0.13,0.33,0.18],[-2.34,0.2,-2.34,0.27],[0.27,0.23,0.22,0.27],[0.31,0.2,0.27,0.23],[-2.34,0.27,-2.34,0.33],[0.2,0.29,0.15,0.33],[0.22,0.27,0.2,0.29],[-2.34,0.33,-2.34,0.4],[0.13,0.35,0.09,0.4],[0.15,0.33,0.13,0.35],[-2.34,0.4,-2.35,0.47],[0.07,0.44,0.05,0.47],[0.09,0.4,0.07,0.44],[-2.35,0.47,-2.35,0.53],[0.05,0.47,0.02,0.53],[-2.35,0.53,-2.36,0.6],[0.0,0.58,-0.01,0.6],[0.02,0.53,0.0,0.58],[-2.36,0.6,-2.37,0.67],[-0.01,0.6,-0.02,0.67],[-2.37,0.67,-2.38,0.73],[-0.02,0.67,-0.04,0.73],[-2.38,0.73,-2.39,0.8],[-0.04,0.73,-0.04,0.8],[-2.4,0.84,-2.41,0.87],[-2.39,0.8,-2.4,0.84],[-0.04,0.8,-0.05,0.87],[-2.41,0.87,-2.42,0.93],[-0.05,0.87,-0.06,0.93],[-2.42,0.93,-2.44,1.0],[-0.06,0.93,-0.06,1.0],[-2.44,1.0,-2.46,1.07],[-0.06,1.0,-0.06,1.07],[-2.47,1.08,-2.49,1.13],[-2.46,1.07,-2.47,1.08],[-0.06,1.07,-0.06,1.13],[-2.49,1.13,-2.51,1.2],[-0.06,1.13,-0.06,1.2],[-2.53,1.26,-2.54,1.27],[-2.51,1.2,-2.53,1.26],[-0.06,1.2,-0.06,1.27],[-2.54,1.27,-2.57,1.33],[-0.06,1.27,-0.06,1.33],[-2.57,1.33,-2.6,1.4],[-0.06,1.33,-0.06,1.4],[-2.6,1.4,-2.63,1.47],[-2.6,1.4,-2.6,1.4],[-0.06,1.4,-0.06,1.47],[-2.63,1.47,-2.67,1.53],[-0.06,1.47,-0.06,1.53],[-2.67,1.53,-2.7,1.6],[-2.67,1.53,-2.67,1.53],[-0.06,1.53,-0.06,1.6],[-2.73,1.65,-2.74,1.67],[-2.7,1.6,-2.73,1.65],[-0.07,1.64,-0.07,1.67],[-0.06,1.6,-0.07,1.64],[-2.74,1.67,-2.78,1.73],[-0.07,1.67,-0.07,1.73],[-2.8,1.76,-2.82,1.8],[-2.78,1.73,-2.8,1.76],[-0.07,1.73,-0.08,1.8],[-2.82,1.8,-2.87,1.87],[-0.08,1.8,-0.1,1.87],[-2.87,1.87,-2.91,1.93],[-2.87,1.87,-2.87,1.87],[-0.1,1.87,-0.11,1.93],[-2.93,1.97,-2.96,2.0],[-2.91,1.93,-2.93,1.97],[-0.11,1.93,-0.13,2.0],[-2.96,2.0,-3.0,2.06],[-0.13,2.0,-0.16,2.07],[-0.13,2.0,-0.13,2.0],[-0.16,2.07,-0.19,2.13],[-0.2,2.16,-0.22,2.2],[-0.19,2.13,-0.2,2.16],[-0.22,2.2,-0.26,2.27],[-0.27,2.28,-0.3,2.33],[-0.26,2.27,-0.27,2.28],[-0.33,2.39,-0.34,2.4],[-0.3,2.33,-0.33,2.39],[-0.34,2.4,-0.39,2.47],[-0.4,2.49,-0.43,2.53],[-0.39,2.47,-0.4,2.49],[-0.47,2.59,-0.48,2.6],[-0.43,2.53,-0.47,2.59],[-0.48,2.6,-0.52,2.67],[-0.53,2.68,-0.57,2.73],[-0.52,2.67,-0.53,2.68],[-0.6,2.78,-0.62,2.8],[-0.57,2.73,-0.6,2.78],[-0.62,2.8,-0.66,2.87],[-0.67,2.87,-0.71,2.93],[-0.66,2.87,-0.67,2.87],[-0.73,2.97,-0.75,3.0],[-0.71,2.93,-0.73,2.97],[0.87,2.98,0.83,3.0],[0.93,2.96,0.87,2.98],[1.0,2.96,0.93,2.96],[1.07,2.97,1.0,2.96],[1.13,2.98,1.07,2.97],[1.17,3.0,1.13,2.98]]],[64,22,[[-3.0,1.99,-1.94,3.0],[-3.0,0.09,3.0,1.26],[2.72,-3.0,-1.64,3.0],[1.51,-3.0,-1.44,3.0],[-0.25,-3.0,-0.82,3.0],[1.8,-3.0,-2.66,3.0],[-3.0,1.31,3.0,-1.06],[-1.72,-3.0,1.2,3.0],[1.14,-3.0,0.51,3.0],[1.73,-3.0,-1.25,3.0],[0.46,-3.0,-0.78,3.0],[0.53,-3.0,-1.85,3.0],[1.79,-3.0,0.6,3.0],[-3.0,-2.36,1.52,3.0],[1.55,-3.0,-1.94,3.0],[-3.0,-1.99,3.0,-0.7],[1.99,-3.0,-2.39,3.0],[0.55,-3.0,0.53,3.0],[-0.59,-3.0,1.25,3.0],[-3.0,-2.32,3.0,1.2],[-3.0,2.61,3.0,0.37],[-2.51,-3.0,1.47,3.0],[2.1,-3.0,-2.9,3.0],[0.24,-3.0,0.38,3.0],[-3.0,-1.93,0.03,3.0],[2.21,-3.0,-0.79,3.0],[-3.0,-0.02,3.0,-0.17],[-3.0,2.14,0.07,-3.0],[-1.03,-3.0,1.94,3.0],[-3.0,-2.91,0.44,3.0],[-3.0,-0.27,3.0,0.82],[0.38,-3.0,2.42,3.0],[3.0,-1.47,-2.58,-3.0],[-0.37,-3.0,1.78,3.0],[-3.0,1.27,3.0,0.35],[2.16,-3.0,-1.19,3.0],[-0.77,-3.0,0.26,3.0],[-3.0,-1.66,0.23,3.0],[-3.0,-0.87,1.23,3.0],[-3.0,1.2,1.88,-3.0],[-3.0,2.71,3.0,-2.89],[-0.26,-3.0,-0.82,3.0],[-0.94,-3.0,0.15,3.0],[3.0,-2.7,-2.78,3.0],[-3.0,0.82,3.0,-0.8],[-3.0,1.41,2.93,-3.0],[-1.41,-3.0,1.7,3.0],[-3.0,2.39,1.72,-3.0],[3.0,-2.63,2.58,-3.0],[-3.0,1.75,3.0,0.94],[-3.0,-0.2,-2.07,3.0],[-2.84,-3.0,-2.98,3.0],[3.0,-2.67,2.89,-3.0],[-0.77,-3.0,0.52,3.0],[3.0,0.96,2.09,3.0],[1.02,-3.0,-2.32,3.0],[-3.0,-0.25,3.0,-0.56],[3.0,2.4,1.66,-3.0],[-3.0,-1.72,3.0,1.47],[-3.0,1.18,3.0,-0.0],[-3.0,2.57,3.0,-0.19],[-3.0,-1.28,3.0,0.78],[-3.0,0.06,3.0,-1.4]],[[0.02,-3.0,0.03,-2.93],[0.03,-2.93,0.04,-2.87],[0.04,-2.87,0.04,-2.8],[0.04,-2.8,0.05,-2.73],[0.05,-2.73,0.06,-2.67],[0.06,-2.67,0.07,-2.65],[0.07,-2.6,0.07,-2.65],[0.07,-2.6,0.08,-2.53],[0.08,-2.53,0.1,-2.47],[0.1,-2.47,0.11,-2.4],[0.11,-2.4,0.12,-2.33],[0.12,-2.33,0.13,-2.27],[0.13,-2.27,0.13,-2.23],[0.14,-2.2,0.13,-2.23],[0.14,-2.2,0.15,-2.13],[0.15,-2.13,0.16,-2.07],[0.16,-2.07,0.17,-2.0],[0.17,-2.0,0.17,-1.93],[0.17,-1.93,0.18,-1.87],[0.18,-1.87,0.18,-1.8],[0.18,-1.8,0.19,-1.73],[0.19,-1.73,0.19,-1.67],[0.19,-1.67,0.19,-1.6],[0.19,-1.6,0.18,-1.53],[0.18,-1.53,0.17,-1.47],[0.17,-1.47,0.16,-1.4],[0.16,-1.4,0.15,-1.33],[0.13,-1.27,0.13,-1.27],[0.15,-1.33,0.13,-1.27],[0.13,-1.27,0.11,-1.2],[0.11,-1.2,0.09,-1.13],[0.09,-1.13,0.07,-1.07],[0.07,-1.06,0.04,-1.0],[0.07,-1.07,0.07,-1.06],[0.04,-1.0,0.02,-0.93],[0.0,-0.89,-0.01,-0.87],[0.02,-0.93,0.0,-0.89],[-0.01,-0.87,-0.04,-0.8],[-0.04,-0.8,-0.06,-0.73],[-0.07,-0.73,-0.09,-0.67],[-0.06,-0.73,-0.07,-0.73],[-0.09,-0.67,-0.11,-0.6],[-0.11,-0.6,-0.13,-0.53],[-0.13,-0.53,-0.15,-0.47],[-0.13,-0.53,-0.13,-0.53],[-0.15,-0.47,-0.16,-0.4],[-0.16,-0.4,-0.17,-0.33],[-0.17,-0.33,-0.16,-0.27],[-0.16,-0.27,-0.16,-0.2],[-0.16,-0.2,-0.14,-0.13],[-2.94,-0.07,-3.0,-0.07],[-0.14,-0.13,-0.13,-0.12],[-0.1,-0.07,-0.13,-0.12],[1.27,-0.07,1.26,-0.07],[1.33,-0.07,1.27,-0.07],[1.4,-0.07,1.33,-0.07],[1.47,-0.08,1.4,-0.07],[1.53,-0.08,1.47,-0.08],[1.6,-0.08,1.53,-0.08],[1.67,-0.08,1.6,-0.08],[1.73,-0.07,1.67,-0.08],[1.8,-0.07,1.73,-0.07],[1.87,-0.07,1.8,-0.07],[1.92,-0.07,1.87,-0.07],[-2.94,-0.07,-2.93,-0.07],[-2.87,-0.06,-2.93,-0.07],[-2.8,-0.05,-2.87,-0.06],[-2.73,-0.04,-2.8,-0.05],[-2.67,-0.04,-2.73,-0.04],[-2.6,-0.03,-2.67,-0.04],[-2.53,-0.02,-2.6,-0.03],[-2.47,-0.02,-2.53,-0.02],[-2.4,-0.01,-2.47,-0.02],[-2.33,-0.01,-2.4,-0.01],[-2.27,-0.0,-2.33,-0.01],[-2.25,0.0,-2.27,-0.0],[-0.1,-0.07,-0.07,-0.04],[0.0,-0.01,-0.07,-0.04],[0.06,0.0,0.0,-0.01],[0.73,-0.0,0.72,0.0],[0.8,-0.01,0.73,-0.0],[0.87,-0.02,0.8,-0.01],[0.93,-0.03,0.87,-0.02],[1.0,-0.04,0.93,-0.03],[1.07,-0.05,1.0,-0.04],[1.13,-0.06,1.07,-0.05],[1.2,-0.06,1.13,-0.06],[1.26,-0.07,1.2,-0.06],[1.92,-0.07,1.93,-0.07],[2.0,-0.06,1.93,-0.07],[2.07,-0.06,2.0,-0.06],[2.13,-0.06,2.07,-0.06],[2.2,-0.05,2.13,-0.06],[2.27,-0.05,2.2,-0.05],[2.33,-0.05,2.27,-0.05],[2.4,-0.05,2.33,-0.05],[2.47,-0.04,2.4,-0.05],[2.53,-0.04,2.47,-0.04],[2.6,-0.04,2.53,-0.04],[2.67,-0.04,2.6,-0.04],[2.73,-0.04,2.67,-0.04],[2.8,-0.04,2.73,-0.04],[2.87,-0.05,2.8,-0.04],[2.93,-0.05,2.87,-0.05],[3.0,-0.05,2.93,-0.05],[-2.25,0.0,-2.2,0.0],[-2.13,0.01,-2.2,0.0],[-2.07,0.01,-2.13,0.01],[-2.0,0.02,-2.07,0.01],[-1.93,0.02,-2.0,0.02],[-1.87,0.02,-1.93,0.02],[-1.8,0.02,-1.87,0.02],[-1.73,0.03,-1.8,0.02],[-1.67,0.03,-1.73,0.03],[-1.6,0.03,-1.67,0.03],[-1.53,0.03,-1.6,0.03],[-1.47,0.03,-1.53,0.03],[-1.4,0.03,-1.47,0.03],[-1.33,0.04,-1.4,0.03],[-1.27,0.04,-1.33,0.04],[-1.2,0.05,-1.27,0.04],[-1.13,0.05,-1.2,0.05],[-1.07,0.06,-1.13,0.05],[-1.0,0.06,-1.07,0.06],[-0.93,0.07,-1.0,0.06],[-0.9,0.07,-0.93,0.07],[-0.73,0.07,-0.75,0.07],[-0.67,0.06,-0.73,0.07],[-0.6,0.05,-0.67,0.06],[-0.53,0.05,-0.6,0.05],[-0.47,0.04,-0.53,0.05],[-0.4,0.03,-0.47,0.04],[-0.33,0.03,-0.4,0.03],[-0.27,0.04,-0.33,0.03],[-0.2,0.07,-0.27,0.04],[0.06,0.0,0.07,0.0],[0.13,0.01,0.07,0.0],[0.2,0.02,0.13,0.01],[0.27,0.03,0.2,0.02],[0.33,0.03,0.27,0.03],[0.4,0.03,0.33,0.03],[0.47,0.03,0.4,0.03],[0.53,0.02,0.47,0.03],[0.6,0.02,0.53,0.02],[0.67,0.01,0.6,0.02],[0.72,0.0,0.67,0.01],[-0.9,0.07,-0.87,0.07],[-0.8,0.07,-0.87,0.07],[-0.75,0.07,-0.8,0.07],[-0.2,0.07,-0.2,0.07],[-0.14,0.13,-0.2,0.07],[-0.14,0.13,-0.13,0.15],[-0.11,0.2,-0.13,0.15],[-0.11,0.2,-0.08,0.27],[-0.08,0.27,-0.07,0.31],[-0.06,0.33,-0.07,0.31],[-0.06,0.33,-0.04,0.4],[-0.04,0.4,-0.02,0.47],[-0.02,0.47,-0.01,0.53],[-0.01,0.53,0.0,0.58],[0.0,0.6,0.0,0.58],[0.0,0.6,0.01,0.67],[0.01,0.67,0.02,0.73],[0.02,0.73,0.02,0.8],[0.02,0.8,0.02,0.87],[0.02,0.87,0.02,0.93],[0.02,0.93,0.02,1.0],[0.02,1.0,0.02,1.07],[0.02,1.07,0.02,1.13],[0.02,1.13,0.02,1.2],[0.02,1.2,0.01,1.27],[0.01,1.27,0.01,1.33],[0.01,1.33,0.0,1.4],[0.0,1.45,-0.0,1.47],[0.0,1.4,0.0,1.45],[-0.0,1.47,-0.01,1.53],[-0.01,1.53,-0.01,1.6],[-0.01,1.6,-0.02,1.67],[-0.02,1.67,-0.03,1.73],[-0.03,1.73,-0.04,1.8],[-0.04,1.8,-0.06,1.87],[-0.07,1.91,-0.07,1.93],[-0.06,1.87,-0.07,1.91],[-0.07,1.93,-0.09,2.0],[-0.09,2.0,-0.11,2.07],[-0.11,2.07,-0.12,2.13],[-0.13,2.16,-0.15,2.2],[-0.12,2.13,-0.13,2.16],[-0.15,2.2,-0.17,2.27],[-0.17,2.27,-0.19,2.33],[-0.2,2.35,-0.22,2.4],[-0.19,2.33,-0.2,2.35],[-0.22,2.4,-0.24,2.47],[-0.27,2.52,-0.27,2.53],[-0.24,2.47,-0.27,2.52],[-0.27,2.53,-0.3,2.6],[-0.33,2.67,-0.33,2.67],[-0.3,2.6,-0.33,2.67],[-0.33,2.67,-0.37,2.73],[-0.4,2.8,-0.4,2.8],[-0.37,2.73,-0.4,2.8],[-0.4,2.8,-0.44,2.87],[-0.47,2.91,-0.48,2.93],[-0.44,2.87,-0.47,2.91],[-0.48,2.93,-0.52,3.0]]],[256,21,[[-3.0,1.99,-1.94,3.0],[-3.0,0.09,3.0,1.26],[2.72,-3.0,-1.64,3.0],[1.51,-3.0,-1.44,3.0],[-0.25,-3.0,-0.82,3.0],[1.8,-3.0,-2.66,3.0],[-3.0,1.31,3.0,-1.06],[-1.72,-3.0,1.2,3.0],[1.14,-3.0,0.51,3.0],[1.73,-3.0,-1.25,3.0],[0.46,-3.0,-0.78,3.0],[0.53,-3.0,-1.85,3.0],[1.79,-3.0,0.6,3.0],[-3.0,-2.36,1.52,3.0],[1.55,-3.0,-1.94,3.0],[-3.0,-1.99,3.0,-0.7],[1.99,-3.0,-2.39,3.0],[0.55,-3.0,0.53,3.0],[-0.59,-3.0,1.25,3.0],[-3.0,-2.32,3.0,1.2],[-3.0,2.61,3.0,0.37],[-2.51,-3.0,1.47,3.0],[2.1,-3.0,-2.9,3.0],[0.24,-3.0,0.38,3.0],[-3.0,-1.93,0.03,3.0],[2.21,-3.0,-0.79,3.0],[-3.0,-0.02,3.0,-0.17],[-3.0,2.14,0.07,-3.0],[-1.03,-3.0,1.94,3.0],[-3.0,-2.91,0.44,3.0],[-3.0,-0.27,3.0,0.82],[0.38,-3.0,2.42,3.0],[3.0,-1.47,-2.58,-3.0],[-0.37,-3.0,1.78,3.0],[-3.0,1.27,3.0,0.35],[2.16,-3.0,-1.19,3.0],[-0.77,-3.0,0.26,3.0],[-3.0,-1.66,0.23,3.0],[-3.0,-0.87,1.23,3.0],[-3.0,1.2,1.88,-3.0],[-3.0,2.71,3.0,-2.89],[-0.26,-3.0,-0.82,3.0],[-0.94,-3.0,0.15,3.0],[3.0,-2.7,-2.78,3.0],[-3.0,0.82,3.0,-0.8],[-3.0,1.41,2.93,-3.0],[-1.41,-3.0,1.7,3.0],[-3.0,2.39,1.72,-3.0],[3.0,-2.63,2.58,-3.0],[-3.0,1.75,3.0,0.94],[-3.0,-0.2,-2.07,3.0],[-2.84,-3.0,-2.98,3.0],[3.0,-2.67,2.89,-3.0],[-0.77,-3.0,0.52,3.0],[3.0,0.96,2.09,3.0],[1.02,-3.0,-2.32,3.0],[-3.0,-0.25,3.0,-0.56],[3.0,2.4,1.66,-3.0],[-3.0,-1.72,3.0,1.47],[-3.0,1.18,3.0,-0.0],[-3.0,2.57,3.0,-0.19],[-3.0,-1.28,3.0,0.78],[-3.0,0.06,3.0,-1.4]],[[0.01,-3.0,0.02,-2.93],[0.02,-2.93,0.03,-2.87],[0.03,-2.87,0.04,-2.8],[0.04,-2.8,0.05,-2.73],[0.05,-2.73,0.06,-2.67],[0.06,-2.67,0.07,-2.65],[0.07,-2.6,0.07,-2.65],[0.07,-2.6,0.08,-2.53],[0.08,-2.53,0.09,-2.47],[0.09,-2.47,0.1,-2.4],[0.1,-2.4,0.11,-2.33],[0.11,-2.33,0.12,-2.27],[0.12,-2.27,0.12,-2.2],[0.12,-2.2,0.13,-2.13],[0.13,-2.13,0.13,-2.07],[0.13,-2.07,0.13,-2.0],[0.13,-2.0,0.13,-1.93],[0.13,-1.93,0.13,-1.87],[0.13,-1.87,0.12,-1.8],[0.12,-1.8,0.11,-1.73],[0.11,-1.73,0.1,-1.67],[0.1,-1.67,0.08,-1.6],[0.07,-1.55,0.06,-1.53],[0.08,-1.6,0.07,-1.55],[0.06,-1.53,0.04,-1.47],[0.04,-1.47,0.02,-1.4],[0.0,-1.36,-0.01,-1.33],[0.02,-1.4,0.0,-1.36],[-0.01,-1.33,-0.03,-1.27],[-0.03,-1.27,-0.05,-1.2],[-0.05,-1.2,-0.06,-1.13],[-0.07,-1.09,-0.07,-1.07],[-0.06,-1.13,-0.07,-1.09],[-0.07,-1.07,-0.07,-1.0],[-0.07,-1.0,-0.07,-0.93],[-0.07,-0.93,-0.07,-0.87],[-0.07,-0.87,-0.07,-0.8],[-0.07,-0.8,-0.07,-0.79],[-0.06,-0.73,-0.07,-0.79],[-0.06,-0.73,-0.05,-0.67],[-0.05,-0.67,-0.05,-0.6],[-0.05,-0.6,-0.04,-0.53],[-0.04,-0.53,-0.04,-0.47],[-0.04,-0.47,-0.03,-0.4],[-0.03,-0.4,-0.03,-0.33],[-0.03,-0.33,-0.03,-0.27],[-0.03,-0.27,-0.04,-0.2],[-0.04,-0.2,-0.06,-0.13],[-2.93,-0.09,-3.0,-0.1],[-2.87,-0.08,-2.93,-0.09],[-2.8,-0.07,-2.87,-0.08],[-2.79,-0.07,-2.8,-0.07],[-0.07,-0.11,-0.09,-0.07],[-0.06,-0.13,-0.07,-0.11],[2.73,-0.07,2.72,-0.07],[2.8,-0.07,2.73,-0.07],[2.87,-0.08,2.8,-0.07],[2.93,-0.08,2.87,-0.08],[3.0,-0.09,2.93,-0.08],[-2.79,-0.07,-2.73,-0.06],[-2.67,-0.05,-2.73,-0.06],[-2.6,-0.04,-2.67,-0.05],[-2.53,-0.03,-2.6,-0.04],[-2.47,-0.02,-2.53,-0.03],[-2.4,-0.01,-2.47,-0.02],[-2.33,-0.0,-2.4,-0.01],[-2.27,0.0,-2.33,-0.0],[-1.73,-0.0,-1.74,0.0],[-1.67,-0.01,-1.73,-0.0],[-1.6,-0.01,-1.67,-0.01],[-1.53,-0.01,-1.6,-0.01],[-1.47,-0.02,-1.53,-0.01],[-1.4,-0.02,-1.47,-0.02],[-1.33,-0.03,-1.4,-0.02],[-1.27,-0.03,-1.33,-0.03],[-1.2,-0.03,-1.27,-0.03],[-1.13,-0.03,-1.2,-0.03],[-1.07,-0.02,-1.13,-0.03],[-1.0,-0.02,-1.07,-0.02],[-0.93,-0.01,-1.0,-0.02],[-0.87,0.0,-0.93,-0.01],[-0.13,-0.01,-0.15,0.0],[-0.09,-0.07,-0.13,-0.01],[2.07,-0.0,2.01,0.0],[2.13,-0.01,2.07,-0.0],[2.2,-0.02,2.13,-0.01],[2.27,-0.02,2.2,-0.02],[2.33,-0.03,2.27,-0.02],[2.4,-0.04,2.33,-0.03],[2.47,-0.04,2.4,-0.04],[2.53,-0.05,2.47,-0.04],[2.6,-0.06,2.53,-0.05],[2.67,-0.06,2.6,-0.06],[2.72,-0.07,2.67,-0.06],[-2.27,0.0,-2.27,0.0],[-2.2,0.0,-2.27,0.0],[-2.13,0.01,-2.2,0.0],[-2.07,0.01,-2.13,0.01],[-2.0,0.01,-2.07,0.01],[-1.93,0.01,-2.0,0.01],[-1.87,0.01,-1.93,0.01],[-1.8,0.0,-1.87,0.01],[-1.74,0.0,-1.8,0.0],[-0.87,0.0,-0.87,0.0],[-0.8,0.01,-0.87,0.0],[-0.73,0.02,-0.8,0.01],[-0.67,0.04,-0.73,0.02],[-0.6,0.05,-0.67,0.04],[-0.53,0.05,-0.6,0.05],[-0.47,0.06,-0.53,0.05],[-0.4,0.06,-0.47,0.06],[-0.33,0.05,-0.4,0.06],[-0.27,0.04,-0.33,0.05],[-0.2,0.03,-0.27,0.04],[-0.15,0.0,-0.2,0.03],[0.27,0.06,0.22,0.07],[0.33,0.05,0.27,0.06],[0.4,0.04,0.33,0.05],[0.47,0.03,0.4,0.04],[0.53,0.03,0.47,0.03],[0.6,0.03,0.53,0.03],[0.67,0.03,0.6,0.03],[0.73,0.02,0.67,0.03],[0.8,0.02,0.73,0.02],[0.87,0.02,0.8,0.02],[0.93,0.02,0.87,0.02],[1.0,0.03,0.93,0.02],[1.07,0.03,1.0,0.03],[1.13,0.03,1.07,0.03],[1.2,0.03,1.13,0.03],[1.27,0.03,1.2,0.03],[1.33,0.03,1.27,0.03],[1.4,0.03,1.33,0.03],[1.47,0.03,1.4,0.03],[1.53,0.03,1.47,0.03],[1.6,0.03,1.53,0.03],[1.67,0.02,1.6,0.03],[1.73,0.02,1.67,0.02],[1.8,0.02,1.73,0.02],[1.87,0.01,1.8,0.02],[1.93,0.01,1.87,0.01],[2.0,0.0,1.93,0.01],[2.01,0.0,2.0,0.0],[0.07,0.13,0.06,0.13],[0.13,0.09,0.07,0.13],[0.2,0.07,0.13,0.09],[0.22,0.07,0.2,0.07],[0.06,0.13,0.02,0.2],[0.02,0.2,0.01,0.27],[0.01,0.27,0.01,0.33],[0.01,0.33,0.02,0.4],[0.02,0.4,0.02,0.47],[0.02,0.47,0.03,0.53],[0.03,0.53,0.04,0.6],[0.04,0.6,0.05,0.67],[0.05,0.67,0.05,0.73],[0.05,0.73,0.05,0.8],[0.05,0.8,0.06,0.87],[0.06,0.87,0.06,0.93],[0.06,0.93,0.06,1.0],[0.06,1.0,0.06,1.07],[0.06,1.07,0.05,1.13],[0.05,1.13,0.05,1.2],[0.05,1.2,0.04,1.27],[0.04,1.27,0.04,1.33],[0.04,1.33,0.03,1.4],[0.03,1.4,0.02,1.47],[0.02,1.47,0.0,1.53],[0.0,1.56,-0.01,1.6],[0.0,1.53,0.0,1.56],[-0.01,1.6,-0.03,1.67],[-0.03,1.67,-0.05,1.73],[-0.07,1.8,-0.07,1.8],[-0.05,1.73,-0.07,1.8],[-0.07,1.8,-0.09,1.87],[-0.09,1.87,-0.12,1.93],[-0.13,1.97,-0.14,2.0],[-0.12,1.93,-0.13,1.97],[-0.14,2.0,-0.17,2.07],[-0.2,2.13,-0.2,2.13],[-0.17,2.07,-0.2,2.13],[-0.2,2.13,-0.23,2.2],[-0.23,2.2,-0.26,2.27],[-0.27,2.27,-0.29,2.33],[-0.26,2.27,-0.27,2.27],[-0.29,2.33,-0.32,2.4],[-0.33,2.42,-0.35,2.47],[-0.32,2.4,-0.33,2.42],[-0.35,2.47,-0.38,2.53],[-0.4,2.58,-0.41,2.6],[-0.38,2.53,-0.4,2.58],[-0.41,2.6,-0.44,2.67],[-0.44,2.67,-0.46,2.73],[-0.47,2.74,-0.49,2.8],[-0.46,2.73,-0.47,2.74],[-0.49,2.8,-0.52,2.87],[-0.53,2.91,-0.54,2.93],[-0.52,2.87,-0.53,2.91],[-0.54,2.93,-0.57,3.0]]]];
+var CO_P0 = [[-1.93,0.84],[-0.87,1.74],[2.43,-1.94],[0.92,-1.21],[0.15,-0.41],[0.98,-2.92],[-1.83,0.57],[-0.39,-1.2],[-1.74,2.25],[-0.93,2.68],[0.38,-0.4],[2.4,-1.08],[1.18,-1.12],[-1.43,1.21],[0.48,-1.87],[0.73,-0.77],[-0.18,1.05],[0.46,-0.5],[-2.99,1.76],[0.12,-1.04],[1.38,-1.11],[0.4,-0.5],[2.33,0.73],[-2.04,2.68],[-1.31,1.03],[-2.92,0.63],[-0.05,0.61],[2.51,-1.87],[1.89,-2.19],[0.69,-0.58],[1.6,-2.59],[0.77,-1.07],[0.93,-0.97],[1.01,-2.23],[-2.5,0.33],[-1.61,0.1],[-0.16,0.35],[-1.71,0.9],[-0.94,1.13],[0.63,-0.54],[2.78,-1.7],[2.49,-1.09],[1.01,-2.23],[1.74,-0.46],[-1.9,1.55],[0.33,-0.37],[-1.56,1.69],[2.79,-2.82],[2.62,-2.56],[2.12,-1.99],[1.87,-1.22],[-1.35,0.77],[1.44,-2.52],[0.98,-1.07],[-2.03,0.3],[-0.23,0.46],[0.85,-0.01],[2.43,-1.93],[-1.76,1.47],[-1.77,0.31],[-1.38,2.51],[0.53,-1.93],[-1.23,1.07],[2.96,-0.09],[2.95,-2.03],[-2.34,2.5],[-0.87,2.6],[-0.36,1.71],[0.87,-1.8],[0.09,-2.9],[-2.72,2.63],[-0.41,0.55],[1.54,-1.98],[-2.3,1.18],[1.45,2.9],[0.13,1.65],[2.46,-0.42],[1.48,-0.02],[1.45,-0.99],[-2.94,0.2],[0.4,-0.65],[-1.9,2.05],[2.14,-1.84],[-0.6,0.15],[-0.7,1.24],[0.11,1.49],[-1.11,-0.16],[-1.14,2.29],[-0.61,1.09],[1.27,-0.59],[1.96,-0.21],[-2.12,0.89],[-2.04,1.7],[-2.1,1.37],[-2.86,0.96],[-1.28,0.09],[0.95,-2.0],[2.65,-0.72],[2.24,-2.44],[2.96,-1.73],[2.01,-0.08],[2.77,-2.13],[2.35,-0.84],[-1.58,0.94],[-2.82,0.15],[-1.51,2.58],[0.59,-2.08],[1.54,-0.78],[0.59,-0.72],[-1.3,1.99],[-2.67,0.98],[-1.1,1.32],[-2.55,1.44],[-1.71,2.22],[0.61,-2.55],[-2.5,2.59],[-2.25,-2.13],[1.71,-1.19],[1.2,-0.17],[1.87,-0.02],[1.53,-1.68],[2.78,-2.46],[-1.75,0.97],[-1.01,-2.23],[-0.49,1.1],[-0.58,1.03],[-1.83,2.26],[-1.05,1.96],[-1.45,2.04],[-2.55,2.74],[2.03,-2.2],[0.5,-0.9],[2.23,-1.4],[2.36,-1.16],[-0.42,1.79],[2.99,-1.71],[-0.03,0.55],[0.28,-2.31],[-0.88,1.05],[-1.3,2.61],[-2.0,2.86],[1.52,-2.0],[0.24,-2.33],[0.47,2.08],[1.62,-2.45],[2.29,-2.39],[-0.35,2.06],[0.61,2.13],[0.58,-1.66],[2.36,-0.87],[-1.59,1.49],[0.19,-2.65],[-1.99,1.25],[1.07,-2.83],[-2.02,0.71],[-0.55,0.53],[-2.23,2.17],[-0.3,0.56],[2.88,-1.74],[1.65,-0.71],[2.56,-2.6],[0.04,-0.56],[2.44,-1.57],[2.44,-2.44],[-0.28,1.78],[1.97,-0.31],[-1.27,1.59],[2.79,-0.89],[-1.36,0.5],[1.86,-0.6],[-1.66,0.46],[2.54,-0.65],[1.74,-2.23],[0.02,-0.27],[2.45,-1.63],[0.2,-1.19],[2.94,-2.85],[-1.49,2.57],[2.71,-1.33],[3.0,1.88],[2.09,-0.36],[-2.52,0.65],[1.66,-0.44],[2.7,-0.19],[-0.6,0.47],[0.11,-0.71],[-2.53,2.88],[-2.91,2.52],[-2.81,0.03],[1.71,0.98],[1.23,-2.42],[1.53,1.83],[2.77,1.32],[0.75,-2.99],[-1.27,1.05],[2.94,-1.4],[1.86,-0.77],[1.34,-2.47],[1.97,-2.29],[1.17,-2.04],[2.12,-1.61],[-1.56,2.63],[-2.7,0.5],[0.63,-0.08],[-1.36,0.38],[-1.27,1.76],[-2.87,0.04],[-0.68,1.77]];
+var CO_P1 = [[-0.2,-0.78],[2.8,2.52],[0.82,1.52],[0.09,1.96],[-0.31,-0.97],[-1.33,-1.64],[-0.31,-0.81],[1.78,0.64],[-1.63,-0.04],[1.39,0.29],[-0.48,-0.03],[-0.0,-2.44],[2.43,2.94],[-2.65,-0.85],[1.65,2.75],[-2.86,-1.21],[-0.08,-2.44],[0.38,2.34],[2.65,1.73],[0.83,0.96],[0.28,2.5],[-1.6,0.6],[0.64,2.14],[-1.32,-2.8],[0.96,2.29],[-0.87,-1.09],[-1.12,-2.29],[0.98,1.92],[2.75,1.19],[1.47,2.34],[1.3,2.05],[-2.39,-0.88],[-2.32,-0.79],[-2.39,-1.4],[0.52,-1.57],[-0.81,-2.74],[-2.28,-0.21],[-1.75,-0.99],[0.41,2.75],[1.31,1.31],[2.1,2.88],[-1.27,-0.86],[1.65,0.91],[1.63,1.62],[-2.53,-1.73],[2.37,2.28],[-1.42,-0.5],[-2.87,-1.31],[-0.43,-0.04],[0.82,0.19],[-0.47,-1.14],[0.45,2.85],[0.32,2.32],[-2.91,-1.78],[2.19,0.42],[-0.07,-0.79],[-0.81,-0.39],[1.66,2.68],[-2.17,-2.85],[-0.03,-2.54],[-2.29,-1.59],[0.73,1.44],[2.86,0.35],[2.92,0.03],[2.25,0.25],[3.0,1.42],[-2.94,-2.35],[-1.01,-0.53],[2.33,2.28],[-0.5,-0.88],[-2.33,-2.24],[0.06,1.25],[-1.86,-1.08],[-0.25,-2.7],[0.07,2.31],[-2.41,-2.49],[2.05,1.96],[2.36,1.9],[2.76,2.62],[2.4,2.45],[1.45,0.17],[0.18,-1.79],[-2.54,-0.53],[-1.24,-0.19],[1.66,1.7],[-0.76,-2.44],[-0.16,-2.71],[-0.39,-1.17],[0.83,1.09],[0.71,0.63],[-1.69,-1.48],[-0.63,-2.8],[2.44,1.14],[-0.63,-2.85],[1.57,0.38],[-2.51,0.42],[-2.96,-0.29],[0.68,1.82],[-1.26,-1.61],[-1.01,-2.64],[2.59,2.28],[-0.53,-0.54],[-1.26,-1.83],[0.65,0.61],[2.37,1.39],[-1.66,-2.43],[2.05,0.42],[2.58,0.1],[-1.61,-2.2],[-2.97,-0.63],[1.97,2.31],[-1.62,-0.6],[-1.93,-0.1],[-2.92,-0.02],[0.58,0.19],[1.55,1.19],[1.95,1.76],[-2.36,-2.02],[-2.66,-1.26],[-0.69,-2.38],[-0.52,-0.04],[0.26,2.93],[1.3,2.47],[2.56,0.52],[2.67,2.87],[1.38,2.23],[1.35,0.57],[1.57,0.25],[-1.87,-0.92],[0.06,2.15],[0.02,0.09],[-0.48,-0.09],[2.86,1.05],[1.03,2.6],[1.3,2.73],[0.8,0.52],[-1.29,-1.62],[-1.45,-0.75],[-2.03,-2.13],[0.19,1.54],[1.87,0.05],[0.59,0.81],[1.83,1.1],[2.16,0.65],[-1.29,-2.67],[1.5,1.87],[1.4,1.28],[2.27,0.65],[2.82,2.54],[1.26,1.24],[-1.93,-0.95],[-1.63,-2.62],[1.94,2.57],[2.52,2.51],[2.75,2.35],[0.15,1.09],[1.66,0.43],[-0.63,-2.94],[-0.81,-0.75],[-2.51,-2.49],[-1.42,-0.03],[1.64,0.53],[0.25,1.78],[0.64,2.53],[1.5,2.04],[1.59,0.22],[1.35,1.26],[-0.7,-2.87],[-1.21,-1.5],[2.18,0.9],[2.65,2.97],[0.67,0.16],[0.14,0.84],[-2.1,-0.5],[0.74,0.12],[0.13,2.18],[-2.56,-2.49],[1.71,2.04],[2.28,1.53],[2.36,2.57],[0.22,0.79],[2.72,0.09],[2.58,1.47],[1.43,0.37],[1.6,2.8],[0.84,1.25],[2.1,0.32],[1.95,2.88],[-2.63,-0.02],[-0.14,-1.68],[3.0,1.46],[-1.52,-1.29]];
+var bC = JXG.JSXGraph.initBoard('co_frontera', {boundingbox:[-3.3, 3.75, 3.3, -3.9], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+_.each(CO_P0, function (p) { bC.create('point', p, {face:'o', size:2, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', fixed:true, highlight:false}); });
+_.each(CO_P1, function (p) { bC.create('point', p, {face:'x', size:2, withLabel:false, strokeColor:'#D55E00', fixed:true, highlight:false}); });
+var CO_TRAZOS = _.map(CO_REDES, function (red) {
+    var rectas = _.map(red[2], function (s) {
+        return bC.create('segment', [[s[0], s[1]], [s[2], s[3]]], {strokeColor:'#999999', strokeWidth:1, strokeOpacity:0.7, visible:false, fixed:true, highlight:false});
+    });
+    var frontera = _.map(red[3], function (s) {
+        return bC.create('segment', [[s[0], s[1]], [s[2], s[3]]], {strokeColor:'#222222', strokeWidth:3, visible:false, fixed:true, highlight:false});
+    });
+    return rectas.concat(frontera);
+});
+var sC = bC.create('slider', [[-3.0, -3.55], [-0.8, -3.55], [0, 1, 3]], {name:'', snapWidth:1, withLabel:false});
+function coRed() { return Math.round(sC.Value()); }
+function coMostrar() {
+    _.each(CO_TRAZOS, function (trazos, i) {
+        _.each(trazos, function (t) { t.setAttribute({visible: i === coRed()}); });
+    });
+}
+sC.on('drag', coMostrar);
+coMostrar();
+bC.create('text', [-0.5, -3.55, function () {
+    return CO_REDES[coRed()][0] + ' unidades ocultas: ' + CO_REDES[coRed()][1] + ' errores de entrenamiento'; }],
+    {fontSize:14, cssStyle:'font-weight:bold', fixed:true});
+bC.create('text', [-3.2, 3.55, 'x pieza buena / o pieza mala (las 400 de entrenamiento)'], {fontSize:12, color:'#555555', fixed:true});
+bC.create('text', [-3.2, 3.25, 'en gris, las rectas de las unidades ocultas; en negro, la frontera'], {fontSize:12, color:'#555555', fixed:true});
+</script>
+
+<p><br />
+Con 4 rectas no hay con qué construir la cruz. Con 16 ya se adivina, y con 64 la frontera sigue los dos ejes, con
+la misma clase de desviaciones lejos del centro que tenía la de la red entrenada.</p>
+
+<h2 id="la-comparación-con-la-red-entrenada">La comparación con la red entrenada</h2>
+
+<p>Fijamos $s = 1$ y $\lambda = 1$, que es la fila que mejor se comporta de 64 unidades en adelante, y la semilla 0, y
+miramos el test. Como en el post X, el recuento sobre 400 piezas va con su error estándar, y como los datos son
+sintéticos añadimos un test de 40.000 piezas. La columna “guarda” cuenta los números que hay que almacenar para
+poder usar el modelo: en la red entrenada, todos sus pesos y sesgos ($16 \cdot 2 + 16$ de la capa oculta y
+$2 \cdot 16 + 2$ de la de salida); en la aleatoria, los $m + 1$ pesos de salida y la semilla.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos lo anterior y, de los posts VIII, IX y X, NeuralNetwork, one_hot y error_estandar)
+</span>
+<span class="k">class</span> <span class="nc">RedIX</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">La red del post IX (16 unidades ocultas, todas entrenadas), con el mismo train/predict.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">entradas</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">red</span> <span class="o">=</span> <span class="nc">NeuralNetwork</span><span class="p">([</span><span class="n">entradas</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">activation</span><span class="o">=</span><span class="sh">"</span><span class="s">tanh</span><span class="sh">"</span><span class="p">,</span> <span class="n">penalty</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">red</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="nf">one_hot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">40000</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">red</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+
+<span class="n">X_GRANDE</span><span class="p">,</span> <span class="n">T_GRANDE</span> <span class="o">=</span> <span class="nf">generar_ajustes</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span> <span class="mi">40000</span><span class="p">)</span>              <span class="c1"># un test cien veces mayor
+</span><span class="n">REGLA</span> <span class="o">=</span> <span class="p">(</span><span class="n">X_GRANDE</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">X_GRANDE</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">modelo                        guarda   err train   err val   err test (2 EE)        err en 40.000</span><span class="sh">"</span><span class="p">)</span>
+<span class="n">filas</span> <span class="o">=</span> <span class="p">[(</span><span class="sh">"</span><span class="s">red del post IX, entrenada</span><span class="sh">"</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="nc">RedIX</span><span class="p">())]</span>
+<span class="n">filas</span> <span class="o">+=</span> <span class="p">[(</span><span class="sh">"</span><span class="s">aleatoria, %4d ocultas</span><span class="sh">"</span> <span class="o">%</span> <span class="n">m</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="nc">RandomHiddenNetwork</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">1024</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">numeros</span><span class="p">,</span> <span class="n">modelo</span> <span class="ow">in</span> <span class="n">filas</span><span class="p">:</span>
+    <span class="n">modelo</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X_TEST</span><span class="p">,</span> <span class="n">T_TEST</span><span class="p">)</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">ee</span> <span class="o">=</span> <span class="nf">error_estandar</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-28s %7d %7d/400 %5d/400 %5d/400 (%5.2f +- %4.2f %%) %9.2f %%</span><span class="sh">"</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">numeros</span><span class="p">,</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">),</span>
+             <span class="n">e</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="mi">200</span> <span class="o">*</span> <span class="n">ee</span><span class="p">,</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X_GRANDE</span><span class="p">,</span> <span class="n">T_GRANDE</span><span class="p">)</span> <span class="o">/</span> <span class="mf">400.0</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">la regla verdadera: %.2f %% en 40.000</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">REGLA</span> <span class="o">!=</span> <span class="n">T_GRANDE</span><span class="p">).</span><span class="nf">mean</span><span class="p">()))</span>
+
+<span class="c1"># elegir la semilla con validacion: 16 unidades ocultas, mil semillas
+</span><span class="n">val</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="nf">errores</span><span class="p">(</span><span class="nc">RandomHiddenNetwork</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span> <span class="n">X_VAL</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">)])</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">16 ocultas, 1000 semillas: err val media = %.1f, minimo = %d, maximo = %d</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">val</span><span class="p">.</span><span class="nf">mean</span><span class="p">(),</span> <span class="n">val</span><span class="p">.</span><span class="nf">min</span><span class="p">(),</span> <span class="n">val</span><span class="p">.</span><span class="nf">max</span><span class="p">()))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">semillas probadas   la mejor   err val   err test   err en 40.000</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">probadas</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span>
+    <span class="n">mejor</span> <span class="o">=</span> <span class="nf">int</span><span class="p">(</span><span class="n">val</span><span class="p">[:</span><span class="n">probadas</span><span class="p">].</span><span class="nf">argmin</span><span class="p">())</span>
+    <span class="n">modelo</span> <span class="o">=</span> <span class="nc">RandomHiddenNetwork</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">mejor</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%16d %10d %5d/400 %6d/400 %13.2f %%</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">probadas</span><span class="p">,</span> <span class="n">mejor</span><span class="p">,</span> <span class="n">val</span><span class="p">[</span><span class="n">mejor</span><span class="p">],</span> <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X_TEST</span><span class="p">,</span> <span class="n">T_TEST</span><span class="p">),</span>
+                                                  <span class="nf">errores</span><span class="p">(</span><span class="n">modelo</span><span class="p">,</span> <span class="n">X_GRANDE</span><span class="p">,</span> <span class="n">T_GRANDE</span><span class="p">)</span> <span class="o">/</span> <span class="mf">400.0</span><span class="p">))</span>
+<span class="c1"># modelo                        guarda   err train   err val   err test (2 EE)        err en 40.000
+# red del post IX, entrenada        82      18/400    32/400    27/400 ( 6.75 +- 2.51 %)      7.69 %
+# aleatoria,   16 ocultas           18      49/400    51/400    67/400 (16.75 +- 3.73 %)     13.48 %
+# aleatoria,   64 ocultas           66      22/400    32/400    28/400 ( 7.00 +- 2.55 %)      7.12 %
+# aleatoria,  256 ocultas          258      21/400    31/400    26/400 ( 6.50 +- 2.47 %)      6.93 %
+# aleatoria, 1024 ocultas         1026      18/400    31/400    27/400 ( 6.75 +- 2.51 %)      7.26 %
+# la regla verdadera: 4.90 % en 40.000
+# 16 ocultas, 1000 semillas: err val media = 43.4, minimo = 28, maximo = 87
+# semillas probadas   la mejor   err val   err test   err en 40.000
+#                1          0    51/400     67/400         13.48 %
+#               10          9    29/400     32/400          8.13 %
+#              100          9    29/400     32/400          8.13 %
+#             1000        472    28/400     41/400          9.28 %</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>La red aleatoria de 64 unidades falla 28 piezas de 400 en test y la entrenada, 27; con 400 piezas no se
+distinguen. En el test grande, la aleatoria falla el $7{,}12\ \%$ y la entrenada el $7{,}69\ \%$, con un suelo del
+$4{,}90\ \%$ que pone el ruido. Es decir, una capa oculta generada a partir de una semilla, con una capa de salida
+ajustada resolviendo un sistema de 65 ecuaciones, clasifica tan bien como la red a la que dedicamos 40.000
+iteraciones de backpropagation. Con 256 unidades mejora un poco más ($6{,}93\ \%$) y con 1.024 ya no
+($7{,}26\ \%$).</p>
+
+<p>Ahora la columna “guarda”. La red entrenada son 82 números. La aleatoria que la iguala son 66: se ha ahorrado los
+192 pesos de sus 64 unidades ocultas, pero ha necesitado cuatro veces más unidades, y cada unidad de más es un peso
+de salida de más, que sí se aprende y sí se guarda. La aleatoria de 16 unidades, que ocupa 18 números, falla casi
+el doble ($13{,}48\ \%$). Así pues, en este problema el ahorro de memoria a igual acierto es de 82 a 66 números, y a
+cambio cada predicción calcula 64 tangentes hiperbólicas en lugar de 16.</p>
+
+<p>Ese resultado tiene una explicación sencilla. Una unidad oculta tiene $d + 1$ parámetros, siendo $d$ el número de
+entradas, y un peso de salida. Generar la capa oculta desde una semilla ahorra los $d + 1$ y obliga a tener más
+unidades. Con $d = 2$ se ahorra poco por unidad y el balance sale casi en tablas; el ahorro sólo puede ser grande
+cuando hay muchas entradas. Lo veremos más abajo.</p>
+
+<h2 id="lo-que-cabe-en-una-semilla">Lo que cabe en una semilla</h2>
+
+<p>La segunda mitad del bloque es otro experimento. Si con 16 unidades el resultado depende tanto de la semilla,
+podemos probar muchas y quedarnos con la mejor. De mil semillas, la media de errores de validación es $43{,}4$, la
+peor falla 87 y la mejor, 28.</p>
+
+<p>Mirando las diez primeras, la mejor (la 9) falla 29 en validación y el $8{,}13\ \%$ en el test grande, bastante
+mejor que el $13{,}48\ \%$ de la semilla 0 y cerca del $7{,}69\ \%$ de la red entrenada. Pero seguir buscando no
+ayuda: la mejor de mil (la 472) gana por una pieza en validación, 28, y en el test grande es peor, $9{,}28\ \%$. Es
+lo que avisaba el post X sobre el error del ganador: cuando se elige el mínimo entre muchos candidatos parecidos,
+buena parte de lo que se elige es la suerte que ha tenido cada uno con esas 400 piezas.</p>
+
+<p>Este experimento sirve para poner cada cosa en su sitio. El generador de números aleatorios es un programa
+determinista: la semilla es lo único que entra, así que la capa oculta entera no contiene más información que ese
+entero, y si la semilla se eligió sin mirar los datos, no contiene ninguna sobre ellos. Todo lo que el modelo sabe
+del problema está en los pesos de salida, que se aprenden y se guardan como en cualquier otro modelo. Y si la
+semilla se elige mirando los datos, como acabamos de hacer, eso es entrenar: un entrenamiento por búsqueda a
+ciegas, en el que elegir entre mil candidatos aporta como mucho 10 bits (porque $2^{10} = 1.024$), frente a los
+48 números reales que ajusta el descenso de gradiente en la capa oculta de la red del post IX.</p>
+
+<h2 id="con-más-entradas">Con más entradas</h2>
+
+<p>Para ver el caso en que la cuenta de la memoria sale a favor, necesitamos más entradas. Fabricamos dos variantes del
+mismo problema con 20 columnas, sin cambiar las piezas ni las etiquetas:</p>
+
+<ul>
+  <li><strong>20 sensores.</strong> En lugar de los dos mandos, el modelo ve 20 sensores, cada uno de los cuales mide una combinación
+lineal distinta de los dos mandos, con un poco de ruido. La información es la misma, repartida y repetida en 20
+columnas.</li>
+  <li><strong>Relleno.</strong> El modelo ve los dos mandos y, además, 18 columnas de números al azar que no tienen nada que ver con
+la pieza.</li>
+</ul>
+
+<p>En los dos casos la red entrenada (la misma del post IX, con 20 entradas y sin reajustar nada) guarda
+$16 \cdot 21 + 34 = 370$ números.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos todo lo anterior)
+</span>
+<span class="n">MEZCLA</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">MEZCLA</span> <span class="o">=</span> <span class="n">MEZCLA</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">MEZCLA</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">sensores</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">20 sensores: cada uno mide una combinacion de los dos mandos, con algo de ruido.</span><span class="sh">"""</span>
+    <span class="k">return</span> <span class="n">X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">MEZCLA</span><span class="p">.</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">).</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="mi">20</span><span class="p">))</span>
+
+
+<span class="k">def</span> <span class="nf">con_relleno</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Los dos mandos y 18 columnas mas que no tienen nada que ver con la pieza.</span><span class="sh">"""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">([</span><span class="n">X</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">).</span><span class="nf">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="mi">18</span><span class="p">))])</span>
+
+
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">ampliar</span> <span class="ow">in</span> <span class="p">((</span><span class="sh">"</span><span class="s">20 sensores</span><span class="sh">"</span><span class="p">,</span> <span class="n">sensores</span><span class="p">),</span> <span class="p">(</span><span class="sh">"</span><span class="s">2 mandos + 18 de relleno</span><span class="sh">"</span><span class="p">,</span> <span class="n">con_relleno</span><span class="p">)):</span>
+    <span class="n">XT</span><span class="p">,</span> <span class="n">XV</span><span class="p">,</span> <span class="n">XG</span> <span class="o">=</span> <span class="nf">ampliar</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nf">ampliar</span><span class="p">(</span><span class="n">X_VAL</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nf">ampliar</span><span class="p">(</span><span class="n">X_GRANDE</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">--- %s</span><span class="sh">"</span> <span class="o">%</span> <span class="n">nombre</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">modelo                        guarda   err train   err val   err en 40.000</span><span class="sh">"</span><span class="p">)</span>
+    <span class="n">red</span> <span class="o">=</span> <span class="nc">RedIX</span><span class="p">(</span><span class="mi">20</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">XT</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-28s %7d %7d/400 %5d/400 %11.2f %%</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="sh">"</span><span class="s">red entrenada, 16 ocultas</span><span class="sh">"</span><span class="p">,</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">21</span> <span class="o">+</span> <span class="mi">34</span><span class="p">,</span> <span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">XT</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span>
+                                                 <span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">XV</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">),</span> <span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">XG</span><span class="p">,</span> <span class="n">T_GRANDE</span><span class="p">)</span> <span class="o">/</span> <span class="mf">400.0</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">1024</span><span class="p">):</span>
+        <span class="n">candidatas</span> <span class="o">=</span> <span class="p">[</span><span class="nc">RandomHiddenNetwork</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">escala</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">XT</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">)</span> <span class="k">for</span> <span class="n">escala</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]</span>
+        <span class="n">red</span> <span class="o">=</span> <span class="nf">min</span><span class="p">(</span><span class="n">candidatas</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="nf">errores</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">XV</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">))</span>       <span class="c1"># la escala, con validacion
+</span>        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-28s %7d %7d/400 %5d/400 %11.2f %%   (escala %.1f)</span><span class="sh">"</span>
+              <span class="o">%</span> <span class="p">(</span><span class="sh">"</span><span class="s">aleatoria, %4d ocultas</span><span class="sh">"</span> <span class="o">%</span> <span class="n">m</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">XT</span><span class="p">,</span> <span class="n">T_TRAIN</span><span class="p">),</span> <span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">XV</span><span class="p">,</span> <span class="n">T_VAL</span><span class="p">),</span>
+                 <span class="nf">errores</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">XG</span><span class="p">,</span> <span class="n">T_GRANDE</span><span class="p">)</span> <span class="o">/</span> <span class="mf">400.0</span><span class="p">,</span> <span class="n">red</span><span class="p">.</span><span class="n">scale</span><span class="p">))</span>
+<span class="c1"># --- 20 sensores
+# modelo                        guarda   err train   err val   err en 40.000
+# red entrenada, 16 ocultas        370      15/400    36/400        8.81 %
+# aleatoria,   64 ocultas           66      29/400    41/400       10.20 %   (escala 1.0)
+# aleatoria,  256 ocultas          258      11/400    34/400        9.01 %   (escala 1.0)
+# aleatoria, 1024 ocultas         1026       0/400    40/400       10.06 %   (escala 1.0)
+# --- 2 mandos + 18 de relleno
+# modelo                        guarda   err train   err val   err en 40.000
+# red entrenada, 16 ocultas        370       0/400   113/400       26.49 %
+# aleatoria,   64 ocultas           66     130/400   188/400       48.58 %   (escala 0.1)
+# aleatoria,  256 ocultas          258      40/400   175/400       49.38 %   (escala 1.0)
+# aleatoria, 1024 ocultas         1026       0/400   185/400       48.35 %   (escala 0.3)</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Con los 20 sensores, la red aleatoria de 256 unidades falla el $9{,}01\ \%$ del test grande y la entrenada el
+$8{,}81\ \%$, prácticamente lo mismo, guardando 258 números en lugar de 370. Si aceptamos un punto y medio más de
+error, la de 64 unidades ($10{,}20\ \%$) guarda 66, menos de la quinta parte. Aquí sí hay ahorro, y crecería con el
+número de entradas: con 1.000 sensores la red entrenada guardaría más de 16.000 números y la aleatoria, los mismos</p>
+<ol>
+  <li>(La de 1.024 unidades sobreajusta: cero errores de entrenamiento y $10{,}06\ \%$ en el test grande; habría que
+subirle $\lambda$.)</li>
+</ol>
+
+<p>Con las columnas de relleno el resultado es el contrario. La red aleatoria falla el $48$ o el $49\ \%$ con 64, con
+256 y con 1.024 unidades: no ha aprendido nada. Cada recta al azar reparte su peso entre las 20 columnas, de modo
+que casi todo lo que mide cada unidad es relleno, y la capa de salida no puede arreglarlo porque sólo ve las
+unidades. La red entrenada tampoco lo hace bien (un $26{,}49\ \%$, con cero errores de entrenamiento: con 400 piezas
+y 20 columnas sobreajusta, y aquí no hemos tocado su <em>weight decay</em>), pero ha aprendido algo, porque el gradiente
+puede reducir los pesos de las columnas que no ayudan. Una capa oculta fija no puede adaptarse a los datos, y
+cuando la mayor parte de las entradas no importa, eso es justo lo que hace falta.</p>
+
+<p>La diferencia entre las dos variantes no está en el número de columnas, que es 20 en las dos, sino en cuántas
+direcciones del espacio de entrada tienen que ver con la respuesta. Con los sensores, cualquier combinación al azar
+de las 20 columnas es una combinación de los dos mandos; con el relleno, casi ninguna.</p>
+
+<h2 id="qué-se-ahorra-y-qué-se-paga">Qué se ahorra y qué se paga</h2>
+
+<p>Juntando los tres experimentos:</p>
+
+<p><strong>Memoria.</strong> Lo que se deja de guardar son los $m\,(d+1)$ números de la capa oculta. Lo que se sigue guardando son
+los pesos de salida, uno por unidad (o uno por unidad y clase), además de la semilla, la escala y el algoritmo del
+generador, que tiene que ser exactamente el mismo en la máquina que entrena y en la que predice. Como hacen falta
+más unidades que entrenándolas, el ahorro real hay que medirlo a igual acierto: de 82 a 66 números con dos
+entradas, de 370 a 258 con veinte sensores.</p>
+
+<p><strong>Cálculo.</strong> Generar los pesos no los hace gratis de usar. Para predecir hay que tener $W$ en memoria y hacer las
+mismas multiplicaciones que con una $W$ guardada, y son más, porque hay más unidades. Si $W$ se regenera en cada
+predicción para no tenerla en memoria, hay que sumar el coste de generarla, que es del mismo orden que el de usarla
+(un número aleatorio por cada multiplicación) y en la práctica mayor: con nuestras 64 unidades y dos entradas,
+regenerar la capa oculta cuesta en mi máquina unas seis veces más que aplicarla a una pieza. El ahorro es, por
+tanto, de almacenamiento o de transmisión, no de memoria de trabajo ni de tiempo.</p>
+
+<p><strong>Acierto.</strong> Una capa oculta que no ha visto los datos funciona cuando las direcciones al azar tienen una
+probabilidad razonable de ser útiles, y deja de funcionar cuando lo que importa es una parte pequeña de la entrada.
+Lo que sí se gana es el entrenamiento: un sistema de ecuaciones en lugar de un descenso de gradiente, sin mínimos
+locales y sin <em>learning rate</em>.</p>
+
+<p>Con esto se puede leer con criterio propio cualquier propuesta de “pesos generados a partir de una semilla en lugar
+de almacenados”. Las preguntas que hay que hacerle son las que nos hemos hecho aquí:</p>
+
+<ul>
+  <li>¿Qué parte del modelo se aprende de los datos, y dónde se guarda? Esa parte ocupa lo que ocupe, y es con ella con
+la que hay que hacer la cuenta.</li>
+  <li>¿Con qué se compara? La comparación justa es con un modelo entrenado entero que guarde los mismos números o que
+acierte lo mismo, no con uno que tenga el mismo número de unidades.</li>
+  <li>¿Los pesos generados se regeneran en cada uso o se mantienen en memoria? En el primer caso se paga en tiempo y en
+el segundo no se ahorra memoria de trabajo.</li>
+  <li>¿La semilla, la escala o el generador se han elegido mirando los datos? Entonces forman parte de lo aprendido, y
+el resultado hay que medirlo con un test que no haya intervenido en esa elección.</li>
+</ul>
+
+<h2 id="en-redes-recurrentes-reservoir-computing">En redes recurrentes: reservoir computing</h2>
+
+<p>La misma idea se usa con secuencias. Una red recurrente lee la secuencia elemento a elemento y mantiene un estado
+que se actualiza con cada uno; entrenar los pesos de esa actualización es bastante más delicado que entrenar una
+capa oculta normal. En <em>reservoir computing</em> (las <em>echo state networks</em> son el ejemplo más conocido) esos pesos se
+sacan al azar y se dejan fijos, con la escala ajustada para que el estado conserve durante un tiempo el rastro de lo
+que ha leído, y sólo se entrena, también con una regresión lineal, la capa que lee el estado. Las ventajas y los
+límites son los que hemos visto: entrenamiento inmediato, a cambio de un estado mucho mayor que el de una red
+recurrente entrenada y de unos pesos que no se adaptan al problema.</p>
+
+<h2 id="el-coste-computacional">El coste computacional</h2>
+
+<p>Sea $n$ el número de observaciones, $d$ el de entradas y $m$ el de unidades ocultas. Calcular $H$ cuesta
+$O(n \cdot m \cdot d)$, lo mismo que una sola pasada hacia delante de la red del post VIII. Resolver (2) cuesta lo
+que la ridge del post V con $m$ columnas: $O(n \cdot m^2)$ para formar $H^TH$ y $O(m^3)$ para resolver el sistema.
+En total,</p>
+
+\[O(n \cdot m \cdot d + n \cdot m^2 + m^3)\]
+
+<p>una sola vez, frente a las $O(n \cdot m \cdot d)$ operaciones por iteración, durante decenas de miles de
+iteraciones, de la red entrenada. Con pocas unidades la diferencia es enorme. Pero el $m^3$ crece deprisa, y como
+este modelo necesita más unidades que una red entrenada, con $m$ de decenas de miles la solución cerrada deja de ser
+práctica y hay que volver a métodos iterativos para la capa de salida.</p>
+
+<p>Predecir una observación cuesta $O(m \cdot d)$, más otro tanto si la capa oculta se regenera en lugar de tenerla en
+memoria. En memoria persistente el modelo ocupa $m + 1$ números y una semilla; en memoria de trabajo, mientras
+predice, $m\,(d + 2)$, igual que una red entrenada del mismo tamaño.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>Una red con la capa oculta aleatoria y fija es un modelo lineal sobre un mapa de features sorteado. Sólo se
+aprende la capa de salida, y con mínimos cuadrados regularizados eso tiene solución cerrada, única y sin
+iteraciones.</li>
+  <li>En el problema de los dos mandos, 64 unidades ocultas generadas desde una semilla igualan a la red de 16
+unidades entrenada con backpropagation ($7{,}12\ \%$ frente a $7{,}69\ \%$ en 40.000 piezas). Con 16 unidades
+aleatorias el error es casi el doble.</li>
+  <li>La capa oculta no contiene información sobre los datos: toda está en los pesos de salida, que se guardan. A igual
+acierto, el modelo pasa de 82 números a 66 con dos entradas, y de 370 a 258 con veinte sensores; el ahorro crece
+con el número de entradas.</li>
+  <li>Lo que se ahorra es almacenamiento. Las multiplicaciones son las mismas o más, y regenerar los pesos en cada uso
+cuesta más que usarlos.</li>
+  <li>Elegir la semilla (o la escala) mirando los datos es entrenar por búsqueda, y poco eficiente: la mejor semilla de
+mil no fue mejor que la mejor de diez.</li>
+  <li>Una capa fija no se adapta: con 18 columnas irrelevantes añadidas, la red aleatoria se queda en el azar
+($48\ \%$ de error) con cualquier número de unidades.</li>
+</ul>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

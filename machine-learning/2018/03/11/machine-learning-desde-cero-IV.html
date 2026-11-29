@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Machine learning desde cero (IV): Clasificación multiclase | Mitxel Moriana</title>
+  <meta name="description" content="Clasificación multiclase con softmax: entropía cruzada categórica, derivación del gradiente y fronteras entre tres clases, con código en Python.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Machine learning desde cero (IV): Clasificación multiclase">
+  <meta property="og:description" content="Clasificación multiclase con softmax: entropía cruzada categórica, derivación del gradiente y fronteras entre tres clases, con código en Python.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2018-03-11T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-4.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-4.jpg">
+  
+  <meta name="twitter:title" content="Machine learning desde cero (IV): Clasificación multiclase">
+  <meta name="twitter:description" content="Clasificación multiclase con softmax: entropía cruzada categórica, derivación del gradiente y fronteras entre tres clases, con código en Python.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Machine learning desde cero (IV): Clasificación multiclase",
+    "description": "Clasificación multiclase con softmax: entropía cruzada categórica, derivación del gradiente y fronteras entre tres clases, con código en Python.",
+    "inLanguage": "es",
+    "datePublished": "2018-03-11T00:00:00+01:00",
+    "dateModified": "2018-03-11T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html",
+    "url": "https://bitumin.github.io/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-4.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-4.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Machine learning desde cero (IV)
+            
+            <br><span class="post-subtitle">Clasificación multiclase</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2018-03-11T00:00:00+01:00" itemprop="datePublished">11 de marzo de 2018</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="repasito-sobre-la-clasificación-binaria">Repasito sobre la clasificación binaria</h2>
+
+<p>En el <a href="/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">post anterior</a> vimos cómo separar dos categorías
+(sano / enfermo) mediante una recta:</p>
+
+<ul>
+  <li>Partíamos del <strong>marcador lineal</strong> $z = w^T x$, que provenía de la idea de la distancia (con signo) de un punto a una recta.</li>
+  <li>Pasábamos ese marcador por la <strong>función logística</strong> $\sigma(z) = \frac{1}{1 + e^{-z}}$ para convertirlo en una probabilidad
+$p = P(y=1 \mid x)$ acotada entre $0$ y $1$.</li>
+  <li>Escribíamos la <strong>verosimilitud</strong> de todas las observaciones y, tomando logaritmos y cambiando el signo, llegábamos a la
+<em>loss function</em> conocida como <em>cross-entropy</em> o entropía cruzada:</li>
+</ul>
+
+\[J(w) = -\sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
+
+<ul>
+  <li>Como esta función no tiene solución cerrada, la minimizábamos con descenso de gradiente, y el gradiente se podía
+expresar como:</li>
+</ul>
+
+\[\frac{\partial J(w)}{\partial w} = \sum_{i=1}^{n} (p_i - y_i)\,x_i = X^T\left(\sigma(Xw) - T\right)\]
+
+<p>Todo esto funcionaba de maravilla con dos categorías. Pero, ¿qué ocurre cuando queremos
+clasificar en tres, cuatro o mil categorías? Un email podría ser <em>spam</em>, <em>promoción</em> o <em>personal</em>; una cara podría estar
+<em>triste</em>, <em>alegre</em> o <em>enfadada</em>; una imagen podría contener un <em>perro</em>, un <em>gato</em> o cualquier otro animal. A este problema lo llamamos
+<strong>clasificación multiclase</strong>, y para resolverlo introduciremos la función <strong>softmax</strong>.</p>
+
+<h2 id="un-ejemplo-con-tres-categorías">Un ejemplo con tres categorías</h2>
+
+<p>Supongamos ahora que, a partir de la <code class="language-plaintext highlighter-rouge">edad</code> y la <code class="language-plaintext highlighter-rouge">frecuencia cardíaca máxima</code> de un paciente,
+queremos clasificar su estado en <strong>tres</strong> categorías posibles en lugar de dos:</p>
+
+<ul>
+  <li><strong>Sano</strong> (corazón sano),</li>
+  <li><strong>Isquemia</strong> (cardiopatía isquémica: el corazón “envejecido” que alcanza frecuencias máximas bajas),</li>
+  <li><strong>Taquiarritmia</strong> (frecuencias cardíacas anormalmente altas).</li>
+</ul>
+
+<p>Dejo por aquí nuestra tabla de ejemplo (12 pacientes de cada categoría). Son datos sintéticos, inventados para ilustrar
+y bastante limpios, no mediciones clínicas reales:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">Edad</th>
+      <th style="text-align: center">FC máx</th>
+      <th style="text-align: center">Diagnóstico</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">38</td>
+      <td style="text-align: center">170</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">42</td>
+      <td style="text-align: center">165</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">45</td>
+      <td style="text-align: center">178</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">40</td>
+      <td style="text-align: center">182</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">48</td>
+      <td style="text-align: center">168</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">52</td>
+      <td style="text-align: center">175</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">35</td>
+      <td style="text-align: center">185</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">50</td>
+      <td style="text-align: center">160</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">44</td>
+      <td style="text-align: center">172</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">55</td>
+      <td style="text-align: center">166</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">47</td>
+      <td style="text-align: center">180</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">54</td>
+      <td style="text-align: center">192</td>
+      <td style="text-align: center">Sano</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">58</td>
+      <td style="text-align: center">130</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">62</td>
+      <td style="text-align: center">120</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">65</td>
+      <td style="text-align: center">140</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">60</td>
+      <td style="text-align: center">125</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">68</td>
+      <td style="text-align: center">115</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">63</td>
+      <td style="text-align: center">145</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">57</td>
+      <td style="text-align: center">135</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">70</td>
+      <td style="text-align: center">128</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">66</td>
+      <td style="text-align: center">118</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">56</td>
+      <td style="text-align: center">155</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">64</td>
+      <td style="text-align: center">122</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">59</td>
+      <td style="text-align: center">142</td>
+      <td style="text-align: center">Isquemia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">45</td>
+      <td style="text-align: center">200</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">50</td>
+      <td style="text-align: center">195</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">55</td>
+      <td style="text-align: center">205</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">48</td>
+      <td style="text-align: center">198</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">60</td>
+      <td style="text-align: center">192</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">52</td>
+      <td style="text-align: center">208</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">58</td>
+      <td style="text-align: center">201</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">43</td>
+      <td style="text-align: center">203</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">56</td>
+      <td style="text-align: center">196</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">62</td>
+      <td style="text-align: center">190</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">49</td>
+      <td style="text-align: center">210</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">49</td>
+      <td style="text-align: center">178</td>
+      <td style="text-align: center">Taquiarritmia</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Si ploteamos la nube de puntos usando un color (y una forma) distintos para cada categoría, obtenemos algo así:</p>
+
+<div id="nube3" class="jxgbox" style="width:400px; height:400px;"></div>
+<script type="text/javascript">
+var SANO = [[38,170],[42,165],[45,178],[40,182],[48,168],[52,175],[35,185],[50,160],[44,172],[55,166],[47,180],[54,192]];
+var ISQ  = [[58,130],[62,120],[65,140],[60,125],[68,115],[63,145],[57,135],[70,128],[66,118],[56,155],[64,122],[59,142]];
+var TAQ  = [[45,200],[50,195],[55,205],[48,198],[60,192],[52,208],[58,201],[43,203],[56,196],[62,190],[49,210],[49,178]];
+var bN = JXG.JSXGraph.initBoard('nube3', {boundingbox:[30,215,75,105], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+bN.create('axis', [[32, 0], [32, 20]]);
+bN.create('axis', [[0, 110], [100, 110]]);
+_.each(SANO, function(p){ bN.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'}); });
+_.each(ISQ,  function(p){ bN.create('point', p, {face:'[]', size:3, withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00'}); });
+_.each(TAQ,  function(p){ bN.create('point', p, {face:'^', size:3, withLabel:false, strokeColor:'#009E73', fillColor:'#009E73'}); });
+bN.create('text', [58, 200, 'edad (x) / FC (y)'], {fontSize:11, color:'#555'});
+</script>
+
+<p><br />
+A ojo se distinguen bastante bien las tres “manchas”: los sanos (círculos azules) a la izquierda, los isquémicos
+(cuadrados naranjas) abajo a la derecha, y las taquiarritmias (triángulos verdes) arriba. Nuestro objetivo, al igual que en
+la clasificación binaria, será encontrar las fronteras lineales que separan estas regiones. Con una sola recta ya no
+será suficiente: necesitaremos varias fronteras que troceen el plano en tres regiones.</p>
+
+<h2 id="un-marcador-por-clase">Un marcador por clase</h2>
+
+<p>En el post anterior teníamos un único marcador $z = w^T x$, proporcional a la distancia (con signo) del punto a la
+frontera. Con $K$ clases usaremos un marcador para cada una:</p>
+
+\[z_k = w_k^T x \qquad k = 1, \dots, K\]
+
+<p>Ojo con la notación: aquí $w_k$ ya no es la componente $k$ de $w$, como en el post anterior, sino el vector de pesos
+entero de la clase $k$ (y $x$ sigue llevando el 1 como primera componente). Cuanto mayor sea $z_k$ respecto a los
+demás, más probable debería ser la clase $k$.</p>
+
+<p>Nos falta convertir esos $K$ marcadores en $K$ probabilidades $p_k = P(y = k \mid x)$. Para que se puedan leer como
+las probabilidades de las $K$ clases, tienen que ser positivas y sumar 1.</p>
+
+<p>Podríamos pasar cada marcador por su propia sigmoide, es decir, entrenar $K$ clasificadores binarios independientes
+del tipo “de esta clase” vs “no de esta clase” (estrategia conocida como <em>one-vs-all</em> o <em>one-vs-rest</em>). Se utiliza en
+la práctica, pero como cada clasificador se entrena por su cuenta, las $K$ probabilidades $\sigma(w_k^T x)$ no suman 1
+(salvo por casualidad) y nada garantiza que se puedan comparar entre sí. Es preferible un único modelo que reparta la
+probabilidad entre todas las clases a la vez.</p>
+
+<h2 id="la-función-softmax">La función softmax</h2>
+
+<p>Los marcadores son números reales cualesquiera (pueden ser negativos), así que antes de repartir la probabilidad hay
+que convertirlos en números positivos, y conviene hacerlo con una función creciente (a mayor marcador, mayor
+probabilidad) y derivable. La exponencial $e^{z}$ cumple las tres condiciones. Si exponenciamos cada marcador y luego
+dividimos por la suma de todos, obtenemos una distribución de probabilidad como mandan los dioses:</p>
+
+\[p_k = \frac{e^{z_k}}{\displaystyle\sum_{j=1}^{K} e^{z_j}} \qquad \text{con } z_k = w_k^T x \tag{1}\]
+
+<p>Esta es la <strong>función softmax</strong>. Toma un vector de $K$ marcadores reales $z = (z_1, \dots, z_K)$ y devuelve un vector de $K$
+probabilidades que cumplen, por construcción, las dos propiedades que buscábamos:</p>
+
+\[p_k &gt; 0 \quad \forall k \qquad \text{y} \qquad \sum_{k=1}^{K} p_k = \frac{\sum_k e^{z_k}}{\sum_j e^{z_j}} = 1\]
+
+<p>Para clasificar un punto nuevo nos quedaremos con la clase de mayor probabilidad:</p>
+
+\[\hat{y} = \operatorname*{arg\,max}_{k} \; p_k\]
+
+<p>El operador <strong>arg max</strong> (del inglés <em>argument of the maximum</em>) no devuelve el valor más grande de una lista, como
+hace $\max_k$, sino la posición (el índice $k$) en la que se alcanza. Por ejemplo, si para un paciente las
+probabilidades de (sano, isquemia, taquiarritmia) son $(0{,}2,\; 0{,}7,\; 0{,}1)$, entonces $\max = 0{,}7$ y
+$\operatorname*{arg\,max} = 2$ (contando desde 1; en el código, donde contamos desde 0, sería 1), es decir, isquemia.</p>
+
+<p>El nombre <em>softmax</em> (“máximo suave”) viene de que se comporta como una versión suavizada del <code class="language-plaintext highlighter-rouge">argmax</code>: la clase con el
+marcador más grande se lleva la mayor parte de la probabilidad, pero sin llegar a asignar probabilidad 1 al ganador y 0
+al resto. Nótese que lo único que cuenta es la diferencia entre marcadores, ya que $p_k / p_j = e^{z_k - z_j}$: cada
+unidad de ventaja en el marcador multiplica el cociente de probabilidades por $e$. En la jerga, a los marcadores $z_k$
+se les llama <strong>logits</strong>.</p>
+
+<p>¿Por qué la exponencial y no otra función positiva y creciente? Volvamos un momento al caso binario: si en
+$p = \sigma(w^T x)$ despejamos $w^T x$, obtenemos</p>
+
+\[\log\frac{p}{1-p} = w^T x\]
+
+<p>El cociente $p/(1-p)$ son las <em>odds</em> (la probabilidad de que sí entre la de que no), y su logaritmo, las <em>log-odds</em>. Es
+decir, la regresión logística es el modelo en el que las log-odds son lineales en $x$. Tomemos ahora logaritmos de (1):</p>
+
+\[\log p_k = z_k - \log\sum_{j} e^{z_j} = w_k^T x - \underbrace{\log\sum_j e^{z_j}}_{\text{igual para todas las clases}}\]
+
+<p>El último término es común a todas las clases, pero depende de $x$, así que $\log p_k$ no es lineal en $x$.
+Lo que sí es lineal es el logaritmo del cociente entre dos clases cualesquiera, porque al restar el término común se
+cancela:</p>
+
+\[\log\frac{p_k}{p_j} = z_k - z_j = (w_k - w_j)^T x\]
+
+<p>Es decir, con softmax las log-odds entre cada par de clases son lineales en $x$, que es justo lo que hacía la
+regresión logística con sus dos clases.</p>
+
+<h3 id="con-dos-clases-softmax-es-la-sigmoide">Con dos clases, softmax es la sigmoide</h3>
+
+<p>Si softmax generaliza la regresión logística, debería reducirse a la sigmoide cuando $K=2$. Comprobémoslo:</p>
+
+\[p_1 = \frac{e^{z_1}}{e^{z_1} + e^{z_2}}\]
+
+<p>Dividimos numerador y denominador por $e^{z_1}$:</p>
+
+\[p_1 = \frac{1}{1 + e^{z_2 - z_1}} = \frac{1}{1 + e^{-(z_1 - z_2)}} = \sigma(z_1 - z_2)\]
+
+<p>¡Ahí está nuestra vieja amiga la sigmoide! Como $z_1 - z_2 = w_1^T x - w_2^T x = (w_1 - w_2)^T x$, la regresión
+logística binaria es un softmax de dos clases donde el único vector de pesos que importa es la diferencia $w_1 - w_2$.</p>
+
+<p>Esto explica, de paso, un detalle: softmax está <strong>sobre-parametrizado</strong>. Si a todos los vectores de pesos $w_k$ les
+sumamos un mismo vector $c$, los marcadores cambian todos en la misma cantidad $c^T x$, y como $e^{c^T x}$ aparece
+tanto arriba como en cada término de abajo, se cancela y las probabilidades no varían. Con $K=2$ eso significa que
+sólo hace falta un vector ($w_1 - w_2$), y por eso en el post anterior nos bastaba con uno solo. Esta redundancia no
+molesta al descenso de gradiente.</p>
+
+<h2 id="los-targets-como-vectores-one-hot">Los targets como vectores <em>one-hot</em></h2>
+
+<p>Antes teníamos \(y_i \in \{0, 1\}\), un solo bit. Con $K$ clases usaremos un <strong>vector one-hot</strong>: un vector de $K$ componentes,
+todo ceros salvo un $1$ en la posición de la clase correcta. Para nuestras tres categorías:</p>
+
+\[\text{Sano} \to \begin{bmatrix}1\\0\\0\end{bmatrix}, \qquad
+   \text{Isquemia} \to \begin{bmatrix}0\\1\\0\end{bmatrix}, \qquad
+   \text{Taquiarritmia} \to \begin{bmatrix}0\\0\\1\end{bmatrix}\]
+
+<p>Nótese que este vector también es una distribución de probabilidad (suma 1), que asigna toda la probabilidad a la
+clase verdadera. Al entrenar trataremos de acercar el vector de probabilidades $p_i$ que predice el modelo a este
+vector one-hot $y_i$. Denotaremos con $y_{ik}$ la componente $k$ del one-hot de la observación $i$ (vale 1 si la clase
+verdadera de $i$ es $k$, y 0 en caso contrario).</p>
+
+<h2 id="la-función-objetivo-máxima-verosimilitud-multiclase">La función objetivo: máxima verosimilitud multiclase</h2>
+
+<p>Repetimos el razonamiento del post anterior, pero para $K$ clases. La probabilidad que nuestro modelo asigna a que la
+observación $i$ pertenezca a su clase verdadera se puede escribir, aprovechando el truco de los exponentes one-hot,
+como un productorio:</p>
+
+\[P(y_i \mid x_i) = \prod_{k=1}^{K} p_{ik}^{\,y_{ik}}\]
+
+<p>Parece complicado, pero es el mismo truco de antes: como todos los $y_{ik}$ son $0$ salvo el de la clase correcta (que es
+$1$), este producto se reduce a $p_{ik^\star}$, la probabilidad que el modelo asignó a la clase verdadera $k^\star$. Todos
+los demás factores son $p^0 = 1$ y desaparecen. (Nótese que con $K=2$ esto es exactamente $p_i^{y_i}(1-p_i)^{1-y_i}$, el
+que ya vimos.)</p>
+
+<p>La verosimilitud de observar toda la tabla es el productorio sobre todos los pacientes:</p>
+
+\[L(W) = \prod_{i=1}^{n} \prod_{k=1}^{K} p_{ik}^{\,y_{ik}}\]
+
+<p>donde ahora $W$ es la matriz que apila los $K$ vectores de pesos (una fila por clase). Como antes, tomamos logaritmos
+(convierte productorios en sumatorios y baja los exponentes) y cambiamos el signo para tener una función a minimizar.
+Obtenemos la <strong>entropía cruzada categórica</strong> (<em>categorical cross-entropy</em>):</p>
+
+\[J(W) = -\sum_{i=1}^{n} \sum_{k=1}^{K} y_{ik} \, \log p_{ik} \tag{2}\]
+
+<p>Como en cada sumando interno sólo sobrevive el término de la clase correcta, esto es “menos el logaritmo de la
+probabilidad que el modelo le dio a la respuesta correcta”, sumado sobre todos los pacientes. Nótese que si el modelo
+le da mucha probabilidad a la clase correcta ($p \to 1$) el sumando tiende a $0$, mientras que si le da muy poca
+($p \to 0$) se dispara hacia infinito, que es el comportamiento que buscamos. Y, al igual que en el caso binario, esta
+función es convexa respecto a los pesos, así que no tiene mínimos locales en los que quedarse atrapado: si existe un
+mínimo, es global.</p>
+
+<h2 id="el-gradiente-de-la-función-objetivo">El gradiente de la función objetivo</h2>
+
+<p>Tampoco aquí hay solución cerrada (la exponencial de softmax nos impide despejar $W$), así que usaremos otra vez el
+descenso de gradiente. Necesitamos la derivada de $J$ respecto a cada vector de pesos $w_m$.</p>
+
+<p>Fijémonos en una sola observación $i$ (luego sumamos sobre todas) y llamemos $J_i = -\sum_k y_k \log p_k$ a su sumando
+(quito el subíndice $i$ de dentro por legibilidad). Como $J_i$ depende de los pesos a través de los marcadores
+$z_m = w_m^T x$, aplicaremos la regla de la cadena en dos pasos: primero $\partial J_i / \partial z_m$, luego
+$\partial z_m / \partial w_m = x$. (El vector $w_m$ sólo aparece en el marcador de su propia clase, así que
+$\partial z_k / \partial w_m = 0$ para $k \neq m$ y no hay más términos que sumar.)</p>
+
+<p><strong>Paso 1: la derivada de softmax.</strong> Necesitamos $\partial p_k / \partial z_m$, es decir, cómo cambia la
+probabilidad de la clase $k$ cuando movemos el marcador de la clase $m$ (la tabla con todas estas derivadas es el
+<em>jacobiano</em> de softmax). Ojo, que todas las probabilidades comparten el mismo denominador $S = \sum_j e^{z_j}$, así que
+mover un marcador afecta a todas las probabilidades. Hay que distinguir dos casos.</p>
+
+<p>Recordemos que $p_k = e^{z_k}/S$ y que $\partial S / \partial z_m = e^{z_m}$ (sólo el término $j=m$ del sumatorio depende
+de $z_m$).</p>
+
+<p><em>Caso $k = m$</em> (derivamos la probabilidad respecto a su propio marcador), usando la regla del cociente:</p>
+
+\[\frac{\partial p_m}{\partial z_m} = \frac{e^{z_m}\,S - e^{z_m}\,e^{z_m}}{S^2}
+= \frac{e^{z_m}}{S} - \frac{e^{z_m}}{S}\cdot\frac{e^{z_m}}{S} = p_m - p_m^2 = p_m(1 - p_m)\]
+
+<p>Nótese que es la misma derivada que la de la sigmoide, \(\sigma'=\sigma(1-\sigma)\), cosa lógica si recordamos que con
+dos clases softmax es una sigmoide.</p>
+
+<p><em>Caso $k \neq m$</em> (derivamos la probabilidad de otra clase). Ahora el numerador $e^{z_k}$ no depende de $z_m$, así que
+sólo sobrevive la derivada del denominador:</p>
+
+\[\frac{\partial p_k}{\partial z_m} = \frac{0\cdot S - e^{z_k}\,e^{z_m}}{S^2}
+= -\frac{e^{z_k}}{S}\cdot\frac{e^{z_m}}{S} = -\,p_k\,p_m\]
+
+<p>Podemos empaquetar ambos casos en una sola fórmula usando la <strong>delta de Kronecker</strong> $\delta_{km}$ (que vale $1$ si $k=m$
+y $0$ si $k \neq m$):</p>
+
+\[\frac{\partial p_k}{\partial z_m} = p_k\,(\delta_{km} - p_m) \tag{3}\]
+
+<p>Compruébalo: si $k=m$ da $p_m(1-p_m)$; si $k\neq m$ da $p_k(0-p_m) = -p_k p_m$.</p>
+
+<p><strong>Paso 2: la derivada de la <em>loss</em> respecto al marcador.</strong> Metemos (3) en la regla de la cadena, sumando sobre todas las
+clases $k$ (porque $J_i$ depende de $z_m$ a través de todas las $p_k$):</p>
+
+\[\frac{\partial J_i}{\partial z_m} = \sum_{k=1}^{K} \frac{\partial J_i}{\partial p_k}\cdot\frac{\partial p_k}{\partial z_m}
+= \sum_{k=1}^{K} \left(-\frac{y_k}{p_k}\right)\, p_k\,(\delta_{km} - p_m)\]
+
+<p>Los $p_k$ se cancelan:</p>
+
+\[= -\sum_{k=1}^{K} y_k\,(\delta_{km} - p_m) = -\sum_{k=1}^{K} y_k\,\delta_{km} + p_m \sum_{k=1}^{K} y_k\]
+
+<p>Nótese que el primer sumatorio, $\sum_k y_k \delta_{km}$, sólo tiene un término no nulo,
+el $k=m$, y vale $y_m$. Y el segundo, $\sum_k y_k$, es la suma de todas las componentes del vector one-hot, que vale 1
+(el paciente pertenece a exactamente una clase). Por tanto:</p>
+
+\[\frac{\partial J_i}{\partial z_m} = -y_m + p_m \cdot 1 = p_m - y_m \tag{4}\]
+
+<p>Es la misma fórmula que vimos en el post anterior: la derivada de la <em>loss</em> respecto al marcador de la clase $m$ es la
+probabilidad predicha menos la deseada.</p>
+
+<p><strong>Paso 3: la derivada respecto a los pesos.</strong> Como $z_m = w_m^T x$, tenemos $\partial z_m / \partial w_m = x$, así que
+multiplicando por $x$ y sumando sobre todas las observaciones:</p>
+
+\[\frac{\partial J(W)}{\partial w_m} = \sum_{i=1}^{n} (p_{im} - y_{im})\, x_i \tag{5}\]
+
+<p>que tiene la misma forma que la fórmula binaria $\sum_i (p_i - y_i)x_i$. Como esto vale para cada clase
+$m$, podemos apilarlo todo en forma matricial. Si $X$ es la matriz de diseño ($n$ filas, una por paciente, con su columna
+de unos), $P$ la matriz $n\times K$ de probabilidades predichas y $Y$ la matriz $n\times K$ de targets one-hot (en los
+posts anteriores al vector de objetivos lo llamábamos $T$; ahora que es una matriz de one-hots la llamaremos $Y$, a juego
+con los $y_{ik}$), el gradiente completo es:</p>
+
+\[\frac{\partial J(W)}{\partial W} = (P - Y)^T X \tag{6}\]
+
+<p>Tiene la misma estructura que el gradiente de la regresión logística binaria, $X^T(\sigma(Xw) - T)$ (“predicción menos
+objetivo”, multiplicada por los datos), sólo que ahora $P$, $Y$ y $W$ son matrices. Que aquí el producto aparezca “al
+revés”, $(P-Y)^T X$ en lugar de $X^T(P-Y)$, es sólo porque $W$ guarda las clases en filas: así el gradiente sale con la
+misma forma que $W$, $K$ filas por $d+1$ columnas, que es lo que necesitamos para restárselo. La regla de actualización
+del descenso de gradiente queda, entonces:</p>
+
+\[W \leftarrow W - \eta \, (P - Y)^T X\]
+
+<h2 id="estabilidad-numérica">Estabilidad numérica</h2>
+
+<p>Antes de programar hay que tener en cuenta que la definición (1) de softmax nos pide calcular $e^{z_k}$, y la
+exponencial se dispara: $e^{1000}$ es tan grande que el ordenador lo representa como <code class="language-plaintext highlighter-rouge">inf</code> (desbordamiento u
+<em>overflow</em>). Al dividir <code class="language-plaintext highlighter-rouge">inf</code> entre <code class="language-plaintext highlighter-rouge">inf</code> obtenemos <code class="language-plaintext highlighter-rouge">nan</code>, que en la siguiente actualización contamina todos los pesos.</p>
+
+<p>Por suerte, a todos los marcadores de un paciente les podemos restar la misma constante sin que cambie el resultado
+(es la misma redundancia que vimos antes). Les restaremos su propio máximo $M = \max_k z_k$ (uso $M$ mayúscula para no
+confundirla con el índice de clase $m$ de antes):</p>
+
+\[p_k = \frac{e^{z_k}}{\sum_j e^{z_j}} = \frac{e^{z_k - M}}{\sum_j e^{z_j - M}}\]
+
+<p>La igualdad es exacta (multiplicamos arriba y abajo por $e^{-M}$). Ahora el mayor de los exponentes es $0$, con lo que
+$e^0 = 1$ es lo más grande que puede aparecer y no hay desbordamiento posible. Y si algún $e^{z_k-M}$ se hace diminuto
+y se redondea a cero, tampoco pasa nada, porque el denominador tendrá al menos el término $e^0=1$ y nunca se anulará.
+Este truco, aplicado al $\log\sum e^{z_j}$, se conoce como <em>log-sum-exp</em>.</p>
+
+<h2 id="manos-a-la-obra-implementación-en-python">Manos a la obra: implementación en python</h2>
+
+<p>Como en el post anterior, nuestras variables (<code class="language-plaintext highlighter-rouge">edad</code> en las decenas, <code class="language-plaintext highlighter-rouge">FC</code> en las centenas) viven en escalas muy distintas,
+así que las normalizamos (restar la media, dividir por la desviación típica) antes de entrenar, y luego reconvertimos
+los pesos al espacio original para poder dibujar las fronteras. La clase es una extensión casi literal de la
+<code class="language-plaintext highlighter-rouge">LogisticRegression</code> del post III, cambiando la sigmoide por softmax y los vectores por matrices. Un aviso de nombres:
+en el código, <code class="language-plaintext highlighter-rouge">self.k</code> es el número de variables predictoras (la $d$ de las fórmulas) y <code class="language-plaintext highlighter-rouge">self.c</code> el número de clases
+(nuestra $K$), mientras que en las fórmulas $k$ y $m$ son índices de clase.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+<span class="n">np</span><span class="p">.</span><span class="nf">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+
+
+<span class="k">class</span> <span class="nc">SoftmaxRegression</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">number_of_predictive_variables</span><span class="p">,</span> <span class="n">number_of_classes</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">k</span> <span class="o">=</span> <span class="n">number_of_predictive_variables</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">c</span> <span class="o">=</span> <span class="n">number_of_classes</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">((</span><span class="n">number_of_classes</span><span class="p">,</span> <span class="n">number_of_predictive_variables</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">=</span> <span class="bp">None</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sd</span> <span class="o">=</span> <span class="bp">None</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">Z</span><span class="p">.</span><span class="nf">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>   <span class="c1"># estabilidad numerica (restar el maximo)
+</span>        <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">e</span> <span class="o">/</span> <span class="n">e</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">_design_matrix</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x_data</span><span class="p">):</span>
+        <span class="n">x_normalized</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">(</span><span class="n">x_data</span><span class="p">)</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">x_normalized</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">hstack</span><span class="p">([</span><span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">x_normalized</span><span class="p">])</span>
+
+    <span class="k">def</span> <span class="nf">_one_hot</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">t_data</span><span class="p">):</span>
+        <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">((</span><span class="nf">len</span><span class="p">(</span><span class="n">t_data</span><span class="p">),</span> <span class="n">self</span><span class="p">.</span><span class="n">c</span><span class="p">))</span>
+        <span class="n">Y</span><span class="p">[</span><span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">t_data</span><span class="p">)),</span> <span class="n">t_data</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">Y</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">t_data</span><span class="p">,</span> <span class="o">*</span><span class="n">x_data</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">20000</span><span class="p">):</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">(</span><span class="n">x_data</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">=</span> <span class="n">raw</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sd</span> <span class="o">=</span> <span class="n">raw</span><span class="p">.</span><span class="nf">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">X</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_design_matrix</span><span class="p">(</span><span class="n">x_data</span><span class="p">)</span>
+        <span class="n">Y</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_one_hot</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">t_data</span><span class="p">))</span>
+
+        <span class="n">self</span><span class="p">.</span><span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">((</span><span class="n">self</span><span class="p">.</span><span class="n">c</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">softmax</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">.</span><span class="n">T</span><span class="p">))</span>     <span class="c1"># n x c
+</span>            <span class="n">gradient</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">-</span> <span class="n">Y</span><span class="p">).</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>           <span class="c1"># c x (k+1)
+</span>            <span class="n">self</span><span class="p">.</span><span class="n">W</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">gradient</span>
+
+    <span class="k">def</span> <span class="nf">predict_proba</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">x_values</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">x_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="n">x</span><span class="p">])[</span><span class="bp">None</span><span class="p">,</span> <span class="p">:]</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="nf">softmax</span><span class="p">(</span><span class="n">row</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">.</span><span class="n">T</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">x_values</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nf">int</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="o">*</span><span class="n">x_values</span><span class="p">).</span><span class="nf">argmax</span><span class="p">())</span>
+
+    <span class="k">def</span> <span class="nf">boundary_weights</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="c1"># devuelve, por clase, [a, b, c] en el espacio ORIGINAL: score = a + b*edad + c*fc
+</span>        <span class="n">W_orig</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros_like</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">)</span>
+        <span class="n">W_orig</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">W_orig</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="k">return</span> <span class="n">W_orig</span>
+
+
+<span class="n">EDAD</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">38</span><span class="p">,</span><span class="mi">42</span><span class="p">,</span><span class="mi">45</span><span class="p">,</span><span class="mi">40</span><span class="p">,</span><span class="mi">48</span><span class="p">,</span><span class="mi">52</span><span class="p">,</span><span class="mi">35</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">44</span><span class="p">,</span><span class="mi">55</span><span class="p">,</span><span class="mi">47</span><span class="p">,</span><span class="mi">54</span><span class="p">,</span>      <span class="c1"># 12 sanos
+</span>                 <span class="mi">58</span><span class="p">,</span><span class="mi">62</span><span class="p">,</span><span class="mi">65</span><span class="p">,</span><span class="mi">60</span><span class="p">,</span><span class="mi">68</span><span class="p">,</span><span class="mi">63</span><span class="p">,</span><span class="mi">57</span><span class="p">,</span><span class="mi">70</span><span class="p">,</span><span class="mi">66</span><span class="p">,</span><span class="mi">56</span><span class="p">,</span><span class="mi">64</span><span class="p">,</span><span class="mi">59</span><span class="p">,</span>      <span class="c1"># 12 isquemia
+</span>                 <span class="mi">45</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">55</span><span class="p">,</span><span class="mi">48</span><span class="p">,</span><span class="mi">60</span><span class="p">,</span><span class="mi">52</span><span class="p">,</span><span class="mi">58</span><span class="p">,</span><span class="mi">43</span><span class="p">,</span><span class="mi">56</span><span class="p">,</span><span class="mi">62</span><span class="p">,</span><span class="mi">49</span><span class="p">,</span><span class="mi">49</span><span class="p">])</span>     <span class="c1"># 12 taquiarritmia
+</span><span class="n">FC</span>   <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">170</span><span class="p">,</span><span class="mi">165</span><span class="p">,</span><span class="mi">178</span><span class="p">,</span><span class="mi">182</span><span class="p">,</span><span class="mi">168</span><span class="p">,</span><span class="mi">175</span><span class="p">,</span><span class="mi">185</span><span class="p">,</span><span class="mi">160</span><span class="p">,</span><span class="mi">172</span><span class="p">,</span><span class="mi">166</span><span class="p">,</span><span class="mi">180</span><span class="p">,</span><span class="mi">192</span><span class="p">,</span>
+                 <span class="mi">130</span><span class="p">,</span><span class="mi">120</span><span class="p">,</span><span class="mi">140</span><span class="p">,</span><span class="mi">125</span><span class="p">,</span><span class="mi">115</span><span class="p">,</span><span class="mi">145</span><span class="p">,</span><span class="mi">135</span><span class="p">,</span><span class="mi">128</span><span class="p">,</span><span class="mi">118</span><span class="p">,</span><span class="mi">155</span><span class="p">,</span><span class="mi">122</span><span class="p">,</span><span class="mi">142</span><span class="p">,</span>
+                 <span class="mi">200</span><span class="p">,</span><span class="mi">195</span><span class="p">,</span><span class="mi">205</span><span class="p">,</span><span class="mi">198</span><span class="p">,</span><span class="mi">192</span><span class="p">,</span><span class="mi">208</span><span class="p">,</span><span class="mi">201</span><span class="p">,</span><span class="mi">203</span><span class="p">,</span><span class="mi">196</span><span class="p">,</span><span class="mi">190</span><span class="p">,</span><span class="mi">210</span><span class="p">,</span><span class="mi">178</span><span class="p">])</span>
+<span class="n">DIAG</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">12</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">12</span> <span class="o">+</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="mi">12</span><span class="p">)</span>   <span class="c1"># 0=sano, 1=isquemia, 2=taquiarritmia
+</span>
+<span class="n">model</span> <span class="o">=</span> <span class="nc">SoftmaxRegression</span><span class="p">(</span><span class="n">number_of_predictive_variables</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">number_of_classes</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">model</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">DIAG</span><span class="p">,</span> <span class="n">EDAD</span><span class="p">,</span> <span class="n">FC</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">pesos por clase (espacio original):</span><span class="se">\n</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">boundary_weights</span><span class="p">())</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">P(sano, isq, taq) para (edad 42, fc 175) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span> <span class="mi">175</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">P(sano, isq, taq) para (edad 66, fc 130) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">66</span><span class="p">,</span> <span class="mi">130</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">P(sano, isq, taq) para (edad 52, fc 205) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">52</span><span class="p">,</span> <span class="mi">205</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">P(sano, isq, taq) para (edad 50, fc 183) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">183</span><span class="p">))</span>
+<span class="c1"># pesos por clase (espacio original):
+#  [[ -1.145084  -0.557256   0.209223]
+#  [ 47.646556   0.979857  -0.626055]
+#  [-46.501472  -0.422601   0.416832]]
+# P(sano, isq, taq) para (edad 42, fc 175) = [0.966729 0.       0.033271]
+# P(sano, isq, taq) para (edad 66, fc 130) = [0. 1. 0.]
+# P(sano, isq, taq) para (edad 52, fc 205) = [0.014693 0.       0.985307]
+# P(sano, isq, taq) para (edad 50, fc 183) = [0.652741 0.       0.347259]</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Cada fila de la matriz de pesos define el marcador de una clase, $z_k = a_k + b_k\,\text{edad} + c_k\,\text{fc}$.
+Fíjate en los dos últimos ejemplos: un paciente claro (edad 52, fc 205) se lleva un 98,5 % de taquiarritmia,
+mientras que uno fronterizo (edad 50, fc 183) reparte su probabilidad entre sano (65 %) y taquiarritmia (35 %).</p>
+
+<p>Un matiz sobre estos pesos. La convexidad garantiza que un mínimo, si existe, es global, pero no que exista (ya lo
+avisamos en el post anterior). En nuestra tabla los isquémicos se pueden separar del resto con una recta sin un solo
+error, y en ese caso la <em>loss</em> siempre puede bajar un poco más haciendo los pesos más grandes, de modo que el descenso
+de gradiente no converge: lo paramos nosotros. Si pasamos de 20000 a 3 millones de iteraciones, la <em>loss</em> apenas baja
+(de 5,2609 a 5,2514) y las predicciones y fronteras casi no se mueven, pero el término independiente de isquemia pasa
+de 47,6 a 97,2. Es decir, los pesos impresos dependen del número de iteraciones. Lo que hace que el mínimo exista es la
+regularización, que veremos en el post V (y en el post VII volveremos sobre lo que ocurre con datos separables).</p>
+
+<h2 id="las-fronteras-de-decisión">Las fronteras de decisión</h2>
+
+<p>¿Cómo son las fronteras entre regiones? Un punto se clasifica como clase $k$ en lugar de clase $j$ cuando $p_k &gt; p_j$,
+es decir, cuando $z_k &gt; z_j$ (todas las probabilidades comparten denominador, así que comparar probabilidades es
+comparar marcadores). La frontera entre las dos clases es donde empatan:</p>
+
+\[z_k = z_j \iff (w_k - w_j)^T x = 0\]
+
+<p>que es la ecuación de una recta (seguimos siendo lineales). Con tres clases tenemos tres de estas rectas, una por
+cada par. Nótese, además, que las tres se cortan en un único punto (salvo que sean paralelas), porque
+$(w_1 - w_2) + (w_2 - w_3) = (w_1 - w_3)$: si dos de las diferencias se anulan, la tercera también. De ese punto triple
+salen tres semirrectas que trocean el plano en las tres regiones de decisión:</p>
+
+<div id="regiones" class="jxgbox" style="width:400px; height:400px;"></div>
+<script type="text/javascript">
+var bR = JXG.JSXGraph.initBoard('regiones', {boundingbox:[30,215,75,105], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+bR.create('axis', [[32, 0], [32, 20]]);
+bR.create('axis', [[0, 110], [100, 110]]);
+
+// punto triple y semirrectas (calculadas en python a partir de los pesos)
+var T = [64.31, 176.76];
+var endSanoIsq = [30, 113.62];   // frontera sano/isquemia
+var endIsqTaq  = [75, 191.14];   // frontera isquemia/taqui
+var endSanoTaq = [30, 199.01];   // frontera sano/taqui
+
+// regiones sombreadas (poligonos hasta los bordes de la caja)
+bR.create('polygon', [T, endSanoTaq, [30,113.62]], {fillColor:'#0072B2', fillOpacity:0.10, borders:{visible:false}, vertices:{visible:false}, withLines:false}); // SANO (izquierda)
+bR.create('polygon', [T, endSanoTaq, [30,215], [75,215], endIsqTaq], {fillColor:'#009E73', fillOpacity:0.10, borders:{visible:false}, vertices:{visible:false}, withLines:false}); // TAQUI (arriba)
+bR.create('polygon', [T, endSanoIsq, [30,105], [75,105], endIsqTaq], {fillColor:'#D55E00', fillOpacity:0.10, borders:{visible:false}, vertices:{visible:false}, withLines:false}); // ISQ (abajo-dcha)
+
+// semirrectas de frontera
+bR.create('segment', [T, endSanoIsq], {strokeColor:'#333', strokeWidth:2});
+bR.create('segment', [T, endIsqTaq],  {strokeColor:'#333', strokeWidth:2});
+bR.create('segment', [T, endSanoTaq], {strokeColor:'#333', strokeWidth:2});
+bR.create('point', T, {face:'o', size:2, withLabel:false, strokeColor:'#333', fillColor:'#333'});
+
+// puntos
+var SANO = [[38,170],[42,165],[45,178],[40,182],[48,168],[52,175],[35,185],[50,160],[44,172],[55,166],[47,180],[54,192]];
+var ISQ  = [[58,130],[62,120],[65,140],[60,125],[68,115],[63,145],[57,135],[70,128],[66,118],[56,155],[64,122],[59,142]];
+var TAQ  = [[45,200],[50,195],[55,205],[48,198],[60,192],[52,208],[58,201],[43,203],[56,196],[62,190],[49,210],[49,178]];
+var MAL = {"54,192":1, "49,178":1};   // los 2 mal clasificados
+_.each(SANO, function(p){
+  var bad = MAL[p[0]+","+p[1]];
+  bR.create('point', p, {face:'o', size:3, withLabel:false, strokeColor: bad?'#cc0000':'#0072B2', fillColor:'#ffffff', strokeWidth: bad?3:1});
+});
+_.each(ISQ, function(p){ bR.create('point', p, {face:'[]', size:3, withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00'}); });
+_.each(TAQ, function(p){
+  var bad = MAL[p[0]+","+p[1]];
+  bR.create('point', p, {face:'^', size:3, withLabel:false, strokeColor: bad?'#cc0000':'#009E73', fillColor: bad?'#cc0000':'#009E73', strokeWidth: bad?2:1});
+});
+bR.create('text', [34, 160, 'SANO'], {fontSize:12, color:'#0072B2'});
+bR.create('text', [64, 125, 'ISQUEMIA'], {fontSize:12, color:'#D55E00'});
+bR.create('text', [40, 207, 'TAQUIARRITMIA'], {fontSize:12, color:'#009E73'});
+</script>
+
+<p><br />
+El plano queda partido en tres regiones por tres fronteras lineales que se encuentran en el punto triple.
+En rojo he marcado los dos únicos pacientes mal clasificados en el entrenamiento (un “sano” con FC de 192 que cae en
+zona de taquiarritmia, y una “taquiarritmia” con FC de sólo 178 que cae en zona sana). Nótese que el modelo se equivoca
+con ellos bastante convencido (les da un 85 % a la clase errónea, frente al 99 % de mediana en el resto): estar cerca
+de una frontera no garantiza que la confianza baje mucho. Que apenas haya dos errores es buena señal, aunque conviene
+recordar que los estamos contando sobre los mismos datos con los que hemos entrenado, lo que no sirve para juzgar la
+capacidad predictiva del modelo (un asunto que trataremos en el próximo post).</p>
+
+<p>Como en el post anterior, nada de esto depende de que tengamos sólo dos variables: con tres variables predictoras las
+fronteras serían planos, y con más, hiperplanos que ya no podríamos dibujar pero que el descenso de gradiente
+calcularía exactamente igual.</p>
+
+<h2 id="el-coste-computacional">El coste computacional</h2>
+
+<p>En el post anterior vimos que el descenso de gradiente para la regresión logística tenía un coste
+$O(\tau \cdot n \cdot d)$, con $\tau$ el número de iteraciones. ¿Cuánto nos cuesta la versión multiclase?</p>
+
+<p>En cada iteración calculamos los marcadores $XW^T$ (coste $O(n \cdot d \cdot K)$), les aplicamos softmax ($O(n \cdot K)$)
+y calculamos el gradiente $(P-Y)^T X$ (de nuevo $O(K \cdot n \cdot d)$). El coste por iteración es, por tanto,
+$O(n \cdot d \cdot K)$, y el total:</p>
+
+\[O(\tau \cdot n \cdot d \cdot K)\]
+
+<p>Es decir, el coste del caso binario multiplicado por el número de clases $K$: sigue siendo lineal en el número de
+observaciones, de dimensiones, de clases y de iteraciones.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<p>Para pasar de dos a $K$ categorías hemos usado un marcador lineal por clase y la función softmax, que exponencia los
+marcadores y los divide por su suma para obtener probabilidades positivas que suman 1. Con dos clases softmax se reduce
+a la sigmoide, y con la entropía cruzada categórica el gradiente vuelve a ser “predicción menos objetivo”,
+$(P - Y)^T X$.</p>
+
+<p><strong>Próximamente</strong></p>
+
+<p>Hasta ahora hemos medido lo bien que funcionan nuestros modelos con los mismos datos con los que los entrenamos. En el
+próximo post hablaremos de sobreajuste y regularización, y de por qué a veces conviene que el modelo se ajuste peor a
+los datos de entrenamiento para predecir mejor.</p>
+
+<p>Después veremos modelos no lineales (features polinómicas, kernels y SVM) y, más adelante, las redes neuronales, donde
+volveremos a encontrarnos con softmax y con el descenso de gradiente.</p>
+
+<p><a href="/machine-learning/2018/11/27/machine-learning-desde-cero-V.html">Machine learning desde cero (V) - Sobreajuste y regularización</a></p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

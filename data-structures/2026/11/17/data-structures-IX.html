@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures IX: Montículos y colas de prioridad | Mitxel Moriana</title>
+  <meta name="description" content="Montículos binarios y colas de prioridad en JavaScript y PHP: el heap sobre un array, push y pop, construcción en O(n), heapsort, los k mayores, SplHeap y los temporizadores de Node.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/17/data-structures-IX.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures IX: Montículos y colas de prioridad">
+  <meta property="og:description" content="Montículos binarios y colas de prioridad en JavaScript y PHP: el heap sobre un array, push y pop, construcción en O(n), heapsort, los k mayores, SplHeap y los temporizadores de Node.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/17/data-structures-IX.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-17T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures IX: Montículos y colas de prioridad">
+  <meta name="twitter:description" content="Montículos binarios y colas de prioridad en JavaScript y PHP: el heap sobre un array, push y pop, construcción en O(n), heapsort, los k mayores, SplHeap y los temporizadores de Node.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures IX: Montículos y colas de prioridad",
+    "description": "Montículos binarios y colas de prioridad en JavaScript y PHP: el heap sobre un array, push y pop, construcción en O(n), heapsort, los k mayores, SplHeap y los temporizadores de Node.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-17T00:00:00+01:00",
+    "dateModified": "2026-11-17T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/17/data-structures-IX.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/17/data-structures-IX.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures IX
+            
+            <br><span class="post-subtitle">Montículos y colas de prioridad</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-17T00:00:00+01:00" itemprop="datePublished">17 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="sacar-siempre-el-más-pequeño">Sacar siempre el más pequeño</h2>
+
+<p>Una <strong>cola de prioridad</strong> es una colección con dos operaciones: insertar un elemento y extraer el menor de los que
+contiene (o el mayor, según cómo se defina el orden). El nombre viene de que funciona como una cola en la que el turno
+lo decide la prioridad de cada elemento en lugar de su orden de llegada. Aparece siempre que hay que atender primero
+lo más urgente: los temporizadores de un programa (el siguiente en dispararse es el de menor tiempo), las tareas de un
+planificador, o los algoritmos sobre grafos del próximo post, que necesitan saber en cada paso cuál es el nodo más
+cercano de los que quedan por visitar.</p>
+
+<p>Con lo que hemos visto hasta ahora hay tres formas de construirla, y ninguna convence:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">Insertar</th>
+      <th style="text-align: center">Extraer el mínimo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><em>Array</em> sin ordenar</td>
+      <td style="text-align: center">$O(1)$ amortizado</td>
+      <td style="text-align: center">$O(n)$, hay que buscarlo</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><em>Array</em> ordenado</td>
+      <td style="text-align: center">$O(n)$, hay que desplazar</td>
+      <td style="text-align: center">$O(1)$, si el mínimo está al final</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Árbol de búsqueda balanceado</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El árbol balanceado del <a href="/data-structures/2026/11/14/data-structures-VIII.html">post anterior</a> tiene los costes que
+queremos, pero hace mucho más de lo que se le pide: mantiene todas las claves ordenadas entre sí, con sus nodos, sus
+referencias y sus rotaciones, cuando sólo nos interesa saber cuál es la menor. El <strong>montículo</strong> (<em>heap</em>) consigue los
+mismos costes con un orden mucho más débil, y eso le permite guardarse en un simple <em>array</em>.</p>
+
+<h2 id="el-montículo-binario">El montículo binario</h2>
+
+<p>Un <strong>montículo binario</strong> es un árbol binario que cumple dos condiciones:</p>
+
+<ul>
+  <li>De forma: es un árbol <strong>completo</strong>, es decir, todos sus niveles están llenos salvo quizá el último, que se rellena
+de izquierda a derecha.</li>
+  <li>De orden: la clave de cada nodo es menor o igual que las de sus hijos.</li>
+</ul>
+
+<p>De la segunda condición se sigue que el mínimo está en la raíz. Nótese que es una condición mucho más laxa que la del
+árbol de búsqueda: sólo relaciona a cada nodo con sus descendientes, y no dice nada sobre el orden entre dos hermanos
+ni entre dos ramas. Un montículo no está ordenado y no sirve para buscar una clave cualquiera. (Con la condición
+invertida, cada nodo mayor o igual que sus hijos, el máximo queda en la raíz, y se habla de montículo de máximos y de
+mínimos para distinguirlos. Todo lo que sigue es para el de mínimos.)</p>
+
+<p>La primera condición es la que permite prescindir de los nodos. Como el árbol no tiene huecos, podemos numerar sus
+posiciones por niveles, de arriba abajo y de izquierda a derecha, y guardar la clave de la posición $i$ en el índice
+$i$ de un <em>array</em>:</p>
+
+<div id="monticulo" class="jxgbox" style="width:100%; min-height:400px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('monticulo', {boundingbox:[0, 10.6, 24, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var keys = [1, 2, 3, 4, 8, 9, 6, 7, 5];
+    var places = [[12, 9.4], [6.5, 7.5], [17.5, 7.5], [3.7, 5.6], [9.3, 5.6], [14.7, 5.6], [20.3, 5.6], [2.3, 3.7], [5.1, 3.7]];
+    var colors = ['#D55E00', '#0072B2', '#0072B2', '#009E73', '#009E73', '#009E73', '#009E73', '#CC79A7', '#CC79A7'];
+    for (var i = 1; i < keys.length; i++) {
+        b.create('segment', [places[(i - 1) >> 1], places[i]], {strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+    }
+    keys.forEach(function(key, i) {
+        b.create('point', places[i], {size:13, face:'o', name:'', fixed:true, highlight:false, showInfobox:false, strokeColor:colors[i], strokeWidth:2, fillColor:'#ffffff'});
+        b.create('text', [places[i][0], places[i][1], String(key)], {fontSize:14, color:'#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+        b.create('text', [places[i][0] + (i % 2 === 1 ? -0.9 : 0.9), places[i][1] + 0.55, String(i)], {fontSize:11, color:'#999999', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+        var x = 5.7 + 1.4 * i;
+        b.create('polygon', [[x, 0.9], [x + 1.4, 0.9], [x + 1.4, 1.9], [x, 1.9]], {fillColor:'#ffffff', fillOpacity:1, fixed:true, highlight:false, hasInnerPoints:false, borders:{strokeColor:colors[i], strokeWidth:2, fixed:true, highlight:false}, vertices:{visible:false, fixed:true}});
+        b.create('text', [x + 0.7, 1.4, String(key)], {fontSize:14, color:'#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+        b.create('text', [x + 0.7, 0.5, String(i)], {fontSize:11, color:'#999999', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    });
+    b.create('text', [3.2, 1.4, 'array'], {fontSize:13, color:'#777777', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+    b.create('text', [3.2, 0.5, 'índice'], {fontSize:11, color:'#999999', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+})();
+</script>
+
+<p><br />
+(Cada color es un nivel del árbol; el número pequeño junto a cada nodo es su índice.) Con esa numeración, los hijos
+del nodo $i$ están en los índices $2i + 1$ y $2i + 2$, y su padre en $\lfloor (i - 1) / 2 \rfloor$. En la figura,
+los hijos del 2 (índice 1) son el 4 y el 8 (índices 3 y 4), y el padre del 5 (índice 8) es el 4 (índice 3). Las
+referencias <code class="language-plaintext highlighter-rouge">left</code> y <code class="language-plaintext highlighter-rouge">right</code> de los árboles anteriores se han convertido en dos multiplicaciones.</p>
+
+<p>Y como es completo, su altura es siempre $\lfloor \log_2 n \rfloor$. Aquí no hay nada que equilibrar.</p>
+
+<h3 id="insertar-flotar">Insertar: flotar</h3>
+
+<p>Para insertar una clave la añadimos al final del <em>array</em>, que es la primera posición libre del último nivel, de modo
+que la condición de forma se mantiene sola. La de orden puede haberse roto entre la clave nueva y su padre. Si es
+menor que él, las intercambiamos, y repetimos con el nuevo padre hasta que la clave encuentre un padre menor o igual
+o llegue a la raíz. A esta operación se la suele llamar <em>sift up</em> (la clave flota hacia arriba).</p>
+
+<p>El intercambio no puede estropear nada más: el padre que baja era menor o igual que todo su subárbol, y la clave que
+sube es todavía menor que él.</p>
+
+<h3 id="extraer-el-mínimo-hundir">Extraer el mínimo: hundir</h3>
+
+<p>El mínimo es la raíz, pero no podemos quitarla sin más porque dejaría un hueco. Lo que hacemos es mover a la raíz la
+última clave del <em>array</em> (así la forma vuelve a mantenerse sola) y repararla hacia abajo: la comparamos con sus dos
+hijos y, si alguno es menor que ella, la intercambiamos con el menor de los dos, y repetimos desde su nueva posición
+hasta que sea menor o igual que sus hijos o llegue a una hoja (<em>sift down</em>). Hay que elegir al menor de los hijos
+porque es el único que puede ser padre del otro.</p>
+
+<p>Las dos operaciones recorren, como mucho, un camino entre la raíz y una hoja, luego son $O(\log n)$. Consultar el
+mínimo sin extraerlo es leer el índice 0, $O(1)$.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">MinHeap</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">items</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">comparisons</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="kd">get</span> <span class="nf">size</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">less</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">j</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">comparisons</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">j</span><span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="nf">swap</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">j</span><span class="p">)</span> <span class="p">{</span>
+        <span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">j</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">j</span><span class="p">],</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">]];</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="nf">peek</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(log n)</span>
+    <span class="nf">push</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nf">siftUp</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(log n)</span>
+    <span class="nf">pop</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">undefined</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="kd">const</span> <span class="nx">top</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+        <span class="kd">const</span> <span class="nx">last</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nf">pop</span><span class="p">();</span>
+        <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nx">last</span><span class="p">;</span>
+            <span class="k">this</span><span class="p">.</span><span class="nf">siftDown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="k">this</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">top</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// sube el elemento i mientras sea menor que su padre</span>
+    <span class="nf">siftUp</span><span class="p">(</span><span class="nx">i</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="kd">const</span> <span class="nx">parent</span> <span class="o">=</span> <span class="p">(</span><span class="nx">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nf">less</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">parent</span><span class="p">))</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">this</span><span class="p">.</span><span class="nf">swap</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">parent</span><span class="p">);</span>
+            <span class="nx">i</span> <span class="o">=</span> <span class="nx">parent</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// baja el elemento i mientras sea mayor que alguno de sus hijos (sólo mira los size primeros)</span>
+    <span class="nf">siftDown</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">size</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">while </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+            <span class="kd">let</span> <span class="nx">smallest</span> <span class="o">=</span> <span class="nx">i</span><span class="p">;</span>
+            <span class="kd">const</span> <span class="nx">left</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nx">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="kd">const</span> <span class="nx">right</span> <span class="o">=</span> <span class="nx">left</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">left</span> <span class="o">&lt;</span> <span class="nx">size</span> <span class="o">&amp;&amp;</span> <span class="k">this</span><span class="p">.</span><span class="nf">less</span><span class="p">(</span><span class="nx">left</span><span class="p">,</span> <span class="nx">smallest</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">smallest</span> <span class="o">=</span> <span class="nx">left</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">right</span> <span class="o">&lt;</span> <span class="nx">size</span> <span class="o">&amp;&amp;</span> <span class="k">this</span><span class="p">.</span><span class="nf">less</span><span class="p">(</span><span class="nx">right</span><span class="p">,</span> <span class="nx">smallest</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">smallest</span> <span class="o">=</span> <span class="nx">right</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">smallest</span> <span class="o">===</span> <span class="nx">i</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">this</span><span class="p">.</span><span class="nf">swap</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">smallest</span><span class="p">);</span>
+            <span class="nx">i</span> <span class="o">=</span> <span class="nx">smallest</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(n): convierte un array cualquiera en un montículo</span>
+    <span class="kd">static</span> <span class="k">from</span><span class="p">(</span><span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">heap</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">MinHeap</span><span class="p">();</span>
+        <span class="nx">heap</span><span class="p">.</span><span class="nx">items</span> <span class="o">=</span> <span class="nx">values</span><span class="p">.</span><span class="nf">slice</span><span class="p">();</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="p">(</span><span class="nx">heap</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">heap</span><span class="p">.</span><span class="nf">siftDown</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">heap</span><span class="p">.</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">heap</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ordena de mayor a menor sin memoria adicional (devuelve las comparaciones que ha hecho)</span>
+<span class="kd">function</span> <span class="nf">heapSort</span><span class="p">(</span><span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">heap</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">MinHeap</span><span class="p">();</span>
+    <span class="nx">heap</span><span class="p">.</span><span class="nx">items</span> <span class="o">=</span> <span class="nx">values</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="p">(</span><span class="nx">values</span><span class="p">.</span><span class="nx">length</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">heap</span><span class="p">.</span><span class="nf">siftDown</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="nx">values</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">end</span> <span class="o">=</span> <span class="nx">values</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">end</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">end</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">heap</span><span class="p">.</span><span class="nf">swap</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">end</span><span class="p">);</span>          <span class="c1">// el mínimo pasa al final, fuera del montículo</span>
+        <span class="nx">heap</span><span class="p">.</span><span class="nf">siftDown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">end</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">heap</span><span class="p">.</span><span class="nx">comparisons</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// los k mayores de values, con un montículo de k elementos</span>
+<span class="kd">function</span> <span class="nf">largest</span><span class="p">(</span><span class="nx">values</span><span class="p">,</span> <span class="nx">k</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">heap</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">MinHeap</span><span class="p">();</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">value</span> <span class="k">of</span> <span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">heap</span><span class="p">.</span><span class="nx">size</span> <span class="o">&lt;</span> <span class="nx">k</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">heap</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if </span><span class="p">(</span><span class="nx">value</span> <span class="o">&gt;</span> <span class="nx">heap</span><span class="p">.</span><span class="nf">peek</span><span class="p">())</span> <span class="p">{</span>
+            <span class="nx">heap</span><span class="p">.</span><span class="nx">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+            <span class="nx">heap</span><span class="p">.</span><span class="nf">siftDown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nx">k</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">heap</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">MinHeap</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">array</span> <span class="nv">$items</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$comparisons</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">size</span><span class="p">():</span> <span class="kt">int</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="n">less</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$i</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$j</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">comparisons</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="nv">$j</span><span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">swap</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$i</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$j</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="p">[</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="nv">$i</span><span class="p">],</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="nv">$j</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="nv">$j</span><span class="p">],</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="nv">$i</span><span class="p">]];</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">peek</span><span class="p">():</span> <span class="kt">mixed</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">??</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(log n)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">push</span><span class="p">(</span><span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$value</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">siftUp</span><span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(log n)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">pop</span><span class="p">():</span> <span class="kt">mixed</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">)</span> <span class="o">===</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$top</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+        <span class="nv">$last</span> <span class="o">=</span> <span class="nb">array_pop</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$last</span><span class="p">;</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">siftDown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">));</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$top</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// sube el elemento $i mientras sea menor que su padre</span>
+    <span class="k">private</span> <span class="k">function</span> <span class="n">siftUp</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$i</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$parent</span> <span class="o">=</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">less</span><span class="p">(</span><span class="nv">$i</span><span class="p">,</span> <span class="nv">$parent</span><span class="p">))</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">swap</span><span class="p">(</span><span class="nv">$i</span><span class="p">,</span> <span class="nv">$parent</span><span class="p">);</span>
+            <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$parent</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// baja el elemento $i mientras sea mayor que alguno de sus hijos (sólo mira los $size primeros)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">siftDown</span><span class="p">(</span><span class="kt">int</span> <span class="nv">$i</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$size</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="k">while</span> <span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$smallest</span> <span class="o">=</span> <span class="nv">$i</span><span class="p">;</span>
+            <span class="nv">$left</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nv">$i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="nv">$right</span> <span class="o">=</span> <span class="nv">$left</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$left</span> <span class="o">&lt;</span> <span class="nv">$size</span> <span class="o">&amp;&amp;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">less</span><span class="p">(</span><span class="nv">$left</span><span class="p">,</span> <span class="nv">$smallest</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nv">$smallest</span> <span class="o">=</span> <span class="nv">$left</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$right</span> <span class="o">&lt;</span> <span class="nv">$size</span> <span class="o">&amp;&amp;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">less</span><span class="p">(</span><span class="nv">$right</span><span class="p">,</span> <span class="nv">$smallest</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nv">$smallest</span> <span class="o">=</span> <span class="nv">$right</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$smallest</span> <span class="o">===</span> <span class="nv">$i</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">swap</span><span class="p">(</span><span class="nv">$i</span><span class="p">,</span> <span class="nv">$smallest</span><span class="p">);</span>
+            <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$smallest</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(n): convierte un array cualquiera en un montículo</span>
+    <span class="k">public</span> <span class="k">static</span> <span class="k">function</span> <span class="n">from</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$values</span><span class="p">):</span> <span class="kt">MinHeap</span> <span class="p">{</span>
+        <span class="nv">$heap</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">MinHeap</span><span class="p">();</span>
+        <span class="nv">$heap</span><span class="o">-&gt;</span><span class="n">items</span> <span class="o">=</span> <span class="nv">$values</span><span class="p">;</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$values</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">siftDown</span><span class="p">(</span><span class="nv">$i</span><span class="p">,</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$values</span><span class="p">));</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$heap</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ordena de mayor a menor y devuelve el array ordenado y el número de comparaciones</span>
+<span class="k">function</span> <span class="n">heapSort</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$values</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+    <span class="nv">$heap</span> <span class="o">=</span> <span class="nc">MinHeap</span><span class="o">::</span><span class="nf">from</span><span class="p">(</span><span class="nv">$values</span><span class="p">);</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$end</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$values</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nv">$end</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$end</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">swap</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">$end</span><span class="p">);</span>       <span class="c1">// el mínimo pasa al final, fuera del montículo</span>
+        <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">siftDown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">$end</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nv">$heap</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">,</span> <span class="nv">$heap</span><span class="o">-&gt;</span><span class="n">comparisons</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="c1">// los $k mayores de $values, con un montículo de $k elementos</span>
+<span class="k">function</span> <span class="n">largest</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$values</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$k</span><span class="p">):</span> <span class="kt">MinHeap</span> <span class="p">{</span>
+    <span class="nv">$heap</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">MinHeap</span><span class="p">();</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$values</span> <span class="k">as</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">size</span><span class="p">()</span> <span class="o">&lt;</span> <span class="nv">$k</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">push</span><span class="p">(</span><span class="nv">$value</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$value</span> <span class="o">&gt;</span> <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">peek</span><span class="p">())</span> <span class="p">{</span>
+            <span class="nv">$heap</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$value</span><span class="p">;</span>
+            <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">siftDown</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">$k</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$heap</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Algunas notas sobre el código:</p>
+
+<ul>
+  <li>Todas las comparaciones pasan por <code class="language-plaintext highlighter-rouge">less</code>, que las cuenta. El contador <code class="language-plaintext highlighter-rouge">comparisons</code> sólo está para las tablas de
+más abajo.</li>
+  <li><code class="language-plaintext highlighter-rouge">siftDown</code> recibe el número de elementos que debe considerar. En <code class="language-plaintext highlighter-rouge">pop</code> es todo el <em>array</em>, pero <code class="language-plaintext highlighter-rouge">heapSort</code>, que
+veremos enseguida, necesita que el montículo ocupe sólo una parte de él.</li>
+  <li>En PHP, <code class="language-plaintext highlighter-rouge">heapSort</code> devuelve el <em>array</em> ordenado junto con el número de comparaciones, porque los <code class="language-plaintext highlighter-rouge">array</code> se pasan
+por valor y no puede ordenar el original.</li>
+  <li>Para guardar algo más que números (una tarea con su prioridad, por ejemplo) basta con cambiar la comparación de
+<code class="language-plaintext highlighter-rouge">less</code>.</li>
+</ul>
+
+<p>Insertando 7, 3, 9, 4, 8, 1, 6, 5 y 2, en ese orden, el <em>array</em> queda <code class="language-plaintext highlighter-rouge">[1, 2, 3, 4, 8, 9, 6, 7, 5]</code>, que es el
+montículo de la figura, y nueve llamadas a <code class="language-plaintext highlighter-rouge">pop</code> devuelven las claves del 1 al 9 en orden.</p>
+
+<h2 id="construir-un-montículo-de-golpe">Construir un montículo de golpe</h2>
+
+<p>Si ya tenemos los $n$ elementos, podemos insertarlos uno a uno, lo que cuesta $O(n \log n)$ en el peor caso. Pero hay
+una forma mejor, que es la que usa <code class="language-plaintext highlighter-rouge">MinHeap.from</code>: tomar el <em>array</em> tal cual, como si ya fuera un árbol completo, y
+hundir uno a uno todos los nodos que tienen hijos, empezando por el último de ellos (el del índice
+$\lfloor n/2 \rfloor - 1$) y terminando por la raíz. Cuando le llega el turno a un nodo, sus dos subárboles ya son
+montículos, y hundirlo deja como montículo el subárbol entero.</p>
+
+<p>Lo interesante es el coste. La mitad de los nodos son hojas y no hacen nada; una cuarta parte están un nivel por
+encima y bajan como mucho un nivel; una octava parte, dos niveles; y así sucesivamente. El trabajo total es
+proporcional a</p>
+
+\[\frac{n}{4} \cdot 1 + \frac{n}{8} \cdot 2 + \frac{n}{16} \cdot 3 + \dots &lt; n\]
+
+<p>es decir, construir el montículo es $O(n)$: los nodos que más tienen que bajar son muy pocos. Insertando uno a uno
+ocurre lo contrario, porque los que más pueden subir son las hojas, que son la mitad.</p>
+
+<p>Midiendo las comparaciones por elemento (con el generador pseudoaleatorio de los dos posts anteriores, y con las
+mismas cifras en Node v24.13.1 y en PHP 8.5.12):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$n$</th>
+      <th style="text-align: center">$\log_2 n$</th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">push</code>, claves barajadas</th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">push</code>, en orden creciente</th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">push</code>, en orden decreciente</th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">from</code></th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">pop</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">9,97</td>
+      <td style="text-align: center">2,25</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">7,99</td>
+      <td style="text-align: center">1,88</td>
+      <td style="text-align: center">15,03</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">100.000</td>
+      <td style="text-align: center">16,61</td>
+      <td style="text-align: center">2,28</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">14,69</td>
+      <td style="text-align: center">1,88</td>
+      <td style="text-align: center">28,31</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">19,93</td>
+      <td style="text-align: center">2,28</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">17,95</td>
+      <td style="text-align: center">1,88</td>
+      <td style="text-align: center">34,91</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>De la tabla se pueden sacar tres cosas:</p>
+
+<ul>
+  <li>El peor caso del <code class="language-plaintext highlighter-rouge">push</code> es insertar en orden decreciente, donde cada clave nueva es el mínimo y sube hasta la raíz:
+unas $\log_2 n - 2$ comparaciones de media. Pero con claves barajadas el <code class="language-plaintext highlighter-rouge">push</code> hace 2,28 comparaciones,
+independientemente de $n$. Una clave al azar casi nunca sube más de un par de niveles, porque la mitad de las
+claves del montículo están en el último nivel. Así pues, insertar es $O(\log n)$ en el peor caso y $O(1)$ en el
+caso medio.</li>
+  <li><code class="language-plaintext highlighter-rouge">from</code> hace 1,88 comparaciones por elemento sea cual sea $n$, como predecía la suma.</li>
+  <li>El <code class="language-plaintext highlighter-rouge">pop</code> no tiene esa suerte: unas $2 \log_2 n - 5$ comparaciones, dos por nivel. La clave que ponemos en la raíz
+viene del último nivel y casi siempre tiene que volver a bajar hasta el fondo.</li>
+</ul>
+
+<h2 id="heapsort">Heapsort</h2>
+
+<p>Si construimos un montículo y extraemos el mínimo $n$ veces, las claves salen ordenadas. Eso es un algoritmo de
+ordenación, el <strong>heapsort</strong>, y tiene una versión que no necesita memoria adicional. El montículo ocupa la parte
+izquierda del <em>array</em>; en cada paso intercambiamos la raíz con la última posición del montículo, que deja de
+pertenecer a él, y hundimos la nueva raíz. La parte derecha se va llenando con los mínimos sucesivos, de modo que con
+un montículo de mínimos el <em>array</em> queda ordenado de mayor a menor (para ordenarlo de menor a mayor se usa un
+montículo de máximos).</p>
+
+<p>Es $O(n)$ para construir el montículo más $n$ extracciones de $O(\log n)$: $O(n \log n)$ en el peor caso y $O(1)$ de
+memoria adicional, una combinación que no tienen ni el quicksort ni el mergesort. Y sin embargo no es el <code class="language-plaintext highlighter-rouge">sort</code> de
+ninguno de nuestros dos lenguajes (vimos en el
+<a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a> que V8 usa Timsort y PHP una variante de quicksort).
+Contando las comparaciones que hace cada uno para ordenar las mismas claves barajadas se ve una de las razones:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Comparaciones por elemento</th>
+      <th style="text-align: center">$n = 1.000$</th>
+      <th style="text-align: center">$n = 100.000$</th>
+      <th style="text-align: center">$n = 1.000.000$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">heapSort</code></td>
+      <td style="text-align: center">16,89</td>
+      <td style="text-align: center">30,19</td>
+      <td style="text-align: center">36,79</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">sort</code> de Node v24.13.1</td>
+      <td style="text-align: center">8,63</td>
+      <td style="text-align: center">15,29</td>
+      <td style="text-align: center">18,61</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">usort</code> de PHP 8.5.12</td>
+      <td style="text-align: center">9,80</td>
+      <td style="text-align: center">17,38</td>
+      <td style="text-align: center">20,93</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El heapsort hace aproximadamente el doble de comparaciones, por lo mismo que el <code class="language-plaintext highlighter-rouge">pop</code> de la tabla anterior. La otra
+razón es la que vimos al hablar de la caché: al bajar por el montículo los índices se van duplicando, y en un <em>array</em>
+grande cada paso cae en una zona distinta de la memoria. Tampoco es estable (dos elementos iguales pueden acabar en
+un orden distinto al que tenían). Su papel habitual es el de red de seguridad: hay implementaciones de quicksort que
+cambian a heapsort cuando detectan que van camino del peor caso cuadrático
+(<a href="https://en.wikipedia.org/wiki/Introsort" target="_blank" rel="noopener noreferrer">introsort</a>).</p>
+
+<h2 id="los-k-mayores">Los k mayores</h2>
+
+<p>El uso más rentable de un montículo, junto con la cola de prioridad, es quedarse con los $k$ mayores de $n$ elementos
+(las 10 páginas más visitadas, los 100 mejores resultados de una búsqueda) sin ordenarlos todos.</p>
+
+<p>Para los $k$ mayores se usa un montículo de mínimos de tamaño $k$, lo cual desconcierta a primera vista. El montículo
+guarda los $k$ mayores vistos hasta el momento, y su raíz es el menor de ellos, es decir, el listón que tiene que
+superar un elemento nuevo para entrar. Cada elemento se compara con la raíz: si no la supera, se descarta con una
+sola comparación; si la supera, ocupa su lugar y se hunde. Es la función <code class="language-plaintext highlighter-rouge">largest</code> del código.</p>
+
+<p>El coste en el peor caso es $O(n \log k)$, y en memoria $O(k)$, lo que permite aplicarlo a datos que van llegando y
+que no caben en memoria. Con claves barajadas es todavía mejor, porque a medida que el listón sube casi nada lo
+supera. Para un millón de claves:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">Comparaciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Ordenar todo con <code class="language-plaintext highlighter-rouge">sort</code> (Node)</td>
+      <td style="text-align: center">18.610.000</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Los 10 mayores</td>
+      <td style="text-align: center">1.000.000 + 517</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Los 100 mayores</td>
+      <td style="text-align: center">1.000.000 + 9.969</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Los 1.000 mayores</td>
+      <td style="text-align: center">1.000.000 + 119.181</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El millón son las comparaciones con la raíz, una por elemento, y el segundo sumando, las que hace el montículo al
+insertar y al hundir. Para los 10 mayores de un millón, casi todo el trabajo es esa comparación con el listón.</p>
+
+<h2 id="en-js-y-en-php">En JS y en PHP</h2>
+
+<p>PHP trae el montículo en la SPL, en tres clases:</p>
+
+<ul>
+  <li><a href="https://www.php.net/manual/es/class.splminheap.php" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">SplMinHeap</code></a> y
+<a href="https://www.php.net/manual/es/class.splmaxheap.php" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">SplMaxHeap</code></a>, con <code class="language-plaintext highlighter-rouge">insert</code>, <code class="language-plaintext highlighter-rouge">extract</code> y <code class="language-plaintext highlighter-rouge">top</code>. Las dos heredan
+de la clase abstracta <code class="language-plaintext highlighter-rouge">SplHeap</code>, y se puede heredar de cualquiera de ellas y redefinir su método <code class="language-plaintext highlighter-rouge">compare</code> para
+ordenar por otro criterio.</li>
+  <li><a href="https://www.php.net/manual/es/class.splpriorityqueue.php" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">SplPriorityQueue</code></a>, que guarda cada valor junto a una
+prioridad y extrae primero el de prioridad más alta (es un montículo de máximos).</li>
+</ul>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$heap</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SplMinHeap</span><span class="p">();</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="nv">$value</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">echo</span> <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nf">top</span><span class="p">();</span>      <span class="c1">// 3</span>
+<span class="k">echo</span> <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nb">extract</span><span class="p">();</span>  <span class="c1">// 3</span>
+<span class="k">echo</span> <span class="nv">$heap</span><span class="o">-&gt;</span><span class="nb">extract</span><span class="p">();</span>  <span class="c1">// 4</span>
+<span class="k">echo</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$heap</span><span class="p">);</span>      <span class="c1">// 2</span>
+
+<span class="nv">$queue</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SplPriorityQueue</span><span class="p">();</span>
+<span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="s1">'enviar factura'</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+<span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="s1">'servidor caído'</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+<span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="s1">'responder correo'</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+<span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="s1">'revisar logs'</span><span class="p">,</span> <span class="mi">5</span><span class="p">);</span>
+<span class="k">while</span> <span class="p">(</span><span class="o">!</span><span class="nv">$queue</span><span class="o">-&gt;</span><span class="nf">isEmpty</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="nv">$queue</span><span class="o">-&gt;</span><span class="nb">extract</span><span class="p">(),</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// servidor caído</span>
+<span class="c1">// revisar logs</span>
+<span class="c1">// responder correo</span>
+<span class="c1">// enviar factura</span></code></pre></figure>
+
+<p>Por debajo son exactamente lo que hemos descrito. En
+<a href="https://github.com/php/php-src/blob/master/ext/spl/spl_heap.c" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">spl_heap.c</code></a> el montículo es un bloque contiguo de
+memoria (<code class="language-plaintext highlighter-rouge">elements</code>) con sitio inicialmente para 64 elementos, que se duplica cuando se llena; la inserción sube
+comparando con el padre en <code class="language-plaintext highlighter-rouge">(pos-1)/2</code> y la extracción baja por <code class="language-plaintext highlighter-rouge">parent_idx * 2 + 1</code>.</p>
+
+<p>Hay un detalle de <code class="language-plaintext highlighter-rouge">SplPriorityQueue</code> que conviene conocer: el orden entre elementos con la misma prioridad no está
+definido (el manual avisa de que “may differ from the order in which they have been inserted”). En la salida de
+arriba, “responder correo” ha salido antes que “enviar factura”, que se insertó primero con la misma prioridad. E
+insertando ocho tareas <code class="language-plaintext highlighter-rouge">t1</code> a <code class="language-plaintext highlighter-rouge">t8</code> con prioridad 1, en PHP 8.5.12 salen en el orden <code class="language-plaintext highlighter-rouge">t1 t8 t7 t6 t5 t4 t3 t2</code>. Es
+consecuencia directa de la estructura, porque un montículo no recuerda el orden de llegada. Si se necesita que a
+igual prioridad salga primero el más antiguo, hay que incluir en la propia prioridad un contador que vaya decreciendo, por ejemplo
+<code class="language-plaintext highlighter-rouge">$queue-&gt;insert($task, [$priority, $counter--])</code>, ya que PHP compara los <em>arrays</em> elemento a elemento.</p>
+
+<p>JS no tiene montículo ni cola de prioridad entre sus colecciones, de modo que hay que escribir una clase como la de
+arriba o recurrir a un paquete. Pero Node usa uno internamente para lo mismo que decíamos al principio, los
+temporizadores. Su código tiene una clase
+<a href="https://github.com/nodejs/node/blob/main/lib/internal/priority_queue.js" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">PriorityQueue</code></a> que se describe a sí misma
+como “a basic implementation of a binary heap”, guardada en un <em>array</em> que empieza en el índice 1 (con esa numeración
+los hijos de $i$ son $2i$ y $2i + 1$ y el padre es $\lfloor i/2 \rfloor$, y las tres cuentas se hacen con
+desplazamientos de bits). En
+<a href="https://github.com/nodejs/node/blob/main/lib/internal/timers.js" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">timers.js</code></a>, los <code class="language-plaintext highlighter-rouge">setTimeout</code> pendientes se
+agrupan en una lista por cada duración distinta, y esas listas se guardan en la cola de prioridad ordenadas por el
+momento en que vence la primera de cada una.</p>
+
+<p>Un nivel más abajo, la biblioteca libuv sobre la que funciona Node guarda sus propios temporizadores en otro
+montículo binario de mínimos
+(<a href="https://github.com/libuv/libuv/blob/v1.x/src/heap-inl.h" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">heap-inl.h</code></a>), que curiosamente no está en un <em>array</em>: es
+un árbol de nodos con punteros <code class="language-plaintext highlighter-rouge">left</code>, <code class="language-plaintext highlighter-rouge">right</code> y <code class="language-plaintext highlighter-rouge">parent</code>. Tiene sentido en C, donde cada temporizador ya es una
+estructura con su memoria reservada y el nodo del montículo va dentro de ella.</p>
+
+<h2 id="costes">Costes</h2>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Operación</th>
+      <th style="text-align: center">Montículo binario</th>
+      <th style="text-align: center">Árbol balanceado</th>
+      <th style="text-align: center"><em>Array</em> ordenado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Consultar el mínimo</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar</td>
+      <td style="text-align: center">$O(\log n)$, $O(1)$ de media</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Extraer el mínimo</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Construir con $n$ elementos</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n \log n)$</td>
+      <td style="text-align: center">$O(n \log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Buscar una clave cualquiera</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: center">$O(\log n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrer en orden</td>
+      <td style="text-align: center">$O(n \log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Las dos últimas filas son lo que se pierde a cambio de la sencillez: el montículo sólo sabe dónde está el mínimo.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Una cola de prioridad inserta elementos y extrae siempre el menor (o el mayor).</li>
+  <li>Un montículo binario es un árbol binario completo en el que cada nodo es menor o igual que sus hijos. El mínimo
+está en la raíz, y el resto no está ordenado.</li>
+  <li>Al ser completo se guarda en un <em>array</em>, sin nodos: los hijos de $i$ son $2i + 1$ y $2i + 2$, y su altura es
+siempre $\lfloor \log_2 n \rfloor$.</li>
+  <li>Insertar (flotar) y extraer el mínimo (hundir) son $O(\log n)$. Con claves al azar, insertar hace de media 2,28
+comparaciones.</li>
+  <li>Un montículo se construye en $O(n)$ hundiendo los nodos de abajo arriba.</li>
+  <li>El heapsort ordena en $O(n \log n)$ en el peor caso sin memoria adicional, pero hace el doble de comparaciones que
+los <code class="language-plaintext highlighter-rouge">sort</code> de V8 y PHP.</li>
+  <li>Los $k$ mayores de $n$ elementos se obtienen con un montículo de mínimos de tamaño $k$ en $O(n \log k)$.</li>
+  <li>PHP ofrece <code class="language-plaintext highlighter-rouge">SplMinHeap</code>, <code class="language-plaintext highlighter-rouge">SplMaxHeap</code> y <code class="language-plaintext highlighter-rouge">SplPriorityQueue</code>. JS no tiene montículo, aunque Node usa uno para sus
+temporizadores.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures X</em>, veremos los grafos: cómo se representan, cómo se recorren en anchura y en
+profundidad, y cómo la cola de prioridad de hoy sirve para encontrar el camino más corto entre dos nodos.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

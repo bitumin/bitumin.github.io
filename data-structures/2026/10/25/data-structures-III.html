@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures III: Listas enlazadas | Mitxel Moriana</title>
+  <meta name="description" content="Listas enlazadas simples y dobles en JavaScript y PHP: qué cuestan la inserción y el borrado, qué ofrece SplDoublyLinkedList y por qué el array suele ganar en la práctica.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/10/25/data-structures-III.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures III: Listas enlazadas">
+  <meta property="og:description" content="Listas enlazadas simples y dobles en JavaScript y PHP: qué cuestan la inserción y el borrado, qué ofrece SplDoublyLinkedList y por qué el array suele ganar en la práctica.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/10/25/data-structures-III.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-10-25T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures III: Listas enlazadas">
+  <meta name="twitter:description" content="Listas enlazadas simples y dobles en JavaScript y PHP: qué cuestan la inserción y el borrado, qué ofrece SplDoublyLinkedList y por qué el array suele ganar en la práctica.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures III: Listas enlazadas",
+    "description": "Listas enlazadas simples y dobles en JavaScript y PHP: qué cuestan la inserción y el borrado, qué ofrece SplDoublyLinkedList y por qué el array suele ganar en la práctica.",
+    "inLanguage": "es",
+    "datePublished": "2026-10-25T00:00:00+02:00",
+    "dateModified": "2026-10-25T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/10/25/data-structures-III.html",
+    "url": "https://bitumin.github.io/data-structures/2026/10/25/data-structures-III.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures III
+            
+            <br><span class="post-subtitle">Listas enlazadas</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-10-25T00:00:00+02:00" itemprop="datePublished">25 de octubre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="renunciar-a-la-memoria-contigua">Renunciar a la memoria contigua</h2>
+
+<p>En el <a href="/data-structures/2017/09/24/data-structures-en-js-y-php.html">primer post de la serie</a> vimos que un <em>array</em> guarda sus
+elementos en posiciones consecutivas de memoria, y en el <a href="/data-structures/2026/10/21/data-structures-II.html">segundo</a> lo que
+eso cuesta: leer un índice es $O(1)$, pero insertar o eliminar al principio es $O(n)$, porque hay que desplazar una
+posición todos los elementos que vienen detrás.</p>
+
+<p>Una <strong>lista enlazada</strong> resuelve el problema de los desplazamientos renunciando a la memoria contigua. Cada elemento
+se guarda en un <strong>nodo</strong> propio, que puede estar en cualquier lugar de la memoria, y cada nodo guarda, junto a su
+valor, la dirección del nodo siguiente (un puntero o, en nuestros dos lenguajes, una referencia a otro objeto). De la
+lista sólo necesitamos conservar la referencia a su primer nodo, la <strong>cabeza</strong> (<em>head</em>), y el último nodo se reconoce
+porque su siguiente es <code class="language-plaintext highlighter-rouge">null</code>.</p>
+
+<div id="lista-simple" class="jxgbox" style="width:100%; min-height:300px;"></div>
+<script type="text/javascript">
+var dsBox = function(b, x, y, w, h, fill) {
+    return b.create('polygon', [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], {fillColor:fill, fillOpacity:1, fixed:true, highlight:false, hasInnerPoints:false, borders:{strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false}, vertices:{visible:false, fixed:true}});
+};
+var dsText = function(b, x, y, text, color) {
+    return b.create('text', [x, y, text], {fontSize:14, color:color || '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+};
+var dsArrow = function(b, from, to, color, dash) {
+    return b.create('arrow', [from, to], {strokeColor:color, strokeWidth:2, dash:dash || 0, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+};
+// un nodo de lista simple: [ valor | siguiente ]
+var dsNode = function(b, x, y, value, last) {
+    dsBox(b, x, y, 1.4, 1, '#ffffff');
+    dsBox(b, x + 1.4, y, 0.8, 1, '#d9eaf5');
+    dsText(b, x + 0.7, y + 0.5, value);
+    dsText(b, x + 1.8, y + 0.5, last ? '∅' : '•', '#0072B2');
+    return {left:[x, y + 0.5], out:[x + 1.8, y + 0.5], top:[x + 0.7, y + 1], bottom:[x + 0.7, y]};
+};
+(function() {
+    var b = JXG.JSXGraph.initBoard('lista-simple', {boundingbox:[0, 7.4, 20, 0.4], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var values = ['7', '3', '9', '4'];
+    dsText(b, 1.3, 6, 'array');
+    for (var i = 0; i < 4; i++) {
+        dsBox(b, 3 + 1.4 * i, 5.5, 1.4, 1, '#ffffff');
+        dsText(b, 3.7 + 1.4 * i, 6, values[i]);
+        dsText(b, 3.7 + 1.4 * i, 5.15, String(i), '#999999');
+    }
+    dsText(b, 1.3, 2.5, 'head');
+    var places = [[3, 2], [7.3, 3.1], [11.6, 1.1], [15.9, 2.5]];
+    var nodes = [];
+    for (i = 0; i < 4; i++) {
+        nodes.push(dsNode(b, places[i][0], places[i][1], values[i], i === 3));
+    }
+    dsArrow(b, [1.9, 2.5], nodes[0].left, '#555555');
+    for (i = 0; i < 3; i++) {
+        dsArrow(b, nodes[i].out, nodes[i + 1].left, '#0072B2');
+    }
+})();
+</script>
+
+<p><br />
+Los nodos de la figura están a distintas alturas a propósito: el orden de la lista lo determinan las referencias y no
+la posición en memoria. Esa es toda la idea, y de ella salen tanto las ventajas de la estructura como sus
+inconvenientes.</p>
+
+<h2 id="la-lista-enlazada-simple">La lista enlazada simple</h2>
+
+<p>A la lista en la que cada nodo sólo conoce a su siguiente se la llama <strong>lista enlazada simple</strong> (<em>singly linked
+list</em>). En JS:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">value</span><span class="p">,</span> <span class="nx">next</span> <span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">value</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">next</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">LinkedList</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="nf">unshift</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">value</span><span class="p">,</span> <span class="k">this</span><span class="p">.</span><span class="nx">head</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="nf">shift</span><span class="p">()</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">head</span><span class="p">;</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">undefined</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">--</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1), dado el nodo anterior</span>
+    <span class="nf">insertAfter</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">value</span><span class="p">,</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1), dado el nodo anterior</span>
+    <span class="nf">removeAfter</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">--</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(n)</span>
+    <span class="nf">find</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">head</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">value</span> <span class="o">!==</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Y en PHP:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">,</span> <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$next</span> <span class="o">=</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">LinkedList</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$head</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$length</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">unshift</span><span class="p">(</span><span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nv">$value</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">length</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">shift</span><span class="p">():</span> <span class="kt">mixed</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">length</span><span class="o">--</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1), dado el nodo anterior</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">insertAfter</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nv">$value</span><span class="p">,</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">length</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1), dado el nodo anterior</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">removeAfter</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">length</span><span class="o">--</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(n)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">find</span><span class="p">(</span><span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">?Node</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">value</span> <span class="o">!==</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>He usado para los dos extremos los mismos nombres que tienen las operaciones equivalentes del <code class="language-plaintext highlighter-rouge">Array</code> de JS
+(<code class="language-plaintext highlighter-rouge">unshift</code> y <code class="language-plaintext highlighter-rouge">shift</code>), de modo que sea fácil comparar.</p>
+
+<h2 id="insertar-y-eliminar">Insertar y eliminar</h2>
+
+<p>Insertar un valor detrás de un nodo dado consiste en cambiar dos referencias: el nodo nuevo pasa a apuntar al que era
+el siguiente (1) y el nodo dado pasa a apuntar al nuevo (2). Es lo que hace la única línea de <code class="language-plaintext highlighter-rouge">insertAfter</code>, en ese
+orden, porque el constructor de <code class="language-plaintext highlighter-rouge">Node</code> se evalúa antes que la asignación.</p>
+
+<div id="lista-insercion" class="jxgbox" style="width:100%; min-height:260px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('lista-insercion', {boundingbox:[0, 6, 20, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var n7 = dsNode(b, 0.8, 3.8, '7');
+    var n3 = dsNode(b, 5, 3.8, '3');
+    var n9 = dsNode(b, 13, 3.8, '9');
+    var n4 = dsNode(b, 17.2, 3.8, '4', true);
+    var n5 = dsNode(b, 9, 1, '5');
+    dsArrow(b, n7.out, n3.left, '#0072B2');
+    dsArrow(b, n9.out, n4.left, '#0072B2');
+    dsArrow(b, n3.out, n9.left, '#999999', 2);
+    dsArrow(b, n5.out, [13.5, 3.8], '#D55E00');
+    dsArrow(b, [6.8, 4.3], [9.5, 2], '#D55E00');
+    dsText(b, 12.6, 2.4, '1', '#D55E00');
+    dsText(b, 7.7, 2.9, '2', '#D55E00');
+})();
+</script>
+
+<p><br />
+Eliminar el nodo que sigue a uno dado es todavía más sencillo: basta con que el nodo dado apunte al siguiente de su
+siguiente. El nodo eliminado deja de ser alcanzable y el recolector de basura se encarga de liberar su memoria.</p>
+
+<p>Ninguna de las dos operaciones depende del número de elementos de la lista, es decir, ambas son $O(1)$, y en el caso
+particular de la cabeza eso nos da el <code class="language-plaintext highlighter-rouge">unshift</code> y el <code class="language-plaintext highlighter-rouge">shift</code> en tiempo constante que el <em>array</em> no puede ofrecer.</p>
+
+<p>Nótese, sin embargo, la condición: <em>dado el nodo</em>. Una lista enlazada no tiene índices, y para llegar a su elemento
+número $i$ hay que partir de la cabeza y seguir $i$ referencias. Así pues, leer por posición y buscar un valor son
+$O(n)$, e “insertar en la posición $i$” también lo es en total, porque el $O(1)$ de la inserción sólo cuenta a partir
+del momento en que ya tenemos el nodo en la mano. Volveré sobre esto más abajo, porque es el motivo principal por el
+que la lista gana menos veces de lo que su tabla de costes sugiere.</p>
+
+<h2 id="la-lista-doblemente-enlazada">La lista doblemente enlazada</h2>
+
+<p>La lista simple tiene dos limitaciones: no se puede recorrer hacia atrás y, para eliminar un nodo, hay que conocer a
+su anterior (de ahí que la operación sea <code class="language-plaintext highlighter-rouge">removeAfter</code> y no <code class="language-plaintext highlighter-rouge">remove</code>). La <strong>lista doblemente enlazada</strong> (<em>doubly
+linked list</em>) las resuelve guardando en cada nodo una segunda referencia, al nodo anterior, y en la lista una
+referencia al último nodo, la <strong>cola</strong> (<em>tail</em>), además de la cabeza.</p>
+
+<div id="lista-doble" class="jxgbox" style="width:100%; min-height:220px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('lista-doble', {boundingbox:[0, 5, 20, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var values = ['7', '3', '9'];
+    var xs = [2.5, 8.5, 14.5];
+    for (var i = 0; i < 3; i++) {
+        dsBox(b, xs[i], 1.5, 0.8, 1, '#d8efe7');
+        dsBox(b, xs[i] + 0.8, 1.5, 1.4, 1, '#ffffff');
+        dsBox(b, xs[i] + 2.2, 1.5, 0.8, 1, '#d9eaf5');
+        dsText(b, xs[i] + 0.4, 2, i === 0 ? '∅' : '•', '#009E73');
+        dsText(b, xs[i] + 1.5, 2, values[i]);
+        dsText(b, xs[i] + 2.6, 2, i === 2 ? '∅' : '•', '#0072B2');
+    }
+    for (i = 0; i < 2; i++) {
+        dsArrow(b, [xs[i] + 2.6, 2.15], [xs[i + 1], 2.15], '#0072B2');
+        dsArrow(b, [xs[i + 1] + 0.4, 1.85], [xs[i] + 3, 1.85], '#009E73');
+    }
+    dsText(b, 4, 4.2, 'head');
+    dsArrow(b, [4, 3.9], [4, 2.5], '#555555');
+    dsText(b, 16, 4.2, 'tail');
+    dsArrow(b, [16, 3.9], [16, 2.5], '#555555');
+    dsText(b, 7, 2.6, 'next', '#0072B2');
+    dsText(b, 7, 1.4, 'prev', '#009E73');
+})();
+</script>
+
+<p><br />
+Con las dos referencias, un nodo contiene todo lo necesario para eliminarse a sí mismo, y los dos extremos de la
+lista pasan a ser simétricos. Toda la estructura se reduce a dos operaciones, insertar detrás de un nodo y eliminar
+un nodo, y las cuatro operaciones de los extremos se escriben a partir de ellas:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">value</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">prev</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">DoublyLinkedList</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">tail</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1): inserta value detrás de node (o al principio si node es null)</span>
+    <span class="nf">insertAfter</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">created</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">value</span><span class="p">);</span>
+        <span class="nx">created</span><span class="p">.</span><span class="nx">prev</span> <span class="o">=</span> <span class="nx">node</span><span class="p">;</span>
+        <span class="nx">created</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="p">:</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">created</span><span class="p">.</span><span class="nx">prev</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">=</span> <span class="nx">created</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">created</span><span class="p">.</span><span class="nx">prev</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">created</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">created</span><span class="p">.</span><span class="nx">next</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">tail</span> <span class="o">=</span> <span class="nx">created</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">created</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">prev</span> <span class="o">=</span> <span class="nx">created</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">created</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="nf">remove</span><span class="p">(</span><span class="nx">node</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">prev</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">prev</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">tail</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">prev</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">prev</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">prev</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">--</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">push</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nf">insertAfter</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">tail</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span> <span class="p">}</span>
+    <span class="nf">unshift</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nf">insertAfter</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span> <span class="p">}</span>
+    <span class="nf">pop</span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">tail</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="kc">undefined</span> <span class="p">:</span> <span class="k">this</span><span class="p">.</span><span class="nf">remove</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">tail</span><span class="p">);</span> <span class="p">}</span>
+    <span class="nf">shift</span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">head</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="kc">undefined</span> <span class="p">:</span> <span class="k">this</span><span class="p">.</span><span class="nf">remove</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">head</span><span class="p">);</span> <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">Node</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$prev</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$next</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">)</span> <span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">DoublyLinkedList</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$head</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">?Node</span> <span class="nv">$tail</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$length</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="c1">// O(1): inserta $value detrás de $node (o al principio si $node es null)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">insertAfter</span><span class="p">(</span><span class="kt">?Node</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span>
+        <span class="nv">$created</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nv">$value</span><span class="p">);</span>
+        <span class="nv">$created</span><span class="o">-&gt;</span><span class="n">prev</span> <span class="o">=</span> <span class="nv">$node</span><span class="p">;</span>
+        <span class="nv">$created</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span> <span class="o">?</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">:</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$created</span><span class="o">-&gt;</span><span class="n">prev</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">=</span> <span class="nv">$created</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$created</span><span class="o">-&gt;</span><span class="n">prev</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="nv">$created</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$created</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">tail</span> <span class="o">=</span> <span class="nv">$created</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$created</span><span class="o">-&gt;</span><span class="n">next</span><span class="o">-&gt;</span><span class="n">prev</span> <span class="o">=</span> <span class="nv">$created</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">length</span><span class="o">++</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nv">$created</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// O(1)</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">remove</span><span class="p">(</span><span class="kt">Node</span> <span class="nv">$node</span><span class="p">):</span> <span class="kt">mixed</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">prev</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">prev</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">tail</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">prev</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="o">-&gt;</span><span class="n">prev</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">prev</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">length</span><span class="o">--</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">push</span><span class="p">(</span><span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">insertAfter</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">tail</span><span class="p">,</span> <span class="nv">$value</span><span class="p">);</span> <span class="p">}</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">unshift</span><span class="p">(</span><span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">Node</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">insertAfter</span><span class="p">(</span><span class="kc">null</span><span class="p">,</span> <span class="nv">$value</span><span class="p">);</span> <span class="p">}</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">pop</span><span class="p">():</span> <span class="kt">mixed</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">tail</span> <span class="o">===</span> <span class="kc">null</span> <span class="o">?</span> <span class="kc">null</span> <span class="o">:</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">remove</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">tail</span><span class="p">);</span> <span class="p">}</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">shift</span><span class="p">():</span> <span class="kt">mixed</span> <span class="p">{</span> <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">===</span> <span class="kc">null</span> <span class="o">?</span> <span class="kc">null</span> <span class="o">:</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">remove</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">);</span> <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Las inserciones devuelven el nodo creado para que quien lo necesite pueda guardarlo y, más adelante, eliminarlo en
+$O(1)$ sin tener que buscarlo.</p>
+
+<h2 id="costes">Costes</h2>
+
+<p>Con el vocabulario del post anterior, y tomando como referencia el <em>array</em> que multiplica su capacidad al llenarse:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Operación</th>
+      <th style="text-align: center"><em>Array</em></th>
+      <th style="text-align: center">Lista simple</th>
+      <th style="text-align: center">Lista doble</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Leer el elemento $i$</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Buscar un valor</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar o eliminar al principio</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar al final</td>
+      <td style="text-align: center">$O(1)$ amortizado</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eliminar al final</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar detrás de un nodo dado</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eliminar un nodo dado</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar o eliminar en la posición $i$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Los dos $O(n)$ del final de la lista simple se deben a que hay que recorrerla entera para llegar al último nodo.
+Guardando también en ella una referencia a la cola, insertar al final pasa a ser $O(1)$, pero eliminar al final sigue
+siendo $O(n)$, porque desde la cola no se puede llegar al penúltimo nodo. La última fila es $O(n)$ en las tres
+columnas por motivos distintos: en el <em>array</em> se llega a la posición en $O(1)$ y se paga el desplazamiento, y en las
+listas se paga el recorrido y la modificación es $O(1)$.</p>
+
+<h2 id="en-js-y-en-php">En JS y en PHP</h2>
+
+<p>JS no tiene ninguna lista enlazada. Las colecciones que define el lenguaje son <code class="language-plaintext highlighter-rouge">Array</code>, los <em>typed arrays</em>, <code class="language-plaintext highlighter-rouge">Map</code>,
+<code class="language-plaintext highlighter-rouge">Set</code> y sus variantes débiles, de modo que quien necesite una lista tiene que escribir una clase como las de arriba.</p>
+
+<p>PHP sí ofrece una, en la SPL:
+<a href="https://www.php.net/manual/es/class.spldoublylinkedlist.php" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code></a>, de la que heredan <code class="language-plaintext highlighter-rouge">SplQueue</code> y
+<code class="language-plaintext highlighter-rouge">SplStack</code>. Está implementada en C tal y como la hemos descrito (en
+<a href="https://github.com/php/php-src/blob/master/ext/spl/spl_dllist.c" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">spl_dllist.c</code></a>): la lista guarda <code class="language-plaintext highlighter-rouge">head</code>, <code class="language-plaintext highlighter-rouge">tail</code> y
+<code class="language-plaintext highlighter-rouge">count</code>, y cada elemento es un bloque de memoria reservado por separado con los punteros <code class="language-plaintext highlighter-rouge">prev</code> y <code class="language-plaintext highlighter-rouge">next</code> y el valor.</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$list</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">SplDoublyLinkedList</span><span class="p">();</span>
+<span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">push</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>        <span class="c1">// [2]</span>
+<span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">push</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>        <span class="c1">// [2, 3]</span>
+<span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">unshift</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>     <span class="c1">// [1, 2, 3]</span>
+<span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">);</span>    <span class="c1">// [1, 1.5, 2, 3]</span>
+<span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">offsetUnset</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="c1">// [1, 1.5, 3]</span>
+<span class="k">echo</span> <span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">shift</span><span class="p">();</span>   <span class="c1">// 1</span>
+<span class="k">echo</span> <span class="nv">$list</span><span class="o">-&gt;</span><span class="nf">pop</span><span class="p">();</span>     <span class="c1">// 3</span>
+<span class="k">echo</span> <span class="nv">$list</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>         <span class="c1">// 1.5</span></code></pre></figure>
+
+<p><code class="language-plaintext highlighter-rouge">push</code>, <code class="language-plaintext highlighter-rouge">pop</code>, <code class="language-plaintext highlighter-rouge">shift</code> y <code class="language-plaintext highlighter-rouge">unshift</code> son $O(1)$. Sin embargo, la clase nunca entrega sus nodos: las operaciones sobre el
+interior de la lista (<code class="language-plaintext highlighter-rouge">add</code>, <code class="language-plaintext highlighter-rouge">offsetUnset</code> y la lectura con corchetes) reciben un índice, y por debajo llegan a él
+recorriendo los elementos uno a uno desde un extremo, es decir, son $O(n)$. La operación que distingue a una lista
+doble de un <em>array</em>, eliminar en $O(1)$ un nodo que ya tenemos, no está disponible, por lo que en la práctica
+<code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code> sólo sirve como pila o como cola (que son, precisamente, el uso que le dan sus dos clases
+hijas).</p>
+
+<p>Hay un detalle de PHP que afecta a las listas escritas a mano. PHP libera un objeto en cuanto se queda sin
+referencias, y al liberar un nodo libera también su <code class="language-plaintext highlighter-rouge">next</code> si nadie más lo referencia, que a su vez libera el suyo,
+y así sucesivamente: una llamada recursiva en C por cada nodo. Con una lista suficientemente larga la pila del
+proceso se agota. En mi máquina (PHP 8.5.12 y los 8 MB de pila que macOS da por defecto), soltar de golpe una lista
+simple de 50.000 nodos funciona y una de 100.000 termina en un <em>segmentation fault</em>. La solución es desenlazarla antes
+con un bucle, que libera los nodos de uno en uno:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="k">while</span> <span class="p">(</span><span class="nv">$list</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$list</span><span class="o">-&gt;</span><span class="n">head</span> <span class="o">=</span> <span class="nv">$list</span><span class="o">-&gt;</span><span class="n">head</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p><code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code> no tiene este problema, y en JS tampoco existe, porque el recolector de V8 no libera los
+objetos siguiendo las referencias de forma recursiva.</p>
+
+<h2 id="lo-que-cuesta-seguir-referencias">Lo que cuesta seguir referencias</h2>
+
+<p>La tabla de costes cuenta operaciones, y en el post anterior vimos que dos recorridos con el mismo número de
+operaciones pueden diferir mucho según cómo accedan a la memoria. La lista enlazada sale perjudicada por partida
+doble.</p>
+
+<p>En primer lugar, ocupa más. Cada nodo es un objeto completo, con su cabecera, que además del valor guarda una o dos
+referencias. Medido con diez millones de enteros pequeños (con <code class="language-plaintext highlighter-rouge">process.memoryUsage()</code> tras forzar una recolección en
+Node, y con <code class="language-plaintext highlighter-rouge">memory_get_usage()</code> en PHP):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Bytes por elemento</th>
+      <th style="text-align: center">Node v24.13.1</th>
+      <th style="text-align: center">PHP 8.5.12</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><em>Array</em></td>
+      <td style="text-align: center">8</td>
+      <td style="text-align: center">16</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nodo de lista simple</td>
+      <td style="text-align: center">40</td>
+      <td style="text-align: center">93</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Elemento de <code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code></td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">32</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(Las cifras del <em>array</em> no cuentan la capacidad reservada sin usar, que en esta medición las subía a 12 y 27 bytes.)
+Más bytes por elemento significan menos elementos en cada bloque que el procesador trae a la caché.</p>
+
+<p>En segundo lugar, y esto pesa mucho más, el procesador sólo se adelanta a traer la memoria que viene a continuación
+cuando el recorrido es secuencial. En una lista, la dirección del nodo siguiente no se conoce hasta haber leído el
+nodo actual, y si los nodos no están en memoria en el mismo orden en que están enlazados cada paso del recorrido es
+un salto a una posición arbitraria.</p>
+
+<p>Para medirlo sumo diez millones de valores guardados de tres maneras: en un <em>array</em>, en una lista cuyos nodos se han
+creado en el mismo orden en que están enlazados (y que por tanto quedan casi consecutivos en memoria) y en una lista
+con los mismos nodos enlazados en un orden aleatorio.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">n</span> <span class="o">=</span> <span class="mi">10000000</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">data</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">n</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">data</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">i</span> <span class="o">%</span> <span class="mi">10</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// los nodos, creados en el mismo orden en que están enlazados</span>
+<span class="kd">let</span> <span class="nx">ordered</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="nx">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">ordered</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">i</span> <span class="o">%</span> <span class="mi">10</span><span class="p">,</span> <span class="nx">ordered</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// los mismos nodos, enlazados en un orden distinto al de creación</span>
+<span class="kd">const</span> <span class="nx">nodes</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">n</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">nodes</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">i</span> <span class="o">%</span> <span class="mi">10</span><span class="p">));</span>
+<span class="p">}</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="nx">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">j</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nf">random</span><span class="p">()</span> <span class="o">*</span> <span class="p">(</span><span class="nx">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">));</span>
+    <span class="p">[</span><span class="nx">nodes</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span> <span class="nx">nodes</span><span class="p">[</span><span class="nx">j</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="nx">nodes</span><span class="p">[</span><span class="nx">j</span><span class="p">],</span> <span class="nx">nodes</span><span class="p">[</span><span class="nx">i</span><span class="p">]];</span>
+<span class="p">}</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">nodes</span><span class="p">[</span><span class="nx">i</span><span class="p">].</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">nodes</span><span class="p">[</span><span class="nx">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">];</span>
+<span class="p">}</span>
+<span class="kd">const</span> <span class="nx">scattered</span> <span class="o">=</span> <span class="nx">nodes</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="nx">nodes</span><span class="p">.</span><span class="nx">length</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="kd">function</span> <span class="nf">sumArray</span><span class="p">(</span><span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">total</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">data</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">total</span> <span class="o">+=</span> <span class="nx">data</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">total</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">sumList</span><span class="p">(</span><span class="nx">head</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">total</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="nx">head</span><span class="p">;</span> <span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">;</span> <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">total</span> <span class="o">+=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">total</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">name</span><span class="p">,</span> <span class="nx">sum</span><span class="p">,</span> <span class="nx">arg</span><span class="p">]</span> <span class="k">of</span> <span class="p">[[</span><span class="dl">'</span><span class="s1">array</span><span class="dl">'</span><span class="p">,</span> <span class="nx">sumArray</span><span class="p">,</span> <span class="nx">data</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">en orden</span><span class="dl">'</span><span class="p">,</span> <span class="nx">sumList</span><span class="p">,</span> <span class="nx">ordered</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">dispersa</span><span class="dl">'</span><span class="p">,</span> <span class="nx">sumList</span><span class="p">,</span> <span class="nx">scattered</span><span class="p">]])</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">start</span> <span class="o">=</span> <span class="nx">performance</span><span class="p">.</span><span class="nf">now</span><span class="p">();</span>
+    <span class="kd">const</span> <span class="nx">total</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="nx">arg</span><span class="p">);</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span> <span class="nx">total</span><span class="p">,</span> <span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span> <span class="o">-</span> <span class="nx">start</span><span class="p">).</span><span class="nf">toFixed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1"> ms</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>La versión en PHP es la traducción directa (con <code class="language-plaintext highlighter-rouge">shuffle($nodes)</code> para barajar), con dos añadidos: suma también una
+<code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code> recorrida con <code class="language-plaintext highlighter-rouge">foreach</code>, y empieza con <code class="language-plaintext highlighter-rouge">gc_disable()</code>. Lo segundo es necesario para medir sólo
+el recorrido, porque cada <code class="language-plaintext highlighter-rouge">$node = $node-&gt;next</code> deja al nodo anterior con una referencia menos, PHP lo anota como
+posible raíz de un ciclo de basura y su recolector de ciclos se pone en marcha periódicamente a recorrer la lista
+entera en vano (con el recolector activado, el recorrido de la lista en orden tarda 882 ms en lugar de los 118 de la tabla).</p>
+
+<p>En la misma máquina del post anterior (un Apple M1 Max, con Node v24.13.1 y PHP 8.5.12 sin JIT, mediana de cinco
+ejecuciones):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center"><em>array</em></th>
+      <th style="text-align: center">lista en orden</th>
+      <th style="text-align: center">lista dispersa</th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Node v24.13.1</td>
+      <td style="text-align: center">8 ms</td>
+      <td style="text-align: center">14 ms</td>
+      <td style="text-align: center">1.401 ms</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">PHP 8.5.12</td>
+      <td style="text-align: center">63 ms</td>
+      <td style="text-align: center">118 ms</td>
+      <td style="text-align: center">1.479 ms</td>
+      <td style="text-align: center">102 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Los tres recorridos son $O(n)$ y hacen las mismas diez millones de sumas. Mientras los nodos están en memoria en el
+orden de la lista, el recorrido cuesta algo menos del doble que el del <em>array</em> (hay más bytes que traer por cada
+elemento). Cuando están dispersos, la misma lista cuesta unas 100 veces más en Node y unas 12 veces más en PHP, y en
+términos absolutos casi lo mismo en los dos lenguajes: entre 140 y 150 nanosegundos por nodo, que es lo que tarda en
+llegar un dato que no está en la caché, sea cual sea el lenguaje que lo ha pedido.</p>
+
+<p>Una lista real se parece más al tercer caso que al segundo. Sus nodos se crean en momentos distintos, intercalados
+con las demás reservas de memoria del programa, y el orden en que acaban enlazados no tiene por qué coincidir con el
+orden en que se crearon (basta con insertar en medio para que deje de hacerlo).</p>
+
+<h2 id="por-qué-el-array-suele-ganar">Por qué el <em>array</em> suele ganar</h2>
+
+<p>El caso de uso que la tabla de costes parece reservar a la lista es el de las inserciones en medio. Un experimento
+conocido lo pone a prueba: mantener una secuencia ordenada insertando, uno a uno, valores aleatorios en la posición
+que les corresponde. Con un <em>array</em> hay que buscar la posición y desplazar todo lo que viene detrás, y con una lista
+hay que buscar la posición y cambiar dos referencias. Para que la búsqueda sea la misma en los dos casos, la hago
+lineal también en el <em>array</em> (con una búsqueda binaria su resultado sería todavía mejor):</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">function</span> <span class="nf">sortedArray</span><span class="p">(</span><span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">sorted</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">value</span> <span class="k">of</span> <span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">sorted</span><span class="p">.</span><span class="nx">length</span> <span class="o">&amp;&amp;</span> <span class="nx">sorted</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">i</span><span class="o">++</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">sorted</span><span class="p">.</span><span class="nf">splice</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">value</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">sorted</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">sortedList</span><span class="p">(</span><span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// un nodo inicial sin valor evita tratar aparte la inserción en la cabeza</span>
+    <span class="kd">const</span> <span class="nx">sentinel</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="o">-</span><span class="kc">Infinity</span><span class="p">);</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">value</span> <span class="k">of</span> <span class="nx">values</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="nx">sentinel</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">.</span><span class="nx">value</span> <span class="o">&lt;</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Node</span><span class="p">(</span><span class="nx">value</span><span class="p">,</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">sentinel</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>En PHP el código es el mismo, con <code class="language-plaintext highlighter-rouge">array_splice($sorted, $i, 0, [$value])</code> para insertar en el <code class="language-plaintext highlighter-rouge">array</code> y
+<code class="language-plaintext highlighter-rouge">PHP_INT_MIN</code> como valor del nodo inicial. Con 50.000 valores en Node y 20.000 en PHP (mediana de cinco ejecuciones):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center"><em>array</em></th>
+      <th style="text-align: center">lista</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Node v24.13.1, $n = 50.000$</td>
+      <td style="text-align: center">443 ms</td>
+      <td style="text-align: center">3.375 ms</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">PHP 8.5.12, $n = 20.000$</td>
+      <td style="text-align: center">1.313 ms</td>
+      <td style="text-align: center">1.980 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El <em>array</em> gana en los dos lenguajes aunque es el único que desplaza elementos. Los dos algoritmos son $O(n^2)$,
+porque en ambos cada inserción empieza por una búsqueda $O(n)$, y esa búsqueda es precisamente lo que la lista hace
+peor: sigue referencias entre nodos que están en memoria en el orden en que llegaron los valores y no en el orden de
+la lista. El desplazamiento del <em>array</em>, en cambio, es una copia de un bloque contiguo de memoria, la operación que
+mejor aprovecha la caché.</p>
+
+<p>Así pues, el $O(1)$ de la lista sólo se nota cuando no hay que pagar antes una búsqueda, y eso ocurre en dos
+situaciones.</p>
+
+<p>La primera son los extremos. Construir una secuencia de 100.000 elementos insertándolos siempre al principio es
+$O(n^2)$ con un <em>array</em> y $O(n)$ con una lista, y aquí la diferencia de clase se impone a cualquier constante:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">100.000 inserciones al principio</th>
+      <th style="text-align: center"><em>array</em></th>
+      <th style="text-align: center">lista</th>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Node v24.13.1</td>
+      <td style="text-align: center">800 ms</td>
+      <td style="text-align: center">1,5 ms</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">PHP 8.5.12</td>
+      <td style="text-align: center">17.398 ms</td>
+      <td style="text-align: center">6 ms</td>
+      <td style="text-align: center">2,7 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(En el <em>array</em> de la tabla las inserciones son <code class="language-plaintext highlighter-rouge">unshift</code> en JS y <code class="language-plaintext highlighter-rouge">array_unshift</code> en PHP.) Insertar por un extremo y
+extraer por el otro es justo lo que necesita una cola, que veremos en el próximo post.</p>
+
+<p>La segunda es cuando el programa guarda las referencias a los nodos en otra estructura, de modo que llega a ellos sin
+recorrer la lista. El ejemplo clásico es una
+<a href="https://en.wikipedia.org/wiki/Cache_replacement_policies" target="_blank" rel="noopener noreferrer">caché LRU</a>, que combina una tabla hash, para encontrar el
+nodo de una clave en $O(1)$, con una lista doble, para moverlo al principio en $O(1)$ cada vez que se usa y eliminar
+el del final cuando se llena.</p>
+
+<p>Fuera de esos dos casos, el <em>array</em> es la opción por defecto: ocupa menos, se recorre mucho más rápido y sus
+operaciones $O(n)$ son copias de memoria contigua.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Una lista enlazada guarda cada elemento en un nodo con una referencia al siguiente (lista simple) o al siguiente y
+al anterior (lista doble). El orden lo determinan las referencias y no la posición en memoria.</li>
+  <li>Insertar y eliminar son $O(1)$ cuando ya tenemos el nodo, y en particular en la cabeza (y en la cola de una lista
+doble). Leer por posición y buscar son $O(n)$.</li>
+  <li>JS no tiene lista enlazada. PHP tiene <code class="language-plaintext highlighter-rouge">SplDoublyLinkedList</code>, que es $O(1)$ en los extremos pero no expone sus nodos,
+por lo que sólo sirve como pila o como cola.</li>
+  <li>Un nodo ocupa varias veces lo que un elemento de un <em>array</em>, y recorrer una lista cuyos nodos están dispersos por
+la memoria fue, en mis medidas, entre 12 y 100 veces más lento que recorrerla con los nodos en orden.</li>
+  <li>El <em>array</em> es la opción por defecto. La lista compensa cuando se inserta y se elimina en los extremos o cuando se
+guardan referencias a los nodos.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures IV</em>, veremos las pilas y las colas, dos estructuras que se definen por las
+operaciones que permiten y que se pueden construir tanto sobre un <em>array</em> como sobre una lista enlazada.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

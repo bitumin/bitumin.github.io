@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures II: Complejidad y notación O | Mitxel Moriana</title>
+  <meta name="description" content="Notación O, casos mejor, peor y medio, coste amortizado y lo que la O esconde, con el array de JavaScript (V8) y PHP como ejemplo.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/10/21/data-structures-II.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures II: Complejidad y notación O">
+  <meta property="og:description" content="Notación O, casos mejor, peor y medio, coste amortizado y lo que la O esconde, con el array de JavaScript (V8) y PHP como ejemplo.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/10/21/data-structures-II.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-10-21T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures II: Complejidad y notación O">
+  <meta name="twitter:description" content="Notación O, casos mejor, peor y medio, coste amortizado y lo que la O esconde, con el array de JavaScript (V8) y PHP como ejemplo.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures II: Complejidad y notación O",
+    "description": "Notación O, casos mejor, peor y medio, coste amortizado y lo que la O esconde, con el array de JavaScript (V8) y PHP como ejemplo.",
+    "inLanguage": "es",
+    "datePublished": "2026-10-21T00:00:00+02:00",
+    "dateModified": "2026-10-21T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/10/21/data-structures-II.html",
+    "url": "https://bitumin.github.io/data-structures/2026/10/21/data-structures-II.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures II
+            
+            <br><span class="post-subtitle">Complejidad y notación O</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-10-21T00:00:00+02:00" itemprop="datePublished">21 de octubre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="contar-operaciones-en-lugar-de-segundos">Contar operaciones en lugar de segundos</h2>
+
+<p>En el <a href="/data-structures/2017/09/24/data-structures-en-js-y-php.html">primer post de la serie</a> dije, sin dar más
+explicaciones, que leer un elemento de un <em>array</em> es <em>O(1)</em> y que buscarlo es <em>O(n)</em>. Antes de seguir con más
+estructuras de datos conviene detenerse en lo que significan esas expresiones, porque las usaré en todos los posts
+que vienen.</p>
+
+<p>Si queremos comparar dos formas de resolver un mismo problema, medir los segundos que tarda cada una nos dice poco: el
+resultado depende de la máquina, del lenguaje, de la versión del intérprete y de lo que esté haciendo el sistema
+operativo en ese momento. Lo que sí pertenece al algoritmo es el número de operaciones elementales que realiza
+(comparaciones, lecturas y escrituras en memoria, sumas…) y, sobre todo, cómo crece ese número a medida que crece el
+tamaño de la entrada, al que llamaremos $n$ (para un <em>array</em>, su número de elementos).</p>
+
+<p>Por ejemplo, buscar un valor en un <em>array</em> de $n$ elementos recorriéndolo de principio a fin requiere, si el valor
+está en la última posición o no aparece, $n$ comparaciones. Con el doble de elementos haremos el doble de
+comparaciones, en cualquier máquina y en cualquier lenguaje. Esa función que relaciona el tamaño de la entrada con el
+número de operaciones es la <strong>complejidad temporal</strong> del algoritmo.</p>
+
+<h2 id="notación-o">Notación O</h2>
+
+<p>Supongamos que contamos con cuidado las operaciones de un algoritmo y obtenemos $f(n) = 3n^2 + 10n + 5$. Para
+$n = 1000$ el primer sumando vale 3.000.000 y los otros dos juntos 10.005, es decir, cuando $n$ es grande sólo importa
+el término que crece más rápido. Tampoco importa demasiado el 3 que lo multiplica, porque depende de qué hayamos
+decidido contar como “una operación” y de lo que cueste cada una en nuestra máquina. Lo que caracteriza al algoritmo
+es que su coste crece como $n^2$: con el doble de datos, cuatro veces más trabajo.</p>
+
+<p>La <strong>notación O</strong> expresa justamente eso. Decimos que $f(n)$ es $O(g(n))$ si, a partir de cierto tamaño de entrada,
+$f$ nunca supera a $g$ multiplicada por alguna constante fija. Con la desigualdad habitual: existen una constante
+$c &gt; 0$ y un tamaño \(n_0\) tales que</p>
+
+\[f(n) \le c \cdot g(n) \quad \text{para todo } n \ge n_0\]
+
+<p>En nuestro ejemplo $3n^2 + 10n + 5 \le 4n^2$ para todo $n \ge 11$, por tanto $f(n)$ es $O(n^2)$. De la definición
+salen las dos reglas prácticas para calcular la O de cualquier expresión: quedarse con el término de mayor orden y
+eliminar la constante que lo multiplica.</p>
+
+<p>Nótese que la O es una cota superior (para los curiosos, la definición formal y sus variantes están en
+<a href="https://en.wikipedia.org/wiki/Big_O_notation" target="_blank" rel="noopener noreferrer">Big O notation</a>). Existen otras dos notaciones que aparecen a menudo
+junto a ella:</p>
+
+<ul>
+  <li><strong>Ω (omega)</strong> es la cota inferior: $f(n)$ es $\Omega(g(n))$ si, a partir de cierto $n$, $f$ nunca baja de
+$g$ multiplicada por alguna constante.</li>
+  <li><strong>Θ (theta)</strong> es la cota ajustada: $f(n)$ es $\Theta(g(n))$ si es a la vez $O(g(n))$ y $\Omega(g(n))$, es decir,
+si crece exactamente al ritmo de $g$.</li>
+</ul>
+
+<p>Estrictamente, nuestra $f$ también es $O(n^3)$, porque una cota superior más holgada sigue siendo una cota superior. En
+la práctica, cuando alguien dice que un algoritmo es $O(n^2)$ casi siempre quiere decir $\Theta(n^2)$, y así usaré yo
+la O en esta serie: dando siempre la cota más ajustada que conozca.</p>
+
+<h3 id="las-clases-más-habituales">Las clases más habituales</h3>
+
+<p>Casi todos los algoritmos que veremos caen en alguna de estas clases, ordenadas de menor a mayor crecimiento. Los
+ejemplos son operaciones sobre el <em>array</em> del post anterior:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">Clase</th>
+      <th style="text-align: left">Nombre</th>
+      <th style="text-align: left">Ejemplo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: left">constante</td>
+      <td style="text-align: left">Leer el elemento de un índice dado: basta calcular su dirección a partir de la del primero.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$O(\log n)$</td>
+      <td style="text-align: left">logarítmica</td>
+      <td style="text-align: left">Búsqueda binaria en un <em>array</em> ordenado.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: left">lineal</td>
+      <td style="text-align: left">Buscar un valor en un <em>array</em> sin ordenar, o insertar al principio (<code class="language-plaintext highlighter-rouge">unshift</code>, <code class="language-plaintext highlighter-rouge">array_unshift</code>), que obliga a desplazar todos los elementos una posición.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$O(n \log n)$</td>
+      <td style="text-align: left">lineal-logarítmica</td>
+      <td style="text-align: left">Ordenar un <em>array</em> con <code class="language-plaintext highlighter-rouge">sort</code>.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$O(n^2)$</td>
+      <td style="text-align: left">cuadrática</td>
+      <td style="text-align: left">Construir un <em>array</em> de $n$ elementos insertándolos uno a uno al principio: $0 + 1 + \dots + (n-1) = n(n-1)/2$ desplazamientos.</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">$O(2^n)$</td>
+      <td style="text-align: left">exponencial</td>
+      <td style="text-align: left">Generar todos los subconjuntos de un <em>array</em> de $n$ elementos.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Insertar al final (<code class="language-plaintext highlighter-rouge">push</code>) también es $O(1)$, pero con un matiz que merece su propia sección más abajo.</p>
+
+<p>El gráfico muestra las seis curvas para valores pequeños de $n$:</p>
+
+<div id="crecimiento" class="jxgbox" style="width:100%; min-height:360px;"></div>
+<script type="text/javascript">
+var bGr = JXG.JSXGraph.initBoard('crecimiento', {boundingbox:[-1.5, 64, 21, -5], axis:true, showCopyright:false, showNavigation:false, keepaspectratio:false});
+var log2 = function(n){ return Math.log(n) / Math.LN2; };
+bGr.create('functiongraph', [function(n){ return 1; }, 1, 21], {strokeColor:'#999999', strokeWidth:2});
+bGr.create('functiongraph', [function(n){ return log2(n); }, 1, 21], {strokeColor:'#0072B2', strokeWidth:2});
+bGr.create('functiongraph', [function(n){ return n; }, 1, 21], {strokeColor:'#009E73', strokeWidth:2});
+bGr.create('functiongraph', [function(n){ return n * log2(n); }, 1, 21], {strokeColor:'#E69F00', strokeWidth:2});
+bGr.create('functiongraph', [function(n){ return n * n; }, 1, 8.1], {strokeColor:'#D55E00', strokeWidth:2});
+bGr.create('functiongraph', [function(n){ return Math.pow(2, n); }, 1, 6.1], {strokeColor:'#CC79A7', strokeWidth:2});
+bGr.create('text', [4.6, 61, '2ⁿ'], {fontSize:13, color:'#CC79A7'});
+bGr.create('text', [8.2, 61, 'n²'], {fontSize:13, color:'#D55E00'});
+bGr.create('text', [13.6, 61, 'n log n'], {fontSize:13, color:'#E69F00'});
+bGr.create('text', [19.2, 23, 'n'], {fontSize:13, color:'#009E73'});
+bGr.create('text', [18.8, 7, 'log n'], {fontSize:13, color:'#0072B2'});
+bGr.create('text', [19.2, -1.5, '1'], {fontSize:13, color:'#999999'});
+</script>
+
+<p><br />
+Y la tabla, el número aproximado de operaciones para tamaños de entrada más realistas (los logaritmos son en base 2,
+aunque la base sólo cambia una constante y por tanto no afecta a la O):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center">$n$</th>
+      <th style="text-align: center">$\log n$</th>
+      <th style="text-align: center">$n \log n$</th>
+      <th style="text-align: center">$n^2$</th>
+      <th style="text-align: center">$2^n$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">10</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">33</td>
+      <td style="text-align: center">100</td>
+      <td style="text-align: center">1.024</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">10</td>
+      <td style="text-align: center">$10^4$</td>
+      <td style="text-align: center">$10^6$</td>
+      <td style="text-align: center">$10^{301}$</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">20</td>
+      <td style="text-align: center">$2 \cdot 10^7$</td>
+      <td style="text-align: center">$10^{12}$</td>
+      <td style="text-align: center">$10^{301030}$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La fila del millón explica por qué merece la pena mantener un <em>array</em> ordenado si vamos a buscar mucho en él. La
+<a href="https://es.wikipedia.org/wiki/B%C3%BAsqueda_binaria" target="_blank" rel="noopener noreferrer">búsqueda binaria</a> compara el valor buscado con el elemento
+central y descarta la mitad del <em>array</em> en la que no puede estar; como un millón sólo se puede dividir por la mitad
+unas 20 veces antes de quedarnos sin elementos, 20 comparaciones bastan allí donde la búsqueda lineal podría necesitar
+un millón.</p>
+
+<p>En JS:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">function</span> <span class="nf">binarySearch</span><span class="p">(</span><span class="nx">sorted</span><span class="p">,</span> <span class="nx">target</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">low</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kd">let</span> <span class="nx">high</span> <span class="o">=</span> <span class="nx">sorted</span><span class="p">.</span><span class="nx">length</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">while </span><span class="p">(</span><span class="nx">low</span> <span class="o">&lt;=</span> <span class="nx">high</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">middle</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">((</span><span class="nx">low</span> <span class="o">+</span> <span class="nx">high</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">sorted</span><span class="p">[</span><span class="nx">middle</span><span class="p">]</span> <span class="o">===</span> <span class="nx">target</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nx">middle</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">sorted</span><span class="p">[</span><span class="nx">middle</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nx">target</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">low</span> <span class="o">=</span> <span class="nx">middle</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">high</span> <span class="o">=</span> <span class="nx">middle</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Y en PHP:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="n">binarySearch</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$sorted</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$target</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+    <span class="nv">$low</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="nv">$high</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$sorted</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="k">while</span> <span class="p">(</span><span class="nv">$low</span> <span class="o">&lt;=</span> <span class="nv">$high</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$middle</span> <span class="o">=</span> <span class="nb">intdiv</span><span class="p">(</span><span class="nv">$low</span> <span class="o">+</span> <span class="nv">$high</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$sorted</span><span class="p">[</span><span class="nv">$middle</span><span class="p">]</span> <span class="o">===</span> <span class="nv">$target</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="nv">$middle</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$sorted</span><span class="p">[</span><span class="nv">$middle</span><span class="p">]</span> <span class="o">&lt;</span> <span class="nv">$target</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$low</span> <span class="o">=</span> <span class="nv">$middle</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$high</span> <span class="o">=</span> <span class="nv">$middle</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<h2 id="mejor-caso-peor-caso-y-caso-medio">Mejor caso, peor caso y caso medio</h2>
+
+<p>El número de operaciones no depende sólo del tamaño de la entrada, también de su contenido. La búsqueda lineal en un
+<em>array</em> de $n$ elementos puede terminar tras una sola comparación si el valor buscado está en la primera posición
+(<strong>mejor caso</strong>, $O(1)$), necesita $n$ comparaciones si está en la última o no aparece (<strong>peor caso</strong>, $O(n)$) y, si
+el valor está en el <em>array</em> y puede ocupar cualquier posición con la misma probabilidad, necesita en promedio
+$(n+1)/2$ comparaciones (<strong>caso medio</strong>, que sigue siendo $O(n)$ porque el $1/2$ es una constante).</p>
+
+<p>Cuando se da la complejidad de un algoritmo sin especificar nada más, se sobreentiende el peor caso, porque es la
+única de las tres cifras que funciona como garantía. El caso medio es útil cuando el peor caso es muy improbable, pero
+obliga a suponer algo sobre cómo se distribuyen las entradas.</p>
+
+<p>El <code class="language-plaintext highlighter-rouge">sort</code> de nuestros dos lenguajes es un buen ejemplo de que la distinción no es sólo teórica. V8 ordena con
+<a href="https://en.wikipedia.org/wiki/Timsort" target="_blank" rel="noopener noreferrer">Timsort</a>, que es $O(n \log n)$ en el peor caso y $O(n)$ en el mejor (un
+<em>array</em> que ya está ordenado). PHP utiliza una variante de <a href="https://es.wikipedia.org/wiki/Quicksort" target="_blank" rel="noopener noreferrer">quicksort</a>, que
+es $O(n \log n)$ en el caso medio pero $O(n^2)$ en el peor.</p>
+
+<h2 id="coste-amortizado">Coste amortizado</h2>
+
+<p>Volvamos al <code class="language-plaintext highlighter-rouge">push</code>. Un <em>array</em> ocupa un bloque contiguo de memoria de tamaño fijo, por lo que un <em>array</em> que crece
+tiene que reservar, por debajo, más posiciones de las que utiliza (su <strong>capacidad</strong>). Mientras queden posiciones
+libres, insertar al final consiste en escribir un valor e incrementar la longitud: $O(1)$. Cuando la capacidad se
+agota hay que reservar un bloque mayor y copiar en él todos los elementos, y ese <code class="language-plaintext highlighter-rouge">push</code> concreto cuesta $O(n)$.</p>
+
+<p>La cuestión es cuánto reservar cada vez, y la respuesta es duplicar la capacidad:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">DynamicArray</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">length</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">copies</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">data</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Array</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="nf">push</span><span class="p">(</span><span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">length</span> <span class="o">===</span> <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span> <span class="o">*=</span> <span class="mi">2</span><span class="p">;</span>
+            <span class="kd">const</span> <span class="nx">bigger</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Array</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">);</span>
+            <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">bigger</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">data</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+                <span class="k">this</span><span class="p">.</span><span class="nx">copies</span><span class="o">++</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">data</span> <span class="o">=</span> <span class="nx">bigger</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">data</span><span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="o">++</span><span class="p">]</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>El contador <code class="language-plaintext highlighter-rouge">copies</code> nos permite ver qué ocurre. Las copias sólo se producen en los <code class="language-plaintext highlighter-rouge">push</code> número 2, 3, 5, 9, 17…
+(los que encuentran el <em>array</em> lleno), y en cada uno de ellos se copian 1, 2, 4, 8, 16… elementos. Tras $n$
+inserciones el total de copias es, por tanto, una suma de potencias de 2 menores que $n$:</p>
+
+\[1 + 2 + 4 + \dots + 2^k = 2^{k+1} - 1 &lt; 2n\]
+
+<p>Es decir, menos de dos copias por elemento insertado, por muy grande que sea $n$. Ejecutando la clase anterior:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: center"><code class="language-plaintext highlighter-rouge">push</code> realizados</th>
+      <th style="text-align: center">capacidad final</th>
+      <th style="text-align: center">copias totales</th>
+      <th style="text-align: center">copias por <code class="language-plaintext highlighter-rouge">push</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">8</td>
+      <td style="text-align: center">8</td>
+      <td style="text-align: center">7</td>
+      <td style="text-align: center">0,88</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">9</td>
+      <td style="text-align: center">16</td>
+      <td style="text-align: center">15</td>
+      <td style="text-align: center">1,67</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000</td>
+      <td style="text-align: center">1.024</td>
+      <td style="text-align: center">1.023</td>
+      <td style="text-align: center">1,02</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">1.000.000</td>
+      <td style="text-align: center">1.048.576</td>
+      <td style="text-align: center">1.048.575</td>
+      <td style="text-align: center">1,05</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cada duplicación es cara, pero deja espacio para tantas inserciones baratas como elementos acaba de copiar, de modo
+que su coste queda repartido entre ellas. A esto se le llama <strong>coste amortizado</strong>: una secuencia de $n$ operaciones
+cuesta $O(n)$ en total, y por tanto cada una cuesta $O(1)$ amortizado, aunque alguna operación aislada cueste $O(n)$.
+Nótese que no es lo mismo que el caso medio, porque aquí no hay ninguna suposición probabilística: la cota sobre el
+total se cumple siempre.</p>
+
+<p>Lo esencial es que la capacidad crezca multiplicándose por un factor y no sumando una cantidad fija (si en lugar de
+duplicar añadiésemos 1.000 posiciones cada vez, el millón de <code class="language-plaintext highlighter-rouge">push</code> de la tabla necesitaría 499.500.000 copias, porque
+la suma pasa a ser cuadrática). El factor no tiene por qué ser 2, y aquí nuestros dos lenguajes difieren:</p>
+
+<ul>
+  <li>En V8 (Node v24.13.1) la capacidad pasa por 17, 43, 82, 140…, es decir, cada vez que se llena crece
+aproximadamente la mitad de lo que tenía más 16 posiciones (un factor 1,5).</li>
+  <li>En PHP 8.5 la capacidad de un <code class="language-plaintext highlighter-rouge">array</code> usado como lista pasa por 8, 16, 32, 64…, es decir, se duplica.</li>
+</ul>
+
+<p>Un factor menor desperdicia menos memoria a cambio de copiar más a menudo, pero la suma sigue siendo geométrica y el
+<code class="language-plaintext highlighter-rouge">push</code> sigue siendo $O(1)$ amortizado en ambos.</p>
+
+<h2 id="tiempo-frente-a-memoria">Tiempo frente a memoria</h2>
+
+<p>Todo lo anterior se aplica igualmente a la memoria. La <strong>complejidad espacial</strong> de un algoritmo es la memoria
+adicional que necesita en función de $n$, sin contar la que ocupa la propia entrada. Invertir un <em>array</em>
+intercambiando sus elementos de fuera hacia dentro es $O(1)$ en espacio (un par de variables auxiliares), mientras
+que construir un <em>array</em> nuevo con los elementos en orden inverso es $O(n)$. Ambas opciones son $O(n)$ en tiempo.</p>
+
+<p>A menudo una de las dos complejidades se puede mejorar a costa de la otra. El <em>array</em> que duplica su capacidad es un
+ejemplo: acepta tener hasta la mitad de la memoria reservada sin usar a cambio de un <code class="language-plaintext highlighter-rouge">push</code> barato. Veremos el mismo
+intercambio, de forma más acusada, en las tablas hash.</p>
+
+<h2 id="lo-que-la-o-esconde">Lo que la O esconde</h2>
+
+<p>La notación O descarta las constantes a propósito, y eso significa que dos algoritmos de la misma clase pueden tardar
+tiempos muy distintos. Una de las constantes que más pesan en una máquina real tiene que ver con la memoria caché: el
+procesador trae los datos de la memoria principal por bloques de posiciones contiguas y, cuando detecta un recorrido
+secuencial, se adelanta y trae los siguientes. Leer una posición vecina a la anterior es por ello mucho más barato que
+leer una posición arbitraria (a esta propiedad de un recorrido se la llama
+<a href="https://es.wikipedia.org/wiki/Cercan%C3%ADa_de_referencias" target="_blank" rel="noopener noreferrer">localidad</a>).</p>
+
+<p>Para verlo, sumemos los diez millones de elementos de un <em>array</em> de dos maneras: siguiendo los índices en orden y
+siguiendo esos mismos índices barajados. Las dos sumas ejecutan exactamente las mismas $n$ iteraciones y ambas son
+$O(n)$.</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">n</span> <span class="o">=</span> <span class="mi">10000000</span><span class="p">;</span>
+<span class="kd">const</span> <span class="nx">data</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="kd">const</span> <span class="nx">inOrder</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">n</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">data</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">i</span> <span class="o">%</span> <span class="mi">10</span><span class="p">);</span>
+    <span class="nx">inOrder</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">i</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// los mismos índices, barajados</span>
+<span class="kd">const</span> <span class="nx">shuffled</span> <span class="o">=</span> <span class="nx">inOrder</span><span class="p">.</span><span class="nf">slice</span><span class="p">();</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="nx">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span><span class="o">--</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">j</span> <span class="o">=</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nf">random</span><span class="p">()</span> <span class="o">*</span> <span class="p">(</span><span class="nx">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">));</span>
+    <span class="p">[</span><span class="nx">shuffled</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span> <span class="nx">shuffled</span><span class="p">[</span><span class="nx">j</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span><span class="nx">shuffled</span><span class="p">[</span><span class="nx">j</span><span class="p">],</span> <span class="nx">shuffled</span><span class="p">[</span><span class="nx">i</span><span class="p">]];</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">sum</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span> <span class="nx">order</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">total</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">order</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">total</span> <span class="o">+=</span> <span class="nx">data</span><span class="p">[</span><span class="nx">order</span><span class="p">[</span><span class="nx">i</span><span class="p">]];</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">total</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">name</span><span class="p">,</span> <span class="nx">order</span><span class="p">]</span> <span class="k">of</span> <span class="p">[[</span><span class="dl">'</span><span class="s1">en orden</span><span class="dl">'</span><span class="p">,</span> <span class="nx">inOrder</span><span class="p">],</span> <span class="p">[</span><span class="dl">'</span><span class="s1">a saltos</span><span class="dl">'</span><span class="p">,</span> <span class="nx">shuffled</span><span class="p">]])</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">start</span> <span class="o">=</span> <span class="nx">performance</span><span class="p">.</span><span class="nf">now</span><span class="p">();</span>
+    <span class="kd">const</span> <span class="nx">total</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span> <span class="nx">order</span><span class="p">);</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span> <span class="nx">total</span><span class="p">,</span> <span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span> <span class="o">-</span> <span class="nx">start</span><span class="p">).</span><span class="nf">toFixed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1"> ms</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nb">ini_set</span><span class="p">(</span><span class="s1">'memory_limit'</span><span class="p">,</span> <span class="s1">'2G'</span><span class="p">);</span>
+<span class="nv">$n</span> <span class="o">=</span> <span class="mi">10000000</span><span class="p">;</span>
+<span class="nv">$data</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="nv">$inOrder</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$n</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$data</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$i</span> <span class="o">%</span> <span class="mi">10</span><span class="p">;</span>
+    <span class="nv">$inOrder</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$i</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// los mismos índices, barajados</span>
+<span class="nv">$shuffled</span> <span class="o">=</span> <span class="nv">$inOrder</span><span class="p">;</span>
+<span class="nb">shuffle</span><span class="p">(</span><span class="nv">$shuffled</span><span class="p">);</span>
+
+<span class="k">function</span> <span class="n">sum</span><span class="p">(</span><span class="kt">array</span> <span class="nv">$data</span><span class="p">,</span> <span class="kt">array</span> <span class="nv">$order</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+    <span class="nv">$total</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="nv">$count</span> <span class="o">=</span> <span class="nb">count</span><span class="p">(</span><span class="nv">$order</span><span class="p">);</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$count</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$total</span> <span class="o">+=</span> <span class="nv">$data</span><span class="p">[</span><span class="nv">$order</span><span class="p">[</span><span class="nv">$i</span><span class="p">]];</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$total</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">foreach</span> <span class="p">([</span><span class="s1">'en orden'</span> <span class="o">=&gt;</span> <span class="nv">$inOrder</span><span class="p">,</span> <span class="s1">'a saltos'</span> <span class="o">=&gt;</span> <span class="nv">$shuffled</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$name</span> <span class="o">=&gt;</span> <span class="nv">$order</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$start</span> <span class="o">=</span> <span class="nb">hrtime</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+    <span class="nv">$total</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="nv">$data</span><span class="p">,</span> <span class="nv">$order</span><span class="p">);</span>
+    <span class="k">echo</span> <span class="nv">$name</span><span class="p">,</span> <span class="s1">' '</span><span class="p">,</span> <span class="nv">$total</span><span class="p">,</span> <span class="s1">' '</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="nb">hrtime</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="o">-</span> <span class="nv">$start</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1</span><span class="n">e6</span><span class="p">),</span> <span class="s2">" ms</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>En mi máquina (un Apple M1 Max, con Node v24.13.1 y PHP 8.5.12 sin JIT, mediana de cinco ejecuciones):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">en orden</th>
+      <th style="text-align: center">a saltos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Node v24.13.1</td>
+      <td style="text-align: center">11 ms</td>
+      <td style="text-align: center">61 ms</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">PHP 8.5.12</td>
+      <td style="text-align: center">99 ms</td>
+      <td style="text-align: center">481 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El mismo número de operaciones y unas cinco veces más tiempo en los dos lenguajes. Los valores concretos cambiarán en
+otra máquina y con otras versiones, pero la diferencia entre ambos recorridos se mantiene, y es uno de los motivos por
+los que el <em>array</em> suele ganar en la práctica a estructuras que, sobre el papel, tienen la misma complejidad.</p>
+
+<p>Así pues, la O nos dice cómo escala un algoritmo, y para comparar dos alternativas de la misma clase hay que medirlas.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>La complejidad de un algoritmo es el número de operaciones (o la memoria) que necesita en función del tamaño $n$ de
+la entrada.</li>
+  <li>$O$ es una cota superior de ese crecimiento, $\Omega$ una cota inferior y $\Theta$ una cota ajustada. Para
+calcularlas nos quedamos con el término de mayor orden y eliminamos las constantes.</li>
+  <li>De menor a mayor: $O(1)$, $O(\log n)$, $O(n)$, $O(n \log n)$, $O(n^2)$, $O(2^n)$.</li>
+  <li>Un mismo algoritmo puede tener complejidades distintas en el mejor caso, el peor y el medio. Si no se indica, se
+entiende el peor.</li>
+  <li>El coste amortizado reparte el coste de una operación cara ocasional entre las operaciones baratas que la rodean:
+el <code class="language-plaintext highlighter-rouge">push</code> de un <em>array</em> que multiplica su capacidad al llenarse es $O(1)$ amortizado.</li>
+  <li>La O no dice nada de las constantes: dos recorridos $O(n)$ pueden diferir en un factor 5 según cómo accedan a la
+memoria.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures III</em>, veremos las listas enlazadas: una estructura que inserta y elimina en
+$O(1)$ allí donde el <em>array</em> necesita $O(n)$, a cambio de renunciar a la memoria contigua.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

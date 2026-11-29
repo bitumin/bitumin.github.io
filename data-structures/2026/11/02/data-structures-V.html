@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures V: Tablas hash | Mitxel Moriana</title>
+  <meta name="description" content="Tablas hash: funciones hash, colisiones por encadenamiento y por direccionamiento abierto, factor de carga y redimensionado, y cómo las implementan los array de PHP y los Map y objetos de JavaScript (V8).">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/02/data-structures-V.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures V: Tablas hash">
+  <meta property="og:description" content="Tablas hash: funciones hash, colisiones por encadenamiento y por direccionamiento abierto, factor de carga y redimensionado, y cómo las implementan los array de PHP y los Map y objetos de JavaScript (V8).">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/02/data-structures-V.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-02T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures V: Tablas hash">
+  <meta name="twitter:description" content="Tablas hash: funciones hash, colisiones por encadenamiento y por direccionamiento abierto, factor de carga y redimensionado, y cómo las implementan los array de PHP y los Map y objetos de JavaScript (V8).">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures V: Tablas hash",
+    "description": "Tablas hash: funciones hash, colisiones por encadenamiento y por direccionamiento abierto, factor de carga y redimensionado, y cómo las implementan los array de PHP y los Map y objetos de JavaScript (V8).",
+    "inLanguage": "es",
+    "datePublished": "2026-11-02T00:00:00+01:00",
+    "dateModified": "2026-11-02T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/02/data-structures-V.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/02/data-structures-V.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures V
+            
+            <br><span class="post-subtitle">Tablas hash</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-02T00:00:00+01:00" itemprop="datePublished">2 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="buscar-por-clave">Buscar por clave</h2>
+
+<p>En todas las estructuras que hemos visto hasta ahora, encontrar un valor del que no conocemos la posición es $O(n)$:
+hay que recorrer el <em>array</em> o la lista comparando elemento a elemento. Sin embargo, casi todo el código que escribimos
+a diario busca por clave (un usuario por su email, una traducción por su identificador, una opción de configuración
+por su nombre) y lo hace sin recorrer nada, con <code class="language-plaintext highlighter-rouge">$users[$email]</code> en PHP o <code class="language-plaintext highlighter-rouge">users.get(email)</code> en JS. La estructura que
+lo hace posible es la <strong>tabla hash</strong>.</p>
+
+<p>La idea parte de la única operación $O(1)$ que tenemos, que es leer la posición $i$ de un <em>array</em>. Si a partir de la
+propia clave pudiéramos calcular la posición en la que le corresponde estar, buscar consistiría en hacer ese cálculo y
+leer una posición. Una tabla hash es, por tanto, un <em>array</em> (a cuyas posiciones se suele llamar <strong>cubos</strong>, <em>buckets</em>)
+más una función que convierte cada clave en un índice.</p>
+
+<h2 id="funciones-hash">Funciones hash</h2>
+
+<p>Una <strong>función hash</strong> convierte una clave cualquiera (una cadena, por ejemplo) en un número entero. A partir de ese
+número, el índice se obtiene con el resto de dividirlo entre el número de cubos, como hacíamos con el buffer circular
+del <a href="/data-structures/2026/10/27/data-structures-IV.html">post anterior</a>. A una función hash le pedimos tres cosas:</p>
+
+<ul>
+  <li>Que sea determinista: la misma clave tiene que dar siempre el mismo número.</li>
+  <li>Que sea rápida, porque se ejecuta en cada operación.</li>
+  <li>Que reparta las claves de manera uniforme entre los cubos, incluso cuando las claves se parecen mucho entre sí.</li>
+</ul>
+
+<p>Para cadenas, una función sencilla que cumple razonablemente las tres es la conocida como “<em>times 33</em>”, de Daniel J.
+Bernstein: se parte del número 5381 y, por cada carácter, se multiplica el resultado por 33 y se le suma el código
+del carácter. En JS:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">function</span> <span class="nf">hash</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="nx">h</span> <span class="o">=</span> <span class="mi">5381</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">key</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">h</span> <span class="o">=</span> <span class="p">(</span><span class="nx">h</span> <span class="o">*</span> <span class="mi">33</span> <span class="o">+</span> <span class="nx">key</span><span class="p">.</span><span class="nf">charCodeAt</span><span class="p">(</span><span class="nx">i</span><span class="p">))</span> <span class="o">&gt;&gt;&gt;</span> <span class="mi">0</span><span class="p">;</span>   <span class="c1">// nos quedamos con 32 bits</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nx">h</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nf">hash</span><span class="p">(</span><span class="dl">'</span><span class="s1">ana</span><span class="dl">'</span><span class="p">);</span>        <span class="c1">// 193486357</span>
+<span class="nf">hash</span><span class="p">(</span><span class="dl">'</span><span class="s1">ana</span><span class="dl">'</span><span class="p">)</span> <span class="o">%</span> <span class="mi">8</span><span class="p">;</span>    <span class="c1">// 5</span></code></pre></figure>
+
+<p>Y en PHP (la llamo <code class="language-plaintext highlighter-rouge">hash33</code> porque <code class="language-plaintext highlighter-rouge">hash</code> ya existe):</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="k">function</span> <span class="n">hash33</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+    <span class="nv">$h</span> <span class="o">=</span> <span class="mi">5381</span><span class="p">;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nb">strlen</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$h</span> <span class="o">=</span> <span class="p">(</span><span class="nv">$h</span> <span class="o">*</span> <span class="mi">33</span> <span class="o">+</span> <span class="nb">ord</span><span class="p">(</span><span class="nv">$key</span><span class="p">[</span><span class="nv">$i</span><span class="p">]))</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFFF</span><span class="p">;</span>   <span class="c1">// nos quedamos con 32 bits</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="nv">$h</span><span class="p">;</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>No la he elegido al azar: es la función que usa el propio PHP para las claves de tipo cadena de sus <code class="language-plaintext highlighter-rouge">array</code> (en
+<a href="https://github.com/php/php-src/blob/PHP-8.5/Zend/zend_string.h" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">zend_string.h</code></a>, con 64 bits en lugar de 32).</p>
+
+<p>Nótese que estas funciones no tienen nada que ver con las funciones hash criptográficas (SHA-256 y compañía), a las
+que se les exige además que sea inviable encontrar dos entradas con el mismo resultado y que, a cambio, son mucho más
+lentas.</p>
+
+<h2 id="colisiones">Colisiones</h2>
+
+<p>Hay muchas más claves posibles que cubos, de modo que tarde o temprano dos claves distintas acaban en el mismo cubo.
+A eso se le llama <strong>colisión</strong>, y ocurre mucho antes de lo que sugiere la intuición: por la
+<a href="https://es.wikipedia.org/wiki/Paradoja_del_cumplea%C3%B1os" target="_blank" rel="noopener noreferrer">paradoja del cumpleaños</a>, con 365 cubos y una función
+hash perfectamente uniforme bastan 23 claves para que la probabilidad de que haya alguna colisión supere el 50%. Una
+tabla hash tiene que resolverlas, y hay dos familias de soluciones.</p>
+
+<p>Usaré como ejemplo una tabla de 8 cubos en la que insertamos, en este orden, las claves <em>ana</em>, <em>luis</em>, <em>eva</em>, <em>juan</em>,
+<em>pau</em> y <em>marta</em>. Con la función anterior les corresponden los cubos 5, 2, 1, 3, 3 y 2, es decir, <em>pau</em> colisiona con
+<em>juan</em> y <em>marta</em> con <em>luis</em>.</p>
+
+<h3 id="encadenamiento">Encadenamiento</h3>
+
+<p>En el <strong>encadenamiento</strong> (<em>separate chaining</em>) cada cubo guarda una lista enlazada con todas las entradas que han
+caído en él. Insertar es añadir un nodo a la lista del cubo, y buscar es recorrer esa lista comparando claves.</p>
+
+<div id="hash-encadenamiento" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+var dsBox = function(b, x, y, w, h, fill) {
+    return b.create('polygon', [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], {fillColor:fill, fillOpacity:1, fixed:true, highlight:false, hasInnerPoints:false, borders:{strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false}, vertices:{visible:false, fixed:true}});
+};
+var dsText = function(b, x, y, text, color) {
+    return b.create('text', [x, y, text], {fontSize:14, color:color || '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+};
+var dsArrow = function(b, from, to, color) {
+    return b.create('arrow', [from, to], {strokeColor:color, strokeWidth:2, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
+};
+(function() {
+    var b = JXG.JSXGraph.initBoard('hash-encadenamiento', {boundingbox:[0, 9, 20, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var chains = [[], ['eva'], ['marta', 'luis'], ['pau', 'juan'], [], ['ana'], [], []];
+    for (var i = 0; i < 8; i++) {
+        var y = 7.6 - i;
+        dsText(b, 2.3, y + 0.5, String(i), '#999999');
+        dsBox(b, 3, y, 1.4, 1, chains[i].length ? '#d9eaf5' : '#ffffff');
+        dsText(b, 3.7, y + 0.5, chains[i].length ? '•' : '∅', '#0072B2');
+        for (var j = 0; j < chains[i].length; j++) {
+            var x = 6.5 + 5.5 * j;
+            var last = j === chains[i].length - 1;
+            dsBox(b, x, y + 0.1, 2.4, 0.8, '#ffffff');
+            dsBox(b, x + 2.4, y + 0.1, 0.8, 0.8, '#d9eaf5');
+            dsText(b, x + 1.2, y + 0.5, chains[i][j]);
+            dsText(b, x + 2.8, y + 0.5, last ? '∅' : '•', '#0072B2');
+            dsArrow(b, [j === 0 ? 3.7 : x - 2.7, y + 0.5], [x, y + 0.5], '#0072B2');
+        }
+    }
+})();
+</script>
+
+<p><br /></p>
+
+<h3 id="direccionamiento-abierto">Direccionamiento abierto</h3>
+
+<p>En el <strong>direccionamiento abierto</strong> (<em>open addressing</em>) no hay listas: todas las entradas viven en el propio <em>array</em>, a
+lo sumo una por cubo. Si el cubo que le corresponde a una clave está ocupado, se prueba con otro siguiendo una
+secuencia fija, y la variante más simple (el <strong>sondeo lineal</strong>, <em>linear probing</em>) prueba sencillamente con el
+siguiente. Buscar consiste en repetir el mismo recorrido hasta encontrar la clave o un cubo vacío.</p>
+
+<div id="hash-abierto" class="jxgbox" style="width:100%; min-height:220px;"></div>
+<script type="text/javascript">
+(function() {
+    var b = JXG.JSXGraph.initBoard('hash-abierto', {boundingbox:[0, 6, 20, 0], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var data = ['', 'eva', 'luis', 'juan', 'pau', 'ana', 'marta', ''];
+    for (var i = 0; i < 8; i++) {
+        dsBox(b, 2 + 2 * i, 1.8, 2, 1.2, data[i] === '' ? '#ffffff' : '#d9eaf5');
+        dsText(b, 3 + 2 * i, 2.4, data[i]);
+        dsText(b, 3 + 2 * i, 1.3, String(i), '#999999');
+    }
+    dsText(b, 7, 5.3, 'marta: cubo 2', '#D55E00');
+    dsArrow(b, [7, 4.9], [7, 3.1], '#D55E00');
+    for (i = 2; i < 6; i++) {
+        dsArrow(b, [3.4 + 2 * i, 3.6], [4.6 + 2 * i, 3.6], '#D55E00');
+    }
+    dsArrow(b, [15, 3.6], [15, 3.1], '#D55E00');
+})();
+</script>
+
+<p><br />
+En la figura, <em>pau</em> encontró ocupado el cubo 3 y acabó en el 4, y <em>marta</em> ha tenido que pasar por los cubos 2, 3, 4 y
+5 antes de encontrar libre el 6. El ejemplo muestra el punto débil del sondeo lineal: las entradas desplazadas forman
+bloques contiguos que alargan las búsquedas de todas las claves que caen en ellos (por eso se usan a menudo secuencias
+que saltan cada vez más lejos, como el sondeo cuadrático). A cambio, todo está en memoria contigua y no hay que seguir
+referencias, que es justo lo que vimos que penalizaba a las listas enlazadas.</p>
+
+<p>Eliminar también es más delicado. Si vaciáramos sin más el cubo de <em>pau</em>, una búsqueda posterior de <em>marta</em> se
+detendría en ese hueco y concluiría que no está. La solución habitual es dejar en el cubo una marca de “eliminado”,
+que las búsquedas saltan y las inserciones pueden reutilizar.</p>
+
+<h2 id="una-tabla-hash-con-encadenamiento">Una tabla hash con encadenamiento</h2>
+
+<p>La implementación con encadenamiento es la más directa. Cada cubo contiene <code class="language-plaintext highlighter-rouge">null</code> o el primer nodo de una lista
+simple cuyos nodos guardan la clave, el valor y la referencia al siguiente:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">HashMap</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Array</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">).</span><span class="nf">fill</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">index</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nf">hash</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="o">%</span> <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">find</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="k">this</span><span class="p">.</span><span class="nf">index</span><span class="p">(</span><span class="nx">key</span><span class="p">)];</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="o">!==</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">get</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span> <span class="p">?</span> <span class="kc">undefined</span> <span class="p">:</span> <span class="nx">node</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">set</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span> <span class="nx">value</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span><span class="p">.</span><span class="nx">value</span> <span class="o">=</span> <span class="nx">value</span><span class="p">;</span>
+            <span class="k">return</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">size</span> <span class="o">===</span> <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nf">resize</span><span class="p">();</span>
+        <span class="p">}</span>
+        <span class="kd">const</span> <span class="nx">i</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">index</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="nx">key</span><span class="p">,</span> <span class="nx">value</span><span class="p">,</span> <span class="na">next</span><span class="p">:</span> <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">i</span><span class="p">]};</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">delete</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">i</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">index</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+        <span class="kd">let</span> <span class="nx">previous</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+        <span class="k">while </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">key</span> <span class="o">!==</span> <span class="nx">key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">previous</span> <span class="o">=</span> <span class="nx">node</span><span class="p">;</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">previous</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">previous</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">size</span><span class="o">--</span><span class="p">;</span>
+        <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">resize</span><span class="p">()</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">old</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">capacity</span> <span class="o">*=</span> <span class="mi">2</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Array</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">).</span><span class="nf">fill</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">node</span> <span class="k">of</span> <span class="nx">old</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">while </span><span class="p">(</span><span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="kd">const</span> <span class="nx">next</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">next</span><span class="p">;</span>
+                <span class="kd">const</span> <span class="nx">i</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">index</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">key</span><span class="p">);</span>
+                <span class="nx">node</span><span class="p">.</span><span class="nx">next</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+                <span class="k">this</span><span class="p">.</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="nx">node</span><span class="p">;</span>
+                <span class="nx">node</span> <span class="o">=</span> <span class="nx">next</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">HashNode</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">(</span><span class="k">public</span> <span class="kt">string</span> <span class="nv">$key</span><span class="p">,</span> <span class="k">public</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">,</span> <span class="k">public</span> <span class="kt">?HashNode</span> <span class="nv">$next</span><span class="p">)</span> <span class="p">{}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">HashMap</span> <span class="p">{</span>
+    <span class="k">private</span> <span class="kt">int</span> <span class="nv">$capacity</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span>
+    <span class="k">private</span> <span class="kt">array</span> <span class="nv">$buckets</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">int</span> <span class="nv">$size</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span> <span class="o">=</span> <span class="nb">array_fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">capacity</span><span class="p">,</span> <span class="kc">null</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="n">index</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">int</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nf">hash33</span><span class="p">(</span><span class="nv">$key</span><span class="p">)</span> <span class="o">%</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">capacity</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="n">find</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">?HashNode</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">index</span><span class="p">(</span><span class="nv">$key</span><span class="p">)];</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">!==</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">get</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">mixed</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">find</span><span class="p">(</span><span class="nv">$key</span><span class="p">)</span><span class="o">?-&gt;</span><span class="n">value</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">set</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">,</span> <span class="kt">mixed</span> <span class="nv">$value</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">find</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">value</span> <span class="o">=</span> <span class="nv">$value</span><span class="p">;</span>
+            <span class="k">return</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span> <span class="o">===</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">capacity</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">resize</span><span class="p">();</span>
+        <span class="p">}</span>
+        <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">index</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">HashNode</span><span class="p">(</span><span class="nv">$key</span><span class="p">,</span> <span class="nv">$value</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$i</span><span class="p">]);</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">++</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">delete</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$key</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">index</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
+        <span class="nv">$previous</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
+        <span class="k">while</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span> <span class="o">!==</span> <span class="nv">$key</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$previous</span> <span class="o">=</span> <span class="nv">$node</span><span class="p">;</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="kc">false</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$previous</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nv">$previous</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">size</span><span class="o">--</span><span class="p">;</span>
+        <span class="k">return</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="n">resize</span><span class="p">():</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$old</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">capacity</span> <span class="o">*=</span> <span class="mi">2</span><span class="p">;</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span> <span class="o">=</span> <span class="nb">array_fill</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">capacity</span><span class="p">,</span> <span class="kc">null</span><span class="p">);</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$old</span> <span class="k">as</span> <span class="nv">$node</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">while</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$next</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+                <span class="nv">$i</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">index</span><span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">key</span><span class="p">);</span>
+                <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">next</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$i</span><span class="p">];</span>
+                <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">buckets</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$node</span><span class="p">;</span>
+                <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$next</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre></figure>
+
+<p>Las claves de esta tabla tienen que ser cadenas porque nuestra función hash sólo sabe tratar cadenas; para admitir
+otros tipos basta con tener una función hash para cada uno.</p>
+
+<h2 id="factor-de-carga-y-redimensionado">Factor de carga y redimensionado</h2>
+
+<p>Lo que determina el rendimiento de una tabla hash es su <strong>factor de carga</strong>, el número de entradas dividido entre el
+número de cubos:</p>
+
+\[\alpha = \frac{n}{m}\]
+
+<p>Con encadenamiento, $\alpha$ es la longitud media de las listas, y por tanto buscar cuesta, de media, $O(1 + \alpha)$:
+calcular el índice y recorrer una lista. Si el número de cubos fuese fijo, las listas crecerían con $n$ y la búsqueda
+volvería a ser $O(n)$. Para que sea $O(1)$ hay que mantener $\alpha$ por debajo de una constante, y eso obliga a
+aumentar el número de cubos a medida que la tabla se llena. Es lo que hace <code class="language-plaintext highlighter-rouge">resize</code> cuando el número de entradas
+alcanza el de cubos ($\alpha = 1$): duplica la capacidad y recoloca todas las entradas, porque el índice de cada clave
+depende de la capacidad.</p>
+
+<p>Recolocar las $n$ entradas cuesta $O(n)$, pero ocurre cada vez que la tabla duplica su tamaño, exactamente igual que
+las copias del <em>array</em> dinámico del <a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a>, y por el mismo
+argumento insertar es $O(1)$ amortizado.</p>
+
+<p>Con direccionamiento abierto el factor de carga es todavía más crítico, porque no puede pasar de 1 (no hay más sitio
+que los cubos) y las secuencias de sondeo se alargan muy deprisa cuando la tabla se acerca a llenarse. Estas tablas
+se redimensionan mucho antes, y es el intercambio de memoria por tiempo que anuncié en el segundo post: una tabla hash
+es rápida porque mantiene una parte de sus cubos vacía.</p>
+
+<p>Todo lo anterior supone que la función hash reparte bien. Para comprobarlo he insertado en la clase <code class="language-plaintext highlighter-rouge">HashMap</code> un
+millón de claves (<code class="language-plaintext highlighter-rouge">user0</code>, <code class="language-plaintext highlighter-rouge">user1</code>… <code class="language-plaintext highlighter-rouge">user999999</code>). La tabla termina con 1.048.576 cubos ($\alpha = 0{,}95$) y he
+contado cómo quedan repartidas, con nuestra función y con otra que se limita a sumar los códigos de los caracteres:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Función hash</th>
+      <th style="text-align: center">Cubos ocupados</th>
+      <th style="text-align: center">Lista más larga</th>
+      <th style="text-align: center">Comparaciones por búsqueda (media)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><em>times 33</em></td>
+      <td style="text-align: center">531.283</td>
+      <td style="text-align: center">9</td>
+      <td style="text-align: center">1,79</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Suma de los caracteres</td>
+      <td style="text-align: center">190</td>
+      <td style="text-align: center">50.412</td>
+      <td style="text-align: center">16.473</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Con <em>times 33</em> la lista más larga tiene 9 nodos y encontrar una clave requiere menos de dos comparaciones de media
+(una función perfectamente uniforme daría $1 + \alpha/2 = 1{,}48$; estas claves, que sólo se diferencian en los
+últimos dígitos, se reparten algo peor). Con la suma, todas las claves con los mismos dígitos en distinto orden
+colisionan, el millón de entradas se amontona en 190 cubos y la “tabla hash” es en realidad un puñado de listas
+enlazadas larguísimas.</p>
+
+<h2 id="costes">Costes</h2>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Operación</th>
+      <th style="text-align: center">Caso medio</th>
+      <th style="text-align: center">Peor caso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Buscar por clave</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar</td>
+      <td style="text-align: center">$O(1)$ amortizado</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Eliminar</td>
+      <td style="text-align: center">$O(1)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Buscar por valor, recorrer</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El peor caso es aquel en el que todas las claves colisionan. Aquí la distinción entre caso medio y peor caso que
+vimos en el segundo post tiene consecuencias prácticas, porque el caso medio depende de una suposición (que la función
+hash reparte bien nuestras claves) que alguien puede querer romper a propósito, como veremos enseguida.</p>
+
+<p>Para hacerse una idea de las constantes, busco 100.000 claves (las cadenas <code class="language-plaintext highlighter-rouge">user0</code>… <code class="language-plaintext highlighter-rouge">user99999</code>, en orden
+aleatorio) en una colección que las contiene todas. La tabla da los nanosegundos por búsqueda en mi máquina (un Apple
+M1 Max, con Node v24.13.1 y PHP 8.5.12 sin JIT; mediana de cinco ejecuciones, tres en la búsqueda lineal de PHP):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">Node v24.13.1</th>
+      <th style="text-align: center">PHP 8.5.12</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Búsqueda lineal (<code class="language-plaintext highlighter-rouge">indexOf</code>, <code class="language-plaintext highlighter-rouge">array_search</code>)</td>
+      <td style="text-align: center">46.670 ns</td>
+      <td style="text-align: center">183.353 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Nuestra clase <code class="language-plaintext highlighter-rouge">HashMap</code></td>
+      <td style="text-align: center">78 ns</td>
+      <td style="text-align: center">443 ns</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Map</code></td>
+      <td style="text-align: center">34 ns</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Objeto (<code class="language-plaintext highlighter-rouge">object[key]</code>)</td>
+      <td style="text-align: center">17 ns</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">array</code> (<code class="language-plaintext highlighter-rouge">$array[$key]</code>)</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">64 ns</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="el-array-de-php">El <code class="language-plaintext highlighter-rouge">array</code> de PHP</h2>
+
+<p>En el <a href="/data-structures/2017/09/24/data-structures-en-js-y-php.html">primer post</a> dije que todos los <code class="language-plaintext highlighter-rouge">array</code> de PHP son, por
+debajo, mapas ordenados. Ahora podemos ver cómo están hechos (las definiciones están en
+<a href="https://github.com/php/php-src/blob/PHP-8.5/Zend/zend_types.h" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">zend_types.h</code></a> y el código en
+<a href="https://github.com/php/php-src/blob/PHP-8.5/Zend/zend_hash.c" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">zend_hash.c</code></a>).</p>
+
+<p>Un <code class="language-plaintext highlighter-rouge">array</code> de PHP es una tabla hash con encadenamiento, pero sin nodos sueltos. Las entradas (que PHP llama
+<code class="language-plaintext highlighter-rouge">Bucket</code>, y que contienen el valor, el hash y la clave) se guardan una detrás de otra, en orden de inserción, en un
+único <em>array</em> contiguo; ese orden es el que sigue <code class="language-plaintext highlighter-rouge">foreach</code>, y es lo que hace que el <code class="language-plaintext highlighter-rouge">array</code> sea un mapa <em>ordenado</em>.
+Junto a él hay un segundo <em>array</em> de enteros, la tabla hash propiamente dicha, en el que cada cubo contiene la
+posición de la primera entrada de su lista. La referencia al siguiente de la lista tampoco es un puntero, sino otra
+posición, guardada en cuatro bytes que sobran dentro de la propia entrada. Se obtiene así el comportamiento del
+encadenamiento con la memoria contigua del direccionamiento abierto.</p>
+
+<p>Algunos detalles más:</p>
+
+<ul>
+  <li>La capacidad mínima es de 8 entradas y se duplica al llenarse: en un <code class="language-plaintext highlighter-rouge">array</code> con claves de tipo cadena que crece,
+<code class="language-plaintext highlighter-rouge">memory_get_usage()</code> da un salto en las inserciones número 9, 17, 33, 65… La tabla de cubos tiene el doble de posiciones que entradas caben.</li>
+  <li>Eliminar una entrada la marca como vacía sin mover las demás. Cuando la tabla se llena, si hay suficientes huecos
+se compacta en lugar de crecer.</li>
+  <li>El hash de una cadena se calcula una sola vez y se guarda en la propia cadena.</li>
+  <li>Para las claves enteras no hay función hash: se usa el propio entero.</li>
+  <li>Si las claves son los enteros $0, 1, 2…$ en orden, es decir, si el <code class="language-plaintext highlighter-rouge">array</code> es una lista, PHP prescinde de la
+tabla hash y guarda sólo los valores (lo llama <em>packed array</em>). Es el “<em>array</em> real” del primer post.</li>
+</ul>
+
+<p>La diferencia entre las dos representaciones se ve en la memoria. Con $2^{20}$ elementos enteros,
+<code class="language-plaintext highlighter-rouge">memory_get_usage()</code> da 16 bytes por elemento para la lista y 40 para el mismo contenido con claves no consecutivas
+o de tipo cadena (32 de la entrada y 8 de sus dos cubos, sin contar las cadenas).</p>
+
+<p>Que las claves enteras se usen directamente como hash permite provocar el peor caso a voluntad. El cubo de una clave
+entera sale de sus bits más bajos, de modo que todos los múltiplos de una potencia de 2 suficientemente grande caen en
+el mismo cubo:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$n</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">16</span><span class="p">;</span>                <span class="c1">// 65.536 elementos</span>
+
+<span class="k">foreach</span> <span class="p">([</span><span class="s1">'consecutivas'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'múltiplos de 2^17'</span> <span class="o">=&gt;</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">17</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$name</span> <span class="o">=&gt;</span> <span class="nv">$step</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$start</span> <span class="o">=</span> <span class="nb">hrtime</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+    <span class="nv">$array</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nv">$i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nv">$i</span> <span class="o">&lt;</span> <span class="nv">$n</span><span class="p">;</span> <span class="nv">$i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$array</span><span class="p">[</span><span class="nv">$i</span> <span class="o">*</span> <span class="nv">$step</span><span class="p">]</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="k">echo</span> <span class="nv">$name</span><span class="p">,</span> <span class="s1">': '</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="nb">hrtime</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span> <span class="o">-</span> <span class="nv">$start</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1</span><span class="n">e6</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">" ms</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// consecutivas: 1.3 ms</span>
+<span class="c1">// múltiplos de 2^17: 4244.6 ms</span></code></pre></figure>
+
+<p>Las mismas 65.536 inserciones tardan unas 3.000 veces más, porque cada una recorre una lista que contiene todas las
+anteriores: $O(n^2)$ en total. Con cadenas se puede hacer lo mismo buscando claves cuyo hash coincida, y en 2011 se
+mostró que bastaba enviar a un servidor una petición con decenas de miles de parámetros elegidos así para tenerlo
+ocupado durante minutos (el ataque se conoce como <em>hash flooding</em> o <em>HashDoS</em>). La defensa de PHP es limitar el número
+de parámetros que acepta una petición (<code class="language-plaintext highlighter-rouge">max_input_vars</code>). Otros lenguajes mezclan en la función hash un valor
+aleatorio distinto en cada ejecución, de modo que las colisiones no se puedan calcular de antemano.</p>
+
+<h2 id="map-set-y-los-objetos-de-js"><code class="language-plaintext highlighter-rouge">Map</code>, <code class="language-plaintext highlighter-rouge">Set</code> y los objetos de JS</h2>
+
+<p>V8 tiene varias tablas hash distintas.</p>
+
+<p><code class="language-plaintext highlighter-rouge">Map</code> y <code class="language-plaintext highlighter-rouge">Set</code> son, igual que el <code class="language-plaintext highlighter-rouge">array</code> de PHP, tablas hash con encadenamiento que conservan el orden de inserción, y
+con el mismo diseño: las entradas están en un <em>array</em> en el orden en que se insertaron y cada una guarda la posición
+de la siguiente de su cubo (el código,
+<a href="https://github.com/v8/v8/blob/main/src/objects/ordered-hash-table.h" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">ordered-hash-table.h</code></a>, cita como origen las
+<em>deterministic hash tables</em> de Tyler Close). Su factor de carga máximo es 2, es decir, hay la mitad de cubos que de
+entradas caben. En mis medidas un <code class="language-plaintext highlighter-rouge">Map</code> con $2^{20}$ entradas ocupa 28 bytes por entrada y un <code class="language-plaintext highlighter-rouge">Set</code> 20, sin contar
+las claves ni los valores.</p>
+
+<p>Las claves de un <code class="language-plaintext highlighter-rouge">Map</code> pueden ser objetos, y un objeto no tiene un contenido estable del que calcular un hash. V8
+lo resuelve asignando a cada objeto que se usa como clave un número aleatorio, que guarda en el propio objeto (lo
+cuenta en <a href="https://v8.dev/blog/hash-code" target="_blank" rel="noopener noreferrer">este artículo</a>).</p>
+
+<p>Los objetos son un caso aparte. Un objeto con unas pocas propiedades conocidas no es una tabla hash: V8 guarda sus
+valores en posiciones fijas y describe en una estructura compartida (la <em>hidden class</em>) qué propiedad hay en cada
+posición, que es lo que explicaba el <a href="https://v8.dev/blog/fast-properties" target="_blank" rel="noopener noreferrer">artículo</a> que enlacé en el primer post.
+Pero cuando un objeto se usa como diccionario, V8 lo pasa a lo que llama <em>dictionary mode</em>, en el que sus propiedades
+sí se guardan en una tabla hash, esta vez de direccionamiento abierto con sondeo cuadrático (en
+<a href="https://github.com/v8/v8/blob/main/src/objects/hash-table.h" target="_blank" rel="noopener noreferrer"><code class="language-plaintext highlighter-rouge">hash-table.h</code></a>). Se puede observar con una función
+interna de V8, que Node expone con la opción <code class="language-plaintext highlighter-rouge">--allow-natives-syntax</code>:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">point</span> <span class="o">=</span> <span class="p">{</span><span class="na">x</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="na">y</span><span class="p">:</span> <span class="mi">2</span><span class="p">};</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="o">%</span><span class="nc">HasFastProperties</span><span class="p">(</span><span class="nx">point</span><span class="p">));</span>   <span class="c1">// true</span>
+
+<span class="k">delete</span> <span class="nx">point</span><span class="p">.</span><span class="nx">x</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="o">%</span><span class="nc">HasFastProperties</span><span class="p">(</span><span class="nx">point</span><span class="p">));</span>   <span class="c1">// false</span>
+
+<span class="kd">const</span> <span class="nx">big</span> <span class="o">=</span> <span class="p">{};</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">200</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">big</span><span class="p">[</span><span class="dl">'</span><span class="s1">key</span><span class="dl">'</span> <span class="o">+</span> <span class="nx">i</span><span class="p">]</span> <span class="o">=</span> <span class="nx">i</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="o">%</span><span class="nc">HasFastProperties</span><span class="p">(</span><span class="nx">big</span><span class="p">));</span>     <span class="c1">// false</span></code></pre></figure>
+
+<p>Así pues, en JS un objeto sirve como tabla hash (y en la tabla de más arriba es incluso más rápido que <code class="language-plaintext highlighter-rouge">Map</code> buscando
+cadenas), pero <code class="language-plaintext highlighter-rouge">Map</code> es la estructura pensada para ello: admite claves de cualquier tipo, conserva el orden de
+inserción para todas ellas (un objeto coloca primero las claves que parecen enteros, en orden numérico) y no mezcla
+nuestras claves con las propiedades heredadas del prototipo.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Una tabla hash es un <em>array</em> de cubos más una función hash que convierte cada clave en un índice. Buscar, insertar
+y eliminar por clave son $O(1)$ de media.</li>
+  <li>Las colisiones son inevitables. Se resuelven con encadenamiento (una lista por cubo) o con direccionamiento abierto
+(probar con otros cubos del mismo <em>array</em>).</li>
+  <li>El factor de carga $\alpha = n/m$ determina el rendimiento. Para mantenerlo acotado la tabla duplica su número de
+cubos y recoloca las entradas, lo que hace que insertar sea $O(1)$ amortizado.</li>
+  <li>El peor caso es $O(n)$, cuando todas las claves colisionan, y depende de la calidad de la función hash.</li>
+  <li>El <code class="language-plaintext highlighter-rouge">array</code> de PHP y los <code class="language-plaintext highlighter-rouge">Map</code> y <code class="language-plaintext highlighter-rouge">Set</code> de JS son tablas hash con encadenamiento que guardan las entradas en un
+<em>array</em> en orden de inserción. Una lista de PHP (<em>packed array</em>) y un objeto de JS con pocas propiedades fijas no
+son tablas hash.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures VI</em>, veremos los conjuntos y los mapas: dos tipos abstractos, como la pila y la
+cola, que se suelen implementar sobre una tabla hash, y qué cambia cuando necesitamos que sus claves estén ordenadas.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

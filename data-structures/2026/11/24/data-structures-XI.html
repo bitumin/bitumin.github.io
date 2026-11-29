@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Data structures XI: Tries | Mitxel Moriana</title>
+  <meta name="description" content="Tries (árboles de prefijos) en JavaScript y PHP: búsqueda por prefijo, coste en tiempo y en memoria, árboles radix y comparación con una tabla hash y un array ordenado.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/data-structures/2026/11/24/data-structures-XI.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Data structures XI: Tries">
+  <meta property="og:description" content="Tries (árboles de prefijos) en JavaScript y PHP: búsqueda por prefijo, coste en tiempo y en memoria, árboles radix y comparación con una tabla hash y un array ordenado.">
+  <meta property="og:url" content="https://bitumin.github.io/data-structures/2026/11/24/data-structures-XI.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-24T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/data-structures-1.jpg">
+  
+  <meta name="twitter:title" content="Data structures XI: Tries">
+  <meta name="twitter:description" content="Tries (árboles de prefijos) en JavaScript y PHP: búsqueda por prefijo, coste en tiempo y en memoria, árboles radix y comparación con una tabla hash y un array ordenado.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Data structures XI: Tries",
+    "description": "Tries (árboles de prefijos) en JavaScript y PHP: búsqueda por prefijo, coste en tiempo y en memoria, árboles radix y comparación con una tabla hash y un array ordenado.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-24T00:00:00+01:00",
+    "dateModified": "2026-11-24T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/data-structures/2026/11/24/data-structures-XI.html",
+    "url": "https://bitumin.github.io/data-structures/2026/11/24/data-structures-XI.html",
+    "image": "https://bitumin.github.io/headers/data-structures-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/data-structures-1.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Data structures XI
+            
+            <br><span class="post-subtitle">Tries</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-24T00:00:00+01:00" itemprop="datePublished">24 de noviembre de 2026</time> · Programación</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="buscar-por-el-principio-de-la-clave">Buscar por el principio de la clave</h2>
+
+<p>Una <a href="/data-structures/2026/11/02/data-structures-V.html">tabla hash</a> responde muy deprisa a la pregunta “¿está esta clave?”, pero sólo a esa. La
+función hash reparte las claves por la tabla sin ningún orden, de modo que dos claves que empiezan igual acaban en
+posiciones que no tienen nada que ver, y preguntas como “¿qué claves empiezan por <code class="language-plaintext highlighter-rouge">inter</code>?” obligan a recorrerlas
+todas. Es la pregunta que hace un campo de búsqueda con autocompletado cada vez que el usuario teclea una letra.</p>
+
+<p>Un <strong>trie</strong>, o árbol de prefijos, es una estructura pensada para esa clase de preguntas. (El nombre viene de
+<em>retrieval</em>, “recuperación”; para los curiosos, la historia está en <a href="https://en.wikipedia.org/wiki/Trie" target="_blank" rel="noopener noreferrer">Trie</a>.) Usaré la
+notación del <a href="/data-structures/2026/10/21/data-structures-II.html">segundo post</a>, con una particularidad: aquí el coste
+dependerá sobre todo de la longitud de la clave, a la que llamaré $L$, y no del número $n$ de claves guardadas.</p>
+
+<h2 id="el-trie">El trie</h2>
+
+<p>Un trie es un árbol en el que las claves no están guardadas en los nodos, sino en los caminos. De cada nodo sale
+una rama por cada carácter con el que puede continuar una clave, y cada nodo representa el prefijo que se forma
+leyendo los caracteres desde la raíz hasta él. Como una clave puede ser prefijo de otra (<code class="language-plaintext highlighter-rouge">sol</code> y <code class="language-plaintext highlighter-rouge">sola</code>), cada nodo
+lleva además una marca que dice si en él termina una clave.</p>
+
+<p>Este es el trie con las palabras <code class="language-plaintext highlighter-rouge">casa</code>, <code class="language-plaintext highlighter-rouge">caso</code>, <code class="language-plaintext highlighter-rouge">casco</code>, <code class="language-plaintext highlighter-rouge">cama</code>, <code class="language-plaintext highlighter-rouge">sol</code>, <code class="language-plaintext highlighter-rouge">sola</code> y <code class="language-plaintext highlighter-rouge">sal</code>. Los nodos oscuros son los
+que tienen la marca de fin de palabra:</p>
+
+<div id="trie-simple" class="jxgbox" style="width:100%; min-height:380px;"></div>
+<script type="text/javascript">
+var trNode = function(b, x, y, label, isWord, w) {
+    w = w || 0.32;
+    b.create('polygon', [[x - w, y - 0.3], [x + w, y - 0.3], [x + w, y + 0.3], [x - w, y + 0.3]],
+             {fillColor: isWord ? '#0072B2' : '#ffffff', fillOpacity:1, fixed:true, highlight:false, hasInnerPoints:false,
+              borders:{strokeColor:'#555555', strokeWidth:1.5, fixed:true, highlight:false}, vertices:{visible:false, fixed:true}});
+    b.create('text', [x, y, label], {fontSize:15, color: isWord ? '#ffffff' : '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
+};
+var trEdge = function(b, from, to) {
+    b.create('segment', [[from[0], from[1] - 0.3], [to[0], to[1] + 0.3]], {strokeColor:'#888888', strokeWidth:1.5, fixed:true, highlight:false});
+};
+// [x, nivel, etiqueta, fin de palabra, índice del padre]
+var trDraw = function(id, nodes, box, width) {
+    var b = JXG.JSXGraph.initBoard(id, {boundingbox:box, axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    for (var i = 1; i < nodes.length; i++) {
+        trEdge(b, [nodes[nodes[i][4]][0], -nodes[nodes[i][4]][1]], [nodes[i][0], -nodes[i][1]]);
+    }
+    for (var j = 0; j < nodes.length; j++) {
+        trNode(b, nodes[j][0], -nodes[j][1], nodes[j][2], nodes[j][3], width);
+    }
+    return b;
+};
+trDraw('trie-simple', [
+    [3, 0, '', false, 0],
+    [1.5, 1, 'c', false, 0], [1.5, 2, 'a', false, 1], [1, 3, 's', false, 2], [0, 4, 'a', true, 3], [1, 4, 'o', true, 3],
+    [2, 4, 'c', false, 3], [2, 5, 'o', true, 6], [3, 3, 'm', false, 2], [3, 4, 'a', true, 8],
+    [4.5, 1, 's', false, 0], [4, 2, 'o', false, 10], [4, 3, 'l', true, 11], [4, 4, 'a', true, 12],
+    [5, 2, 'a', false, 10], [5, 3, 'l', true, 14]
+], [-0.8, 0.6, 5.8, -5.6]);
+</script>
+
+<p><br />
+Son 7 palabras con 27 caracteres en total, y el trie tiene 16 nodos contando la raíz: los prefijos comunes (<code class="language-plaintext highlighter-rouge">ca</code>,
+<code class="language-plaintext highlighter-rouge">cas</code>, <code class="language-plaintext highlighter-rouge">s</code>, <code class="language-plaintext highlighter-rouge">so</code>) se guardan una sola vez. Para saber si <code class="language-plaintext highlighter-rouge">caso</code> está, bajamos desde la raíz por <code class="language-plaintext highlighter-rouge">c</code>, <code class="language-plaintext highlighter-rouge">a</code>, <code class="language-plaintext highlighter-rouge">s</code>, <code class="language-plaintext highlighter-rouge">o</code> y
+miramos la marca del nodo al que llegamos. Para saber qué palabras empiezan por <code class="language-plaintext highlighter-rouge">cas</code>, bajamos por <code class="language-plaintext highlighter-rouge">c</code>, <code class="language-plaintext highlighter-rouge">a</code>, <code class="language-plaintext highlighter-rouge">s</code> y
+recorremos todo lo que cuelga de ese nodo. <code class="language-plaintext highlighter-rouge">cas</code> no es una palabra del trie, aunque su nodo exista: no tiene la
+marca.</p>
+
+<h2 id="implementación">Implementación</h2>
+
+<p>Cada nodo necesita la marca y una forma de llegar a sus hijos a partir de un carácter. Lo más sencillo es guardar
+los hijos en el diccionario que cada lenguaje trae de serie, un <code class="language-plaintext highlighter-rouge">Map</code> en JS y un <code class="language-plaintext highlighter-rouge">array</code> en PHP. En JS:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">class</span> <span class="nc">TrieNode</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">children</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Map</span><span class="p">();</span>   <span class="c1">// carácter -&gt; nodo hijo</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">isWord</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>         <span class="c1">// ¿termina aquí alguna palabra?</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Trie</span> <span class="p">{</span>
+    <span class="nf">constructor</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="nx">root</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">TrieNode</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="nf">insert</span><span class="p">(</span><span class="nx">word</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">;</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">char</span> <span class="k">of</span> <span class="nx">word</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="nx">char</span><span class="p">))</span> <span class="p">{</span>
+                <span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">char</span><span class="p">,</span> <span class="k">new</span> <span class="nc">TrieNode</span><span class="p">());</span>
+            <span class="p">}</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">char</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="nx">node</span><span class="p">.</span><span class="nx">isWord</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// el nodo en el que termina el prefijo, o null si ninguna palabra empieza así</span>
+    <span class="nf">find</span><span class="p">(</span><span class="nx">prefix</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">;</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">char</span> <span class="k">of</span> <span class="nx">prefix</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">char</span><span class="p">);</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">undefined</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">node</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="nf">has</span><span class="p">(</span><span class="nx">word</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span><span class="nx">word</span><span class="p">);</span>
+        <span class="k">return</span> <span class="nx">node</span> <span class="o">!==</span> <span class="kc">null</span> <span class="o">&amp;&amp;</span> <span class="nx">node</span><span class="p">.</span><span class="nx">isWord</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// hasta `limit` palabras que empiezan por el prefijo</span>
+    <span class="nf">startingWith</span><span class="p">(</span><span class="nx">prefix</span><span class="p">,</span> <span class="nx">limit</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="nx">words</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="kd">const</span> <span class="nx">collect</span> <span class="o">=</span> <span class="p">(</span><span class="nx">node</span><span class="p">,</span> <span class="nx">word</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">words</span><span class="p">.</span><span class="nx">length</span> <span class="o">===</span> <span class="nx">limit</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">isWord</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">words</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="nx">word</span><span class="p">);</span>
+            <span class="p">}</span>
+            <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="p">[</span><span class="nx">char</span><span class="p">,</span> <span class="nx">child</span><span class="p">]</span> <span class="k">of</span> <span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nf">collect</span><span class="p">(</span><span class="nx">child</span><span class="p">,</span> <span class="nx">word</span> <span class="o">+</span> <span class="nx">char</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">};</span>
+        <span class="kd">const</span> <span class="nx">start</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nf">find</span><span class="p">(</span><span class="nx">prefix</span><span class="p">);</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">start</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nf">collect</span><span class="p">(</span><span class="nx">start</span><span class="p">,</span> <span class="nx">prefix</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">words</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// la palabra más larga del trie que es prefijo del texto</span>
+    <span class="nf">longestPrefixOf</span><span class="p">(</span><span class="nx">text</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">let</span> <span class="nx">node</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">root</span><span class="p">;</span>
+        <span class="kd">let</span> <span class="nx">longest</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="kd">let</span> <span class="nx">read</span> <span class="o">=</span> <span class="dl">''</span><span class="p">;</span>
+        <span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">char</span> <span class="k">of</span> <span class="nx">text</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">node</span> <span class="o">=</span> <span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nx">char</span><span class="p">);</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span> <span class="o">===</span> <span class="kc">undefined</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nx">read</span> <span class="o">+=</span> <span class="nx">char</span><span class="p">;</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">isWord</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nx">longest</span> <span class="o">=</span> <span class="nx">read</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nx">longest</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span> <span class="nx">trie</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Trie</span><span class="p">();</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">word</span> <span class="k">of</span> <span class="p">[</span><span class="dl">'</span><span class="s1">casa</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">caso</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">casco</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">cama</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">sol</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">sola</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">sal</span><span class="dl">'</span><span class="p">])</span> <span class="p">{</span>
+    <span class="nx">trie</span><span class="p">.</span><span class="nf">insert</span><span class="p">(</span><span class="nx">word</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">trie</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="dl">'</span><span class="s1">caso</span><span class="dl">'</span><span class="p">));</span>           <span class="c1">// true</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">trie</span><span class="p">.</span><span class="nf">has</span><span class="p">(</span><span class="dl">'</span><span class="s1">cas</span><span class="dl">'</span><span class="p">));</span>            <span class="c1">// false</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">trie</span><span class="p">.</span><span class="nf">startingWith</span><span class="p">(</span><span class="dl">'</span><span class="s1">cas</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// [ 'casa', 'caso', 'casco' ]</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">trie</span><span class="p">.</span><span class="nf">startingWith</span><span class="p">(</span><span class="dl">'</span><span class="s1">so</span><span class="dl">'</span><span class="p">));</span>    <span class="c1">// [ 'sol', 'sola' ]</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">trie</span><span class="p">.</span><span class="nf">startingWith</span><span class="p">(</span><span class="dl">'</span><span class="s1">x</span><span class="dl">'</span><span class="p">));</span>     <span class="c1">// []</span></code></pre></figure>
+
+<p>Y en PHP:</p>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="kd">class</span> <span class="nc">TrieNode</span> <span class="p">{</span>
+    <span class="cd">/** @var TrieNode[] carácter =&gt; nodo hijo */</span>
+    <span class="k">public</span> <span class="kt">array</span> <span class="nv">$children</span> <span class="o">=</span> <span class="p">[];</span>
+    <span class="k">public</span> <span class="kt">bool</span> <span class="nv">$isWord</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>   <span class="c1">// ¿termina aquí alguna palabra?</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Trie</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="kt">TrieNode</span> <span class="nv">$root</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">__construct</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">TrieNode</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">insert</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$word</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">;</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nb">mb_str_split</span><span class="p">(</span><span class="nv">$word</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$char</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">children</span><span class="p">[</span><span class="nv">$char</span><span class="p">]</span> <span class="o">??=</span> <span class="k">new</span> <span class="nc">TrieNode</span><span class="p">();</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">children</span><span class="p">[</span><span class="nv">$char</span><span class="p">];</span>
+        <span class="p">}</span>
+        <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">isWord</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// el nodo en el que termina el prefijo, o null si ninguna palabra empieza así</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">find</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$prefix</span><span class="p">):</span> <span class="kt">?TrieNode</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">;</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nb">mb_str_split</span><span class="p">(</span><span class="nv">$prefix</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$char</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">children</span><span class="p">[</span><span class="nv">$char</span><span class="p">]</span> <span class="o">??</span> <span class="kc">null</span><span class="p">;</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="kc">null</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$node</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="n">has</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$word</span><span class="p">):</span> <span class="kt">bool</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">find</span><span class="p">(</span><span class="nv">$word</span><span class="p">)</span><span class="o">?-&gt;</span><span class="n">isWord</span> <span class="o">??</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// hasta $limit palabras que empiezan por el prefijo</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">startingWith</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$prefix</span><span class="p">,</span> <span class="kt">int</span> <span class="nv">$limit</span> <span class="o">=</span> <span class="mi">10</span><span class="p">):</span> <span class="kt">array</span> <span class="p">{</span>
+        <span class="nv">$words</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="nv">$collect</span> <span class="o">=</span> <span class="k">function</span> <span class="p">(</span><span class="kt">TrieNode</span> <span class="nv">$node</span><span class="p">,</span> <span class="kt">string</span> <span class="nv">$word</span><span class="p">)</span> <span class="k">use</span> <span class="p">(</span><span class="o">&amp;</span><span class="nv">$collect</span><span class="p">,</span> <span class="o">&amp;</span><span class="nv">$words</span><span class="p">,</span> <span class="nv">$limit</span><span class="p">):</span> <span class="kt">void</span> <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nb">count</span><span class="p">(</span><span class="nv">$words</span><span class="p">)</span> <span class="o">===</span> <span class="nv">$limit</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">isWord</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$words</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$word</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="k">foreach</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">children</span> <span class="k">as</span> <span class="nv">$char</span> <span class="o">=&gt;</span> <span class="nv">$child</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$collect</span><span class="p">(</span><span class="nv">$child</span><span class="p">,</span> <span class="nv">$word</span> <span class="mf">.</span> <span class="nv">$char</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">};</span>
+        <span class="nv">$start</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="nf">find</span><span class="p">(</span><span class="nv">$prefix</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$start</span> <span class="o">!==</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$collect</span><span class="p">(</span><span class="nv">$start</span><span class="p">,</span> <span class="nv">$prefix</span><span class="p">);</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$words</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// la palabra más larga del trie que es prefijo del texto</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="n">longestPrefixOf</span><span class="p">(</span><span class="kt">string</span> <span class="nv">$text</span><span class="p">):</span> <span class="kt">?string</span> <span class="p">{</span>
+        <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="n">root</span><span class="p">;</span>
+        <span class="nv">$longest</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>
+        <span class="nv">$read</span> <span class="o">=</span> <span class="s1">''</span><span class="p">;</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nb">mb_str_split</span><span class="p">(</span><span class="nv">$text</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$char</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$node</span> <span class="o">=</span> <span class="nv">$node</span><span class="o">-&gt;</span><span class="n">children</span><span class="p">[</span><span class="nv">$char</span><span class="p">]</span> <span class="o">??</span> <span class="kc">null</span><span class="p">;</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span> <span class="o">===</span> <span class="kc">null</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">break</span><span class="p">;</span>
+            <span class="p">}</span>
+            <span class="nv">$read</span> <span class="mf">.</span><span class="o">=</span> <span class="nv">$char</span><span class="p">;</span>
+            <span class="k">if</span> <span class="p">(</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="n">isWord</span><span class="p">)</span> <span class="p">{</span>
+                <span class="nv">$longest</span> <span class="o">=</span> <span class="nv">$read</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="k">return</span> <span class="nv">$longest</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nv">$trie</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Trie</span><span class="p">();</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="s1">'casa'</span><span class="p">,</span> <span class="s1">'caso'</span><span class="p">,</span> <span class="s1">'casco'</span><span class="p">,</span> <span class="s1">'cama'</span><span class="p">,</span> <span class="s1">'sol'</span><span class="p">,</span> <span class="s1">'sola'</span><span class="p">,</span> <span class="s1">'sal'</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$word</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$trie</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="nv">$word</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$trie</span><span class="o">-&gt;</span><span class="nf">has</span><span class="p">(</span><span class="s1">'caso'</span><span class="p">));</span>                  <span class="c1">// bool(true)</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$trie</span><span class="o">-&gt;</span><span class="nf">has</span><span class="p">(</span><span class="s1">'cas'</span><span class="p">));</span>                   <span class="c1">// bool(false)</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nv">$trie</span><span class="o">-&gt;</span><span class="nf">startingWith</span><span class="p">(</span><span class="s1">'cas'</span><span class="p">));</span>  <span class="c1">// ["casa","caso","casco"]</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nv">$trie</span><span class="o">-&gt;</span><span class="nf">startingWith</span><span class="p">(</span><span class="s1">'so'</span><span class="p">));</span>   <span class="c1">// ["sol","sola"]</span>
+<span class="k">echo</span> <span class="nb">json_encode</span><span class="p">(</span><span class="nv">$trie</span><span class="o">-&gt;</span><span class="nf">startingWith</span><span class="p">(</span><span class="s1">'x'</span><span class="p">));</span>    <span class="c1">// []</span></code></pre></figure>
+
+<p>Algunas notas:</p>
+
+<ul>
+  <li>Tanto <code class="language-plaintext highlighter-rouge">for...of</code> sobre un <em>string</em> en JS como <code class="language-plaintext highlighter-rouge">mb_str_split</code> en PHP recorren caracteres completos y no bytes, de
+modo que una <code class="language-plaintext highlighter-rouge">ñ</code> o una vocal acentuada ocupan un solo nivel del árbol.</li>
+  <li><code class="language-plaintext highlighter-rouge">Map</code> y el <code class="language-plaintext highlighter-rouge">array</code> de PHP conservan el orden de inserción, así que <code class="language-plaintext highlighter-rouge">startingWith</code> devuelve las palabras en el orden
+en que se insertaron sus ramas (por eso <code class="language-plaintext highlighter-rouge">casco</code> sale después de <code class="language-plaintext highlighter-rouge">caso</code>). Para obtenerlas en orden alfabético hay
+que insertar las palabras ya ordenadas o recorrer los hijos de cada nodo por orden de clave.</li>
+  <li>Para eliminar una palabra basta quitar la marca de su nodo. Si además el nodo se ha quedado sin hijos, se puede
+borrar, y con él los antepasados que hayan quedado sin hijos y sin marca.</li>
+  <li><code class="language-plaintext highlighter-rouge">longestPrefixOf</code> la usaremos más abajo.</li>
+</ul>
+
+<h2 id="costes">Costes</h2>
+
+<p>Insertar una clave, buscarla o localizar el nodo de un prefijo consiste en bajar un nivel por carácter, y cada
+bajada es una consulta a un diccionario pequeño, $O(1)$. Por tanto las tres operaciones cuestan $O(L)$, y en la
+expresión no aparece $n$: da igual que el trie tenga cien palabras o cien millones.</p>
+
+<p>Dicho así parece mejor que una tabla hash, pero no lo es. El $O(1)$ de media que le dimos a la tabla hash da por hecho
+que calcular el hash de la clave y compararla con la que hay guardada son operaciones de coste fijo, y con claves
+de texto ninguna de las dos lo es: ambas leen la clave entera, $O(L)$. Para la búsqueda exacta las dos estructuras
+son $O(L)$, y la tabla hash gana por la constante, porque lee $L$ caracteres seguidos en memoria mientras que el
+trie salta $L$ veces de un nodo a otro (lo que vimos en el segundo post sobre la localidad).</p>
+
+<p>Donde el trie es distinto es en las búsquedas por prefijo. La tabla compara las tres estructuras que podríamos usar
+para un diccionario de $n$ palabras; $k$ es el número de resultados que se quieren recoger:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Operación</th>
+      <th style="text-align: center">Tabla hash</th>
+      <th style="text-align: center"><em>Array</em> ordenado</th>
+      <th style="text-align: center">Trie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Buscar una clave</td>
+      <td style="text-align: center">$O(L)$</td>
+      <td style="text-align: center">$O(L \log n)$</td>
+      <td style="text-align: center">$O(L)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Insertar o eliminar una clave</td>
+      <td style="text-align: center">$O(L)$ amortizado</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(L)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Claves que empiezan por un prefijo</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(L \log n + k)$</td>
+      <td style="text-align: center">$O(L + \text{nodos visitados})$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Prefijo más largo de un texto</td>
+      <td style="text-align: center">$O(L^2)$</td>
+      <td style="text-align: center">$O(L^2 \log n)$</td>
+      <td style="text-align: center">$O(L)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recorrer en orden</td>
+      <td style="text-align: center">$O(n \log n)$</td>
+      <td style="text-align: center">$O(n)$</td>
+      <td style="text-align: center">$O(\text{nodos})$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El <em>array</em> ordenado es el competidor del que casi nunca se habla. Con la búsqueda binaria del segundo post se
+localiza la primera palabra que empieza por el prefijo, y todas las demás están a continuación, en posiciones
+contiguas. Lo que no puede hacer es insertar barato: cada inserción desplaza, en promedio, la mitad del <em>array</em>.</p>
+
+<p>Para poner cifras, he cargado en las tres estructuras la lista de palabras que trae macOS en
+<code class="language-plaintext highlighter-rouge">/usr/share/dict/words</code> (en inglés; pasadas a minúsculas y sin repeticiones son 234.456 palabras y 2.248.668
+caracteres) y he contado operaciones para el prefijo <code class="language-plaintext highlighter-rouge">inter</code>, por el que empiezan 1.184 palabras:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: center">Tabla hash</th>
+      <th style="text-align: center"><em>Array</em> ordenado</th>
+      <th style="text-align: center">Trie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Localizar el prefijo</td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center">18 comparaciones de <em>strings</em></td>
+      <td style="text-align: center">5 saltos de nodo</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recoger las 10 primeras</td>
+      <td style="text-align: center">234.456 claves examinadas</td>
+      <td style="text-align: center">10 lecturas contiguas</td>
+      <td style="text-align: center">41 nodos visitados</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Recogerlas todas (1.184)</td>
+      <td style="text-align: center">234.456 claves examinadas</td>
+      <td style="text-align: center">1.184 lecturas contiguas</td>
+      <td style="text-align: center">4.496 nodos visitados</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(En la tabla hash hay que examinar todas las claves incluso para dar sólo diez resultados si se quieren los diez
+primeros por orden alfabético.) Nótese la última fila: para recoger todas las palabras de un prefijo el trie visita
+todos los nodos que cuelgan de él, y son casi cuatro por palabra.</p>
+
+<h2 id="lo-que-ocupa">Lo que ocupa</h2>
+
+<p>El trie comparte los prefijos, y de ahí se suele deducir que ahorra memoria. Con texto corriente y nodos como los
+nuestros ocurre lo contrario. La lista de palabras tiene 2.248.668 caracteres y el trie, 758.897 nodos: compartir
+prefijos ha ahorrado dos de cada tres caracteres. Pero cada nodo es un objeto con su propio diccionario de hijos, y
+eso ocupa mucho más que un carácter:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">Bytes por palabra</th>
+      <th style="text-align: center">Node v24.13.1</th>
+      <th style="text-align: center">PHP 8.5.12</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><em>Array</em> de <em>strings</em></td>
+      <td style="text-align: center">42</td>
+      <td style="text-align: center">63</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Tabla hash (<code class="language-plaintext highlighter-rouge">Set</code> / claves de un <code class="language-plaintext highlighter-rouge">array</code>)</td>
+      <td style="text-align: center">57</td>
+      <td style="text-align: center">83</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Trie</td>
+      <td style="text-align: center">734</td>
+      <td style="text-align: center">1.314</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Son medidas de la memoria ocupada antes y después de construir cada estructura (<code class="language-plaintext highlighter-rouge">process.memoryUsage().heapUsed</code>
+tras forzar la recolección de basura en Node, <code class="language-plaintext highlighter-rouge">memory_get_usage()</code> en PHP). El trie ocupa 172 MB en Node y 308 MB
+en PHP, entre 13 y 16 veces más que la tabla hash con las mismas palabras: cada nodo cuesta 227 bytes en Node y 406
+en PHP, y hay 3,2 nodos por palabra.</p>
+
+<p>Se puede reducir bastante con nodos más austeros (por ejemplo, guardando todos los nodos en <em>arrays</em> numéricos
+en lugar de crear un objeto por nodo), pero el orden de magnitud explica por qué, para un diccionario que no
+cambia, un <em>array</em> ordenado suele ser mejor opción que un trie.</p>
+
+<h2 id="comprimir-los-caminos-el-árbol-radix">Comprimir los caminos: el árbol radix</h2>
+
+<p>En el trie de la lista de palabras, 444.418 de los 758.897 nodos tienen un solo hijo y no terminan ninguna palabra:
+son eslabones de una cadena en la que no se decide nada. Un <strong>árbol radix</strong> (o trie comprimido; el
+<a href="https://en.wikipedia.org/wiki/Radix_tree" target="_blank" rel="noopener noreferrer">árbol Patricia</a> es su versión para claves binarias) funde cada una de
+esas cadenas en un solo nodo, cuya etiqueta pasa a ser un trozo de la clave en lugar de un carácter. El trie de
+nuestras siete palabras queda así, con 11 nodos en lugar de 16:</p>
+
+<div id="trie-radix" class="jxgbox" style="width:100%; min-height:260px;"></div>
+<script type="text/javascript">
+trDraw('trie-radix', [
+    [3, 0, '', false, 0],
+    [1.5, 1, 'ca', false, 0], [1, 2, 's', false, 1], [0, 3, 'a', true, 2], [1, 3, 'o', true, 2], [2, 3, 'co', true, 2],
+    [3, 2, 'ma', true, 1],
+    [4.5, 1, 's', false, 0], [4, 2, 'ol', true, 7], [4, 3, 'a', true, 8], [5, 2, 'al', true, 7]
+], [-0.8, 0.6, 5.8, -3.6], 0.38);
+</script>
+
+<p><br />
+Con la lista de palabras, el árbol radix tendría 314.479 nodos en lugar de 758.897, el $41\ \%$. Los costes en
+notación O son los mismos (en cada nodo se compara un trozo de la clave en lugar de un carácter, y en total se
+siguen leyendo $L$ caracteres), pero hay menos nodos que guardar y menos saltos que dar. A cambio, insertar se
+complica: cuando una clave nueva se separa de una etiqueta por la mitad, hay que partir ese nodo en dos. Casi todos
+los tries que se usan en sistemas reales son de este tipo.</p>
+
+<h2 id="el-prefijo-más-largo">El prefijo más largo</h2>
+
+<p>Hay una pregunta para la que el trie no tiene competidor: dado un texto, ¿cuál es la clave más larga que es prefijo
+suyo? Es lo que hace una centralita con un número de teléfono para decidir a qué país pertenece. Los prefijos
+internacionales no tienen todos la misma longitud, y unos son comienzo de otros: el <code class="language-plaintext highlighter-rouge">1</code> es Estados Unidos y Canadá,
+y el <code class="language-plaintext highlighter-rouge">1242</code>, las Bahamas.</p>
+
+<p>Con un trie basta bajar por los dígitos del número y recordar la última marca de fin de palabra por la que hemos
+pasado, que es lo que hace <code class="language-plaintext highlighter-rouge">longestPrefixOf</code>:</p>
+
+<figure class="highlight"><pre><code class="language-javascript" data-lang="javascript"><span class="kd">const</span> <span class="nx">prefixes</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Trie</span><span class="p">();</span>
+<span class="k">for </span><span class="p">(</span><span class="kd">const</span> <span class="nx">prefix</span> <span class="k">of</span> <span class="p">[</span><span class="dl">'</span><span class="s1">1</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">1242</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">34</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">351</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">44</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">441481</span><span class="dl">'</span><span class="p">])</span> <span class="p">{</span>
+    <span class="nx">prefixes</span><span class="p">.</span><span class="nf">insert</span><span class="p">(</span><span class="nx">prefix</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prefixes</span><span class="p">.</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="dl">'</span><span class="s1">34931234567</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// 34</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prefixes</span><span class="p">.</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="dl">'</span><span class="s1">12425550123</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// 1242</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prefixes</span><span class="p">.</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="dl">'</span><span class="s1">12125550123</span><span class="dl">'</span><span class="p">));</span>   <span class="c1">// 1</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prefixes</span><span class="p">.</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="dl">'</span><span class="s1">4414811234</span><span class="dl">'</span><span class="p">));</span>    <span class="c1">// 441481</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">prefixes</span><span class="p">.</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="dl">'</span><span class="s1">99123</span><span class="dl">'</span><span class="p">));</span>         <span class="c1">// null</span></code></pre></figure>
+
+<figure class="highlight"><pre><code class="language-php" data-lang="php"><span class="cp">&lt;?php</span>
+<span class="nv">$prefixes</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Trie</span><span class="p">();</span>
+<span class="k">foreach</span> <span class="p">([</span><span class="s1">'1'</span><span class="p">,</span> <span class="s1">'1242'</span><span class="p">,</span> <span class="s1">'34'</span><span class="p">,</span> <span class="s1">'351'</span><span class="p">,</span> <span class="s1">'44'</span><span class="p">,</span> <span class="s1">'441481'</span><span class="p">]</span> <span class="k">as</span> <span class="nv">$prefix</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$prefixes</span><span class="o">-&gt;</span><span class="nf">insert</span><span class="p">(</span><span class="nv">$prefix</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$prefixes</span><span class="o">-&gt;</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="s1">'34931234567'</span><span class="p">));</span>   <span class="c1">// string(2) "34"</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$prefixes</span><span class="o">-&gt;</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="s1">'12425550123'</span><span class="p">));</span>   <span class="c1">// string(4) "1242"</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$prefixes</span><span class="o">-&gt;</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="s1">'12125550123'</span><span class="p">));</span>   <span class="c1">// string(1) "1"</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$prefixes</span><span class="o">-&gt;</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="s1">'4414811234'</span><span class="p">));</span>    <span class="c1">// string(6) "441481"</span>
+<span class="nb">var_dump</span><span class="p">(</span><span class="nv">$prefixes</span><span class="o">-&gt;</span><span class="nf">longestPrefixOf</span><span class="p">(</span><span class="s1">'99123'</span><span class="p">));</span>         <span class="c1">// NULL</span></code></pre></figure>
+
+<p>Un solo recorrido, $O(L)$. Con una tabla hash habría que probar uno por uno todos los prefijos del número (<code class="language-plaintext highlighter-rouge">3</code>,
+<code class="language-plaintext highlighter-rouge">34</code>, <code class="language-plaintext highlighter-rouge">349</code>…), calculando el hash de cada uno: $L$ búsquedas de coste hasta $O(L)$.</p>
+
+<h2 id="en-sistemas-reales">En sistemas reales</h2>
+
+<p>Ni JS ni PHP traen un trie en su biblioteca estándar: en los dos lenguajes hay que construirlo, como hemos hecho, o
+instalar una librería. Donde sí aparece, casi siempre comprimido, es en sistemas que tienen que resolver justo el
+problema del prefijo más largo:</p>
+
+<ul>
+  <li><strong>Tablas de rutas IP.</strong> Un <em>router</em> tiene que encontrar, para cada paquete, la ruta cuyo prefijo coincide con más
+bits de la dirección de destino. El núcleo de Linux guarda la tabla de rutas IPv4 en un trie binario comprimido
+(un <em>LC-trie</em>, descrito en la
+<a href="https://www.kernel.org/doc/html/latest/networking/fib_trie.html" target="_blank" rel="noopener noreferrer">documentación del núcleo</a>), en el que además de
+fundir las cadenas de un solo hijo cada nodo interno puede decidir por varios bits de golpe.</li>
+  <li><strong>Enrutadores HTTP.</strong> Decidir qué función atiende la petición <code class="language-plaintext highlighter-rouge">GET /usuarios/42/pedidos</code> es buscar una ruta por
+prefijos. <a href="https://github.com/delvedor/find-my-way" target="_blank" rel="noopener noreferrer">find-my-way</a>, el enrutador que usa el framework Fastify de
+Node, se describe como un árbol radix.</li>
+  <li><strong>Bases de datos.</strong> Según su <a href="https://redis.io/docs/latest/develop/data-types/streams/" target="_blank" rel="noopener noreferrer">documentación</a>, Redis
+implementa los <em>streams</em> como árboles radix, con los identificadores de las entradas como claves (en el
+<a href="https://github.com/redis/redis/blob/unstable/src/stream.h" target="_blank" rel="noopener noreferrer">código</a>, el primer campo de la estructura <code class="language-plaintext highlighter-rouge">stream</code> es
+ese árbol).</li>
+</ul>
+
+<p>En los tres casos se dan las condiciones en las que el trie compensa: claves que comparten prefijos largos,
+búsquedas por prefijo o por el prefijo más largo, e inserciones y borrados frecuentes.</p>
+
+<h2 id="resumen">Resumen</h2>
+
+<ul>
+  <li>Un trie guarda las claves en los caminos de un árbol: cada rama es un carácter y cada nodo, un prefijo, con una
+marca que indica si ahí termina una clave.</li>
+  <li>Buscar, insertar y localizar un prefijo cuestan $O(L)$, siendo $L$ la longitud de la clave, sin que influya el
+número de claves. Para la búsqueda exacta una tabla hash también es $O(L)$ y más rápida en la práctica.</li>
+  <li>Lo que el trie añade son las búsquedas por prefijo, el recorrido en orden y el prefijo más largo de un texto en
+un solo recorrido.</li>
+  <li>Compartir prefijos no ahorra memoria si cada nodo es un objeto: con 234.456 palabras, nuestro trie ocupa entre 13
+y 16 veces más que una tabla hash.</li>
+  <li>Para un diccionario que no cambia, un <em>array</em> ordenado con búsqueda binaria resuelve los prefijos con mucha menos
+memoria. El trie compensa cuando además hay inserciones y borrados.</li>
+  <li>Un árbol radix funde las cadenas de nodos con un solo hijo (el $41\ \%$ de los nodos en nuestro ejemplo) y es la
+variante que usan las tablas de rutas de Linux, los enrutadores HTTP y Redis.</li>
+</ul>
+
+<h2 id="próximamente">Próximamente</h2>
+
+<p>En el próximo post, <em>Data structures XII</em>, veremos las estructuras probabilísticas: el filtro de Bloom, que responde
+a “¿está esta clave?” con unos pocos bits por clave a cambio de equivocarse de vez en cuando, y una mención a
+HyperLogLog.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>
