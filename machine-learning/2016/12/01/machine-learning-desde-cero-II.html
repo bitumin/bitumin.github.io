@@ -16,7 +16,6 @@
   
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://bitumin.github.io/machine-learning/2016/12/01/machine-learning-desde-cero-II.html">
-  
   <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
 
   <meta property="og:site_name" content="Mitxel Moriana">
@@ -112,7 +111,6 @@
         
         <a class="page-link" href="/proyectos/">Proyectos</a>
         <a class="page-link" href="/cv/">CV</a>
-        <a class="page-link" href="/en/" hreflang="en" lang="en">English</a>
       </div>
     </nav>
   </div>
@@ -134,8 +132,6 @@
         </h1>
         <p class="post-meta"><time datetime="2016-12-01T00:00:00+01:00" itemprop="datePublished">1 de diciembre de 2016</time> · Machine learning</p>
     </header>
-    
-    
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-unidimensional">Repasito unidimensional</h2>
 
@@ -704,27 +700,27 @@ muy importante de cara a evitar algunos problemas típicos de la regresión line
 correlación entre las variables predictivas y la variable respuesta. Nuestro modelo arrojará resultados 
 en cualquier caso, pero ¿cómo de fiables serán las predicciones? ¿hay algún modo de preverlo? 
 Para tener una idea de la fiabilidad del modelo, en el caso lineal, se calcula el llamado 
-<a href="https://en.wikipedia.org/wiki/Coefficient_of_determination">Coeficiente de Determinación o $R^2$</a>.</li>
+<a href="https://en.wikipedia.org/wiki/Coefficient_of_determination" target="_blank" rel="noopener noreferrer">Coeficiente de Determinación o $R^2$</a>.</li>
   <li>La posibilidad de que dos o más de las variables predictivas se “expliquen” unas a otras, por ejemplo: en el caso
 de las viviendas la variable <code class="language-plaintext highlighter-rouge">metros cuadrados habitables</code> se correlacionará estrechamente con la variable 
 <code class="language-plaintext highlighter-rouge">metros cuadrados construidos</code>. “Alimentar” a nuestro modelo con variables tan estrechamente correlacionadas como estas 
 introduce importantes distorsiones en el análisis del aporte de cada una de las variables a la bondad de ajuste del modelo. 
-A este problema o fenómeno lo conocen nuestros amigos, los estadísticos, como <a href="https://en.wikipedia.org/wiki/Multicollinearity">multicolinealidad</a>.</li>
+A este problema o fenómeno lo conocen nuestros amigos, los estadísticos, como <a href="https://en.wikipedia.org/wiki/Multicollinearity" target="_blank" rel="noopener noreferrer">multicolinealidad</a>.</li>
 </ul>
 
 <p>Basta decir que es posible tratar de prevenir esta clase de problemas a través de múltiples tests matemáticos
 que, a fin de cuentas, permiten una elección inteligente de las variables predictivas. Ojo, que quitar una variable
 nunca mejora el ajuste a los datos de entrenamiento; lo que se gana es un modelo más estable y más fácil de interpretar. Al respecto, aconsejo echar un vistazo a cualquier libro de estadística 
 o a cualquier curso online sobre regresión lineal aplicada para estar al tanto de estas cuestiones importantes. 
-A mí me parece bastante práctico y al grano el curso online <a href="https://online.stat.psu.edu/stat501/">STAT501</a> 
-del <a href="http://science.psu.edu/">Colegio de Ciencias</a> de la <a href="http://www.psu.edu/">Universidad Estatal de Pensilvania</a>.</p>
+A mí me parece bastante práctico y al grano el curso online <a href="https://online.stat.psu.edu/stat501/" target="_blank" rel="noopener noreferrer">STAT501</a> 
+del <a href="http://science.psu.edu/" target="_blank" rel="noopener noreferrer">Colegio de Ciencias</a> de la <a href="http://www.psu.edu/" target="_blank" rel="noopener noreferrer">Universidad Estatal de Pensilvania</a>.</p>
 
 <p>Si alguien quiere indagar en la parte estadística y rigurosa de la regresión lineal, es bueno saber
 que existe software estadístico muy completo que asiste con la regresión y los tests 
 necesarios para analizar la bondad de ajuste. A mí, personalmente, me gusta el software comercial 
-<a href="https://www.minitab.com/es-mx/products/minitab/">Minitab</a>, por sencillo e intuitivo, aunque no me cabe ninguna 
+<a href="https://www.minitab.com/es-mx/products/minitab/" target="_blank" rel="noopener noreferrer">Minitab</a>, por sencillo e intuitivo, aunque no me cabe ninguna 
 duda de que también se puede hacer magia estadística con el más espartano y open source 
-<a href="https://cran.rstudio.com/">R</a> + <a href="https://www.rstudio.com/products/rstudio/#Desktop">RStudio</a>.</p>
+<a href="https://cran.rstudio.com/" target="_blank" rel="noopener noreferrer">R</a> + <a href="https://www.rstudio.com/products/rstudio/#Desktop" target="_blank" rel="noopener noreferrer">RStudio</a>.</p>
 
 <p>En cualquier caso, nosotros vamos a seguir dándole al machine learning.</p>
 
@@ -733,9 +729,8 @@ duda de que también se puede hacer magia estadística con el más espartano y o
     </div>
 </article>
                 
-
 <p class="share-links">Compartir:
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F12%2F01%2Fmachine-learning-desde-cero-II.html" rel="noopener nofollow" target="_blank">LinkedIn</a> ·
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F12%2F01%2Fmachine-learning-desde-cero-II.html" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
     <a href="mailto:?subject=Machine+learning+desde+cero+%28II%29&amp;body=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F12%2F01%2Fmachine-learning-desde-cero-II.html">Email</a>
 </p>
                 
@@ -750,13 +745,13 @@ duda de que también se puede hacer magia estadística con el más espartano y o
                 <ul class="social-media-list">
                     
                     <li>
-                        <a href="https://github.com/bitumin"><i class="fa fa-github-square"></i></a>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
 
                     </li>
                     
                     
                     <li>
-                        <a href="https://linkedin.com/in/morianamitxel"><i class="fa fa-linkedin-square"></i></a>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
 
                     </li>
                     

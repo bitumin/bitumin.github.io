@@ -16,7 +16,6 @@
   
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://bitumin.github.io/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">
-  
   <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
 
   <meta property="og:site_name" content="Mitxel Moriana">
@@ -109,7 +108,6 @@
         
         <a class="page-link" href="/proyectos/">Proyectos</a>
         <a class="page-link" href="/cv/">CV</a>
-        <a class="page-link" href="/en/" hreflang="en" lang="en">English</a>
       </div>
     </nav>
   </div>
@@ -131,8 +129,6 @@
         </h1>
         <p class="post-meta"><time datetime="2016-11-14T00:00:00+01:00" itemprop="datePublished">14 de noviembre de 2016</time> · Machine learning</p>
     </header>
-    
-    
     <div class="post-content" itemprop="articleBody">
         <h2 id="learning-machine-learning">Learning machine learning</h2>
 
@@ -373,7 +369,7 @@ tiene mucho sentido ponderarla (y, de paso, complicar los cálculos).</p>
 
 <p>Existen modelos distintos a la regresión lineal ordinaria en los que tiene sentido tomar las distancias perpendiculares:
 modelos basados en datos aproximados que introducen posibles errores en las dos direcciones, modelos no lineales, etc.
-(la <a href="https://en.wikipedia.org/wiki/Deming_regression">regresión de Deming</a> es un ejemplo de ajuste lineal tomando las
+(la <a href="https://en.wikipedia.org/wiki/Deming_regression" target="_blank" rel="noopener noreferrer">regresión de Deming</a> es un ejemplo de ajuste lineal tomando las
 distancias ortogonales).</p>
 
 <p>Empecemos con las mates:</p>
@@ -400,14 +396,14 @@ de cara a valorar el ajuste de la recta a la nube de puntos.</p>
 hacer el sumatorio de cuadrados de la distancia. Las dos opciones son viables, pero
 optaremos por la opción que se comporta mejor analítica y algebraicamente que, en este caso, será el 
 cuadrado de las distancias (para los curiosos, aquí hay información sobre el modelo de 
-<a href="https://en.wikipedia.org/wiki/Least_absolute_deviations">mínimas desviaciones absolutas</a>).</p>
+<a href="https://en.wikipedia.org/wiki/Least_absolute_deviations" target="_blank" rel="noopener noreferrer">mínimas desviaciones absolutas</a>).</p>
 
 <p>La desventaja de utilizar el cuadrado de las distancias en lugar del valor absoluto
 es que sobrevaloraremos aquellos puntos que estén muy desviados respecto a la recta. Para eso existen funciones de
-error más robustas (como la de <a href="https://en.wikipedia.org/wiki/Huber_loss">Huber</a> o las propias mínimas desviaciones
+error más robustas (como la de <a href="https://en.wikipedia.org/wiki/Huber_loss" target="_blank" rel="noopener noreferrer">Huber</a> o las propias mínimas desviaciones
 absolutas), que no dejan que un punto con un error vertical anómalo arrastre la recta. Y existen también modelos más
 refinados que añaden a la función de error sumandos “regularizadores”, que penalizan los pesos demasiado grandes (más
-info sobre el tema en <a href="https://en.wikipedia.org/wiki/Tikhonov_regularization">Tikhonov regularization</a>); volveremos a
+info sobre el tema en <a href="https://en.wikipedia.org/wiki/Tikhonov_regularization" target="_blank" rel="noopener noreferrer">Tikhonov regularization</a>); volveremos a
 ellos más adelante en la serie.</p>
 
 <p>Nosotros, por ahora, nos conformaremos con el modelo ordinario y, por tanto, intentaremos minimizar la expresión:</p>
@@ -475,8 +471,8 @@ con operaciones matriciales muy sencillas:</p>
 \[\beta = \frac{-\sum x_i \sum y_i + n \sum x_i y_i}{n \sum x_i^2 - (\sum x_i)^2 } \tag{5}\]
 
 <p>Aunque las operaciones (4) y (5) parecen auténticos mastodontes a primera vista, 
-se pueden simplificar enormemente si les aplicamos las definiciones de <a href="https://es.wikipedia.org/wiki/Media_aritm%C3%A9tica">promedio</a>, 
-<a href="https://es.wikipedia.org/wiki/Varianza">varianza</a> y <a href="https://en.wikipedia.org/wiki/Covariance">covarianza</a> y expresamos $\alpha$ en función de $\beta$:</p>
+se pueden simplificar enormemente si les aplicamos las definiciones de <a href="https://es.wikipedia.org/wiki/Media_aritm%C3%A9tica" target="_blank" rel="noopener noreferrer">promedio</a>, 
+<a href="https://es.wikipedia.org/wiki/Varianza" target="_blank" rel="noopener noreferrer">varianza</a> y <a href="https://en.wikipedia.org/wiki/Covariance" target="_blank" rel="noopener noreferrer">covarianza</a> y expresamos $\alpha$ en función de $\beta$:</p>
 
 \[\beta = \frac{Cov(x,y)}{Var(x)} \tag{6}\]
 
@@ -640,9 +636,8 @@ Una vez entendida la aproximación al problema general, trataremos de computar l
     </div>
 </article>
                 
-
 <p class="share-links">Compartir:
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html" rel="noopener nofollow" target="_blank">LinkedIn</a> ·
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
     <a href="mailto:?subject=Machine+learning+desde+cero+%28I%29&amp;body=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html">Email</a>
 </p>
                 
@@ -657,13 +652,13 @@ Una vez entendida la aproximación al problema general, trataremos de computar l
                 <ul class="social-media-list">
                     
                     <li>
-                        <a href="https://github.com/bitumin"><i class="fa fa-github-square"></i></a>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
 
                     </li>
                     
                     
                     <li>
-                        <a href="https://linkedin.com/in/morianamitxel"><i class="fa fa-linkedin-square"></i></a>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
 
                     </li>
                     

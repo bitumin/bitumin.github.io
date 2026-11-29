@@ -16,7 +16,6 @@
   
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://bitumin.github.io/web/2016/01/02/estrategias-de-desarrollo-web.html">
-  
   <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
 
   <meta property="og:site_name" content="Mitxel Moriana">
@@ -101,7 +100,6 @@
         
         <a class="page-link" href="/proyectos/">Proyectos</a>
         <a class="page-link" href="/cv/">CV</a>
-        <a class="page-link" href="/en/" hreflang="en" lang="en">English</a>
       </div>
     </nav>
   </div>
@@ -121,8 +119,6 @@
         </h1>
         <p class="post-meta"><time datetime="2016-01-02T00:00:00+01:00" itemprop="datePublished">2 de enero de 2016</time> · Programación</p>
     </header>
-    
-    
     <div class="post-content" itemprop="articleBody">
         <h2 id="breve-introducción">Breve introducción</h2>
 
@@ -130,7 +126,7 @@
 
 <h2 id="wordpress-cms-y-todo-lo-demás">WordPress, CMS y todo lo demás</h2>
 
-<p><strong><a href="https://wordpress.org/" target="_blank">WordPress</a></strong>, gracias a su enorme comunidad de desarrolladores de plugins, es muy útil para crear blogs y páginas web con docenas de funcionalidades. Si además le instalas <strong><a href="https://www.woothemes.com/woocommerce/" target="_blank">WooCommerce</a></strong> o plugins similares también puedes hacer tiendas on-line más que decentes. En mi opinión, la versatilidad y sencillez de Wordpress y de otros CMS por el estilo, deja poco espacio para cualquier otra plataforma de desarrollo web salvo en algunos casos puntuales:</p>
+<p><strong><a href="https://wordpress.org/" target="_blank" rel="noopener noreferrer">WordPress</a></strong>, gracias a su enorme comunidad de desarrolladores de plugins, es muy útil para crear blogs y páginas web con docenas de funcionalidades. Si además le instalas <strong><a href="https://www.woothemes.com/woocommerce/" target="_blank" rel="noopener noreferrer">WooCommerce</a></strong> o plugins similares también puedes hacer tiendas on-line más que decentes. En mi opinión, la versatilidad y sencillez de Wordpress y de otros CMS por el estilo, deja poco espacio para cualquier otra plataforma de desarrollo web salvo en algunos casos puntuales:</p>
 
 <ul>
   <li>Desarrollo de webservices</li>
@@ -142,7 +138,7 @@
 
 <p>Si, por ejemplo, uno desea desarrollar un webservice o una app social, un nuevo facebook, una nueva wikipedia o incluso un nuevo WordPress, donde el back end (lo que no se ve) nos va a llevar muchas semanas de desarrollo, lo más apropiado es utilizar un <strong>framework</strong>, cuya raison d’être es, precisamente, ayudarnos a escribir el menor número de líneas de código posible, en el menor tiempo posible, para realizar todas las tareas necesarias (consultas a base de datos, validación de datos, servir páginas, enviar correos…).</p>
 
-<p>En estos casos yo recomiendo utilizar cualquiera de los frameworks más populares basados en cualquiera de los lenguajes de programación que uno domine, por ejemplo: <strong><a href="https://laravel.com/" target="_blank">Laravel</a></strong> si uno está familiarizado con PHP o <strong><a href="http://www.rubyonrails.org.es/" target="_blank">Ruby on Rails</a></strong> (aka RoR) si uno maneja Ruby.</p>
+<p>En estos casos yo recomiendo utilizar cualquiera de los frameworks más populares basados en cualquiera de los lenguajes de programación que uno domine, por ejemplo: <strong><a href="https://laravel.com/" target="_blank" rel="noopener noreferrer">Laravel</a></strong> si uno está familiarizado con PHP o <strong><a href="http://www.rubyonrails.org.es/" target="_blank" rel="noopener noreferrer">Ruby on Rails</a></strong> (aka RoR) si uno maneja Ruby.</p>
 
 <p>Aunque yo soy un fan confeso de Laravel, cualquier framework es una buena opción si consta de una comunidad de desarrolladores lo suficientemente grande como para permitirnos encontrar fácilmente tanto plugins adicionales como respuesta a problemas que nos puedan ir surgiendo.</p>
 
@@ -155,14 +151,14 @@
     <p>La primera opción es usar <strong>WordPress</strong>, <strong>Magento</strong>, <strong>Drupal</strong> o cualquier otro CMS popular, con los que podremos customizar las plantillas y editar nuevos contenidos a una velocidad muy razonable. Por contra, los contenidos se servirán bastante lentamente en relación al poco peso que en realidad tienen y el CMS en sí probablemente consumirá muchos más recursos del servidor de los estrictamente necesarios, lo cual hay que tener en cuenta si nuestro cliente o nosotros mismos pagamos un hosting a razón de los servicios que ofrece (PHP, SQL) o los recursos que consume (tráfico de datos, CPU, RAM, disco duro).</p>
   </li>
   <li>
-    <p>La segunda opción, óptima para webs-anuncios, landing pages o pequeñas webs corporativas con 2-5 páginas distintas, es sencillamente personalizar algún template html/css/js existente. Al respecto, los templates basados en <strong><a href="http://getbootstrap.com/" target="_blank">Bootstrap</a></strong> y similares son ideales: fáciles de entender, responsive…</p>
+    <p>La segunda opción, óptima para webs-anuncios, landing pages o pequeñas webs corporativas con 2-5 páginas distintas, es sencillamente personalizar algún template html/css/js existente. Al respecto, los templates basados en <strong><a href="http://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a></strong> y similares son ideales: fáciles de entender, responsive…</p>
 
     <p>El desarrollo de proyectos bajo este enfoque tan sólo nos debería llevar 1-2 jornadas de trabajo, incluyendo la optimización de la velocidad de carga y el SEO básico. El resultado debería ser una web extremadamente optimizada y que consumirá los recursos estrictamente necesarios.</p>
 
     <p>La única pega de este enfoque es que agregar una nueva página no supondrá ningún ahorro de tiempo respecto a la anterior. Por tanto, si hubiese que hacer muchas páginas o si quisiéramos ciertas funcionalidades complejas (de blog, de e-shop…), esta opción seguramente no sería la más eficiente a medio plazo.</p>
   </li>
   <li>
-    <p>La tercera y última opción es utilizar <strong><a href="https://jekyllrb.com/" target="_blank">Jekyll</a></strong> o algún otro generador de sitios estáticos similar, a los que sólo hay que pasarles el contenido de cada página convenientemente estructurado (por ejemplo, con markdown). Estas aplicaciones generan y actualizan, incluso en tiempo real, la totalidad de nuestro sitio web conforme uno lo escribe en cualquier editor de texto o IDE favorito.</p>
+    <p>La tercera y última opción es utilizar <strong><a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a></strong> o algún otro generador de sitios estáticos similar, a los que sólo hay que pasarles el contenido de cada página convenientemente estructurado (por ejemplo, con markdown). Estas aplicaciones generan y actualizan, incluso en tiempo real, la totalidad de nuestro sitio web conforme uno lo escribe en cualquier editor de texto o IDE favorito.</p>
 
     <p>Los sitios así generados no requieren del propio generador para ser servidos, con lo cual en nuestro entorno de producción no es necesario tener bases de datos, ni Ruby, PHP o Node… lo que implica un consumo de recursos mínimo, con el consiguiente ahorro en tiempos de configuración, problemas y dinerito.</p>
   </li>
@@ -213,9 +209,8 @@
     </div>
 </article>
                 
-
 <p class="share-links">Compartir:
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fweb%2F2016%2F01%2F02%2Festrategias-de-desarrollo-web.html" rel="noopener nofollow" target="_blank">LinkedIn</a> ·
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fweb%2F2016%2F01%2F02%2Festrategias-de-desarrollo-web.html" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
     <a href="mailto:?subject=Estrategias+de+desarrollo+web&amp;body=https%3A%2F%2Fbitumin.github.io%2Fweb%2F2016%2F01%2F02%2Festrategias-de-desarrollo-web.html">Email</a>
 </p>
                 
@@ -230,13 +225,13 @@
                 <ul class="social-media-list">
                     
                     <li>
-                        <a href="https://github.com/bitumin"><i class="fa fa-github-square"></i></a>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
 
                     </li>
                     
                     
                     <li>
-                        <a href="https://linkedin.com/in/morianamitxel"><i class="fa fa-linkedin-square"></i></a>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
 
                     </li>
                     
