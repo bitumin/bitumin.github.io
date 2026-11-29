@@ -4,10 +4,10 @@
     <title>Mitxel Moriana</title>
     <description>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
 </description>
-    <link>https://bitumin.github.io/</link>
-    <atom:link href="https://bitumin.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 29 Nov 2026 19:43:46 +0100</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 19:43:46 +0100</lastBuildDate>
+    <link>https://mitxelmoriana.com/</link>
+    <atom:link href="https://mitxelmoriana.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Sun, 29 Nov 2026 19:47:40 +0100</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 19:47:40 +0100</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     <language>es</language>
     
@@ -494,8 +494,8 @@ del $0{,}81\ \%$), a partir del número de ceros con que empiezan sus hashes.&lt
 &lt;/ul&gt;
 </description>
         <pubDate>Sun, 29 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/29/data-structures-XII.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/29/data-structures-XII.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/29/data-structures-XII.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/29/data-structures-XII.html</guid>
         
         <category>data</category>
         
@@ -1363,8 +1363,8 @@ atención; y hoy le hemos añadido el orden, varias cabezas y lo necesario para 
 lo que ya teníamos de la serie anterior: productos punto, softmax, una red de una capa oculta y backpropagation.&lt;/p&gt;
 </description>
         <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/11/27/camino-a-los-transformers-IV.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/11/27/camino-a-los-transformers-IV.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/11/27/camino-a-los-transformers-IV.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/27/camino-a-los-transformers-IV.html</guid>
         
         <category>ai,</category>
         
@@ -1900,8 +1900,8 @@ a “¿está esta clave?” con unos pocos bits por clave a cambio de equivocars
 HyperLogLog.&lt;/p&gt;
 </description>
         <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/24/data-structures-XI.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/24/data-structures-XI.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/24/data-structures-XI.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/24/data-structures-XI.html</guid>
         
         <category>data</category>
         
@@ -2780,8 +2780,8 @@ clave no está en los nodos sino en el camino que lleva hasta ellos, y que son l
 autocompletado.&lt;/p&gt;
 </description>
         <pubDate>Sun, 22 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/22/data-structures-X.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/22/data-structures-X.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/22/data-structures-X.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/22/data-structures-X.html</guid>
         
         <category>data</category>
         
@@ -3340,8 +3340,8 @@ posición está cada palabra (&lt;em&gt;positional encoding&lt;/em&gt;), varias 
 falta para apilar muchas capas y que se dejen entrenar (conexiones residuales y &lt;em&gt;layer norm&lt;/em&gt;).&lt;/p&gt;
 </description>
         <pubDate>Sat, 21 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/11/21/camino-a-los-transformers-III.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/11/21/camino-a-los-transformers-III.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/11/21/camino-a-los-transformers-III.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/21/camino-a-los-transformers-III.html</guid>
         
         <category>ai,</category>
         
@@ -4039,8 +4039,8 @@ temporizadores.&lt;/li&gt;
 profundidad, y cómo la cola de prioridad de hoy sirve para encontrar el camino más corto entre dos nodos.&lt;/p&gt;
 </description>
         <pubDate>Tue, 17 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/17/data-structures-IX.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/17/data-structures-IX.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/17/data-structures-IX.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/17/data-structures-IX.html</guid>
         
         <category>data</category>
         
@@ -4835,8 +4835,8 @@ pero que devuelven siempre el elemento mínimo (o el máximo) en $O(\log n)$, y 
 sin nodos ni referencias.&lt;/p&gt;
 </description>
         <pubDate>Sat, 14 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/14/data-structures-VIII.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/14/data-structures-VIII.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/14/data-structures-VIII.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/14/data-structures-VIII.html</guid>
         
         <category>data</category>
         
@@ -5895,8 +5895,8 @@ demás: cómo se decide a cuáles mirar con productos punto y un softmax (las &l
 &lt;em&gt;self-attention&lt;/em&gt;.&lt;/p&gt;
 </description>
         <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/11/13/camino-a-los-transformers-II.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/11/13/camino-a-los-transformers-II.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/11/13/camino-a-los-transformers-II.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/13/camino-a-los-transformers-II.html</guid>
         
         <category>ai,</category>
         
@@ -6634,8 +6634,8 @@ en cada borrado para garantizar una altura $O(\log n)$ sea cual sea el orden de 
 utilizan las bases de datos.&lt;/p&gt;
 </description>
         <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/10/data-structures-VII.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/10/data-structures-VII.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/10/data-structures-VII.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/10/data-structures-VII.html</guid>
         
         <category>data</category>
         
@@ -7218,8 +7218,8 @@ palabra. Las palabras que aparecen en los mismos contextos acaban con vectores p
 palabra guardando un resumen de lo leído, y los límites que acabaron motivando el mecanismo de atención.&lt;/p&gt;
 </description>
         <pubDate>Sun, 08 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/11/08/camino-a-los-transformers-I.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/11/08/camino-a-los-transformers-I.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/11/08/camino-a-los-transformers-I.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/08/camino-a-los-transformers-I.html</guid>
         
         <category>ai,</category>
         
@@ -7733,8 +7733,8 @@ ninguno de los dos.&lt;/li&gt;
 que mantiene las claves ordenadas sin desplazar nada al insertar.&lt;/p&gt;
 </description>
         <pubDate>Wed, 04 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/04/data-structures-VI.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/04/data-structures-VI.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/04/data-structures-VI.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/04/data-structures-VI.html</guid>
         
         <category>data</category>
         
@@ -8332,8 +8332,8 @@ son tablas hash.&lt;/li&gt;
 cola, que se suelen implementar sobre una tabla hash, y qué cambia cuando necesitamos que sus claves estén ordenadas.&lt;/p&gt;
 </description>
         <pubDate>Mon, 02 Nov 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/11/02/data-structures-V.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/11/02/data-structures-V.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/11/02/data-structures-V.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/02/data-structures-V.html</guid>
         
         <category>data</category>
         
@@ -8900,8 +8900,8 @@ extremos son $O(1)$ (amortizado al insertar) sin renunciar a la memoria contigua
 clave en $O(1)$ y que está detrás de los &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;array&lt;/code&gt; de PHP y de los objetos y los &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Map&lt;/code&gt; de JS.&lt;/p&gt;
 </description>
         <pubDate>Tue, 27 Oct 2026 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/10/27/data-structures-IV.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/10/27/data-structures-IV.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/10/27/data-structures-IV.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/10/27/data-structures-IV.html</guid>
         
         <category>data</category>
         
@@ -9689,8 +9689,8 @@ guardan referencias a los nodos.&lt;/li&gt;
 operaciones que permiten y que se pueden construir tanto sobre un &lt;em&gt;array&lt;/em&gt; como sobre una lista enlazada.&lt;/p&gt;
 </description>
         <pubDate>Sun, 25 Oct 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/10/25/data-structures-III.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/10/25/data-structures-III.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/10/25/data-structures-III.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/10/25/data-structures-III.html</guid>
         
         <category>data</category>
         
@@ -10173,8 +10173,8 @@ memoria.&lt;/li&gt;
 $O(1)$ allí donde el &lt;em&gt;array&lt;/em&gt; necesita $O(n)$, a cambio de renunciar a la memoria contigua.&lt;/p&gt;
 </description>
         <pubDate>Wed, 21 Oct 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/data-structures/2026/10/21/data-structures-II.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/data-structures/2026/10/21/data-structures-II.html</guid>
+        <link>https://mitxelmoriana.com/data-structures/2026/10/21/data-structures-II.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/10/21/data-structures-II.html</guid>
         
         <category>data</category>
         
@@ -10846,8 +10846,8 @@ mil no fue mejor que la mejor de diez.&lt;/li&gt;
 &lt;/ul&gt;
 </description>
         <pubDate>Sun, 04 Oct 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html</guid>
         
         <category>ai,</category>
         
@@ -11693,8 +11693,8 @@ varianza no significa mucha utilidad.&lt;/li&gt;
 &lt;/ul&gt;
 </description>
         <pubDate>Sun, 09 Aug 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/08/09/aprendizaje-no-supervisado.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/08/09/aprendizaje-no-supervisado.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/08/09/aprendizaje-no-supervisado.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/08/09/aprendizaje-no-supervisado.html</guid>
         
         <category>ai,</category>
         
@@ -12717,8 +12717,8 @@ de la red del post IX. Con los mismos datos girados 45 grados, gana la red.&lt;/
 &lt;/ul&gt;
 </description>
         <pubDate>Sat, 27 Jun 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html</guid>
         
         <category>ai,</category>
         
@@ -13907,8 +13907,8 @@ entrenamiento de hoy para trabajar con texto: primero convirtiendo palabras en v
 secuencia y el mecanismo de atención, hasta llegar al Transformer.&lt;/p&gt;
 </description>
         <pubDate>Sun, 12 Apr 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html</guid>
         
         <category>ai,</category>
         
@@ -14753,8 +14753,8 @@ que cerrará la serie, volveremos a ella para entrenarla con descenso de gradien
 momento, &lt;em&gt;learning rates&lt;/em&gt; adaptativos y normalización de las entradas.&lt;/p&gt;
 </description>
         <pubDate>Sat, 15 Nov 2025 00:00:00 +0100</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2025/11/15/machine-learning-desde-cero-X.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2025/11/15/machine-learning-desde-cero-X.html</guid>
+        <link>https://mitxelmoriana.com/machine-learning/2025/11/15/machine-learning-desde-cero-X.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2025/11/15/machine-learning-desde-cero-X.html</guid>
         
         <category>ai,</category>
         
