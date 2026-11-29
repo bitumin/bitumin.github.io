@@ -760,6 +760,7 @@ a:hover {
 
 .index-meta-wrapper {
   position: relative;
+  margin-bottom: 8px;
 }
 
 .index-meta-wrapper:before {
