@@ -892,6 +892,23 @@ a:hover {
   flex: 3;
   font-size: 16px;
 }
+.cv .cv-role {
+  flex: 2;
+  background: #fff4cf;
+  border-left: 4px solid #f0b400;
+  padding: 12px 14px;
+  font-size: 14px;
+  align-self: flex-start;
+}
+.cv .cv-role h2 {
+  font-size: 14px;
+  border: 0;
+  margin: 0 0 4px;
+  padding: 0;
+}
+.cv .cv-role p {
+  margin: 0;
+}
 .cv .cv-job {
   display: flex;
   gap: 20px;
@@ -927,6 +944,9 @@ a:hover {
   }
   .cv .cv-when {
     margin-bottom: 4px;
+  }
+  .cv .cv-role {
+    margin-top: 10px;
   }
   .cv h1 {
     font-size: 30px;
