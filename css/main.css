@@ -968,6 +968,10 @@ a:hover {
     line-height: 36px;
     padding-bottom: 8px;
   }
+  #header-image-wrapper,
+  .with-header-image header {
+    top: 106px;
+  }
 }
 /**
 * Beautify line numbers
