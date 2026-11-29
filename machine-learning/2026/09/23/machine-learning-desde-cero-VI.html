@@ -149,7 +149,7 @@ los pesos grandes.</li>
 este post veremos cómo trazar curvas reutilizando todo lo que ya tenemos, qué problema aparece cuando hay muchas
 variables y cómo lo resuelve el llamado <em>kernel trick</em>. La elección de la frontera cuando hay varias que valen, y el
 modelo que sale de ahí (la SVM), quedan para el
-<a href="/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html">próximo post</a>.</p>
+<a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">próximo post</a>.</p>
 
 <h2 id="un-problema-donde-no-hay-recta-que-valga">Un problema donde no hay recta que valga</h2>
 
@@ -425,7 +425,7 @@ por un motivo que explicamos después del código.</p>
 <p>Son 2 errores de 80 en entrenamiento y 5 de 40 en test. En cuanto a la $\lambda$: resulta que una cónica puede separar
 las 80 piezas de entrenamiento sin ningún error y, cuando eso ocurre, la entropía cruzada sin regularizar no tiene
 mínimo: los pesos crecen indefinidamente y el resultado depende de cuándo paremos (veremos por qué en el
-<a href="/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html">próximo post</a>). Con el término de regularización el
+<a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">próximo post</a>). Con el término de regularización el
 mínimo existe y el descenso de gradiente converge a él. Dibujemos la frontera:</p>
 
 <div id="frontera_poly" class="jxgbox" style="width:100%; min-height:420px;"></div>
@@ -689,7 +689,7 @@ influyen en todos, y la frontera se vuelve rígida y muy suave).</p>
 <p>Veámoslo. Arriba, la campana $K(r) = e^{-\gamma r^2}$ en función de la distancia $r$ entre dos puntos, para tres valores
 de $\gamma$; abajo, la región que cada uno declara “rechazo” (en naranja), con los 80 puntos de entrenamiento encima.
 Un detalle: estos tres paneles están calculados con el modelo del
-<a href="/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html">próximo post</a> (una SVM con kernel RBF), con la misma
+<a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">próximo post</a> (una SVM con kernel RBF), con la misma
 regularización en los tres y cambiando sólo $\gamma$; de momento nos interesa únicamente el efecto de la campana. Las
 distancias, y por tanto $\gamma$, se miden con las dos variables normalizadas, como en los posts anteriores.</p>
 
@@ -834,7 +834,7 @@ punto, y hay que guardarlo.</p>
 bien, ¿cuál elegimos? La respuesta, el margen máximo, nos llevará a la <em>hinge loss</em> y a la máquina de vectores soporte,
 en la que la mayoría de los coeficientes $\beta_j$ valen cero.</p>
 
-<p><a href="/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html">Machine learning desde cero (VII) - Margen máximo y máquinas de vectores soporte</a></p>
+<p><a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">Machine learning desde cero (VII) - Margen máximo y máquinas de vectores soporte</a></p>
 
     </div>
 </article>
