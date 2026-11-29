@@ -162,7 +162,7 @@ $m = 16$ bits y $k = 2$ funciones hash (las mismas del código de más abajo) de
 <div id="bloom-bits" class="jxgbox" style="width:100%; min-height:330px;"></div>
 <script type="text/javascript">
 (function () {
-    var b = JXG.JSXGraph.initBoard('bloom-bits', {boundingbox:[-0.6, 4.4, 16.6, -4.2], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var b = JXG.JSXGraph.initBoard('bloom-bits', {boundingbox:[-0.6, 4.5, 16.6, -4.5], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
     var bits = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0];
     var text = function (x, y, t, color, size) {
         b.create('text', [x, y, t], {fontSize:size || 14, color:color || '#333333', anchorX:'middle', anchorY:'middle', fixed:true, highlight:false});
@@ -181,13 +181,13 @@ $m = 16$ bits y $k = 2$ funciones hash (las mismas del código de más abajo) de
                      {strokeColor:color, strokeWidth:1.5, dash:dash || 0, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
         }
     };
-    text(1.2, 4.0, 'añadidas', '#555555', 12);
-    word(3.5, 3.2, 'sol', [0, 1], '#0072B2');
-    word(8.5, 3.2, 'mesa', [7, 14], '#0072B2');
-    word(12.5, 3.2, 'casa', [10, 13], '#0072B2');
-    text(1.4, -3.9, 'preguntas', '#555555', 12);
-    word(4.5, -3.1, 'caso: no está', [2, 3], '#009E73', 2);
-    word(11.5, -3.1, 'sola: "probablemente está"', [0, 13], '#D55E00', 2);
+    text(15.2, 4.0, 'añadidas', '#555555', 12);
+    word(1, 2.4, 'sol', [0, 1], '#0072B2');
+    word(10.5, 3.7, 'mesa', [7, 14], '#CC79A7');
+    word(12, 1.9, 'casa', [10, 13], '#E69F00');
+    text(15.2, -4.0, 'preguntas', '#555555', 12);
+    word(4.1, -1.95, 'caso: no está', [2, 3], '#009E73', 2);
+    word(5, -3.9, 'sola: "probablemente está"', [0, 13], '#D55E00', 2);
 })();
 </script>
 

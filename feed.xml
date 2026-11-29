@@ -6,8 +6,8 @@
 </description>
     <link>https://bitumin.github.io/</link>
     <atom:link href="https://bitumin.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 29 Nov 2026 14:10:04 +0100</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 14:10:04 +0100</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 14:15:45 +0100</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:15:45 +0100</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     <language>es</language>
     
@@ -47,7 +47,7 @@ $m = 16$ bits y $k = 2$ funciones hash (las mismas del código de más abajo) de
 &lt;div id=&quot;bloom-bits&quot; class=&quot;jxgbox&quot; style=&quot;width:100%; min-height:330px;&quot;&gt;&lt;/div&gt;
 &lt;script type=&quot;text/javascript&quot;&gt;
 (function () {
-    var b = JXG.JSXGraph.initBoard(&apos;bloom-bits&apos;, {boundingbox:[-0.6, 4.4, 16.6, -4.2], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
+    var b = JXG.JSXGraph.initBoard(&apos;bloom-bits&apos;, {boundingbox:[-0.6, 4.5, 16.6, -4.5], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
     var bits = [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0];
     var text = function (x, y, t, color, size) {
         b.create(&apos;text&apos;, [x, y, t], {fontSize:size || 14, color:color || &apos;#333333&apos;, anchorX:&apos;middle&apos;, anchorY:&apos;middle&apos;, fixed:true, highlight:false});
@@ -66,13 +66,13 @@ $m = 16$ bits y $k = 2$ funciones hash (las mismas del código de más abajo) de
                      {strokeColor:color, strokeWidth:1.5, dash:dash || 0, fixed:true, highlight:false, point1:{visible:false}, point2:{visible:false}});
         }
     };
-    text(1.2, 4.0, &apos;añadidas&apos;, &apos;#555555&apos;, 12);
-    word(3.5, 3.2, &apos;sol&apos;, [0, 1], &apos;#0072B2&apos;);
-    word(8.5, 3.2, &apos;mesa&apos;, [7, 14], &apos;#0072B2&apos;);
-    word(12.5, 3.2, &apos;casa&apos;, [10, 13], &apos;#0072B2&apos;);
-    text(1.4, -3.9, &apos;preguntas&apos;, &apos;#555555&apos;, 12);
-    word(4.5, -3.1, &apos;caso: no está&apos;, [2, 3], &apos;#009E73&apos;, 2);
-    word(11.5, -3.1, &apos;sola: &quot;probablemente está&quot;&apos;, [0, 13], &apos;#D55E00&apos;, 2);
+    text(15.2, 4.0, &apos;añadidas&apos;, &apos;#555555&apos;, 12);
+    word(1, 2.4, &apos;sol&apos;, [0, 1], &apos;#0072B2&apos;);
+    word(10.5, 3.7, &apos;mesa&apos;, [7, 14], &apos;#CC79A7&apos;);
+    word(12, 1.9, &apos;casa&apos;, [10, 13], &apos;#E69F00&apos;);
+    text(15.2, -4.0, &apos;preguntas&apos;, &apos;#555555&apos;, 12);
+    word(4.1, -1.95, &apos;caso: no está&apos;, [2, 3], &apos;#009E73&apos;, 2);
+    word(5, -3.9, &apos;sola: &quot;probablemente está&quot;&apos;, [0, 13], &apos;#D55E00&apos;, 2);
 })();
 &lt;/script&gt;
 
