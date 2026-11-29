@@ -857,12 +857,14 @@ a:hover {
 .cv .cv-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   border-bottom: 2px solid #1c2430;
   padding-bottom: 12px;
 }
 .cv .cv-head img {
   border-radius: 2px;
+  width: 68px;
+  height: 68px;
 }
 .cv .cv-tagline {
   font-size: 19px;
