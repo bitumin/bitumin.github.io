@@ -373,21 +373,28 @@ var CO_P1 = [[-0.2,-0.78],[2.8,2.52],[0.82,1.52],[0.09,1.96],[-0.31,-0.97],[-1.3
 var bC = JXG.JSXGraph.initBoard('co_frontera', {boundingbox:[-3.3, 3.75, 3.3, -3.9], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
 _.each(CO_P0, function (p) { bC.create('point', p, {face:'o', size:2, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff', fixed:true, highlight:false}); });
 _.each(CO_P1, function (p) { bC.create('point', p, {face:'x', size:2, withLabel:false, strokeColor:'#D55E00', fixed:true, highlight:false}); });
+// cada red se dibuja con dos curvas (rectas y frontera); un NaN separa un segmento del siguiente
+function coCurva(segmentos, atributos) {
+    var xs = [], ys = [];
+    _.each(segmentos, function (s) { xs.push(s[0], s[2], NaN); ys.push(s[1], s[3], NaN); });
+    return bC.create('curve', [xs, ys], _.extend({visible:false, fixed:true, highlight:false}, atributos));
+}
 var CO_TRAZOS = _.map(CO_REDES, function (red) {
-    var rectas = _.map(red[2], function (s) {
-        return bC.create('segment', [[s[0], s[1]], [s[2], s[3]]], {strokeColor:'#999999', strokeWidth:1, strokeOpacity:0.7, visible:false, fixed:true, highlight:false});
-    });
-    var frontera = _.map(red[3], function (s) {
-        return bC.create('segment', [[s[0], s[1]], [s[2], s[3]]], {strokeColor:'#222222', strokeWidth:3, visible:false, fixed:true, highlight:false});
-    });
-    return rectas.concat(frontera);
+    return [coCurva(red[2], {strokeColor:'#999999', strokeWidth:1, strokeOpacity:0.7}),
+            coCurva(red[3], {strokeColor:'#222222', strokeWidth:3})];
 });
 var sC = bC.create('slider', [[-3.0, -3.55], [-0.8, -3.55], [0, 1, 3]], {name:'', snapWidth:1, withLabel:false});
 function coRed() { return Math.round(sC.Value()); }
+var coVisible = -1;
 function coMostrar() {
+    var red = coRed();
+    if (red === coVisible) { return; }
+    coVisible = red;
+    bC.suspendUpdate();
     _.each(CO_TRAZOS, function (trazos, i) {
-        _.each(trazos, function (t) { t.setAttribute({visible: i === coRed()}); });
+        _.each(trazos, function (t) { t.setAttribute({visible: i === red}); });
     });
+    bC.unsuspendUpdate();
 }
 sC.on('drag', coMostrar);
 coMostrar();
