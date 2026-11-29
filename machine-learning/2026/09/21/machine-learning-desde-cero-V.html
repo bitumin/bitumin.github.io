@@ -814,17 +814,10 @@ por el tamaño de los pesos:</p>
 $\lambda \geq 0$ decide cuánto nos importa cada cosa. Con $\lambda = 0$ recuperamos los mínimos cuadrados de siempre;
 con $\lambda$ enorme, el término de la derecha domina y todos los pesos se van hacia cero.</p>
 
-<p>A este modelo se le llama <strong>regresión ridge</strong> (<em>ridge regression</em>), y ya lo habíamos mencionado. En el
+<p>A este modelo se le llama <strong>regresión ridge</strong> (<em>ridge regression</em>), y ya lo habíamos mencionado de pasada. En el
 <a href="/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">primer post de la serie</a>, al hablar de por qué elegíamos el
-cuadrado de las distancias en lugar del valor absoluto, hay una frase que dice:</p>
-
-<blockquote>
-  <p>Y existen también modelos más refinados que añaden a la función de error sumandos “regularizadores”, que penalizan
-los pesos demasiado grandes (más info sobre el tema en Tikhonov regularization)…</p>
-</blockquote>
-
-<p>(La versión original de aquella frase presentaba estos sumandos como un remedio contra los puntos muy desviados. No lo
-son, para eso están las funciones de error robustas, y ya la he corregido.) La <strong>regularización de Tikhonov</strong> es
+cuadrado de las distancias, comentábamos que existen modelos que añaden a la función de error sumandos
+“regularizadores” para penalizar los pesos demasiado grandes, y enlazábamos la <strong>regularización de Tikhonov</strong>. Esta es
 $\lVert T - Xw \rVert^2 + \lVert \Gamma w \rVert^2$ para una matriz $\Gamma$ cualquiera; ridge es el caso particular
 $\Gamma = \sqrt{\lambda}\, I$, y el nombre de <em>ridge</em> se lo pusieron Hoerl y Kennard en 1970. Enseguida veremos que
 además resuelve el problema de la inversa de $X^TX$ que dejamos anotado en la letra pequeña del post II.</p>

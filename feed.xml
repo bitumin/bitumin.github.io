@@ -6,8 +6,8 @@
 </description>
     <link>https://bitumin.github.io/</link>
     <atom:link href="https://bitumin.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 29 Nov 2026 09:54:26 +0100</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 09:54:26 +0100</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 10:00:24 +0100</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:00:24 +0100</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     <language>es</language>
     
@@ -4716,17 +4716,10 @@ por el tamaño de los pesos:&lt;/p&gt;
 $\lambda \geq 0$ decide cuánto nos importa cada cosa. Con $\lambda = 0$ recuperamos los mínimos cuadrados de siempre;
 con $\lambda$ enorme, el término de la derecha domina y todos los pesos se van hacia cero.&lt;/p&gt;
 
-&lt;p&gt;A este modelo se le llama &lt;strong&gt;regresión ridge&lt;/strong&gt; (&lt;em&gt;ridge regression&lt;/em&gt;), y ya lo habíamos mencionado. En el
+&lt;p&gt;A este modelo se le llama &lt;strong&gt;regresión ridge&lt;/strong&gt; (&lt;em&gt;ridge regression&lt;/em&gt;), y ya lo habíamos mencionado de pasada. En el
 &lt;a href=&quot;/machine-learning/2016/11/14/machine-learning-desde-cero-I.html&quot;&gt;primer post de la serie&lt;/a&gt;, al hablar de por qué elegíamos el
-cuadrado de las distancias en lugar del valor absoluto, hay una frase que dice:&lt;/p&gt;
-
-&lt;blockquote&gt;
-  &lt;p&gt;Y existen también modelos más refinados que añaden a la función de error sumandos “regularizadores”, que penalizan
-los pesos demasiado grandes (más info sobre el tema en Tikhonov regularization)…&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;p&gt;(La versión original de aquella frase presentaba estos sumandos como un remedio contra los puntos muy desviados. No lo
-son, para eso están las funciones de error robustas, y ya la he corregido.) La &lt;strong&gt;regularización de Tikhonov&lt;/strong&gt; es
+cuadrado de las distancias, comentábamos que existen modelos que añaden a la función de error sumandos
+“regularizadores” para penalizar los pesos demasiado grandes, y enlazábamos la &lt;strong&gt;regularización de Tikhonov&lt;/strong&gt;. Esta es
 $\lVert T - Xw \rVert^2 + \lVert \Gamma w \rVert^2$ para una matriz $\Gamma$ cualquiera; ridge es el caso particular
 $\Gamma = \sqrt{\lambda}\, I$, y el nombre de &lt;em&gt;ridge&lt;/em&gt; se lo pusieron Hoerl y Kennard en 1970. Enseguida veremos que
 además resuelve el problema de la inversa de $X^TX$ que dejamos anotado en la letra pequeña del post II.&lt;/p&gt;
