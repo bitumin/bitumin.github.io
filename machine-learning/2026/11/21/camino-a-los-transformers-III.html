@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Camino a los transformers (III): El mecanismo de atención | Mitxel Moriana</title>
+  <meta name="description" content="El mecanismo de atención desde cero en Python y numpy: queries, keys y values, self-attention y su gradiente, y cómo resuelve las dependencias largas que se le escapaban a la LSTM.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/11/21/camino-a-los-transformers-III.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Camino a los transformers (III): El mecanismo de atención">
+  <meta property="og:description" content="El mecanismo de atención desde cero en Python y numpy: queries, keys y values, self-attention y su gradiente, y cómo resuelve las dependencias largas que se le escapaban a la LSTM.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/11/21/camino-a-los-transformers-III.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-21T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-3.jpg">
+  
+  <meta name="twitter:title" content="Camino a los transformers (III): El mecanismo de atención">
+  <meta name="twitter:description" content="El mecanismo de atención desde cero en Python y numpy: queries, keys y values, self-attention y su gradiente, y cómo resuelve las dependencias largas que se le escapaban a la LSTM.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Camino a los transformers (III): El mecanismo de atención",
+    "description": "El mecanismo de atención desde cero en Python y numpy: queries, keys y values, self-attention y su gradiente, y cómo resuelve las dependencias largas que se le escapaban a la LSTM.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-21T00:00:00+01:00",
+    "dateModified": "2026-11-21T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/11/21/camino-a-los-transformers-III.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/11/21/camino-a-los-transformers-III.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-3.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-3.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Camino a los transformers (III)
+            
+            <br><span class="post-subtitle">El mecanismo de atención</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-21T00:00:00+01:00" itemprop="datePublished">21 de noviembre de 2026</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="repasito-transportar-o-consultar">Repasito: transportar o consultar</h2>
+
+<p>En el <a href="/machine-learning/2026/11/13/camino-a-los-transformers-II.html">post anterior</a> construimos dos modelos que leen la frase
+palabra a palabra, la RNN y la LSTM, y les pusimos un problema: frases como “el gato come queso y pescado y pan y
+duerme en la cocina”, en las que la última palabra depende del sujeto. La RNN dejaba de acertar cuando el sujeto
+quedaba a 12 posiciones y la LSTM, a 36. Las dos tienen que transportar el sujeto hasta el final dentro de un vector de
+tamaño fijo, actualización tras actualización, y el error tiene que recorrer el mismo camino de vuelta.</p>
+
+<p>Terminamos pidiendo otra cosa: que cada posición pudiera mirar directamente a cualquier otra, por lejos que esté, y que
+fuera el propio modelo el que aprendiera a cuál mirar. Eso es el <strong>mecanismo de atención</strong>, y es la pieza central del
+Transformer. Hoy lo construiremos con dos operaciones que ya conocemos, el producto punto y el softmax.</p>
+
+<p>El código de hoy necesita el del post II: la función <code class="language-plaintext highlighter-rouge">softmax</code>, la clase <code class="language-plaintext highlighter-rouge">RNN</code> (de la que heredaremos el entrenamiento),
+<code class="language-plaintext highlighter-rouge">comprueba_gradiente</code>, <code class="language-plaintext highlighter-rouge">lotes</code>, <code class="language-plaintext highlighter-rouge">DATOS</code>, <code class="language-plaintext highlighter-rouge">frases_largas</code>, <code class="language-plaintext highlighter-rouge">experimento</code> y <code class="language-plaintext highlighter-rouge">siguiente</code>, además del corpus del post I.</p>
+
+<h2 id="leer-una-tabla-con-pesos">Leer una tabla con pesos</h2>
+
+<p>En el <a href="/machine-learning/2026/11/08/camino-a-los-transformers-I.html">post I</a> vimos que multiplicar un vector one-hot por una
+tabla es leer una de sus filas: el one-hot señala la fila y el producto la devuelve. Supongamos ahora que la tabla no
+es la de embeddings sino la propia frase, con una fila $v_s$ por cada posición $s$, y que en lugar del one-hot usamos
+un vector de pesos $\alpha$ con componentes entre 0 y 1 que suman 1. El resultado es una media ponderada de las filas:</p>
+
+\[r = \sum_{s} \alpha_s\, v_s\]
+
+<p>Si todo el peso está en una posición, $r$ es la fila de esa posición, como con el one-hot; si está repartido, es una
+mezcla. Así se consulta una posición cualquiera de la frase en un solo paso, sin importar a qué distancia esté. Y como
+la media ponderada es derivable respecto a los pesos, que es lo que no tiene el “elegir una fila”, los pesos se pueden
+aprender con descenso de gradiente.</p>
+
+<p>Falta decidir de dónde salen los pesos, y también para eso sirve el post I. En el skip-gram, la probabilidad de cada
+palabra candidata salía de un softmax sobre productos punto, $z_k = u_k^T e_i$: el producto punto medía cuánto casaba
+la palabra central con cada candidata y el softmax convertía esos marcadores en números positivos que suman 1. Aquí
+haremos lo mismo, con las posiciones de la frase como candidatas.</p>
+
+<h2 id="consultas-claves-y-valores">Consultas, claves y valores</h2>
+
+<p>Cada posición de la frase interviene de tres formas distintas, y para cada una se calcula un vector a partir de su
+embedding $e_t$, con una matriz de pesos propia:</p>
+
+\[q_t = W^q e_t, \qquad k_t = W^k e_t, \qquad v_t = W^v e_t \tag{1}\]
+
+<ul>
+  <li>La <strong>consulta</strong> $q_t$ (<em>query</em>) describe lo que la posición $t$ busca en las demás.</li>
+  <li>La <strong>clave</strong> $k_t$ (<em>key</em>) describe lo que la posición $t$ ofrece a quien busque.</li>
+  <li>El <strong>valor</strong> $v_t$ (<em>value</em>) es lo que la posición $t$ entrega cuando la miran.</li>
+</ul>
+
+<p>Los nombres vienen de las tablas hash, en las que se busca con una clave y se obtiene un valor. La diferencia es que
+allí la clave tiene que coincidir exactamente y aquí se mide cuánto se parece a la consulta, con un producto punto. El
+marcador de la posición $s$ para la consulta de la posición $t$ es:</p>
+
+\[s_{ts} = \frac{q_t^T k_s}{\sqrt{d_k}} \tag{2}\]
+
+<p>donde $d_k$ es el número de componentes de consultas y claves. (Se divide por $\sqrt{d_k}$ porque un producto punto de
+$d_k$ sumandos crece, típicamente, como $\sqrt{d_k}$, y con marcadores grandes el softmax satura y deja de pasar
+gradiente; dividiendo, la escala no depende de la dimensión.) Los pesos son el softmax de los marcadores, y la
+respuesta $r_t$ es la media de los valores con esos pesos:</p>
+
+\[\alpha_{ts} = \frac{e^{s_{ts}}}{\sum_{u \le t} e^{s_{tu}}} \quad (s \le t) \tag{3}\]
+
+\[r_t = \sum_{s \le t} \alpha_{ts}\, v_s \tag{4}\]
+
+<p>Las sumas llegan sólo hasta $t$ porque el modelo va a predecir la palabra siguiente, y si cada posición pudiera mirar
+las que tiene delante vería la respuesta. Cada posición mira, por tanto, a las anteriores y a sí misma.</p>
+
+<p>Hacen falta tres matrices distintas porque los tres papeles lo son. En nuestro problema, el artículo que precede al
+lugar tiene que buscar el sujeto: su consulta tiene que casar con la clave de <code class="language-plaintext highlighter-rouge">rey</code> o de <code class="language-plaintext highlighter-rouge">gato</code>, pero su propia clave no
+tiene por qué atraer a nadie, y lo que <code class="language-plaintext highlighter-rouge">rey</code> entrega (dónde duerme) no es lo mismo que lo que lo hace reconocible como
+sujeto.</p>
+
+<p>Cuando las consultas, las claves y los valores salen todos de la misma secuencia, como aquí, se habla de
+<strong><em>self-attention</em></strong>. (La atención se usó primero entre dos secuencias, en los
+<a href="https://es.wikipedia.org/wiki/Atenci%C3%B3n_(aprendizaje_autom%C3%A1tico)" target="_blank" rel="noopener noreferrer">sistemas de traducción</a> de 2014: al escribir cada palabra
+de la traducción, el modelo consultaba los estados de la LSTM que había leído la frase original, en lugar de depender
+sólo del último.)</p>
+
+<p>Con todas las posiciones a la vez, las ecuaciones (2) a (4) son tres productos de matrices. Si $Q$, $K$ y $V$ tienen
+una fila por posición:</p>
+
+\[A = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right), \qquad R = AV\]
+
+<p>donde el softmax se aplica fila a fila, después de poner $-\infty$ en los marcadores con $s &gt; t$ (para que su peso sea
+cero). $A$ es una matriz de $T \times T$: la fila $t$ son los pesos con los que la posición $t$ mira a cada una de las
+demás. Nótese que no hay ningún bucle sobre las posiciones: todas las filas se calculan a la vez, y ninguna necesita el
+resultado de la anterior.</p>
+
+<h2 id="el-modelo">El modelo</h2>
+
+<p>Para comparar con el post II cambio lo mínimo. La RNN calculaba su estado con
+$h_t = \tanh(W^x e_t + W^h h_{t-1} + b^h)$; donde ella ponía el resumen de lo anterior, $h_{t-1}$, pongo la respuesta
+de la consulta:</p>
+
+\[h_t = \tanh\bigl(W^x e_t + W^r r_t + b^h\bigr) \tag{5}\]
+
+<p>La capa de salida es la misma, $p_t = \text{softmax}(W^y h_t + b^y)$, y la tarea también: predecir la palabra
+siguiente en cada posición. Ahora $h_t$ no depende de $h_{t-1}$, y lo que cada posición sabe de las demás le llega sólo
+a través de $r_t$.</p>
+
+<h2 id="el-gradiente">El gradiente</h2>
+
+<p>Hasta $r_t$, el camino de vuelta es el de siempre: $\delta_t = (W^y)^T(p_t - y_t)\odot(1 - h_t^2)$, los gradientes de
+$W^x$, $W^r$ y $b^h$ salen de $\delta_t$ como en el post II, y a la respuesta le llega
+$\partial J/\partial r_t = (W^r)^T\delta_t$. Lo nuevo es atravesar la atención, y son tres pasos.</p>
+
+<p>La media (4) es lineal en los valores y en los pesos. Un valor $v_s$ interviene en las respuestas de todas las
+posiciones que lo miran, cada vez multiplicado por su peso, y un peso $\alpha_{ts}$ multiplica a $v_s$ dentro de $r_t$:</p>
+
+\[\frac{\partial J}{\partial v_s} = \sum_{t \ge s} \alpha_{ts}\,\frac{\partial J}{\partial r_t} \tag{6}\]
+
+\[\frac{\partial J}{\partial \alpha_{ts}} = v_s^T\,\frac{\partial J}{\partial r_t} \tag{7}\]
+
+<p>Los pesos de una fila salen de un softmax, cuya derivada calculamos en el
+<a href="/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html">post IV</a> de la serie anterior:
+$\partial \alpha_{tu}/\partial s_{ts} = \alpha_{tu}(\delta_{us} - \alpha_{ts})$, con la delta de Kronecker. Sumando
+sobre todos los pesos de la fila:</p>
+
+\[\frac{\partial J}{\partial s_{ts}} = \alpha_{ts}\left(\frac{\partial J}{\partial \alpha_{ts}}
+- \sum_{u \le t} \alpha_{tu}\,\frac{\partial J}{\partial \alpha_{tu}}\right) \tag{8}\]
+
+<p>Es decir, el marcador de una posición sube si mirarla más mejoraría la <em>loss</em> en mayor medida que la media de la fila,
+y baja en caso contrario. Por último, el marcador (2) es un producto punto, así que cada uno de sus dos vectores recibe
+el otro:</p>
+
+\[\frac{\partial J}{\partial q_t} = \frac{1}{\sqrt{d_k}}\sum_{s \le t} \frac{\partial J}{\partial s_{ts}}\,k_s, \qquad
+\frac{\partial J}{\partial k_s} = \frac{1}{\sqrt{d_k}}\sum_{t \ge s} \frac{\partial J}{\partial s_{ts}}\,q_t \tag{9}\]
+
+<p>De ahí a las matrices $W^q$, $W^k$ y $W^v$ y a los embeddings se baja con las ecuaciones (4) y (3) del post VIII,
+porque (1) son tres capas lineales.</p>
+
+<p>La que nos interesa es (6). En el post II, el error cometido al predecir el lugar llegaba al sujeto multiplicado por un
+producto de tantas matrices como posiciones los separaban. Aquí llega en un solo paso, multiplicado por el peso
+$\alpha_{ts}$ con el que la posición del error miraba al sujeto, y la distancia no aparece por ningún lado.</p>
+
+<h2 id="manos-a-la-obra">Manos a la obra</h2>
+
+<p>En el código, las matrices llevan una dimensión más, la de las frases del lote, y el operador <code class="language-plaintext highlighter-rouge">@</code> de numpy multiplica
+las matrices de cada frase por separado:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+</pre></td><td class="code"><pre><span class="c1"># (hace falta el código del post II: softmax, la clase RNN, comprueba_gradiente, lotes, DATOS y experimento)
+</span>
+<span class="k">class</span> <span class="nc">Atencion</span><span class="p">(</span><span class="n">RNN</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Modelo de lenguaje con una capa de self-attention en lugar del estado recurrente.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">d_k</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_h</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">V</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">d_k</span> <span class="o">=</span> <span class="n">V</span><span class="p">,</span> <span class="n">d_k</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">P</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">d_k</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">d_k</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">Wx</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">n_h</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">Wr</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">n_h</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">bh</span><span class="sh">"</span><span class="p">:</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">n_h</span><span class="p">),</span>
+                  <span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">n_h</span><span class="p">),</span> <span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">n_h</span><span class="p">)),</span>
+                  <span class="sh">"</span><span class="s">by</span><span class="sh">"</span><span class="p">:</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">V</span><span class="p">)}</span>
+
+    <span class="c1"># --- paso hacia delante: todas las posiciones a la vez ---
+</span>    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">todo</span><span class="o">=</span><span class="bp">False</span><span class="p">):</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">Ex</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">][</span><span class="n">X</span><span class="p">]</span>                                           <span class="c1"># frases x T x d
+</span>        <span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Val</span> <span class="o">=</span> <span class="n">Ex</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">),</span> <span class="n">Ex</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">),</span> <span class="n">Ex</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span>          <span class="c1"># (1)
+</span>        <span class="n">S</span> <span class="o">=</span> <span class="n">Q</span> <span class="o">@</span> <span class="n">K</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">d_k</span><span class="p">)</span>         <span class="c1"># (2): frases x T x T
+</span>        <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">where</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">tri</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span> <span class="n">S</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="p">.</span><span class="n">inf</span><span class="p">)</span>          <span class="c1"># nadie mira hacia delante
+</span>        <span class="n">A</span> <span class="o">=</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>                                           <span class="c1"># (3)
+</span>        <span class="n">R</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">Val</span>                                              <span class="c1"># (4)
+</span>        <span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">tanh</span><span class="p">(</span><span class="n">Ex</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wx</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">R</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wr</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">bh</span><span class="sh">"</span><span class="p">])</span>                 <span class="c1"># (5)
+</span>        <span class="n">probs</span> <span class="o">=</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">H</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">by</span><span class="sh">"</span><span class="p">])</span>
+        <span class="nf">return </span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">Ex</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Val</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span> <span class="k">if</span> <span class="n">todo</span> <span class="nf">else </span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
+
+    <span class="c1"># --- paso hacia atrás ---
+</span>    <span class="k">def</span> <span class="nf">gradients</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">pesos</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">Ex</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Val</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">todo</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">pesos</span><span class="p">)</span>
+
+        <span class="k">def</span> <span class="nf">suma</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>                                          <span class="c1"># suma de productos exteriores
+</span>            <span class="k">return</span> <span class="n">M</span><span class="p">.</span><span class="nf">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]).</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">N</span><span class="p">.</span><span class="nf">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+
+        <span class="n">G</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">:</span> <span class="nf">suma</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">H</span><span class="p">),</span> <span class="sh">"</span><span class="s">by</span><span class="sh">"</span><span class="p">:</span> <span class="n">D</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))}</span>
+        <span class="n">delta</span> <span class="o">=</span> <span class="n">D</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">H</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">Wx</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">Wr</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">bh</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="nf">suma</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">Ex</span><span class="p">),</span> <span class="nf">suma</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">R</span><span class="p">),</span> <span class="n">delta</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">dR</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wr</span><span class="sh">"</span><span class="p">])</span>                                  <span class="c1"># dJ/dr_t
+</span>        <span class="n">dVal</span> <span class="o">=</span> <span class="n">A</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">@</span> <span class="n">dR</span>                         <span class="c1"># (6)
+</span>        <span class="n">dA</span> <span class="o">=</span> <span class="n">dR</span> <span class="o">@</span> <span class="n">Val</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                         <span class="c1"># (7)
+</span>        <span class="n">dS</span> <span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="p">(</span><span class="n">dA</span> <span class="o">-</span> <span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">dA</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">d_k</span><span class="p">)</span>     <span class="c1"># (8)
+</span>        <span class="n">dQ</span><span class="p">,</span> <span class="n">dK</span> <span class="o">=</span> <span class="n">dS</span> <span class="o">@</span> <span class="n">K</span><span class="p">,</span> <span class="n">dS</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">@</span> <span class="n">Q</span>               <span class="c1"># (9)
+</span>        <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dQ</span><span class="p">,</span> <span class="n">Ex</span><span class="p">),</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dK</span><span class="p">,</span> <span class="n">Ex</span><span class="p">),</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dVal</span><span class="p">,</span> <span class="n">Ex</span><span class="p">)</span>
+        <span class="n">dEx</span> <span class="o">=</span> <span class="n">delta</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wx</span><span class="sh">"</span><span class="p">])</span> <span class="o">+</span> <span class="n">dQ</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">])</span> <span class="o">+</span> <span class="n">dK</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">])</span> <span class="o">+</span> <span class="n">dVal</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">])</span>
+        <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros_like</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">])</span>
+        <span class="n">np</span><span class="p">.</span><span class="n">add</span><span class="p">.</span><span class="nf">at</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">],</span> <span class="n">X</span><span class="p">,</span> <span class="n">dEx</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span>
+
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">error relativo del gradiente = %.1e</span><span class="sh">"</span> <span class="o">%</span> <span class="nf">comprueba_gradiente</span><span class="p">(</span><span class="nc">Atencion</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">d_k</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_h</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">DATOS</span><span class="p">))</span>
+<span class="n">atencion</span> <span class="o">=</span> <span class="nc">Atencion</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">parámetros =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">sum</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">atencion</span><span class="p">.</span><span class="n">P</span><span class="p">.</span><span class="nf">values</span><span class="p">()))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J tras entrenar con el corpus = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">atencion</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">DATOS</span><span class="p">).</span><span class="nf">loss</span><span class="p">(</span><span class="n">DATOS</span><span class="p">))</span>
+<span class="nf">experimento</span><span class="p">(</span><span class="n">Atencion</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
+<span class="c1"># error relativo del gradiente = 5.1e-10
+# parámetros = 1239
+# J tras entrenar con el corpus = 0.6067
+# m =  1   distancia =  6   acierto en el lugar: 1.00  1.00  1.00   media = 1.00
+# m =  2   distancia =  8   acierto en el lugar: 1.00  1.00  1.00   media = 1.00
+# m =  4   distancia = 12   acierto en el lugar: 1.00  1.00  1.00   media = 1.00
+# m =  8   distancia = 20   acierto en el lugar: 1.00  1.00  1.00   media = 1.00
+# m = 16   distancia = 36   acierto en el lugar: 1.00  1.00  1.00   media = 1.00</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Algunas notas sobre la implementación:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Atencion</code> hereda de la clase <code class="language-plaintext highlighter-rouge">RNN</code> del post II el cálculo de $p - y$ (<code class="language-plaintext highlighter-rouge">error</code>), la <em>loss</em> y el entrenamiento por
+descenso de gradiente con recorte, que no cambian. Lo que cambia es <code class="language-plaintext highlighter-rouge">forward</code>, que ya no tiene bucle, y <code class="language-plaintext highlighter-rouge">gradients</code>.</li>
+  <li>La máscara es <code class="language-plaintext highlighter-rouge">np.tri(T)</code>, la matriz triangular con unos en la diagonal y por debajo: donde vale cero, el marcador
+se sustituye por $-\infty$ y el softmax le da peso $0$.</li>
+  <li>En (8), el factor $1/\sqrt{d_k}$ de (9) ya va incluido en <code class="language-plaintext highlighter-rouge">dS</code>. Los pesos de las posiciones enmascaradas valen cero,
+así que su <code class="language-plaintext highlighter-rouge">dS</code> también, y no hace falta volver a aplicar la máscara.</li>
+  <li>Cada embedding recibe gradiente por cuatro caminos, que se suman en <code class="language-plaintext highlighter-rouge">dEx</code>: como entrada directa de (5), como consulta,
+como clave y como valor.</li>
+  <li>$W^q$ y $W^k$ se inicializan diez veces más pequeñas que el resto. Así los marcadores empiezan cerca de cero y la
+atención, repartida casi por igual entre todas las posiciones, y el modelo no parte de unas preferencias al azar que
+luego tendría que deshacer.</li>
+</ul>
+
+<p>(El experimento tarda unos minutos, como en el post II.) Con el corpus de 48 frases el modelo llega a una <em>loss</em> de
+$0{,}607$, la misma que la RNN ($0{,}608$) y prácticamente el mínimo posible ($0{,}603$), con un número de parámetros
+parecido (1239 frente a 1175). Con las frases largas, el entrenamiento es el mismo del post II (4000 iteraciones, tres
+semillas, 210 frases nuevas para medir), y esta es la media de aciertos en el lugar junto a las de entonces:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">pasos hasta el sujeto</th>
+      <th style="text-align: center">6</th>
+      <th style="text-align: center">8</th>
+      <th style="text-align: center">12</th>
+      <th style="text-align: center">20</th>
+      <th style="text-align: center">36</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">RNN</td>
+      <td style="text-align: center">0,95</td>
+      <td style="text-align: center">0,90</td>
+      <td style="text-align: center">0,72</td>
+      <td style="text-align: center">0,60</td>
+      <td style="text-align: center"> </td>
+    </tr>
+    <tr>
+      <td style="text-align: left">LSTM</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">0,57</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">atención</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+      <td style="text-align: center">1,00</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La atención acierta todas las frases con las tres semillas, también a 36 pasos, donde la LSTM no pasaba del 57% de
+quien sólo mira el artículo.</p>
+
+<h2 id="a-quién-mira">A quién mira</h2>
+
+<p>La matriz $A$ se puede leer directamente, y esa es una de las ventajas de la atención sobre el estado de una LSTM.
+Entreno un modelo con las frases de 16 comidas y miro la fila con la que se predice el lugar:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase Atencion y frases_largas del post II)
+</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="nf">lotes</span><span class="p">(</span><span class="nf">frases_largas</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">rng</span><span class="p">)),</span> <span class="nf">lotes</span><span class="p">(</span><span class="nf">frases_largas</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">rng</span><span class="p">))</span>
+<span class="n">modelo</span> <span class="o">=</span> <span class="nc">Atencion</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">4000</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">test</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">modelo</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">todo</span><span class="o">=</span><span class="bp">True</span><span class="p">)[</span><span class="mi">6</span><span class="p">]</span>                              <span class="c1"># frases x T x T
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">frases x T x T =</span><span class="sh">"</span><span class="p">,</span> <span class="n">A</span><span class="p">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">peso medio del sujeto al predecir el lugar = %.2f   (repartido a partes iguales: %.3f)</span><span class="sh">"</span>
+      <span class="o">%</span> <span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">].</span><span class="nf">mean</span><span class="p">(),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
+<span class="n">fila</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]</span>                                                  <span class="c1"># una frase: la consulta que predice el lugar
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">frase:</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s"> </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">los que más pesan:</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%s en %d (%.2f)</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">s</span><span class="p">]],</span> <span class="n">s</span><span class="p">,</span> <span class="n">fila</span><span class="p">[</span><span class="n">s</span><span class="p">])</span>
+                                      <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">np</span><span class="p">.</span><span class="nf">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">fila</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]))</span>
+<span class="n">por_palabra</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">X</span><span class="p">)):</span>
+        <span class="n">por_palabra</span><span class="p">.</span><span class="nf">setdefault</span><span class="p">(</span><span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">X</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">s</span><span class="p">]],</span> <span class="p">[]).</span><span class="nf">append</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">s</span><span class="p">])</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">peso medio por palabra:</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">  </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%s %.3f</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nf">sorted</span><span class="p">(</span><span class="n">por_palabra</span><span class="p">.</span><span class="nf">items</span><span class="p">())))</span>
+<span class="c1"># frases x T x T = (210, 40, 40)
+# peso medio del sujeto al predecir el lugar = 0.49   (repartido a partes iguales: 0.026)
+# frase: . el gato come queso y pan y carne y pan y pescado y pescado y carne y carne y pescado y queso y queso y carne y carne y carne y queso y pescado y duerme en la cocina
+# los que más pesan: gato en 2 (0.31), en en 37 (0.16), y en 19 (0.03), y en 33 (0.03)
+# peso medio por palabra: . 0.000  carne 0.002  come 0.002  duerme 0.000  el 0.000  en 0.107  gato 0.308  la 0.000  niña 0.890  niño 0.747  pan 0.001  perro 0.997  pescado 0.002  queso 0.000  ratón 0.474  reina 0.010  rey 0.006  y 0.024</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Para cada una de las 210 frases de prueba, $A$ tiene una matriz de $40 \times 40$. La fila que nos interesa es la
+penúltima, la del artículo que precede al lugar. En la primera frase, que habla del gato, esa fila reparte así su peso
+entre las 40 posiciones:</p>
+
+<div id="pesos_atencion" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+var FILA = [0.000,0.002,0.307,0.004,0.001,0.030,0.003,0.030,0.005,0.030,0.003,0.030,0.003,0.030,0.003,0.030,0.005,0.030,0.005,0.030,0.003,0.030,0.001,0.030,0.001,0.030,0.005,0.030,0.005,0.030,0.005,0.030,0.001,0.030,0.003,0.030,0.000,0.160,0.000,0.000];
+var bP = JXG.JSXGraph.initBoard('pesos_atencion', {boundingbox:[-3.5, 0.40, 41, -0.07], axis:false,
+                                showCopyright:false, showNavigation:false, keepaspectratio:false});
+_.each([0, 0.1, 0.2, 0.3], function(y){
+  bP.create('line', [[-0.8, y], [40.5, y]], {strokeColor: y ? '#eeeeee' : '#cccccc', strokeWidth:1, straightFirst:false, straightLast:false, fixed:true});
+  bP.create('text', [-1.2, y, y.toFixed(1).replace('.', ',')], {fontSize:10, color:'#999', anchorX:'right'});
+});
+_.each(FILA, function(peso, s){
+  var color = (s === 2) ? '#D55E00' : (s === 37 ? '#009E73' : '#0072B2');
+  bP.create('polygon', [[s - 0.35, 0], [s - 0.35, peso], [s + 0.35, peso], [s + 0.35, 0]],
+            {fillColor:color, fillOpacity:0.8, borders:{visible:false}, vertices:{visible:false}, fixed:true, highlight:false});
+});
+bP.create('text', [2.9, 0.31, 'gato (0,31)'], {fontSize:12, color:'#D55E00'});
+bP.create('text', [36.5, 0.18, 'en (0,16)'], {fontSize:12, color:'#009E73', anchorX:'right'});
+bP.create('text', [20, 0.06, 'cada "y", 0,03'], {fontSize:12, color:'#0072B2', anchorX:'middle'});
+bP.create('text', [38, -0.035, 'la'], {fontSize:11, color:'#555', anchorX:'middle'});
+bP.create('text', [0, -0.035, '.'], {fontSize:11, color:'#555', anchorX:'middle'});
+bP.create('text', [20, -0.035, 'posición en la frase (la consulta sale de la 38, el artículo "la")'], {fontSize:11, color:'#777', anchorX:'middle'});
+bP.create('text', [-3.2, 0.38, 'peso'], {fontSize:11, color:'#777'});
+</script>
+
+<p><br />
+El sujeto, a 36 posiciones, se lleva el $31\%$ del peso, diez veces más que cualquier otra palabra salvo <code class="language-plaintext highlighter-rouge">en</code>. De media
+sobre todas las frases recibe el $49\%$, cuando repartiendo a partes iguales le tocaría un $2{,}6\%$.</p>
+
+<p>La última línea de la salida desglosa ese peso por palabra, y el reparto entre sujetos es muy desigual: <code class="language-plaintext highlighter-rouge">perro</code> recibe
+casi todo ($0{,}997$), <code class="language-plaintext highlighter-rouge">niña</code> y <code class="language-plaintext highlighter-rouge">niño</code> mucho, <code class="language-plaintext highlighter-rouge">ratón</code> y <code class="language-plaintext highlighter-rouge">gato</code> bastante menos, y <code class="language-plaintext highlighter-rouge">rey</code> y <code class="language-plaintext highlighter-rouge">reina</code>, prácticamente nada.
+Se entiende mirando qué hace falta distinguir. Tras <code class="language-plaintext highlighter-rouge">el</code> sólo hay dos lugares posibles, el palacio y el jardín, y el
+jardín es sólo del perro: al modelo le basta con detectar si hay un perro y, si no encuentra ninguno, responder
+<code class="language-plaintext highlighter-rouge">palacio</code>. Tras <code class="language-plaintext highlighter-rouge">la</code> tiene que separar a los que duermen en la casa de los que duermen en la cocina, y por eso atiende a
+los cuatro. Nadie le ha dicho qué es un sujeto. Ha aprendido a buscar lo que le sirve para predecir, que aquí son cinco
+de las siete palabras que pueden ocupar esa posición.</p>
+
+<h2 id="los-límites">Los límites</h2>
+
+<p>Lo que acabamos de construir es una sola capa de atención, y tiene varias limitaciones. La primera se ve alargando
+todavía más las frases, hasta 32 comidas (este es el bloque más lento del post):</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos la clase Atencion y experimento)
+</span>
+<span class="nf">experimento</span><span class="p">(</span><span class="n">Atencion</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="p">(</span><span class="mi">32</span><span class="p">,))</span>
+<span class="c1"># m = 32   distancia = 68   acierto en el lugar: 0.74  0.58  0.76   media = 0.69</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>El peso se reparte entre todas las posiciones. Con el mismo entrenamiento, a 68 pasos el modelo ya no llega. Lo
+que le estorba ahora es la longitud de la frase: en (6) el error llega al sujeto multiplicado por su peso, y al empezar
+a entrenar ese peso es más o menos $1/T$, tanto menor cuantas más posiciones compiten por la atención. Además, el
+softmax nunca da un peso exactamente cero. En la figura cada <code class="language-plaintext highlighter-rouge">y</code> recibía sólo un $3\%$, pero hay 16, y entre todas se
+llevaban casi la mitad del peso.</p>
+
+<p>No sabe en qué orden están las palabras. En las ecuaciones (1) a (4) no aparece la posición por ningún lado: la
+respuesta $r_t$ es una media, y una media no cambia si se reordenan los sumandos. Para este modelo, lo anterior a la
+palabra actual es un conjunto de palabras sin orden. Se comprueba desordenándolas:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos atencion, el modelo entrenado con el corpus, y la RNN y la función siguiente del post II)
+</span>
+<span class="n">rnn</span> <span class="o">=</span> <span class="nc">RNN</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">DATOS</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">texto</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">el perro juega con el</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">juega el con perro el</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">el gato juega con el</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">con juega gato el el</span><span class="sh">"</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%22s -&gt; atención: %-28s RNN: %s</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">texto</span><span class="p">,</span> <span class="nf">siguiente</span><span class="p">(</span><span class="n">atencion</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="nf">siguiente</span><span class="p">(</span><span class="n">rnn</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">)))</span>
+<span class="c1">#  el perro juega con el -&gt; atención: gato (0.98), ratón (0.01)    RNN: gato (0.98), jardín (0.01)
+#  juega el con perro el -&gt; atención: gato (0.98), ratón (0.01)    RNN: niño (0.88), rey (0.03)
+#   el gato juega con el -&gt; atención: ratón (0.98), gato (0.01)    RNN: ratón (0.97), perro (0.01)
+#   con juega gato el el -&gt; atención: ratón (0.98), gato (0.01)    RNN: jardín (0.79), palacio (0.07)</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>La atención predice exactamente lo mismo con las palabras anteriores en cualquier orden, mientras que la RNN, que sí
+lo tiene en cuenta, cambia de respuesta. En nuestro corpus el orden apenas hace falta (por eso este modelo ha igualado
+a la RNN), pero en el lenguaje de verdad “el perro persigue al gato” y “el gato persigue al perro” no son la misma
+frase.</p>
+
+<p>Hace una sola consulta por posición. Cada posición tiene un único vector $q_t$ y un único reparto de pesos. Si
+para predecir hace falta mirar dos cosas distintas (quién bebe y qué ha bebido ya, por ejemplo), tienen que compartir
+el mismo softmax y salen mezcladas en la misma media.</p>
+
+<p>Sólo consulta embeddings. Con una capa, lo que cada posición ve de las demás es su embedding, el mismo vector sea
+cual sea la frase. Para consultar algo que ya dependa del contexto hay que apilar capas, de modo que la segunda
+consulte las respuestas de la primera.</p>
+
+<p>Cuesta $T^2$ marcadores. Cada posición mira a todas las anteriores, así que la matriz $A$ crece con el cuadrado
+de la longitud de la frase. Es el precio de que cualquier par de posiciones esté a un solo paso.</p>
+
+<p>El orden, varias consultas a la vez y la forma de apilar capas son justo lo que le falta a esta capa para ser un
+Transformer.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>La atención consulta la frase como una tabla, con un vector de pesos en lugar de un one-hot: el resultado es una
+media ponderada de los valores de todas las posiciones.</li>
+  <li>Los pesos de la posición $t$ son el softmax de los productos punto entre su consulta $q_t$ y las claves $k_s$ de las
+demás. Consultas, claves y valores se calculan con tres matrices aprendidas.</li>
+  <li>En forma matricial, $A = \text{softmax}(QK^T/\sqrt{d_k})$ y $R = AV$, sin ningún bucle sobre las posiciones.</li>
+  <li>El error llega de una posición a cualquier otra en un solo paso, multiplicado por el peso con el que la miraba.</li>
+  <li>La matriz $A$ se puede inspeccionar para ver a qué atiende el modelo.</li>
+  <li>Una sola capa de atención no sabe en qué orden están las palabras, hace una única consulta por posición, reparte su
+peso entre todas las posiciones y cuesta $T^2$ marcadores.</li>
+</ul>
+
+<p><strong>Próximamente</strong></p>
+
+<p>En el próximo post, el último de la serie, montaremos el Transformer completo: cómo se le dice a la atención en qué
+posición está cada palabra (<em>positional encoding</em>), varias consultas a la vez (<em>multi-head attention</em>) y lo que hace
+falta para apilar muchas capas y que se dejen entrenar (conexiones residuales y <em>layer norm</em>).</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

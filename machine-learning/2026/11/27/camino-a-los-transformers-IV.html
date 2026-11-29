@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Camino a los transformers (IV): El Transformer completo | Mitxel Moriana</title>
+  <meta name="description" content="Un Transformer desde cero en Python y numpy: codificación posicional, multi-head attention, conexiones residuales y layer norm, con el gradiente escrito a mano y comprobado.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/11/27/camino-a-los-transformers-IV.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Camino a los transformers (IV): El Transformer completo">
+  <meta property="og:description" content="Un Transformer desde cero en Python y numpy: codificación posicional, multi-head attention, conexiones residuales y layer norm, con el gradiente escrito a mano y comprobado.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/11/27/camino-a-los-transformers-IV.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-27T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-4.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-4.jpg">
+  
+  <meta name="twitter:title" content="Camino a los transformers (IV): El Transformer completo">
+  <meta name="twitter:description" content="Un Transformer desde cero en Python y numpy: codificación posicional, multi-head attention, conexiones residuales y layer norm, con el gradiente escrito a mano y comprobado.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Camino a los transformers (IV): El Transformer completo",
+    "description": "Un Transformer desde cero en Python y numpy: codificación posicional, multi-head attention, conexiones residuales y layer norm, con el gradiente escrito a mano y comprobado.",
+    "inLanguage": "es",
+    "datePublished": "2026-11-27T00:00:00+01:00",
+    "dateModified": "2026-11-27T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/11/27/camino-a-los-transformers-IV.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/11/27/camino-a-los-transformers-IV.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-4.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-4.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Camino a los transformers (IV)
+            
+            <br><span class="post-subtitle">El Transformer completo</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-11-27T00:00:00+01:00" itemprop="datePublished">27 de noviembre de 2026</time> · Machine learning</p>
+    </header>
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="repasito-lo-que-le-falta-a-una-capa-de-atención">Repasito: lo que le falta a una capa de atención</h2>
+
+<p>En el <a href="/machine-learning/2026/11/21/camino-a-los-transformers-III.html">post anterior</a> construimos una capa de atención: cada
+posición de la frase consulta a las demás con un softmax de productos punto entre su consulta y las claves de las
+otras, y recibe la media de sus valores. Con ella el modelo encontraba el sujeto de la frase a 36 palabras de
+distancia, donde la LSTM ya fallaba. Terminamos con una lista de lo que no sabía hacer:</p>
+
+<ul>
+  <li>No sabe en qué orden están las palabras.</li>
+  <li>Hace una sola consulta por posición.</li>
+  <li>Sólo consulta embeddings, porque no hay más que una capa.</li>
+  <li>Reparte su peso entre todas las posiciones, y con frases de unas 70 palabras dejaba de encontrar el
+sujeto.</li>
+</ul>
+
+<p>El <a href="https://es.wikipedia.org/wiki/Transformador_(modelo_de_aprendizaje_autom%C3%A1tico)" target="_blank" rel="noopener noreferrer">Transformer</a> (presentado en 2017
+en un artículo titulado <a href="https://es.wikipedia.org/wiki/Attention_Is_All_You_Need" target="_blank" rel="noopener noreferrer"><em>Attention Is All You Need</em></a>) es la
+arquitectura que resulta de arreglar las tres primeras: una codificación posicional para el orden, varias
+cabezas de atención para hacer varias consultas a la vez, y conexiones residuales y <em>layer norm</em> para poder apilar
+capas. Hoy añadiremos las cuatro piezas a nuestro modelo y, con ello, terminaremos la serie.</p>
+
+<p>El código de hoy necesita el de los posts II y III: <code class="language-plaintext highlighter-rouge">softmax</code>, las clases <code class="language-plaintext highlighter-rouge">RNN</code> y <code class="language-plaintext highlighter-rouge">Atencion</code>, <code class="language-plaintext highlighter-rouge">comprueba_gradiente</code>,
+<code class="language-plaintext highlighter-rouge">lotes</code>, <code class="language-plaintext highlighter-rouge">DATOS</code>, <code class="language-plaintext highlighter-rouge">suelo</code>, <code class="language-plaintext highlighter-rouge">genera</code>, <code class="language-plaintext highlighter-rouge">DUERME_EN</code>, <code class="language-plaintext highlighter-rouge">frases_largas</code> y <code class="language-plaintext highlighter-rouge">acierto_lugar</code>.</p>
+
+<h2 id="el-orden-sumar-la-posición">El orden: sumar la posición</h2>
+
+<p>Para que la atención sepa dónde está cada palabra, se lo decimos en la entrada. A cada posición $t$ se le asigna un
+vector $P_t$, su <strong>codificación posicional</strong> (<em>positional encoding</em>), con tantas componentes como el embedding, y lo que entra en el modelo es la suma de los dos:</p>
+
+\[x_t = e_t + P_t \tag{1}\]
+
+<p>Así, la misma palabra en dos posiciones distintas produce dos vectores distintos, y las consultas y las claves, que se
+calculan a partir de $x_t$, pueden tener en cuenta la posición además de la palabra. El artículo original construye
+$P_t$ con senos y cosenos de distintas frecuencias, por parejas de componentes:</p>
+
+\[P_{t,2i} = \sin\left(\frac{t}{10000^{2i/d}}\right), \qquad P_{t,2i+1} = \cos\left(\frac{t}{10000^{2i/d}}\right) \tag{2}\]
+
+<p>Cada pareja es la aguja de un reloj que gira a su propia velocidad. La primera ($i = 0$) da una vuelta cada
+$2\pi \approx 6$ posiciones y distingue bien una posición de la de al lado; las siguientes giran cada vez más despacio
+(la última tarda unas veinte mil posiciones en dar la vuelta) y distinguen posiciones alejadas. Entre todas, cada
+posición tiene un vector diferente.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+</pre></td><td class="code"><pre><span class="c1"># (hace falta el código de los posts II y III: softmax, RNN, LSTM, Atencion, lotes, DATOS, frases_largas...)
+</span>
+<span class="k">def</span> <span class="nf">posiciones</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Codificación posicional: una fila de d senos y cosenos por posición.</span><span class="sh">"""</span>
+    <span class="n">pos</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="n">T</span><span class="p">)[:,</span> <span class="bp">None</span><span class="p">],</span> <span class="n">np</span><span class="p">.</span><span class="nf">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="bp">None</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">angulos</span> <span class="o">=</span> <span class="n">pos</span> <span class="o">/</span> <span class="mf">10000.0</span> <span class="o">**</span> <span class="p">(</span><span class="n">i</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">PE</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">((</span><span class="n">T</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
+    <span class="n">PE</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="n">PE</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sin</span><span class="p">(</span><span class="n">angulos</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">cos</span><span class="p">(</span><span class="n">angulos</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">PE</span>
+
+
+<span class="n">PE</span> <span class="o">=</span> <span class="nf">posiciones</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">PE tiene forma</span><span class="sh">"</span><span class="p">,</span> <span class="n">PE</span><span class="p">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">posición 0:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">PE</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="mi">6</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">posición 1:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">PE</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:</span><span class="mi">6</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">posición 2:</span><span class="sh">"</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">PE</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="mi">6</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">producto punto de la posición %d con las que están 1, 2, 5 y 10 más allá:</span><span class="sh">"</span> <span class="o">%</span> <span class="n">p</span><span class="p">,</span>
+          <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">PE</span><span class="p">[[</span><span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">10</span><span class="p">]].</span><span class="nf">dot</span><span class="p">(</span><span class="n">PE</span><span class="p">[</span><span class="n">p</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="c1"># PE tiene forma (40, 16)
+# posición 0: [0. 1. 0. 1. 0. 1.]
+# posición 1: [0.84 0.54 0.31 0.95 0.1  1.  ]
+# posición 2: [ 0.91 -0.42  0.59  0.81  0.2   0.98]
+# producto punto de la posición 10 con las que están 1, 2, 5 y 10 más allá: [7.49 6.37 6.14 3.65]
+# producto punto de la posición 25 con las que están 1, 2, 5 y 10 más allá: [7.49 6.37 6.14 3.65]</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<div id="posicional" class="jxgbox" style="width:100%; min-height:300px;"></div>
+<script type="text/javascript">
+var bPE = JXG.JSXGraph.initBoard('posicional', {boundingbox:[-3.5, 1.5, 41, -1.6], axis:false,
+                                 showCopyright:false, showNavigation:false, keepaspectratio:false});
+bPE.create('line', [[0, 0], [40, 0]], {strokeColor:'#cccccc', strokeWidth:1, straightFirst:false, straightLast:false, fixed:true});
+_.each([-1, 1], function(y){
+  bPE.create('line', [[0, y], [40, y]], {strokeColor:'#eeeeee', strokeWidth:1, straightFirst:false, straightLast:false, fixed:true});
+  bPE.create('text', [-0.6, y, '' + y], {fontSize:10, color:'#999', anchorX:'right'});
+});
+_.each([0, 10, 20, 30, 40], function(t){ bPE.create('text', [t, -1.2, '' + t], {fontSize:10, color:'#999', anchorX:'middle'}); });
+var onda = function(i, color, nombre, x, y){
+  var w = 1.0 / Math.pow(10000, 2 * i / 16);
+  bPE.create('functiongraph', [function(t){ return Math.sin(t * w); }, 0, 40], {strokeColor:color, strokeWidth:2, highlight:false});
+  bPE.create('text', [x, y, nombre], {fontSize:12, color:color});
+};
+onda(0, '#0072B2', 'componente 0', 0.2, 1.3);
+onda(1, '#D55E00', 'componente 2', 8.0, 1.3);
+onda(2, '#009E73', 'componente 4', 17.5, 1.25);
+onda(3, '#CC79A7', 'componente 6', 33.0, 0.55);
+bPE.create('text', [20, -1.45, 'posición t (las componentes impares son los cosenos correspondientes)'], {fontSize:11, color:'#777', anchorX:'middle'});
+</script>
+
+<p><br />
+Los senos y cosenos tienen además una propiedad que encaja con la atención. Por la identidad
+$\sin a \sin b + \cos a \cos b = \cos(a - b)$, el producto punto entre los vectores de dos posiciones depende sólo de
+la distancia entre ellas: sale lo mismo para las posiciones 10 y 11 que para la 25 y la 26 ($7{,}49$), y lo mismo para
+la 10 y la 20 que para la 25 y la 35 ($3{,}65$). Como los marcadores de la atención son productos punto, al modelo le
+resulta fácil aprender consultas del tipo “la palabra de dos posiciones más atrás”, estén donde estén.</p>
+
+<p>La otra opción habitual es aprender los $P_t$ como una tabla más, con una fila por posición, igual que la de embeddings
+(así lo hacen los modelos GPT). En la práctica funciona de forma parecida, pero la tabla tiene una longitud máxima; los senos y cosenos no
+necesitan parámetros y sirven para cualquier longitud.</p>
+
+<h2 id="varias-consultas-las-cabezas">Varias consultas: las cabezas</h2>
+
+<p>En la capa del post III cada posición tenía una consulta de $d_k$ componentes y un único reparto de pesos. En la
+<strong><em>multi-head attention</em></strong>, los vectores de consulta, clave y valor se parten en $h$ trozos de $d/h$ componentes, y
+cada trozo, que se llama <strong>cabeza</strong>, hace su propia atención, con su softmax y sus pesos:</p>
+
+\[A^c = \text{softmax}\!\left(\frac{Q^c (K^c)^T}{\sqrt{d/h}}\right), \qquad R^c = A^c V^c \qquad (c = 1, \dots, h) \tag{3}\]
+
+<p>Las respuestas de las $h$ cabezas se ponen una a continuación de otra, de modo que vuelven a sumar $d$ componentes, y
+una última matriz $W^o$ las combina:</p>
+
+\[\text{Atención}(x)_t = W^o \bigl[r^1_t, \dots, r^h_t\bigr] \tag{4}\]
+
+<p>Con dos cabezas, una posición puede mirar a la vez a dos sitios distintos sin que salgan mezclados en la misma media.
+El número de parámetros es el mismo que con una sola cabeza de $d$ componentes ($W^q$, $W^k$ y $W^v$ siguen siendo de
+$d \times d$), y el coste también, porque cada cabeza trabaja con vectores más cortos.</p>
+
+<h2 id="apilar-el-bloque">Apilar: el bloque</h2>
+
+<p>Para que una capa pueda consultar lo que ha calculado la anterior hay que apilarlas, y el Transformer lo hace en
+<strong>bloques</strong> de dos piezas. La primera es la atención, que es la única que mueve información de una posición a otra. La
+segunda es una red de una capa oculta como la del <a href="/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html">post VIII</a>
+de la serie anterior, aplicada a cada posición por separado y con los mismos pesos en todas:</p>
+
+\[\text{Red}(x)_t = W^2\,\text{relu}\bigl(W^1 x_t + b^1\bigr) + b^2 \tag{5}\]
+
+<p>con $4d$ unidades ocultas y la ReLU del <a href="/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html">post IX</a>. La
+atención reúne la información y esta red la transforma; sin ella, apilar atenciones sería encadenar medias ponderadas.</p>
+
+<p>Las dos piezas se conectan de una forma particular. Ninguna sustituye al vector de su posición: calculan una corrección
+y se la suman.</p>
+
+\[x \leftarrow x + \text{Atención}\bigl(\text{LN}(x)\bigr), \qquad x \leftarrow x + \text{Red}\bigl(\text{LN}(x)\bigr) \tag{6}\]
+
+<p>Ese “$x\,+$” es la <strong>conexión residual</strong>, y es la misma idea que la celda de la LSTM del
+<a href="/machine-learning/2026/11/13/camino-a-los-transformers-II.html">post II</a>, que se actualizaba sumando. Tiene la misma
+consecuencia para el gradiente: si $y = x + f(x)$, entonces</p>
+
+\[\frac{\partial J}{\partial x} = \frac{\partial J}{\partial y} + \Bigl(\frac{\partial f}{\partial x}\Bigr)^T \frac{\partial J}{\partial y}\]
+
+<p>y el primer sumando es la culpa de la salida tal cual, sin pasar por ninguna matriz ni por ninguna función de
+activación. Por muchos bloques que haya, la culpa llega de la salida a los embeddings por ese camino directo. Y hacia
+delante, el vector de cada posición conserva lo que tenía (empezando por qué palabra es y dónde está) mientras los
+bloques le van añadiendo cosas.</p>
+
+<p>LN es la <strong><em>layer norm</em></strong>. Toma el vector de una posición, le resta la media de sus $d$ componentes y lo divide por su
+desviación típica, y después lo multiplica por una ganancia $g$ y le suma un sesgo $b$, que son parámetros:</p>
+
+\[\text{LN}(x) = g \odot \frac{x - \mu}{\sigma} + b, \qquad \mu = \frac{1}{d}\sum_{j=1}^{d} x_j, \qquad
+\sigma^2 = \frac{1}{d}\sum_{j=1}^{d} (x_j - \mu)^2 \tag{7}\]
+
+<p>Con las conexiones residuales, $x$ es una suma a la que cada bloque añade un término, y su tamaño crece con la
+profundidad. La normalización hace que la atención y la red reciban siempre vectores de la misma escala, tengan los
+bloques que tengan debajo, que es lo que buscábamos en el post IX con la inicialización, pero garantizado en cada paso
+y no sólo al empezar. (El artículo original normalizaba después de sumar y no antes de cada pieza; la variante de (6)
+es la que usan los modelos posteriores, porque deja libre el camino directo y se entrena mejor.)</p>
+
+<p>El modelo completo son las ecuaciones (1) a (7), una detrás de otra: embeddings más posición, $N$ bloques, una última
+<em>layer norm</em> y la capa softmax de siempre.</p>
+
+<div id="arquitectura" class="jxgbox" style="width:100%; min-height:400px;"></div>
+<script type="text/javascript">
+var bT = JXG.JSXGraph.initBoard('arquitectura', {boundingbox:[-0.5, 10.6, 15.5, -0.6], axis:false,
+                                showCopyright:false, showNavigation:false, keepaspectratio:true});
+var caja = function(x, y, ancho, texto, color){
+  bT.create('polygon', [[x, y], [x + ancho, y], [x + ancho, y + 0.9], [x, y + 0.9]],
+            {fillColor:color, fillOpacity:0.12, borders:{strokeColor:color, strokeWidth:1.5}, vertices:{visible:false}, fixed:true, highlight:false});
+  bT.create('text', [x + ancho / 2, y + 0.45, texto], {fontSize:12, color:color, anchorX:'middle'});
+};
+var flechaT = function(a, b, color){ bT.create('arrow', [a, b], {strokeColor:color || '#555555', strokeWidth:1.5, lastArrow:{size:4}, fixed:true}); };
+var masT = function(x, y){
+  bT.create('point', [x, y], {face:'o', size:9, withLabel:false, strokeColor:'#D55E00', fillColor:'#ffffff', strokeWidth:2, fixed:true});
+  bT.create('text', [x, y, '+'], {fontSize:14, color:'#D55E00', anchorX:'middle'});
+};
+// columna central: x = 4
+caja(0.9, 0.0, 6.2, 'embedding de la palabra + posición', '#0072B2');
+bT.create('polygon', [[0.3, 1.5], [10.2, 1.5], [10.2, 7.6], [0.3, 7.6]],
+          {fillColor:'#999999', fillOpacity:0.05, borders:{strokeColor:'#999999', strokeWidth:1, dash:2}, vertices:{visible:false}, fixed:true, highlight:false});
+bT.create('text', [10.5, 4.6, 'un bloque,'], {fontSize:12, color:'#777'});
+bT.create('text', [10.5, 4.1, 'repetido N veces'], {fontSize:12, color:'#777'});
+// primera pieza
+flechaT([4, 0.9], [4, 3.85], '#D55E00');
+bT.create('segment', [[4, 1.2], [7.5, 1.2]], {strokeColor:'#555555', strokeWidth:1.5, fixed:true});
+flechaT([7.5, 1.2], [7.5, 1.9]);
+caja(6, 1.9, 3, 'layer norm', '#555555');
+flechaT([7.5, 2.8], [7.5, 3.0]);
+caja(5.6, 3.0, 4.2, 'atención (h cabezas)', '#009E73');
+bT.create('segment', [[7.5, 3.9], [7.5, 4.2]], {strokeColor:'#555555', strokeWidth:1.5, fixed:true});
+flechaT([7.5, 4.2], [4.35, 4.2]);
+masT(4, 4.2);
+// segunda pieza
+flechaT([4, 4.55], [4, 6.85], '#D55E00');
+bT.create('segment', [[4, 4.75], [7.5, 4.75]], {strokeColor:'#555555', strokeWidth:1.5, fixed:true});
+flechaT([7.5, 4.75], [7.5, 4.95]);
+caja(6, 4.95, 3, 'layer norm', '#555555');
+flechaT([7.5, 5.85], [7.5, 6.0]);
+caja(5.6, 6.0, 4.2, 'red (en cada posición)', '#009E73');
+bT.create('segment', [[7.5, 6.9], [7.5, 7.2]], {strokeColor:'#555555', strokeWidth:1.5, fixed:true});
+flechaT([7.5, 7.2], [4.35, 7.2]);
+masT(4, 7.2);
+// salida
+flechaT([4, 7.55], [4, 8.1], '#D55E00');
+caja(2.5, 8.1, 3, 'layer norm', '#555555');
+flechaT([4, 9.0], [4, 9.3]);
+caja(1.5, 9.3, 5, 'softmax: la palabra siguiente', '#0072B2');
+bT.create('text', [0.5, 5.7, 'el camino'], {fontSize:12, color:'#D55E00'});
+bT.create('text', [0.5, 5.2, 'directo'], {fontSize:12, color:'#D55E00'});
+</script>
+
+<p><br /></p>
+
+<h2 id="manos-a-la-obra">Manos a la obra</h2>
+
+<p>El gradiente no trae ideas nuevas, sólo más piezas. La atención se deriva como en el post III, con un eje más para las
+cabezas; la red de cada posición, con las ecuaciones del post VIII; y en cada suma de (6) la culpa se reparte por los
+dos caminos. La única derivada nueva es la de la <em>layer norm</em>, en la que hay que tener en cuenta que $\mu$ y $\sigma$
+dependen de todas las componentes de $x$. Llamando $\hat x = (x - \mu)/\sigma$ al vector normalizado y
+$\hat\delta = g \odot \partial J/\partial y$ a la culpa que le llega, la regla de la cadena da:</p>
+
+\[\frac{\partial J}{\partial x} = \frac{1}{\sigma}\Bigl(\hat\delta - \operatorname{media}(\hat\delta)
+- \hat x\,\operatorname{media}(\hat\delta \odot \hat x)\Bigr) \tag{8}\]
+
+<p>Los dos términos que se restan son lo que la culpa habría querido cambiar moviendo todas las componentes a la vez o
+cambiando su escala, que es justo lo que la normalización deshace. Cada pieza va en dos métodos, uno hacia delante, que
+devuelve también lo que hará falta a la vuelta, y otro hacia atrás:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos posiciones y, de los posts anteriores, softmax, la clase RNN, comprueba_gradiente, DATOS y genera)
+</span>
+<span class="k">def</span> <span class="nf">suma</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">M</span><span class="p">.</span><span class="nf">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]).</span><span class="n">T</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">N</span><span class="p">.</span><span class="nf">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+
+
+<span class="k">class</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">RNN</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Modelo de lenguaje: embeddings + posición, bloques de atención y red, softmax.</span><span class="sh">"""</span>
+
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">cabezas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">posicion</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">residual</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">norma</span><span class="o">=</span><span class="bp">True</span><span class="p">):</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">V</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">d</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">cabezas</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">capas</span> <span class="o">=</span> <span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">cabezas</span><span class="p">,</span> <span class="n">capas</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">posicion</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">residual</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">usa_norma</span> <span class="o">=</span> <span class="n">posicion</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span> <span class="n">norma</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">:</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="p">))}</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">capas</span><span class="p">):</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="sh">"</span><span class="s">c%d.</span><span class="sh">"</span> <span class="o">%</span> <span class="n">c</span>
+            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">):</span>
+                <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">Wo</span><span class="sh">"</span><span class="p">):</span>
+                <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
+            <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W1</span><span class="sh">"</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b1</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+            <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W2</span><span class="sh">"</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b2</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">d</span><span class="p">)),</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">n1</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">n2</span><span class="sh">"</span><span class="p">):</span>
+                <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="n">n</span> <span class="o">+</span> <span class="sh">"</span><span class="s">g</span><span class="sh">"</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="n">n</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">ng</span><span class="sh">"</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">nb</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">by</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="p">)),</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">P</span> <span class="o">=</span> <span class="n">P</span>
+
+    <span class="c1"># --- layer norm ---
+</span>    <span class="k">def</span> <span class="nf">norma</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">self</span><span class="p">.</span><span class="n">usa_norma</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="bp">None</span>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="nf">var</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-5</span><span class="p">)</span>
+        <span class="n">xn</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">))</span> <span class="o">/</span> <span class="n">sigma</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">g</span><span class="sh">"</span><span class="p">]</span> <span class="o">*</span> <span class="n">xn</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b</span><span class="sh">"</span><span class="p">],</span> <span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">norma_atras</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">self</span><span class="p">.</span><span class="n">usa_norma</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dy</span>
+        <span class="n">xn</span><span class="p">,</span> <span class="n">sigma</span> <span class="o">=</span> <span class="n">cache</span>
+        <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">g</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">dy</span> <span class="o">*</span> <span class="n">xn</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">dy</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">dxn</span> <span class="o">=</span> <span class="n">dy</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">g</span><span class="sh">"</span><span class="p">]</span>
+        <span class="nf">return </span><span class="p">(</span><span class="n">dxn</span> <span class="o">-</span> <span class="n">dxn</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span> <span class="o">-</span> <span class="n">xn</span> <span class="o">*</span> <span class="p">(</span><span class="n">dxn</span> <span class="o">*</span> <span class="n">xn</span><span class="p">).</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">))</span> <span class="o">/</span> <span class="n">sigma</span>
+
+    <span class="c1"># --- multi-head attention ---
+</span>    <span class="k">def</span> <span class="nf">parte</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">M</span><span class="p">):</span>                                          <span class="c1"># frases x T x d -&gt; frases x cabezas x T x d/cabezas
+</span>        <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">M</span><span class="p">.</span><span class="n">shape</span>
+        <span class="k">return</span> <span class="n">M</span><span class="p">.</span><span class="nf">reshape</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">cabezas</span><span class="p">,</span> <span class="n">d</span> <span class="o">//</span> <span class="n">self</span><span class="p">.</span><span class="n">cabezas</span><span class="p">).</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">junta</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">M</span><span class="p">):</span>
+        <span class="n">B</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">dk</span> <span class="o">=</span> <span class="n">M</span><span class="p">.</span><span class="n">shape</span>
+        <span class="k">return</span> <span class="n">M</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">).</span><span class="nf">reshape</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dk</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">atencion</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="n">P</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">d_k</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span><span class="p">,</span> <span class="n">x</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">self</span><span class="p">.</span><span class="n">d</span> <span class="o">//</span> <span class="n">self</span><span class="p">.</span><span class="n">cabezas</span>
+        <span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Val</span> <span class="o">=</span> <span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">parte</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="n">w</span><span class="p">].</span><span class="n">T</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">(</span><span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">))</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">Q</span> <span class="o">@</span> <span class="n">K</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d_k</span><span class="p">)</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">where</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">tri</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span> <span class="n">S</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="p">.</span><span class="n">inf</span><span class="p">))</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">junta</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">Val</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">R</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wo</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Val</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">atencion_atras</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">):</span>
+        <span class="n">P</span><span class="p">,</span> <span class="n">d_k</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">d</span> <span class="o">//</span> <span class="n">self</span><span class="p">.</span><span class="n">cabezas</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Val</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">R</span> <span class="o">=</span> <span class="n">cache</span>
+        <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wo</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span>
+        <span class="n">dR</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">parte</span><span class="p">(</span><span class="n">dy</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wo</span><span class="sh">"</span><span class="p">]))</span>
+        <span class="n">dVal</span> <span class="o">=</span> <span class="n">A</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">dR</span>
+        <span class="n">dA</span> <span class="o">=</span> <span class="n">dR</span> <span class="o">@</span> <span class="n">Val</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">dS</span> <span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="p">(</span><span class="n">dA</span> <span class="o">-</span> <span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">dA</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">d_k</span><span class="p">)</span>
+        <span class="n">dQ</span><span class="p">,</span> <span class="n">dK</span><span class="p">,</span> <span class="n">dVal</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">junta</span><span class="p">(</span><span class="n">dS</span> <span class="o">@</span> <span class="n">K</span><span class="p">),</span> <span class="n">self</span><span class="p">.</span><span class="nf">junta</span><span class="p">(</span><span class="n">dS</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">@</span> <span class="n">Q</span><span class="p">),</span> <span class="n">self</span><span class="p">.</span><span class="nf">junta</span><span class="p">(</span><span class="n">dVal</span><span class="p">)</span>
+        <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dQ</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dK</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dVal</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dQ</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wq</span><span class="sh">"</span><span class="p">])</span> <span class="o">+</span> <span class="n">dK</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wk</span><span class="sh">"</span><span class="p">])</span> <span class="o">+</span> <span class="n">dVal</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">Wv</span><span class="sh">"</span><span class="p">])</span>
+
+    <span class="c1"># --- la red de cada posición ---
+</span>    <span class="k">def</span> <span class="nf">mlp</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">maximum</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">x</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W1</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b1</span><span class="sh">"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">a</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W2</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b2</span><span class="sh">"</span><span class="p">],</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">mlp_atras</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">):</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">cache</span>
+        <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W2</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b2</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="nf">suma</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="n">dy</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">da</span> <span class="o">=</span> <span class="n">dy</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W2</span><span class="sh">"</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W1</span><span class="sh">"</span><span class="p">],</span> <span class="n">G</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">b1</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="nf">suma</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="n">da</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">da</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">W1</span><span class="sh">"</span><span class="p">])</span>
+
+    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">todo</span><span class="o">=</span><span class="bp">False</span><span class="p">):</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">][</span><span class="n">X</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="nf">posiciones</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">self</span><span class="p">.</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">posicion</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">caches</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">capas</span><span class="p">):</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="sh">"</span><span class="s">c%d.</span><span class="sh">"</span> <span class="o">%</span> <span class="n">c</span>
+            <span class="n">n1</span><span class="p">,</span> <span class="n">c1</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">norma</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">n1</span><span class="sh">"</span><span class="p">)</span>
+            <span class="n">f</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">atencion</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">residual</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">f</span>
+            <span class="n">n2</span><span class="p">,</span> <span class="n">c3</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">norma</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">n2</span><span class="sh">"</span><span class="p">)</span>
+            <span class="n">f</span><span class="p">,</span> <span class="n">c4</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">mlp</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">residual</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">f</span>
+            <span class="n">caches</span><span class="p">.</span><span class="nf">append</span><span class="p">((</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">,</span> <span class="n">c4</span><span class="p">))</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">cn</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">norma</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="sh">"</span><span class="s">n</span><span class="sh">"</span><span class="p">)</span>
+        <span class="n">probs</span> <span class="o">=</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">H</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">].</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">by</span><span class="sh">"</span><span class="p">])</span>
+        <span class="nf">return </span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">caches</span><span class="p">,</span> <span class="n">cn</span><span class="p">)</span> <span class="k">if</span> <span class="n">todo</span> <span class="nf">else </span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">gradients</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">pesos</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">P</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">caches</span><span class="p">,</span> <span class="n">cn</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">todo</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+        <span class="n">D</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">pesos</span><span class="p">)</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="p">{</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">:</span> <span class="nf">suma</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">H</span><span class="p">),</span> <span class="sh">"</span><span class="s">by</span><span class="sh">"</span><span class="p">:</span> <span class="n">D</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))}</span>
+        <span class="n">dx</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">norma_atras</span><span class="p">(</span><span class="n">D</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">Wy</span><span class="sh">"</span><span class="p">]),</span> <span class="n">cn</span><span class="p">,</span> <span class="sh">"</span><span class="s">n</span><span class="sh">"</span><span class="p">,</span> <span class="n">G</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">culpa</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">capas</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">culpa</span><span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">capas</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">capas</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="sh">"</span><span class="s">c%d.</span><span class="sh">"</span> <span class="o">%</span> <span class="n">c</span>
+            <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">c3</span><span class="p">,</span> <span class="n">c4</span> <span class="o">=</span> <span class="n">caches</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+            <span class="n">dx</span> <span class="o">=</span> <span class="p">(</span><span class="n">dx</span> <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">residual</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="nf">norma_atras</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">mlp_atras</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">c4</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">),</span> <span class="n">c3</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">n2</span><span class="sh">"</span><span class="p">,</span> <span class="n">G</span><span class="p">)</span>
+            <span class="n">dx</span> <span class="o">=</span> <span class="p">(</span><span class="n">dx</span> <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">residual</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="nf">norma_atras</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">atencion_atras</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">G</span><span class="p">),</span> <span class="n">c1</span><span class="p">,</span> <span class="n">k</span> <span class="o">+</span> <span class="sh">"</span><span class="s">n1</span><span class="sh">"</span><span class="p">,</span> <span class="n">G</span><span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">culpa</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span>
+        <span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros_like</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">])</span>
+        <span class="n">np</span><span class="p">.</span><span class="n">add</span><span class="p">.</span><span class="nf">at</span><span class="p">(</span><span class="n">G</span><span class="p">[</span><span class="sh">"</span><span class="s">E</span><span class="sh">"</span><span class="p">],</span> <span class="n">X</span><span class="p">,</span> <span class="n">dx</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">G</span>
+
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">error relativo del gradiente = %.1e</span><span class="sh">"</span>
+      <span class="o">%</span> <span class="nf">comprueba_gradiente</span><span class="p">(</span><span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">cabezas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">DATOS</span><span class="p">[:</span><span class="mi">1</span><span class="p">]))</span>
+<span class="n">transformer</span> <span class="o">=</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">parámetros =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">sum</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">size</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">transformer</span><span class="p">.</span><span class="n">P</span><span class="p">.</span><span class="nf">values</span><span class="p">()))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J antes de entrenar = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">transformer</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">DATOS</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">J tras entrenar     = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">transformer</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">DATOS</span><span class="p">).</span><span class="nf">loss</span><span class="p">(</span><span class="n">DATOS</span><span class="p">))</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="nf">genera</span><span class="p">(</span><span class="n">transformer</span><span class="p">,</span> <span class="n">rng</span><span class="p">))</span>
+<span class="c1"># error relativo del gradiente = 2.2e-10
+# parámetros = 7487
+# J antes de entrenar = 4.0972
+# J tras entrenar     = 0.6064
+# el niño bebe agua y leche .
+# el perro juega con el gato .
+# el gato duerme en la cocina .
+# el ratón corre en la cocina .
+# el ratón corre en la cocina .
+# el perro juega con el gato .</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Algunas notas sobre la implementación:</p>
+
+<ul>
+  <li>La clase hereda de <code class="language-plaintext highlighter-rouge">RNN</code>, como la del post III, el cálculo de $p - y$, la <em>loss</em> y el entrenamiento. Los parámetros
+de cada bloque llevan su número delante (<code class="language-plaintext highlighter-rouge">c0.Wq</code>, <code class="language-plaintext highlighter-rouge">c1.W1</code>…), y así <code class="language-plaintext highlighter-rouge">comprueba_gradiente</code> y <code class="language-plaintext highlighter-rouge">train</code> los recorren sin
+cambios.</li>
+  <li><code class="language-plaintext highlighter-rouge">parte</code> convierte una matriz de frases $\times\ T \times d$ en una de frases $\times$ cabezas $\times\ T \times d/h$,
+y <code class="language-plaintext highlighter-rouge">junta</code> hace lo contrario. Entre una y otra, el código de la atención es el del post III: <code class="language-plaintext highlighter-rouge">@</code> multiplica las matrices
+de cada frase y de cada cabeza por separado.</li>
+  <li>En <code class="language-plaintext highlighter-rouge">gradients</code>, las líneas <code class="language-plaintext highlighter-rouge">dx = dx + ...</code> son la suma de los dos caminos de la conexión residual, y <code class="language-plaintext highlighter-rouge">self.culpa</code>
+guarda la norma de la culpa a la entrada de cada bloque, para medirla más abajo.</li>
+  <li>Los argumentos <code class="language-plaintext highlighter-rouge">posicion</code>, <code class="language-plaintext highlighter-rouge">residual</code> y <code class="language-plaintext highlighter-rouge">norma</code> permiten quitar cada pieza, y sólo están para los experimentos.</li>
+  <li><code class="language-plaintext highlighter-rouge">comprueba_gradiente</code> da un error relativo de $2{,}2\cdot10^{-10}$ sobre todos los parámetros de un modelo de dos
+bloques.</li>
+</ul>
+
+<p>Con $d = 16$, dos cabezas y dos bloques, el modelo tiene 7487 parámetros. Entrenado con el corpus de 48 frases llega a
+una <em>loss</em> de $0{,}606$, como la RNN ($0{,}608$) y la capa de atención ($0{,}607$), porque las tres están ya en el
+mínimo de $0{,}603$ que permite el corpus; con tan pocos datos, un modelo seis veces mayor no tiene nada más que
+aprender, y las seis frases generadas están en el corpus tal cual. Las diferencias aparecen en los problemas que los
+modelos anteriores no resolvían.</p>
+
+<h2 id="el-orden-comprobado">El orden, comprobado</h2>
+
+<p>Para el orden hace falta un problema en el que dos frases con las mismas palabras tengan continuaciones distintas. Con
+nuestro vocabulario: “el rey habla con la niña y duerme en el palacio” y “la niña habla con el rey y duerme en la
+casa”. Quien duerme es el primero de los dos, y para saber cuál es hay que saber en qué orden están. Con los siete
+personajes salen 42 frases, y mido en cuántas acierta el modelo el artículo y el lugar:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos las clases Atencion y Transformer, lotes y DUERME_EN)
+</span>
+<span class="k">def</span> <span class="nf">frases_orden</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="sh">"</span><span class="s">%s habla con %s y duerme en %s</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">DUERME_EN</span><span class="p">[</span><span class="n">a</span><span class="p">])).</span><span class="nf">split</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">DUERME_EN</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">DUERME_EN</span> <span class="k">if</span> <span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">]</span>
+
+
+<span class="k">def</span> <span class="nf">acierto_donde</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">datos</span><span class="p">):</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">datos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">prediccion</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">)[</span><span class="mi">1</span><span class="p">].</span><span class="nf">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">((</span><span class="n">prediccion</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="n">Y</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">3</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">prediccion</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">Y</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]))</span>     <span class="c1"># artículo y lugar
+</span>
+
+<span class="n">ORDEN</span> <span class="o">=</span> <span class="nf">lotes</span><span class="p">(</span><span class="nf">frases_orden</span><span class="p">())</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="nf">frases_orden</span><span class="p">()),</span> <span class="sh">"</span><span class="s">frases, como:</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s"> </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="nf">frases_orden</span><span class="p">()[</span><span class="mi">3</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">Modelo</span> <span class="ow">in</span> <span class="p">((</span><span class="sh">"</span><span class="s">atención del post III</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nc">Atencion</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="sh">"</span><span class="s">1 bloque, sin posición</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">posicion</span><span class="o">=</span><span class="bp">False</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="sh">"</span><span class="s">1 bloque, con posición</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="sh">"</span><span class="s">2 bloques, sin posición</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">posicion</span><span class="o">=</span><span class="bp">False</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="sh">"</span><span class="s">2 bloques, con posición</span><span class="sh">"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">))):</span>
+    <span class="n">aciertos</span> <span class="o">=</span> <span class="p">[</span><span class="nf">acierto_donde</span><span class="p">(</span><span class="nc">Modelo</span><span class="p">(</span><span class="n">s</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">ORDEN</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">2000</span><span class="p">),</span> <span class="n">ORDEN</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-24s acierto: %s</span><span class="sh">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="sh">"</span><span class="s">  </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%.2f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">aciertos</span><span class="p">)))</span>
+<span class="c1"># 42 frases, como: el gato habla con la reina y duerme en la cocina
+# atención del post III    acierto: 0.57  0.57  0.57
+# 1 bloque, sin posición   acierto: 0.57  0.57  0.57
+# 1 bloque, con posición   acierto: 1.00  1.00  1.00
+# 2 bloques, sin posición  acierto: 1.00  1.00  1.00
+# 2 bloques, con posición  acierto: 1.00  1.00  1.00</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>La capa del post III y un bloque sin codificación posicional se quedan en 24 de 42, el $57\%$, que es lo que se acierta
+sin saber cuál de los dos personajes va primero (se aciertan los pares que duermen en el mismo sitio y la mitad de los
+demás). Ni siquiera pueden aprenderse las frases de memoria, porque para ellos las dos frases de cada par son la misma.
+Con la codificación posicional, el mismo bloque las acierta todas.</p>
+
+<p>La cuarta línea merece una explicación: con dos bloques, el modelo acierta sin que nadie le diga las posiciones. La
+causa es la máscara. Cada posición sólo mira a las anteriores, así que la respuesta que recibe el primer personaje no
+contiene <code class="language-plaintext highlighter-rouge">habla</code> y la del segundo sí, y el segundo bloque, que consulta esas respuestas, puede distinguirlos. Es decir,
+un modelo que predice la palabra siguiente tiene, por construcción, algo de información sobre el orden; la
+codificación posicional se la da directamente y desde el primer bloque.</p>
+
+<h2 id="qué-mira-cada-cabeza">Qué mira cada cabeza</h2>
+
+<p>En el modelo de un bloque que acabamos de entrenar hay dos cabezas. Estos son los pesos, de media sobre las 42 frases,
+con los que la posición de <code class="language-plaintext highlighter-rouge">en</code> (desde la que se predice el artículo) mira a las anteriores:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos Transformer, ORDEN y acierto_donde)
+</span>
+<span class="n">modelo</span> <span class="o">=</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">ORDEN</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">ORDEN</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">modelo</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">todo</span><span class="o">=</span><span class="bp">True</span><span class="p">)[</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="mi">4</span><span class="p">]</span>                     <span class="c1"># frases x cabezas x T x T
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">frases x cabezas x T x T =</span><span class="sh">"</span><span class="p">,</span> <span class="n">A</span><span class="p">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">          </span><span class="sh">"</span> <span class="o">+</span> <span class="sh">"</span><span class="s"> </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%6s</span><span class="sh">"</span> <span class="o">%</span> <span class="n">VOCABULARIO</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">X</span><span class="p">[</span><span class="mi">3</span><span class="p">][:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+<span class="k">for</span> <span class="n">cabeza</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">cabeza %d: </span><span class="sh">"</span> <span class="o">%</span> <span class="n">cabeza</span> <span class="o">+</span> <span class="sh">"</span><span class="s"> </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%6.2f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">A</span><span class="p">[:,</span> <span class="n">cabeza</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">].</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
+<span class="c1"># frases x cabezas x T x T = (42, 2, 12, 12)
+#                .     el   gato  habla    con     la  reina      y duerme     en     la
+# cabeza 0:   0.03   0.12   0.14   0.11   0.08   0.07   0.05   0.07   0.15   0.18   0.00
+# cabeza 1:   0.01   0.04   0.34   0.32   0.03   0.00   0.02   0.02   0.07   0.15   0.00</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<div id="cabezas" class="jxgbox" style="width:100%; min-height:330px;"></div>
+<script type="text/javascript">
+var CAB0 = [0.03,0.12,0.14,0.11,0.08,0.07,0.05,0.07,0.15,0.18];
+var CAB1 = [0.01,0.04,0.34,0.32,0.03,0.00,0.02,0.02,0.07,0.15];
+var PAL = ['.', 'el', 'gato', 'habla', 'con', 'la', 'reina', 'y', 'duerme', 'en'];
+var bH = JXG.JSXGraph.initBoard('cabezas', {boundingbox:[-2.2, 1.05, 10.2, -0.16], axis:false,
+                                showCopyright:false, showNavigation:false, keepaspectratio:false});
+var fila = function(pesos, base, color, nombre){
+  bH.create('line', [[-0.6, base], [9.8, base]], {strokeColor:'#cccccc', strokeWidth:1, straightFirst:false, straightLast:false, fixed:true});
+  bH.create('text', [-2.1, base + 0.15, nombre], {fontSize:12, color:color});
+  _.each(pesos, function(p, s){
+    bH.create('polygon', [[s - 0.3, base], [s - 0.3, base + p], [s + 0.3, base + p], [s + 0.3, base]],
+              {fillColor:color, fillOpacity:0.8, borders:{visible:false}, vertices:{visible:false}, fixed:true, highlight:false});
+    bH.create('text', [s, base + p + 0.035, p.toFixed(2).replace('.', ',')], {fontSize:10, color:color, anchorX:'middle'});
+  });
+};
+fila(CAB0, 0.55, '#0072B2', 'cabeza 0');
+fila(CAB1, 0.0, '#D55E00', 'cabeza 1');
+_.each(PAL, function(palabra, s){ bH.create('text', [s, -0.06, palabra], {fontSize:11, color:'#555', anchorX:'middle'}); });
+bH.create('text', [4.5, -0.13, 'una frase de ejemplo; los pesos son la media de las 42'], {fontSize:11, color:'#777', anchorX:'middle'});
+</script>
+
+<p><br />
+La cabeza 1 pone dos tercios de su peso en las posiciones 2 y 3, donde están el primer personaje y <code class="language-plaintext highlighter-rouge">habla</code>, y casi nada
+en la 6, donde está el segundo: ha aprendido a mirar al principio de la frase, que es donde está la respuesta, y eso
+sólo puede hacerlo gracias a la posición. La cabeza 0 reparte su peso de forma mucho más uniforme. Los repartos no
+siempre se dejan leer así de bien. En el modelo de dos bloques, que acierta igual, los pesos de las cuatro cabezas
+están mucho más repartidos.</p>
+
+<h2 id="ocho-bloques">Ocho bloques</h2>
+
+<p>Para ver qué aportan las conexiones residuales y la <em>layer norm</em> hace falta un modelo más profundo. Monto uno de ocho
+bloques, lo entreno con el corpus con y sin cada pieza, y mido tres cosas: cuánto se parecen entre sí los vectores de
+las distintas posiciones a la salida del modelo recién inicializado (su coseno medio), la norma de la culpa en la
+salida y en la entrada, y la <em>loss</em> tras 1500 iteraciones:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos Transformer, DATOS y suelo)
+</span>
+<span class="k">def</span> <span class="nf">parecido_entre_posiciones</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="nf">forward</span><span class="p">(</span><span class="n">X</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>                                        <span class="c1"># frases x T x d
+</span>    <span class="n">U</span> <span class="o">=</span> <span class="n">H</span> <span class="o">/</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">norm</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">cosenos</span> <span class="o">=</span> <span class="n">U</span> <span class="o">@</span> <span class="n">U</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                           <span class="c1"># coseno entre cada par de posiciones
+</span>    <span class="k">return</span> <span class="n">cosenos</span><span class="p">[:,</span> <span class="o">~</span><span class="n">np</span><span class="p">.</span><span class="nf">eye</span><span class="p">(</span><span class="n">X</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)].</span><span class="nf">mean</span><span class="p">()</span>
+
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">suelo sin mirar ninguna palabra anterior = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="nf">suelo</span><span class="p">(</span><span class="n">FRASES</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">opciones</span> <span class="ow">in</span> <span class="p">((</span><span class="sh">"</span><span class="s">completo</span><span class="sh">"</span><span class="p">,</span> <span class="p">{}),</span> <span class="p">(</span><span class="sh">"</span><span class="s">sin residuales</span><span class="sh">"</span><span class="p">,</span> <span class="p">{</span><span class="sh">"</span><span class="s">residual</span><span class="sh">"</span><span class="p">:</span> <span class="bp">False</span><span class="p">}),</span> <span class="p">(</span><span class="sh">"</span><span class="s">sin layer norm</span><span class="sh">"</span><span class="p">,</span> <span class="p">{</span><span class="sh">"</span><span class="s">norma</span><span class="sh">"</span><span class="p">:</span> <span class="bp">False</span><span class="p">})):</span>
+    <span class="n">red</span> <span class="o">=</span> <span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">capas</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="o">**</span><span class="n">opciones</span><span class="p">)</span>
+    <span class="n">parecido</span> <span class="o">=</span> <span class="nf">parecido_entre_posiciones</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">DATOS</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">red</span><span class="p">.</span><span class="nf">gradiente_total</span><span class="p">(</span><span class="n">DATOS</span><span class="p">)</span>
+    <span class="n">culpa</span> <span class="o">=</span> <span class="n">red</span><span class="p">.</span><span class="n">culpa</span>                                            <span class="c1"># norma de dJ/dx a la entrada de cada bloque
+</span>    <span class="n">red</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">DATOS</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">1500</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">%-15s parecido = %.2f   culpa en la salida y en la entrada: %.1e  %.1e   J = %.4f</span><span class="sh">"</span>
+          <span class="o">%</span> <span class="p">(</span><span class="n">nombre</span><span class="p">,</span> <span class="n">parecido</span><span class="p">,</span> <span class="n">culpa</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">culpa</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">red</span><span class="p">.</span><span class="nf">loss</span><span class="p">(</span><span class="n">DATOS</span><span class="p">)))</span>
+<span class="c1"># suelo sin mirar ninguna palabra anterior = 3.0570
+# completo        parecido = 0.84   culpa en la salida y en la entrada: 1.2e-02  4.4e-02   J = 0.6095
+# sin residuales  parecido = 1.00   culpa en la salida y en la entrada: 4.3e-02  9.7e-02   J = 3.0570
+# sin layer norm  parecido = 0.98   culpa en la salida y en la entrada: 7.2e-02  4.4e+01   J = 0.6050</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Sin conexiones residuales, el modelo no aprende nada: su <em>loss</em> se queda en $3{,}057$, que es exactamente lo que se
+obtiene prediciendo siempre las mismas frecuencias sin mirar ninguna palabra. La columna del parecido dice por qué. A
+la salida de los ocho bloques, los vectores de todas las posiciones son el mismo (coseno $1{,}00$): cada atención
+devuelve una media de lo que hay en las posiciones anteriores, y tras ocho medias seguidas ya no queda rastro de qué
+palabra había en cada sitio. Con el “$x\,+$”, cada posición conserva su propio vector y las medias sólo se le añaden.</p>
+
+<p>La <em>layer norm</em> es menos espectacular en un modelo tan pequeño. Sin ella el entrenamiento también llega al mínimo, pero
+la culpa crece de $7\cdot10^{-2}$ en la salida a $44$ en la entrada, seiscientas veces más, y lo que evita que el
+entrenamiento se descontrole es el recorte del gradiente del post II. Con ella, la culpa tiene el mismo orden de
+magnitud en los ocho bloques. En modelos de decenas de bloques, esa diferencia es la que decide si se pueden entrenar.</p>
+
+<h2 id="las-frases-largas">Las frases largas</h2>
+
+<p>Queda la última limitación del post III. Con 32 comidas entre el sujeto y el lugar, la capa de atención acertaba de
+media el $69\%$ después de 4000 iteraciones. El Transformer de dos bloques, con la mitad:</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="code"><pre><span class="c1"># (reutilizamos Transformer, frases_largas y acierto_lugar)
+</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="nf">lotes</span><span class="p">(</span><span class="nf">frases_largas</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">rng</span><span class="p">)),</span> <span class="nf">lotes</span><span class="p">(</span><span class="nf">frases_largas</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">rng</span><span class="p">))</span>
+<span class="n">aciertos</span> <span class="o">=</span> <span class="p">[</span><span class="nf">acierto_lugar</span><span class="p">(</span><span class="nc">Transformer</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">).</span><span class="nf">train</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">2000</span><span class="p">),</span> <span class="n">test</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">m = 32   distancia = 68   acierto en el lugar: %s   media = %.2f</span><span class="sh">"</span>
+      <span class="o">%</span> <span class="p">(</span><span class="sh">"</span><span class="s">  </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="sh">"</span><span class="s">%.2f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">aciertos</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">aciertos</span><span class="p">)))</span>
+<span class="c1"># m = 32   distancia = 68   acierto en el lugar: 1.00  1.00  1.00   media = 1.00</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>(Este bloque es el más lento del post, unos veinte minutos, porque cada matriz de atención tiene $72 \times 72$ pesos
+por frase y por cabeza.) Acierta todas las frases de prueba con las tres semillas. No he separado cuánto se debe a cada
+pieza, que aquí actúan juntas: hay cuatro cabezas entre los dos bloques en lugar de una sola consulta, el segundo
+bloque puede consultar lo que ha reunido el primero, y las conexiones residuales llevan el error directamente hasta
+los embeddings.</p>
+
+<h2 id="del-nuestro-a-los-de-verdad">Del nuestro a los de verdad</h2>
+
+<p>Nuestro Transformer tiene 7487 parámetros y un vocabulario de 31 palabras. Los que se usan de verdad tienen la misma
+estructura, y las diferencias son sobre todo de tamaño y de entrenamiento:</p>
+
+<ul>
+  <li>El modelo del artículo original tenía $d = 512$, 6 bloques y 8 cabezas. <a href="https://es.wikipedia.org/wiki/GPT-2" target="_blank" rel="noopener noreferrer">GPT-2</a>,
+en su versión pequeña, tiene $d = 768$, 12 bloques, 12 cabezas y 124 millones de parámetros; los modelos actuales,
+miles de millones.</li>
+  <li>Los tokens son trozos de palabra, como contamos en el post I, con vocabularios de decenas de miles de entradas.</li>
+  <li>El artículo original era un sistema de traducción con dos pilas de bloques: un <em>encoder</em> que lee la frase original
+(sin máscara, porque puede verla entera) y un <em>decoder</em> que escribe la traducción consultando también la salida del
+encoder. Los modelos de lenguaje como GPT son sólo la pila del decoder, que es lo que hemos construido. Otros, como
+<a href="https://es.wikipedia.org/wiki/BERT_(modelo_de_lenguaje)" target="_blank" rel="noopener noreferrer">BERT</a>, son sólo el encoder.</li>
+  <li>Se entrenan con <em>minibatches</em>, como vimos en el <a href="/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html">post XI</a> de la serie anterior, y con variantes del descenso de
+gradiente que ajustan el paso de cada parámetro, sobre miles de millones de palabras. Aquí es donde pesa que la
+atención no tenga bucle sobre las posiciones: todas las predicciones de un texto se calculan a la vez, y eso es lo que
+aprovechan las GPU.</li>
+  <li>El coste de $T^2$ marcadores sigue ahí, y es la razón de que estos modelos tengan una longitud máxima de entrada, la
+ventana de contexto.</li>
+</ul>
+
+<p>La tarea, en cambio, es la misma que la de nuestro modelo desde el post II: predecir el token siguiente. Para generar
+texto se hace lo que hace <code class="language-plaintext highlighter-rouge">genera</code>: se sortea un token con las probabilidades de la salida, se añade a la entrada y se
+repite.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>La codificación posicional suma a cada embedding un vector que depende de su posición, y con él la atención puede
+tener en cuenta el orden.</li>
+  <li>La <em>multi-head attention</em> parte consultas, claves y valores en varias cabezas, cada una con su softmax, para mirar a
+varios sitios a la vez.</li>
+  <li>Un bloque es una atención y una red aplicada a cada posición. Las dos suman su resultado al vector que reciben
+(conexión residual), después de normalizarlo (<em>layer norm</em>).</li>
+  <li>Las conexiones residuales dejan un camino directo para la culpa y hacen que cada posición conserve su vector; sin
+ellas, nuestro modelo de ocho bloques no aprendía nada.</li>
+  <li>Un Transformer es una pila de esos bloques entre una tabla de embeddings y un softmax.</li>
+</ul>
+
+<p>Y con esto termina la serie. Empezamos en el <a href="/machine-learning/2026/11/08/camino-a-los-transformers-I.html">post I</a>
+convirtiendo palabras en vectores con una tabla; en el II leímos la frase en orden con una red recurrente y vimos que
+no conseguía relacionar palabras lejanas; en el III sustituimos el transporte paso a paso por una consulta directa, la
+atención; y hoy le hemos añadido el orden, varias cabezas y lo necesario para apilarla. Todas las piezas han salido de
+lo que ya teníamos de la serie anterior: productos punto, softmax, una red de una capa oculta y backpropagation.</p>
+
+    </div>
+</article>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>
