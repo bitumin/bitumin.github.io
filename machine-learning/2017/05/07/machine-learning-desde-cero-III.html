@@ -1,16 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Repasito sobre la regresión">
+  
 
-  <title>Machine learning desde cero (III)</title>
+
+
+
+
+  <title>Machine learning desde cero (III): Clasificación lineal y regresión logística | Mitxel Moriana</title>
+  <meta name="description" content="Clasificación lineal y regresión logística desde cero: la sigmoide, la entropía cruzada y el descenso de gradiente, con código en Python.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">
+  
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Machine learning desde cero (III): Clasificación lineal y regresión logística">
+  <meta property="og:description" content="Clasificación lineal y regresión logística desde cero: la sigmoide, la entropía cruzada y el descenso de gradiente, con código en Python.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2017-05-07T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-3.jpg">
+  
+  <meta name="twitter:title" content="Machine learning desde cero (III): Clasificación lineal y regresión logística">
+  <meta name="twitter:description" content="Clasificación lineal y regresión logística desde cero: la sigmoide, la entropía cruzada y el descenso de gradiente, con código en Python.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Machine learning desde cero (III): Clasificación lineal y regresión logística",
+    "description": "Clasificación lineal y regresión logística desde cero: la sigmoide, la entropía cruzada y el descenso de gradiente, con código en Python.",
+    "inLanguage": "es",
+    "datePublished": "2017-05-07T00:00:00+02:00",
+    "dateModified": "2017-05-07T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2017/05/07/machine-learning-desde-cero-III.html",
+    "url": "https://bitumin.github.io/machine-learning/2017/05/07/machine-learning-desde-cero-III.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-3.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
 
   
   <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
-  <script type="text/javascript" async src="//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_CHTML"></script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
   
 
   
@@ -27,39 +77,23 @@
   <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/vis/4.17.0/vis.min.js"></script>
   
 
-  
 
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-  
 
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300&family=Lato:300">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
   <link rel="stylesheet" href="/css/main.css">
-  <link rel="canonical" href="http://mitxelmoriana.com/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">
-  <link rel="alternate" type="application/rss+xml" title="MitxelMoriana" href="http://mitxelmoriana.com/feed.xml">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
     <body>
-        <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-    ga('create', 'UA-71923540-1', 'auto');
-    ga('send', 'pageview');
-</script>
-        <!--Sharing buttons JS-->
-<!--Facebook--><div id="fb-root"></div><script>(function(d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (d.getElementById(id)) return;js = d.createElement(s); js.id = id;js.src = "//connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v2.5&appId=184462238579593";fjs.parentNode.insertBefore(js, fjs);}(document, 'script', 'facebook-jssdk'));</script>
-<!--Twitter--><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
-<!--Linkedin--><script src="//platform.linkedin.com/in.js" type="text/javascript"> lang: es_ES</script>
-<!--Google+--><!--<script src="https://apis.google.com/js/platform.js" async defer>{lang: 'es'}</script>-->
         <header class="site-header">
   <div class="wrapper">
-    <a class="site-title" href="/">MitxelMoriana</a>
-    <nav class="site-nav">
-      <a href="#" class="menu-icon">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
         <svg viewBox="0 0 18 15">
           <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
           <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
@@ -68,18 +102,23 @@
       </a>
       <div class="trigger">
         
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+        <a class="page-link" href="/en/" hreflang="en" lang="en">English</a>
       </div>
     </nav>
   </div>
 </header>
-        <div class="page-content">
+        <main class="page-content">
             <div class="wrapper">
-                <div id="sharing-btns-wrapper">
-    <!--Facebook--><div class="fb-share-button" data-href="http://mitxelmoriana.com/machine-learning/2017/05/07/machine-learning-desde-cero-III.html" data-layout="button"></div>
-    <!--Twitter--><a href="https://twitter.com/share" class="twitter-share-button" data-lang="es"></a>
-    <!--Linkedin--><script type="IN/Share"></script>
-    <!--Google+--><!--<div class="g-plus" data-action="share" data-annotation="none"></div>-->
-</div>
                 <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
     
     <div id="header-image-wrapper">
@@ -93,8 +132,10 @@
             <br><span class="post-subtitle">Clasificación lineal y regresión logística</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2017-05-07T00:00:00+02:00" itemprop="datePublished">May 7, 2017</time></p>
+        <p class="post-meta"><time datetime="2017-05-07T00:00:00+02:00" itemprop="datePublished">7 de mayo de 2017</time> · Machine learning</p>
     </header>
+    
+    
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-sobre-la-regresión">Repasito sobre la regresión</h2>
 
@@ -102,15 +143,15 @@
 “de entrada” a través de descubrir tendencias (rectas, planos, hiperplanos… con cierta pendiente)
 en observaciones anteriores.</p>
 
-<p>A este cálculo de una posible tendencia lineal lo llamamos regresión lineal y vimos, de pasada, que es posible
-ajustar no sólo formas geométricas lineales sino también curvas (este tema lo trataremos en profundidad en futuros
-posts).</p>
+<p>A este cálculo de una posible tendencia lineal lo llamamos regresión lineal y dejamos caer, de pasada, que también
+debería ser posible ajustar no sólo formas geométricas lineales sino también curvas (este tema lo trataremos en
+profundidad en futuros posts).</p>
 
 <p>Desde el punto de vista del Machine Learning, puesto que la obtención o ajuste del patrón, modelo o tendencia se hace a partir
 de una familia de datos de entrenamiento en que los valores de salida son conocidos, la regresión lineal entra dentro de
 la familia de algoritmos de aprendizaje <strong>supervisado</strong>.</p>
 
-<p>En este posts vamos a introducir otro de los algoritmos fundamentales de aprendizaje supervisado: el de la clasificación
+<p>En este post vamos a introducir otro de los algoritmos fundamentales de aprendizaje supervisado: el de la clasificación
 lineal.</p>
 
 <h2 id="la-clasificación">La clasificación</h2>
@@ -120,7 +161,7 @@ lineal.</p>
 <small>Chimo Bayo</small></p>
 </blockquote>
 
-<p>En la regresión nuestro objetivo era predecir una variable respuesta en forma de de número real a partir de ciertas observaciones,
+<p>En la regresión nuestro objetivo era predecir una variable respuesta en forma de número real a partir de ciertas observaciones,
 por ejemplo, podíamos predecir precios de bienes inmuebles. En la clasificación, en cambio,
 nuestro objetivo es predecir un valor discreto, o dicho de otro modo, clasificar observaciones en categorías
 distintas: animal o vegetal, enfermo o sano, etc.</p>
@@ -145,6 +186,10 @@ incluyendo también el de la regresión lineal de los <em>posts</em> anteriores.
 
 <p>Empecemos por presentar una serie de datos de ejemplo en que se ha observado si una serie de pacientes presentaban
 o no presentaban una enfermedad cardíaca y la edad y frecuencia cardíaca máxima de cada paciente.</p>
+
+<p>(Un aviso antes de nada: la tabla es ilustrativa y no hay que leerla como una conclusión médica. En estos datos los
+enfermos tienen la frecuencia máxima más <em>alta</em>, mientras que en los datos clínicos reales la asociación habitual es
+justo la contraria: alcanzar una frecuencia máxima baja se asocia con la enfermedad cardíaca.)</p>
 
 <table class="table table-sm">
   <thead>
@@ -314,8 +359,8 @@ aquí vemos que el planteamiento es muy similar al de la regresión como predicc
 
 <p>Una forma habitual de presentar gráficamente el problema de la clasificación lineal es a través de una nube
 de puntos sobre un plano en que los dos ejes cartesianos representarán nuestras variables predictivas
-(la <code>Edad</code> y la <code>Frecuencia cardíaca máxima</code> en nuestro ejemplo) y un color o forma distinta para cada punto que represente
-nuestra variable “objetivo” a predecir (en el ejemplo, si está <code>Enfermo</code> usaremos la cruz, si está sano la redonda). Veámoslo:</p>
+(la <code class="language-plaintext highlighter-rouge">Edad</code> y la <code class="language-plaintext highlighter-rouge">Frecuencia cardíaca máxima</code> en nuestro ejemplo) y un color o forma distinta para cada punto que represente
+nuestra variable “objetivo” a predecir (en el ejemplo, si está <code class="language-plaintext highlighter-rouge">Enfermo</code> usaremos la cruz, si está sano la redonda). Veámoslo:</p>
 
 <div id="pointscloud" class="jxgbox" style="width:400px; height:400px;"></div>
 <script type="text/javascript">
@@ -376,7 +421,7 @@ a utilizar rectas (y planos e hiperplanos).</p>
 
 <p>Pues bien, ¿qué modelo utilizar? Dado que nuestro objetivo es dividir el área en dos secciones, necesitaremos un modelo de recta que, 
 al comparar la posición de los puntos respecto a ésta, arroje algún tipo de resultado numérico que informe
-de si el punto está a un lado u a otro.</p>
+de si el punto está a un lado o a otro.</p>
 
 <p>Una primera idea podría ser utilizar los cuadrados de las distancias verticales de un punto a una recta, como hicimos en la regresión
 lineal, pero es fácil ver que el cuadrado (al perder su signo) no nos dice nada sobre si un punto cae a un lado u otro de una recta.
@@ -388,22 +433,34 @@ de este modo las (mínimas) distancias punto-recta y el signo de esta distancia 
 La distancia de cada uno de los puntos a la recta también será importante, puesto que en nuestro modelo un punto muy cercano a la recta, por definición, 
 podría haber caído fácilmente a un lado u otro, mientras que los puntos más alejados serán los que clasificaremos con mayor confianza.</p>
 
-<p>Así pues, para una recta, del tipo $ w_1x_1 + w_2x_2 + w_0 = 0 $ o, generalizando $w^Tx = 0$, donde $w_1$ y $w_2$ representan los <em>weights</em>
-o componentes horizontal y vertical a calcular, la distancia mínima o perpendicular a la recta será:</p>
+<p>Así pues, tomemos una recta del tipo $ w_1x_1 + w_2x_2 + w_0 = 0 $ o, generalizando, $w^Tx = 0$ (con el famoso 1 como
+primera componente de $x$ para acompañar a $w_0$), donde $w_1$ y $w_2$ representan los <em>weights</em> o componentes
+horizontal y vertical a calcular, y busquemos la distancia mínima o perpendicular de un punto a esa recta.</p>
 
-<p>Por trigonometría básica y siendo $v$ la distancia vertical entre el punto y la recta:</p>
+<p>Un dato clave antes de empezar: el vector $\tilde{w} = (w_1, w_2)$, <strong>sin</strong> $w_0$, es perpendicular (<em>normal</em>) a la
+recta. Si $a$ y $b$ son dos puntos de la recta, restando sus dos ecuaciones el $w_0$ se cancela y queda
+\(w_1(a_1 - b_1) + w_2(a_2 - b_2) = 0\), es decir, $\tilde{w}$ es ortogonal a cualquier dirección que siga la recta.
+La distancia perpendicular, por tanto, se mide en la dirección de $\tilde{w}$.</p>
+
+<p>Por trigonometría básica, siendo $v$ la distancia vertical entre el punto y la recta y $\alpha$ el ángulo entre la
+vertical y la perpendicular:</p>
 
 \[d = v \cos\alpha\]
 
-<p>Construyendo un triángulo rectángulo de componentes $w_1$ (horizontal, opuesto a $\alpha$) y $w_2$ (vertical, adyacente a $\alpha$):</p>
+<p>Como la perpendicular va en la dirección de $\tilde{w}$, ese mismo ángulo $\alpha$ es el de un triángulo rectángulo de
+catetos $w_1$ (horizontal, opuesto a $\alpha$) y $w_2$ (vertical, adyacente a $\alpha$), cuya hipotenusa es
+$\lVert \tilde{w} \rVert = \sqrt{w_1^2 + w_2^2}$:</p>
 
-\[\cos\alpha = \frac{w_2}{\lVert w \rVert}\]
+\[\cos\alpha = \frac{w_2}{\lVert \tilde{w} \rVert}\]
 
-<p>Y combinando las dos idas:</p>
+<p>Y combinando las dos ideas (usando que $v = w^Tx / w_2$: si bajamos el punto $v$ unidades en vertical cae sobre la
+recta, así que $w^Tx - w_2 v = 0$):</p>
 
-\[d = v \cdot \frac{w_2}{\lVert w \rVert} = \frac{w^T x}{w_2}\cdot\frac{w_2}{\lVert w \rVert} = \frac{w^T x}{\lVert w \rVert}\]
+\[d = v \cdot \frac{w_2}{\lVert \tilde{w} \rVert} = \frac{w^T x}{w_2}\cdot\frac{w_2}{\lVert \tilde{w} \rVert} = \frac{w^T x}{\lVert \tilde{w} \rVert}\]
 
-<p>Que es una fórmula muy bonita porque al haber desaparecido $w_2$, tiene forma generalizada (aplicable a dos o más dimensiones).</p>
+<p>Que es una fórmula muy bonita, con aspecto matricial fácilmente generalizable a dos o más dimensiones. Ojo, eso sí: en
+el numerador va el $w$ completo, pero en el denominador sólo la norma de $\tilde{w}$, los <em>weights</em> que multiplican a
+las variables; $w_0$ desplaza la recta pero no cambia su orientación.</p>
 
 <div id="vertperp" class="jxgbox" style="width:100%; min-height:380px;"></div>
 <script type="text/javascript">
@@ -429,7 +486,7 @@ bV.create('text', [0.35, 4.2, 'v = w^T x / w2'], {fontSize:13, color:'#009E73'})
 
 // Distancia PERPENDICULAR (cateto): P-F
 bV.create('segment', [P, F], {strokeColor:'#D55E00', strokeWidth:2, dash:2});
-bV.create('text', [3.5, 4.7, 'd = w^T x / ||w||'], {fontSize:13, color:'#D55E00'});
+bV.create('text', [3.5, 4.7, 'd = w^T x / ||(w1, w2)||'], {fontSize:13, color:'#D55E00'});
 
 // Marca de angulo recto en F (entre P-F y F-V)
 bV.create('segment', [[3.421, 3.158], [3.063, 2.979]], {strokeColor:'#555', strokeWidth:1});
@@ -442,7 +499,12 @@ bV.create('angle', [V, P, F], {radius:1.1, name:'&alpha;', fillColor:'#0072B2', 
 <p><br />
 Ahora que tenemos una fórmula para las distancias, tenemos que encontrar una expresión optimizable, es decir,
 que nos permita encontrar los valores de los <em>weights</em> que mejor clasifican las observaciones
-realizadas en nuestra tabla (o cuan bien predicen futuras observaciones, que viene a ser lo mismo).</p>
+realizadas en nuestra tabla (aunque, como veremos en el post V, clasificar bien los datos de entrenamiento no garantiza
+predecir bien observaciones nuevas).</p>
+
+<p>Para esta cuenta nos conviene codificar las etiquetas como $y_i = +1$ (enfermo) y $y_i = -1$ (sano), en lugar del
+sí/no de la tabla. Así, que un punto esté “bien clasificado” equivale a que $y_i$ y $w^Tx_i$ tengan el mismo signo, es
+decir, a que $y_i\,(w^T x_i) &gt; 0$.</p>
 
 <p>Una idea interesante podría ser, por ejemplo, utilizar la <em>función signo</em> para clasificar observaciones/generar predicciones:</p>
 
@@ -451,27 +513,28 @@ realizadas en nuestra tabla (o cuan bien predicen futuras observaciones, que vie
 <p>Nótese que hemos prescindido del denominador de la expresión de la distancia $d$, puesto que al ser una constante positiva,
 no tiene ningún efecto sobre el resultado de la función signo, lo que nos permite simplificar.</p>
 
-<p>Deberíamos intentar entonces maximizar que el número de observaciones $y_i$ que tengan el mismo signo que $\hat{y}_i$,
+<p>Deberíamos intentar entonces maximizar el número de observaciones $y_i$ que tengan el mismo signo que $\hat{y}_i$,
 o lo que es lo mismo, tratar de minimizar el número de casos del tipo:</p>
 
 \[\qquad \text{error} \iff y_i \, (w^T x_i) &lt; 0\]
 
 <p>La condición $y_i\,(w^T x_i) &lt; 0$ sólo nos dice, para <em>un</em> punto, si está bien o mal clasificado.
-Para construir una función optimizable podríamos, por ejemplo, usar el sumatorio de la
-la <strong>función indicadora</strong> $\mathbf{1}[\cdot]$, que vale $1$ cuando la condición se cumple y $0$ cuando no.</p>
+Para construir una función optimizable podríamos, por ejemplo, usar el sumatorio de la <strong>función indicadora</strong>
+$\mathbf{1}[\cdot]$, que vale $1$ cuando la condición se cumple y $0$ cuando no.</p>
 
 \[J(w) = \sum_{i=1}^{n} \mathbf{1}\!\left[\, y_i \, (w^T x_i) &lt; 0 \,\right]\]
 
-<p>El concepto de esta función cuya optimización representa una minimización de coste es popularmente conocida como <em>loss function</em>.
-Habitualmente no puede ser optimizada/resuelta de forma exacta, por lo que debemos encontrar
-métodos iterativos para resolverla.</p>
+<p>Esta función, cuya optimización representa una minimización de coste, se conoce popularmente como <em>loss function</em>.
+El problema es que no se deja optimizar con las herramientas de los posts anteriores. Al haber elegido como base la
+función signo, el conteo de errores es analíticamente terrible: es <strong>constante a trozos</strong> (mover un poquito la recta no
+cambia el número de errores hasta que cruza algún punto, y entonces salta de golpe), así que su derivada vale $0$ en casi
+todas partes y no nos da ninguna pista de hacia dónde movernos.</p>
 
-<p>Debido a que hemos elegido como base de nuestra <em>loss function</em> la función signo (que es analíticamente terrible,
-porque no es derivable), la única forma que tendríamos para tratar de optimizar nuestra función objetivo
-sería ploteando montones de rectas paralelas y con diferentes orientaciones en el espacio y calculando para cada una
-la cantidad de errores, hasta encontrar una (o varias) soluciones que resulten en el mínimo número de errores.</p>
+<p>La forma más directa (aunque no la única) de optimizarla sería por <strong>fuerza bruta</strong>: plotear montones de rectas
+paralelas y con diferentes orientaciones en el espacio y contar para cada una la cantidad de errores, hasta encontrar
+una (o varias) soluciones que resulten en el mínimo número de errores.</p>
 
-<p>De forma visual:</p>
+<p>De forma visual, con unos pocos puntos de juguete (no son los de nuestra tabla):</p>
 
 <div id="enumanim" class="jxgbox" style="width:100%; min-height:480px;"></div>
 <script type="text/javascript">
@@ -529,7 +592,13 @@ bE.create('text', [5.3, 7.2, 'mueve theta -> cambia la orientacion'], {fontSize:
 </script>
 
 <p><br />
-Podemos escribir, de hecho, un script que minimice nuestra <em>loss function</em> de forma iterativa.</p>
+Podemos escribir, de hecho, un script que minimice nuestra <em>loss function</em> por fuerza bruta. Dos detalles.
+En el código codificamos el sí/no de la tabla como 1/0 y, en lugar de multiplicar signos, comparamos directamente la
+predicción con la etiqueta, probando los dos lados de cada recta (que es la misma cuenta). Y, para simplificar, probamos
+una rejilla fija de 3600 orientaciones (una cada 0,05 grados) y, para cada una, todos los cortes posibles entre
+proyecciones consecutivas. Una rejilla así no garantiza el mínimo exacto, porque podría saltarse justo la orientación
+buena; aquí da con él (he comprobado que 3 errores es el mínimo probando todas las orientaciones críticas, las que
+quedan determinadas por pares de puntos), pero la versión rigurosa es esa enumeración, cuyo coste analizamos más abajo.</p>
 
 <figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
 2
@@ -568,6 +637,8 @@ Podemos escribir, de hecho, un script que minimice nuestra <em>loss function</em
 35
 36
 37
+38
+39
 </pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
 
 
@@ -603,7 +674,9 @@ Podemos escribir, de hecho, un script que minimice nuestra <em>loss function</em
 <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">([</span><span class="n">EDAD</span><span class="p">,</span> <span class="n">FC</span><span class="p">])</span>
 <span class="n">errores</span><span class="p">,</span> <span class="n">frontera</span> <span class="o">=</span> <span class="nf">minimo_errores_lineal</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">ENFERMO</span><span class="p">)</span>
 
-<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">mejor frontera =</span><span class="sh">"</span><span class="p">,</span> <span class="n">frontera</span><span class="p">)</span>  <span class="c1"># -&gt; (array([0.8800633 , 0.47485639]), np.float64(120.86659558228276))
+<span class="n">normal</span><span class="p">,</span> <span class="n">corte</span> <span class="o">=</span> <span class="n">frontera</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">normal =</span><span class="sh">"</span><span class="p">,</span> <span class="n">normal</span><span class="p">)</span>  <span class="c1"># -&gt; [0.8800633  0.47485639]
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">corte = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">corte</span><span class="p">)</span>  <span class="c1"># -&gt; 120.8666
 </span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">mínimo número de errores =</span><span class="sh">"</span><span class="p">,</span> <span class="n">errores</span><span class="p">)</span>  <span class="c1"># -&gt; 3</span>
 </pre></td></tr></tbody></table></code></pre></figure>
 
@@ -648,7 +721,11 @@ es muy importante notar que para el caso general nuestra solución es computacio
 ya que al ir agregando variables/dimensiones, el número de orientaciones y paralelas que deberemos trazar
 crecerá <strong>exponencialmente</strong>:</p>
 
-\[O(n^d) \times O(n\,d) = O\!\left(n^{\,d+1}\, d\right) \;\approx\; O(n^d)\]
+\[O(n^d) \times O(n\,d) = O\!\left(n^{\,d+1}\, d\right)\]
+
+<p>(Aquí $d$ es el número de variables predictoras, lo que en el post anterior llamábamos $k$. Cambio de letra porque
+$d$ de <em>dimensión</em> es lo habitual en cuanto se habla de coste, y a partir de ahora la usaremos así en toda la serie. En
+el código, eso sí, conservo el nombre del post anterior: el <code class="language-plaintext highlighter-rouge">self.k</code> de la clase que programaremos más abajo es esta $d$.)</p>
 
 <p>Si echamos la vista atrás veremos que nuestros “problemas” comenzaron con la elección de una función
 con un muy pobre comportamiento analítico (la función signo). Una idea mucho más interesante
@@ -660,7 +737,7 @@ será utilizar la función logística.</p>
 
 \[\sigma(z) = \frac{1}{1 + e^{-z}}\]
 
-<p>Su gráfica es una muy característica curva en forma de “S”, cuyo rango va de 0 a 1.</p>
+<p>Su gráfica es una muy característica curva en forma de “S”, cuyo rango es el intervalo abierto $(0, 1)$.</p>
 
 <div id="sigmoide" class="jxgbox" style="width:400px; height:300px;"></div>
 <script type="text/javascript">
@@ -671,12 +748,12 @@ boardSig.create('text',[0.5, 1.05, '&sigma;(z) = 1 / (1 + e^(-z))']);
 
 <p><br />
 Usar esta función tiene diversas ventajas respecto a la función signo. En primer lugar, nos permitirá asignar
-a cada punto un valor decimal entre 0 y 1, lo que immediatamente podemos interpretar como una probabilidad.
+a cada punto un valor decimal entre 0 y 1, lo que inmediatamente podemos interpretar como una probabilidad.
 En segundo lugar, la curva es derivable en todo su dominio, y la derivada no es particularmente complicada.</p>
 
 \[\sigma(z) = \frac{1}{1 + e^{-z}} = \left(1 + e^{-z}\right)^{-1}\]
 
-<p>Derivamos con la regla de la cadena (la derivada de $u^{-1}$ es $-u^{-2}u’$, y la derivada de $1+e^{-z}$ es $-e^{-z}$):</p>
+<p>Derivamos con la regla de la cadena (la derivada de $u^{-1}$ es \(-u^{-2}u'\), y la derivada de $1+e^{-z}$ es $-e^{-z}$):</p>
 
 \[\sigma'(z) = -\left(1 + e^{-z}\right)^{-2}\cdot\left(-e^{-z}\right) = \frac{e^{-z}}{\left(1 + e^{-z}\right)^{2}}\]
 
@@ -708,7 +785,8 @@ sean las más <em>probables</em> posible.</p>
 <h2 id="la-función-objetivo-máxima-verosimilitud">La función objetivo: máxima verosimilitud</h2>
 
 <p>Para cada paciente, nuestro modelo asigna la probabilidad $p_i$ de estar enfermo y, por tanto, $1 - p_i$ de estar sano.
-Aprovechando que $y_i$ sólo puede tomar valores $0$ ó $1$, podemos expresar para cada punto
+A partir de aquí volvemos a codificar \(y_i \in \{0, 1\}\) (enfermo = 1, sano = 0), que es lo natural cuando hablamos de
+probabilidades. Aprovechando que $y_i$ sólo puede tomar valores $0$ o $1$, podemos expresar para cada punto
 la probabilidad de estar correctamente clasificado como un producto:</p>
 
 \[P(y_i \mid x_i) = p_i^{\,y_i} \, (1 - p_i)^{\,1 - y_i}\]
@@ -733,17 +811,22 @@ conocida como <em>cross-entropy loss</em>, <em>logistic loss</em> o <em>log-loss
 
 \[J(w) = -\sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
 
-<p>Minimizar $J(w)$ equivale a maximizar la verosimilitud. Además, esta función es <strong>convexa</strong>, así que tiene un único mínimo global. ¡Muy buenas noticias!</p>
+<p>Minimizar $J(w)$ equivale a maximizar la verosimilitud. Además, esta función es <strong>convexa</strong>, así que no tiene mínimos
+locales en los que quedarse atrapado: cualquier mínimo al que lleguemos será el global. ¡Muy buenas noticias!
+(Con un matiz: la convexidad garantiza que un mínimo, si existe, es global, pero no que exista. Si los datos se pueden
+separar con una recta sin ningún error, los <em>weights</em> crecen sin límite y el mínimo nunca se alcanza, como veremos en el
+post VI-b. Aquí no nos pasa, porque hay 3 errores que ninguna recta puede evitar.)</p>
 
 <h2 id="sin-solución-cerrada-el-descenso-de-gradiente">Sin solución cerrada: el descenso de gradiente</h2>
 
 <p>En los posts anteriores derivábamos la función objetivo, igualábamos a cero y <em>despejábamos</em> $w$ con una fórmula cerrada.
 Si intentamos hacer lo mismo con $J(w)$, calcularemos su derivada e igualaremos a cero, pero nos toparemos
 con que la $\sigma$ (con su exponencial por dentro) hace imposible despejar $w$ de forma analítica. La
-solución es buscar el mínimo <strong>de forma iterativa</strong> (análogamente a como lidiamos anteriormente con la <em>loss function</em> con forma de función indicadora).</p>
+solución es buscar el mínimo <strong>de forma iterativa</strong> (y esta vez no probando a lo bruto, como hicimos con la <em>loss function</em>
+con forma de función indicadora, sino dando pasitos guiados por la derivada).</p>
 
 <p>Aplicaremos aquí el famoso algoritmo para encontrar mínimos conocido como <strong>descenso de gradiente</strong> o <em>gradient descent</em>,
-que puede entenderse intuitivamente como a un excursionista perdido en la niebla que quiere bajar de la montaña:
+que puede entenderse intuitivamente como un excursionista perdido en la niebla que quiere bajar de la montaña:
 aunque no puede ver ningún valle a lo lejos, en cada punto puede notar hacia dónde baja más la pendiente y dar un pasito
 en esa dirección. Repitiendo el proceso muchas veces, acabará llegando a un valle (o, al menos, a uno de los valles).</p>
 
@@ -754,8 +837,9 @@ parciales), así que para <em>bajar</em> damos pasos en la dirección <strong>op
 
 <p>donde $\eta$ (eta) es la <strong>tasa de aprendizaje</strong> (<em>learning rate</em>), un numerito que controla el tamaño del
 paso: si es demasiado grande, corremos el riesgo de pasarnos de largo y no converger nunca; si es demasiado
-pequeño, tardaremos una eternidad en llegar. Repetimos la actualización hasta que $w$ apenas cambie de una
-iteración a la siguiente.</p>
+pequeño, tardaremos una eternidad en llegar. Lo ideal sería repetir la actualización hasta que $w$ apenas cambie de
+una iteración a la siguiente; por simplicidad, en el código haremos un número fijo de iteraciones, elegido con
+generosidad (20000, cuando en nuestro ejemplo con unas 1000 los <em>weights</em> ya no cambian en las cifras que imprimimos).</p>
 
 <h2 id="el-gradiente-de-la-función-objetivo">El gradiente de la función objetivo</h2>
 
@@ -780,9 +864,11 @@ aplicaremos la regla de la cadena:</p>
 
 <p>Nótese que si evaluamos el producto de estos dos términos podemos cancelar los denominadores:</p>
 
-<p>\(\frac{\partial J_i}{\partial p_i}\cdot\frac{\partial p_i}{\partial z_i} = \frac{\partial J_i}{\partial z_i}\)
-\(= \left[-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right] p_i(1 - p_i)\)
-\(= -y_i(1 - p_i) + (1 - y_i)\,p_i\)</p>
+\[\begin{aligned}
+\frac{\partial J_i}{\partial p_i}\cdot\frac{\partial p_i}{\partial z_i} &amp;= \frac{\partial J_i}{\partial z_i} \\
+&amp;= \left[-\frac{y_i}{p_i} + \frac{1 - y_i}{1 - p_i}\right] p_i(1 - p_i) \\
+&amp;= -y_i(1 - p_i) + (1 - y_i)\,p_i
+\end{aligned}\]
 
 <p>Desarrollando y simplificando, casi todo se cancela:</p>
 
@@ -805,8 +891,8 @@ la sigmoide elemento a elemento sobre $Xw$:</p>
 
 \[\dfrac{\partial J(w)}{\partial w} = X^T \left( \sigma(Xw) - T \right)\]
 
-<p>Nótese que, de hecho, es exactamente la misma forma que el gradiente de la regresión lineal
-$X^T(Xw - T)$, solo que ahora la predicción $Xw$ pasa por la sigmoide. La regla de actualización del
+<p>Nótese que, de hecho, es esencialmente la misma forma que el gradiente de la regresión lineal
+$2X^T(Xw - T)$, solo que ahora la predicción $Xw$ pasa por la sigmoide. La regla de actualización del
 descenso de gradiente queda entonces:</p>
 
 \[w \leftarrow w - \eta \, X^T \left( \sigma(Xw) - T \right)\]
@@ -814,8 +900,16 @@ descenso de gradiente queda entonces:</p>
 <h2 id="manos-a-la-obra-implementación-en-python">Manos a la obra: implementación en python</h2>
 
 <p>Nuestras variables predictoras viven en escalas muy distintas
-(la <code>Edad</code> ronda los 40–67 y la <code>Frecuencia cardíaca</code> los 108–187). Para realizar el descenso de gradiente es necesario <strong>normalizar</strong> las variables
-antes de entrenar: a cada una le restamos su media y la dividimos por su desviación típica. Una vez calculados
+(la <code class="language-plaintext highlighter-rouge">Edad</code> ronda los 37–67 y la <code class="language-plaintext highlighter-rouge">Frecuencia cardíaca</code> los 108–187). Para el descenso de gradiente es muy recomendable
+(aunque no estrictamente necesario) <strong>normalizar</strong> las variables antes de entrenar: a cada una le restamos su media y la
+dividimos por su desviación típica. ¿Por qué? Con escalas tan distintas, la <em>loss function</em> tiene forma de valle muy
+alargado, y un único <em>learning rate</em> no sirve a la vez para las dos direcciones: el que es prudente para una es
+desesperadamente lento para la otra. Con las variables en crudo y $\eta = 0{,}1$, por ejemplo, el descenso salta de un
+lado a otro del valle sin converger (tras 20000 iteraciones sigue fallando 15 de los 30 pacientes); y si bajamos
+$\eta$ hasta $5 \cdot 10^{-6}$ para que deje de saltar, tras esas mismas 20000 iteraciones la <em>loss</em> sigue en 19,9, lejos
+del 11,9 del óptimo. Fíjate, además, en que el gradiente es una <strong>suma</strong> sobre las $n$ observaciones, no una media, así
+que el tamaño efectivo del paso crece con $n$: con muchos más datos habría que bajar $\eta$ (o dividir el gradiente
+por $n$). Una vez calculados
 los pesos en el espacio normalizado, los reconvertimos al espacio original para poder dibujar la frontera sobre
 nuestra nube de puntos.</p>
 
@@ -939,21 +1033,25 @@ nuestra nube de puntos.</p>
 
 <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">pesos (espacio normalizado) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="n">w</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">pesos de la frontera (espacio original) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">boundary_weights</span><span class="p">())</span>
-<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">prob. enfermo (edad 60, fc 175) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">175</span><span class="p">))</span>
-<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">prob. enfermo (edad 60, fc 120) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">prob. enfermo (edad 60, fc 175) = %.6f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">175</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">prob. enfermo (edad 60, fc 120) = %.6f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">model</span><span class="p">.</span><span class="nf">predict_proba</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">))</span>
 <span class="c1"># pesos (espacio normalizado) = [-0.30846899  1.79764042  3.37494467]
 # pesos de la frontera (espacio original) = [-41.81646452   0.2237823    0.18840724]
-# prob. enfermo (edad 60, fc 175) = 0.9898666714935286
-# prob. enfermo (edad 60, fc 120) = 0.003077186040739993</span>
+# prob. enfermo (edad 60, fc 175) = 0.989867
+# prob. enfermo (edad 60, fc 120) = 0.003077</span>
 </pre></td></tr></tbody></table></code></pre></figure>
 
 <p>Así, nuestra nueva solución usando este modelo será:</p>
 
 \[0.2237823 \cdot \text{edad} + 0.18840724 \cdot \text{fc} - 41.81646452 = 0\]
 
-<p>Nótese que cada iteración $T$ tiene un coste de \(O(n \cdot d)\), por lo que el coste del algoritmo será:</p>
+<p>Nótese que cada iteración tiene un coste de \(O(n \cdot d)\), por lo que si hacemos $\tau$ iteraciones el coste del
+algoritmo será:</p>
 
-\[O(T \cdot n \cdot d)\]
+\[O(\tau \cdot n \cdot d)\]
+
+<p>(Uso $\tau$ y no $T$ para el número de iteraciones porque $T$ ya nos designa el vector de valores objetivo, y no quiero
+que las dos cosas se confundan.)</p>
 
 <p>Puesto que $d$ aquí no es un exponente (a diferencia de antes), vemos que este nuevo modelo escalará mucho mejor
 con el número de dimensiones, una de sus ventajas principales.</p>
@@ -994,7 +1092,7 @@ bL.create('text', [30, 191, 'frontera logística: 4 errores'], {fontSize:13});
 
 <p><br />
 Fíjate, además, en un detalle interesante: la frontera logística tiene un error más en el entrenamiento
-(4 vs 3) respecto a la frontera calculada a partir de la función indicatriz. Esto es porque no minimiza
+(4 vs 3) respecto a la frontera calculada a partir de la función indicadora. Esto es porque no minimiza
 el conteo de errores, sino la entropía cruzada, que reparte la “culpa” de forma suave entre todos los puntos,
 en lugar de perseguir el mínimo exacto de errores.</p>
 
@@ -1008,11 +1106,21 @@ dibujar pero que el descenso de gradiente calcularía exactamente igual y, adem�
 la función <em>softmax</em>) y cómo el descenso de gradiente que acabamos de conocer se convierte en la herramienta
 que hace funcionar, ni más ni menos, que a las redes neuronales.</p>
 
+<p><a href="/machine-learning/2026/07/13/machine-learning-desde-cero-IV.html">Machine learning desde cero (IV) - Clasificación multiclase</a></p>
+
     </div>
 </article>
                 
+
+<p class="share-links">Compartir:
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2017%2F05%2F07%2Fmachine-learning-desde-cero-III.html" rel="noopener nofollow" target="_blank">LinkedIn</a> ·
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2017%2F05%2F07%2Fmachine-learning-desde-cero-III.html&amp;text=Machine+learning+desde+cero+%28III%29" rel="noopener nofollow" target="_blank">X</a> ·
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2017%2F05%2F07%2Fmachine-learning-desde-cero-III.html" rel="noopener nofollow" target="_blank">Facebook</a> ·
+    <a href="mailto:?subject=Machine+learning+desde+cero+%28III%29&amp;body=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2017%2F05%2F07%2Fmachine-learning-desde-cero-III.html">Email</a>
+</p>
+                
             </div>
-        </div>
+        </main>
         <footer class="site-footer">
     <div class="wrapper">
         <div class="footer-col-wrapper">
@@ -1046,17 +1154,15 @@ que hace funcionar, ni más ni menos, que a las redes neuronales.</p>
                 </ul>
             </div>
             <div class="footer-col footer-col-alt-2">
-                <p>Huola. Soy Mitxel, desarrollador y tecnófilo. En este blog hablo sobre asuntos relacionados con mi trabajo, así que encontrarás posts relacionados con nuevas tecnologías de la información y el arte de programar software para resolver problemas. ¡Espero que encuentres mis posts instructivos e inspiradores!
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
 </p>
             </div>
         </div>
     </div>
 </footer>
 
-<script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-
-
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

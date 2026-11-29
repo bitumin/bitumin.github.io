@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+
+
+
+
+
+  <title>Machine learning desde cero (VI-b): Margen máximo y máquinas de vectores soporte | Mitxel Moriana</title>
+  <meta name="description" content="Máquinas de vectores soporte desde cero: margen máximo, hinge loss, margen blando y una SVM con kernel RBF entrenada por subgradiente.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html">
+  
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Machine learning desde cero (VI-b): Margen máximo y máquinas de vectores soporte">
+  <meta property="og:description" content="Máquinas de vectores soporte desde cero: margen máximo, hinge loss, margen blando y una SVM con kernel RBF entrenada por subgradiente.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-09-24T00:00:00+02:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-6.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-6.jpg">
+  
+  <meta name="twitter:title" content="Machine learning desde cero (VI-b): Margen máximo y máquinas de vectores soporte">
+  <meta name="twitter:description" content="Máquinas de vectores soporte desde cero: margen máximo, hinge loss, margen blando y una SVM con kernel RBF entrenada por subgradiente.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Machine learning desde cero (VI-b): Margen máximo y máquinas de vectores soporte",
+    "description": "Máquinas de vectores soporte desde cero: margen máximo, hinge loss, margen blando y una SVM con kernel RBF entrenada por subgradiente.",
+    "inLanguage": "es",
+    "datePublished": "2026-09-24T00:00:00+02:00",
+    "dateModified": "2026-09-24T00:00:00+02:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-6.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
+
+  
+  <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
+  
+
+  
+  <link href="//jsxgraph.uni-bayreuth.de/distrib/jsxgraph.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript" src="//jsxgraph.uni-bayreuth.de/distrib/jsxgraphcore.js"></script>
+  
+
+  
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+  
+
+  
+
+
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+
+    <body>
+        <header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+      <div class="trigger">
+        
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+        <a class="page-link" href="/en/" hreflang="en" lang="en">English</a>
+      </div>
+    </nav>
+  </div>
+</header>
+        <main class="page-content">
+            <div class="wrapper">
+                <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div id="header-image-wrapper">
+        <div id="header-image" style="background-image: url('/headers/machine-learning-6.jpg');"></div>
+    </div>
+    
+    <header class="post-header wrapper">
+        <h1 class="post-title" itemprop="name headline">
+            Machine learning desde cero (VI-b)
+            
+            <br><span class="post-subtitle">Margen máximo y máquinas de vectores soporte</span>
+            
+        </h1>
+        <p class="post-meta"><time datetime="2026-09-24T00:00:00+02:00" itemprop="datePublished">24 de septiembre de 2026</time> · Machine learning</p>
+    </header>
+    
+    
+    <div class="post-content" itemprop="articleBody">
+        <h2 id="repasito">Repasito</h2>
+
+<p>En el <a href="/machine-learning/2026/09/23/machine-learning-desde-cero-VI.html">post VI</a> aprendimos a curvar la frontera, y conviene
+tener a mano lo que dejamos allí:</p>
+
+<ul>
+  <li>El problema de las piezas: 80 de entrenamiento y 40 de test, sintéticas, fabricadas por <code class="language-plaintext highlighter-rouge">generar_piezas</code> con una
+regla conocida (válidas dentro de una elipse, rechazadas fuera, con algo de solape en la frontera). Las válidas quedan
+rodeadas por las rechazadas, así que una recta no sirve.</li>
+  <li>Un mapa de features $\phi(x)$ curva la frontera sin tocar el algoritmo, y el descenso de gradiente deja siempre
+\(w = \sum_j \beta_j\,\phi(x_j)\) (la (3) del post VI), así que todo se reduce a productos punto.</li>
+  <li>Esos productos punto los calcula un kernel, $K(x,z) = \phi(x)^T\phi(z)$, sin construir $\phi$. El que más vamos a
+usar es el RBF, $K(x,z) = e^{-\gamma\lVert x-z\rVert^2}$, donde $\gamma$ fija la anchura de la campana.</li>
+</ul>
+
+<p>Y nos quedó una pega pendiente. La regresión logística con kernel se apoya en todos los puntos de entrenamiento, con
+unos $\beta_j$ que casi nunca valen cero, así que cada predicción cuesta $O(n\,d)$ y hay que guardar el dataset entero.
+Hoy construimos un modelo que alivia ese problema, porque sólo necesita guardar una parte de los puntos.</p>
+
+<h2 id="de-vuelta-a-la-geometría-el-margen-máximo">De vuelta a la geometría: el margen máximo</h2>
+
+<p>Ese modelo es la <strong>máquina de vectores soporte</strong> (<em>support vector machine</em>, SVM), y para llegar a él hay que volver a la
+geometría del post III con una pregunta que allí no nos hicimos: cuando hay muchas fronteras que separan correctamente
+los datos, ¿cuál elegimos?</p>
+
+<p>La regresión logística responde “la que maximiza la verosimilitud”. Aquí vamos a dar una respuesta geométrica, y para
+ello recuperamos la fórmula de la distancia con signo del post III. Un pequeño ajuste de notación primero: allí metíamos
+el término independiente dentro de $w$ (con el famoso 1 en $x$); aquí lo sacamos y lo llamamos $b$, porque el margen se
+mide con la norma de la parte que multiplica a las $x$. Así, el marcador es $f(x) = w^T x + b$ y la distancia
+perpendicular con signo de un punto a la frontera es:</p>
+
+\[d = \frac{w^T x + b}{\lVert w \rVert}\]
+
+<p>Etiquetamos las clases con \(y_i \in \{-1, +1\}\), como ya hicimos de pasada en el post III. Así, la cantidad
+$y_i \, d_i$ es positiva si el punto está bien clasificado y vale, en valor absoluto, su distancia a la frontera. A esa
+cantidad la llamamos el <strong>margen geométrico</strong> del punto $i$, y al mínimo de todos ellos, el margen del conjunto:</p>
+
+\[\text{margen} = \min_{i} \; \frac{y_i \,(w^T x_i + b)}{\lVert w \rVert} \tag{1}\]
+
+<p>La idea de la SVM es elegir la frontera que maximiza ese margen: de todas las fronteras que separan bien, nos quedamos
+con la que pasa más lejos de todos los puntos, la que deja el pasillo más ancho. Tiene sentido: una frontera que pasa
+rozando una observación podría haberla dejado al otro lado con un poquito de ruido en la medición. (La idea del
+hiperplano de margen máximo se remonta a Vapnik y Lerner (1963); Boser, Guyon y Vapnik la combinaron con kernels en
+1992, y Cortes y Vapnik le añadieron en 1995 el margen blando que veremos más abajo. A los vectores en cuestión los
+llamaré “vectores de soporte”, que es como me suena mejor.)</p>
+
+<p>Maximizar (1) directamente tiene una pega: la expresión no depende de la escala. Si multiplicamos $w$ y $b$ por
+cualquier constante positiva $c$, la frontera $w^Tx + b = 0$ es la misma recta y el margen tampoco cambia (el numerador
+se multiplica por $c$ y el denominador también). Hay infinitos $(w, b)$ que describen la misma solución.</p>
+
+<p>La solución es fijar la escala a mano, exigiendo que el punto más cercano tenga marcador de valor absoluto exactamente</p>
+<ol>
+  <li>A esto se le llama <strong>escala canónica</strong>:</li>
+</ol>
+
+\[\min_i \; y_i \,(w^T x_i + b) = 1 \quad \Longrightarrow \quad y_i \,(w^T x_i + b) \ge 1 \;\; \forall i \tag{2}\]
+
+<p>Con esta normalización, el numerador de (1) vale 1 para el punto más cercano, así que:</p>
+
+\[\text{margen} = \frac{1}{\lVert w \rVert} \qquad\text{y la anchura del pasillo es}\qquad \frac{2}{\lVert w \rVert}\]
+
+<p>Maximizar $1/\lVert w \rVert$ es lo mismo que minimizar $\lVert w \rVert$, que es lo mismo que minimizar
+$\tfrac{1}{2}\lVert w \rVert^2$ (el $\tfrac12$ está ahí para que la derivada quede más limpia):</p>
+
+\[\min_{w, b} \; \frac{1}{2}\lVert w \rVert^2 \qquad \text{sujeto a} \qquad y_i \,(w^T x_i + b) \ge 1 \;\; \forall i \tag{3}\]
+
+<p>Dos palabras que usaremos a menudo con problemas de este tipo: un $(w, b)$ es <strong>factible</strong> si cumple todas las
+restricciones, y una restricción está <strong>activa</strong> si se cumple con igualdad. (En (3) hemos soltado la mitad de (2): nos
+quedamos con la desigualdad y olvidamos lo de “el mínimo vale exactamente 1”. No se pierde nada, porque si en el óptimo
+ninguna restricción estuviera activa podríamos encoger un poquito $w$ y $b$ sin violar ninguna y bajar el objetivo.
+Así que en el óptimo alguna restricción está activa.)</p>
+
+<p>Nótese que maximizar el margen equivale a minimizar la norma de los pesos, es decir, el mismo término que en el post V
+llamábamos regularización. Volveremos a ello más abajo.</p>
+
+<div id="margen" class="jxgbox" style="width:100%; min-height:420px;"></div>
+<script type="text/javascript">
+var bM = JXG.JSXGraph.initBoard('margen', {boundingbox:[-0.6,6.6,7.8,-0.6], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+bM.create('axis', [[0,0],[1,0]], {strokeColor:'#cccccc'});
+bM.create('axis', [[0,0],[0,1]], {strokeColor:'#cccccc'});
+
+// solucion EXACTA de min 1/2|w|^2 s.a. y_i(w.x_i + b) >= 1
+// w = (0.727273, 0.363636), b = -3.727273, |w| = 0.813116, margen = 1.229837
+bM.create('line', [[0, 10.25], [7.5, -4.75]], {strokeColor:'#333333', strokeWidth:2});
+bM.create('line', [[0, 13.00], [7.5, -2.00]], {strokeColor:'#888888', strokeWidth:1, dash:2});
+bM.create('line', [[0,  7.50], [7.5, -7.50]], {strokeColor:'#888888', strokeWidth:1, dash:2});
+
+var POS = [[4.0,5.0],[5.0,3.0],[6.0,5.2],[5.5,4.0],[6.5,3.0]];
+var NEG = [[1.0,2.0],[2.0,3.5],[2.5,1.5],[1.5,3.2],[3.0,1.0]];
+var SOP = [[4.0,5.0],[5.0,3.0],[2.0,3.5]];
+_.each(SOP, function(p){ bM.create('point', p, {face:'o', size:7, withLabel:false, strokeColor:'#D55E00', strokeWidth:2, fillColor:'#ffffff'}); });
+_.each(NEG, function(p){ bM.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'}); });
+_.each(POS, function(p){ bM.create('point', p, {face:'x', size:3, withLabel:false, strokeColor:'#009E73'}); });
+
+// flecha del margen: del vector de soporte (4,5) a su pie perpendicular (2.9,4.45)
+bM.create('arrow', [[4.0,5.0],[2.9,4.45]], {strokeColor:'#D55E00', strokeWidth:2});
+bM.create('text', [1.5, 4.05, '1/||w|| = 1,23'], {fontSize:12, color:'#D55E00'});
+bM.create('text', [-0.5, 6.4, 'línea sólida: w^T x + b = 0'], {fontSize:11, color:'#333'});
+bM.create('text', [-0.5, 6.0, 'a puntos: w^T x + b = ±1'], {fontSize:11, color:'#666'});
+bM.create('text', [-0.5, 5.6, 'en naranja, los 3 vectores de soporte'], {fontSize:11, color:'#D55E00'});
+</script>
+
+<p><br />
+En el dibujo, la frontera de margen máximo para diez puntos de juguete. Los pesos exactos son
+$w = (8/11,\, 4/11)$ y $b = -41/11$, de donde $\lVert w \rVert = \sqrt{80}/11 = 0{,}8131$ y el margen
+$1/\lVert w \rVert = 1{,}2298$. Sólo tres de los diez puntos tocan las líneas de puntos, es decir, sólo tres tienen su
+restricción activa, $y_i(w^Tx_i+b) = 1$. A esos se les llama <strong>vectores de soporte</strong>, y son los únicos que importan: los
+otros siete podríamos borrarlos del dataset y la solución no cambiaría.</p>
+
+<p>Se entiende mejor girando la frontera. El deslizador cambia la orientación; para cada orientación, el dibujo coloca la
+recta en el centro del hueco entre las dos clases (que es lo mejor que se puede hacer con esa orientación) y mide el
+margen que queda:</p>
+
+<div id="margen_int" class="jxgbox" style="width:100%; min-height:430px;"></div>
+<script type="text/javascript">
+var bMI = JXG.JSXGraph.initBoard('margen_int', {boundingbox:[-0.9, 6.8, 8.1, -1.9], axis:false,
+                                 showCopyright:false, showNavigation:false, keepaspectratio:true});
+bMI.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bMI.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+var sTh = bMI.create('slider', [[-0.7,-1.35],[3.6,-1.35],[0.0801, 0.4636, 1.45]], {name:'orientación', snapWidth:0.0005});
+var IPOS = [[4.0,5.0],[5.0,3.0],[6.0,5.2],[5.5,4.0],[6.5,3.0]];
+var INEG = [[1.0,2.0],[2.0,3.5],[2.5,1.5],[1.5,3.2],[3.0,1.0]];
+function nx(){ return Math.cos(sTh.Value()); }
+function ny(){ return Math.sin(sTh.Value()); }
+function proy(p){ return p[0]*nx() + p[1]*ny(); }
+function lo(){ var m = Infinity; _.each(IPOS, function(p){ m = Math.min(m, proy(p)); }); return m; }
+function hi(){ var m = -Infinity; _.each(INEG, function(p){ m = Math.max(m, proy(p)); }); return m; }
+function hueco(){ return lo() - hi(); }
+function centro(){ return (lo() + hi()) / 2; }
+// recta n.x = c, dibujada entre x = -0,8 y x = 8,0
+function recta(cFun, opts){
+  bMI.create('line', [[function(){ return -0.8; }, function(){ return (cFun() + 0.8*nx()) / ny(); }],
+                      [function(){ return  8.0; }, function(){ return (cFun() - 8.0*nx()) / ny(); }]], opts);
+}
+recta(centro, {strokeColor:'#333333', strokeWidth:2});
+recta(function(){ return lo(); }, {strokeColor:'#888888', strokeWidth:1, dash:2});
+recta(function(){ return hi(); }, {strokeColor:'#888888', strokeWidth:1, dash:2});
+// los puntos: en naranja los que tocan su borde del pasillo (los vectores de soporte); la tolerancia
+// es de 5e-4 porque el deslizador va a saltos de 0,0005 y nunca cae exactamente en arctan(1/2)
+_.each(IPOS, function(p){
+  bMI.create('point', p, {face:'x', size:4, withLabel:false, fixed:true, strokeWidth:2,
+    strokeColor: function(){ return Math.abs(proy(p) - lo()) < 5e-4 ? '#D55E00' : '#009E73'; }});
+});
+_.each(INEG, function(p){
+  bMI.create('point', p, {face:'o', size:4, withLabel:false, fixed:true, strokeWidth:2, fillColor:'#ffffff',
+    strokeColor: function(){ return Math.abs(proy(p) - hi()) < 5e-4 ? '#D55E00' : '#0072B2'; }});
+});
+bMI.create('text', [-0.85, 6.55, function(){
+    return hueco() > 0 ? 'margen = ' + (hueco()/2).toFixed(4).replace('.', ',') : 'esta orientación NO separa';
+  }], {fontSize:15, cssStyle:'font-weight:bold'});
+bMI.create('text', [-0.85, 6.05, 'en naranja, los vectores de soporte de esta orientación'], {fontSize:11, color:'#D55E00'});
+bMI.create('text', [4.1, -1.75, function(){ return 'máximo: ≈0,464 (arctan ½)'; }], {fontSize:11, color:'#777'});
+</script>
+
+<p><br />
+Al moverlo se ve que el margen tiene un máximo claro en $\approx 0{,}464$ radianes ($\arctan \tfrac{1}{2}$), con valor
+$1{,}2298$: es la orientación del $w = (8/11,\, 4/11)$ de arriba. También que los vectores de soporte cambian según
+giramos (cada orientación tiene los suyos), y que en el extremo derecho del recorrido el pasillo se estrecha hasta
+desaparecer: esas orientaciones ya no separan las dos clases.</p>
+
+<h3 id="un-apunte-sobre-convexidad">Un apunte sobre convexidad</h3>
+
+<p>El problema (3) tiene solución única. El objetivo $\tfrac12\lVert w \rVert^2$ es estrictamente convexo en $w$ y las
+restricciones son lineales, así que no puede haber dos $w$ óptimos distintos (su punto medio también sería factible y
+tendría norma menor), y con $w$ fijado, las restricciones activas de una y otra clase determinan $b$.</p>
+
+<p>La regresión logística no puede decir lo mismo. Como avisamos en el post III, sobre datos separables la entropía
+cruzada ni siquiera tiene mínimo: una vez que la frontera separa, siempre se puede bajar un poco más la <em>loss</em>
+multiplicando $w$ por una constante mayor que 1, así que $\lVert w \rVert \to \infty$. Con descenso de gradiente sobre
+los diez puntos del dibujo (gradiente medio, $\eta = 0{,}05$, contando $b$ en la norma):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: right">iteraciones</th>
+      <th style="text-align: right">$\lVert (b, w) \rVert$</th>
+      <th style="text-align: right">$J(w)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right">1.000</td>
+      <td style="text-align: right">4,31</td>
+      <td style="text-align: right">$1{,}7\cdot10^{-1}$</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">100.000</td>
+      <td style="text-align: right">18,79</td>
+      <td style="text-align: right">$2{,}4\cdot10^{-3}$</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">2.000.000</td>
+      <td style="text-align: right">29,26</td>
+      <td style="text-align: right">$1{,}3\cdot10^{-4}$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La norma crece sin parar y la <em>loss</em> baja sin llegar nunca a cero. En cuanto añadimos
+$\frac{\lambda}{2}\lVert w\rVert^2$, el mínimo vuelve a existir y a ser único. (Lo que sí se estabiliza es la dirección
+del vector, que acaba apuntando hacia una frontera de margen máximo; es un resultado conocido.)</p>
+
+<h2 id="la-hinge-loss">La hinge loss</h2>
+
+<p>El problema (3) tiene restricciones, y nuestro descenso de gradiente es un método sin restricciones. (El camino clásico
+para resolver (3) pasa por su problema <em>dual</em>, con multiplicadores de Lagrange. Aquí nos lo saltamos y vamos por otro
+más corto.)</p>
+
+<p>La restricción del punto $i$ es $y_i f(x_i) \ge 1$. Definamos una penalización que mida cuánto le falta para cumplirla:</p>
+
+\[\ell_{\text{hinge}}(m) = \max(0,\; 1 - m) \qquad \text{con } m = y_i \, f(x_i) \tag{4}\]
+
+<p>Si el punto cumple la restricción ($m \ge 1$), no paga nada. Si no la cumple, paga proporcionalmente a lo que le falta.
+Esta función se llama <strong>hinge loss</strong> (<em>hinge</em> = bisagra, por su forma) y es la <em>loss</em> característica de las SVM.
+Comparémosla con las otras dos que conocemos, escritas en función del mismo $m = y\,f(x)$:</p>
+
+<ul>
+  <li><strong>Pérdida 0/1</strong>: vale 1 si $m \le 0$ y 0 si $m &gt; 0$. Es lo que de verdad queremos minimizar (el número de errores),
+pero es escalonada y no derivable, y optimizarla directamente es carísimo, como vimos en el post III.</li>
+  <li><strong>Entropía cruzada</strong>: con etiquetas $\pm1$ se escribe $\ell_{\log}(m) = \log(1 + e^{-m})$. Compruébalo: con
+$y=1$ es $-\log \sigma(z) = \log(1+e^{-z})$, y con $y=-1$ es $-\log(1-\sigma(z)) = \log(1+e^{z})$; las dos son
+$\log(1+e^{-y z})$.</li>
+  <li><strong>Hinge</strong>: $\max(0, 1-m)$.</li>
+</ul>
+
+<div id="losses" class="jxgbox" style="width:100%; min-height:340px;"></div>
+<script type="text/javascript">
+var bH = JXG.JSXGraph.initBoard('losses', {boundingbox:[-2.6,3.2,3.6,-0.4], axis:true, showCopyright:false, showNavigation:false, keepaspectratio:false});
+bH.create('functiongraph', [function(m){ return Math.max(0, 1-m); }, -2.6, 3.6], {strokeColor:'#D55E00', strokeWidth:2});
+bH.create('functiongraph', [function(m){ return Math.log(1+Math.exp(-m)); }, -2.6, 3.6], {strokeColor:'#0072B2', strokeWidth:2});
+bH.create('segment', [[-2.6,1],[0,1]], {strokeColor:'#009E73', strokeWidth:2, dash:2});
+bH.create('segment', [[0,0],[3.6,0]], {strokeColor:'#009E73', strokeWidth:2, dash:2});
+bH.create('point', [0,1], {face:'o', size:2, withLabel:false, strokeColor:'#009E73', fillColor:'#009E73'});
+bH.create('point', [0,0], {face:'o', size:2, withLabel:false, strokeColor:'#009E73', fillColor:'#ffffff'});
+bH.create('point', [1,0], {face:'o', size:2, withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00'});
+bH.create('text', [1.1, 3.0, 'hinge: max(0, 1-m)'], {fontSize:12, color:'#D55E00'});
+bH.create('text', [1.1, 2.7, 'entropía cruzada: log(1+e^-m)'], {fontSize:12, color:'#0072B2'});
+bH.create('text', [1.1, 2.4, 'pérdida 0/1'], {fontSize:12, color:'#009E73'});
+bH.create('text', [1.12, 0.22, 'm = 1'], {fontSize:11, color:'#D55E00'});
+</script>
+
+<p><br />
+Las dos curvas continuas son sustitutas convexas de la escalonada. La hinge es, además, una cota superior de ella:
+siempre es mayor o igual que el número de errores. (La entropía cruzada también lo es si se mide en bits, es decir,
+dividida por $\log 2$; en base $e$ vale $\log 2 = 0{,}693$ en $m=0$, por debajo del 1 de la escalonada.) Donde se
+diferencian es a la derecha del dibujo:</p>
+
+<ul>
+  <li>La hinge vale exactamente cero para $m \ge 1$. Un punto bien clasificado y lo bastante lejos de la frontera ya no
+aporta nada al gradiente. Sólo tiran de la frontera los puntos con $m &lt; 1$ (dentro del pasillo o mal clasificados) y,
+con un matiz que veremos al derivar, los que se quedan justo en el borde, en $m = 1$, como los tres del dibujo del
+margen máximo. Esos puntos, los de $m \le 1$, serán los vectores de soporte.</li>
+  <li>La entropía cruzada nunca llega a cero: con $m = 1$ vale 0,313; con $m = 3$ vale 0,049; con $m = 10$ todavía vale
+$5 \cdot 10^{-5}$. Siempre queda un poquito que ganar empujando más lejos los puntos que ya están bien, y por eso sobre
+datos separables sus pesos se van al infinito.</li>
+</ul>
+
+<p>A la izquierda, en la zona de los errores graves, se parecen mucho: la hinge crece linealmente ($m = -5$ cuesta 6) y la
+logística también, de forma asintótica ($m=-5$ cuesta 5,007). La diferencia importante no está en cómo castigan los
+errores, sino en que una perdona del todo a los aciertos holgados y la otra no. De ahí que la SVM tenga vectores de
+soporte y la regresión logística no.</p>
+
+<p>A cambio, el marcador $f(x)$ de una SVM no es una probabilidad: es una distancia con signo, medida en unidades de
+margen. Se puede calibrar a probabilidades (el método clásico se llama <em>Platt scaling</em>), pero es un paso extra.</p>
+
+<h2 id="margen-blando-el-parámetro-c">Margen blando: el parámetro C</h2>
+
+<p>El problema (3) presupone que los datos son separables. Con una recta en el plano original, nuestras piezas no lo son:
+las válidas están rodeadas por las rechazadas, así que ningún $(w,b)$ es factible y (3) no tiene solución. Con
+suficientes features la cosa cambia (con el kernel RBF, cualquier conjunto de puntos distintos es separable), pero
+entonces aparece otro problema: en la zona de solape, separar exige una frontera que se retuerza alrededor de cada
+punto ruidoso, es decir, memorizar. En los dos casos nos conviene lo mismo: permitir que algunos puntos caigan donde no
+deben.</p>
+
+<p>Para ello dejamos que las restricciones se violen, pero cobrando por ello. Introducimos una variable de holgura
+$\xi_i \ge 0$ por cada punto y relajamos:</p>
+
+\[y_i \,(w^T x_i + b) \ge 1 - \xi_i, \qquad \xi_i \ge 0\]
+
+\[\min_{w,b,\xi} \; \frac{1}{2}\lVert w \rVert^2 + C \sum_{i=1}^{n} \xi_i \tag{5}\]
+
+<p>Esto se llama <strong>margen blando</strong> (<em>soft margin</em>), y $C &gt; 0$ es el precio de cada unidad de violación. Con $\xi_i = 0$
+recuperamos la restricción original; con $\xi_i &gt; 0$ el punto $i$ puede acercarse a la frontera más de lo que el margen
+permite, o incluso cruzarla.</p>
+
+<p>Veámoslo dibujado. Recuperamos los diez puntos de juguete del margen máximo y movemos uno de los tres vectores de
+soporte, el $(2;\, 3{,}5)$ de la clase azul, al otro lado, a $(4{,}6;\, 4)$, en plena nube verde. Con ese cambio ya no
+hay recta que separe los diez puntos, así que (3) no tiene solución y le toca el turno a (5). A la izquierda, su
+solución exacta con $C = 1$; a la derecha, con $C = 0{,}1$:</p>
+
+<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+<div id="blando_c1" class="jxgbox" style="flex:1 1 46%; min-width:280px; height:330px;"></div>
+<div id="blando_c01" class="jxgbox" style="flex:1 1 46%; min-width:280px; height:330px;"></div>
+</div>
+<script type="text/javascript">
+// los mismos diez puntos del margen maximo, con el negativo (2, 3.5) movido a (4.6, 4):
+// asi el conjunto deja de ser separable (comprobado con un LP de factibilidad)
+var BPOS = IPOS;
+var BNEG = [INEG[0], INEG[2], INEG[3], INEG[4]];
+var BINTRUSO = [4.6, 4.0];
+
+// C = 1  (lambda = 1/(nC) = 0,1 con n = 10)
+// solucion EXACTA de (5): w = (2/3, 1/3), b = -10/3, |w| = 0.745356, margen 1/|w| = 1.341641
+var bB1 = JXG.JSXGraph.initBoard('blando_c1', {boundingbox:[-0.4,7.3,7.7,-0.5], axis:false,
+                                 showCopyright:false, showNavigation:false, keepaspectratio:true});
+bB1.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bB1.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bB1.create('line', [[-0.4000,10.8000],[8.0000,-6.0000]], {strokeColor:'#333333', strokeWidth:2});
+bB1.create('line', [[-0.4000,13.8000],[8.0000,-3.0000]], {strokeColor:'#888888', strokeWidth:1, dash:2});
+bB1.create('line', [[-0.4000, 7.8000],[8.0000,-9.0000]], {strokeColor:'#888888', strokeWidth:1, dash:2});
+_.each(BNEG, function(p){ bB1.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'}); });
+_.each(BPOS, function(p){ bB1.create('point', p, {face:'x', size:3, withLabel:false, strokeColor:'#009E73'}); });
+bB1.create('point', BINTRUSO, {face:'o', size:6, withLabel:false, strokeColor:'#0072B2', strokeWidth:2, fillColor:'#ffffff'});
+// xi = 31/15 = 2.066667; del punto (4.6, 4) al pie (2.12, 2.76); largo en el plano = xi/|w| = 2.7727
+bB1.create('arrow', [[4.6,4.0],[2.1200,2.7600]], {strokeColor:'#D55E00', strokeWidth:2});
+bB1.create('text', [2.35, 2.60, 'xi = 2,07'], {fontSize:12, color:'#D55E00', cssStyle:'background-color:#ffffff; padding:0 2px'});
+bB1.create('text', [-0.3, 6.95, 'C = 1   (lambda = 0,1)'], {fontSize:13, color:'#333', cssStyle:'font-weight:bold; background-color:#ffffff; padding:0 2px'});
+bB1.create('text', [-0.3, 6.35, 'margen 1/||w|| = 1,3416'], {fontSize:12, color:'#666', cssStyle:'background-color:#ffffff; padding:0 2px'});
+bB1.create('text', [-0.3, 5.80, '1 punto con xi > 0'], {fontSize:12, color:'#D55E00', cssStyle:'background-color:#ffffff; padding:0 2px'});
+
+// C = 0,1  (lambda = 1/(nC) = 1 con n = 10)
+// solucion EXACTA de (5): w = (0.44, 0.30), b = -2.62, |w| = 0.532541, margen 1/|w| = 1.877789
+var bB01 = JXG.JSXGraph.initBoard('blando_c01', {boundingbox:[-0.4,7.3,7.7,-0.5], axis:false,
+                                  showCopyright:false, showNavigation:false, keepaspectratio:true});
+bB01.create('axis', [[0,0],[1,0]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bB01.create('axis', [[0,0],[0,1]], {strokeColor:'#dddddd', ticks:{visible:false}});
+bB01.create('line', [[-0.4000, 9.3200],[8.0000,-3.0000]], {strokeColor:'#333333', strokeWidth:2});
+bB01.create('line', [[-0.4000,12.6533],[8.0000, 0.3333]], {strokeColor:'#888888', strokeWidth:1, dash:2});
+bB01.create('line', [[-0.4000, 5.9867],[8.0000,-6.3333]], {strokeColor:'#888888', strokeWidth:1, dash:2});
+_.each(BNEG, function(p){ bB01.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'}); });
+_.each(BPOS, function(p){ bB01.create('point', p, {face:'x', size:3, withLabel:false, strokeColor:'#009E73'}); });
+bB01.create('point', BINTRUSO, {face:'o', size:6, withLabel:false, strokeColor:'#0072B2', strokeWidth:2, fillColor:'#ffffff'});
+// xi = 0.36; del punto (4, 5) al pie (4.5585, 5.3808); largo = xi/|w| = 0.6760
+bB01.create('arrow', [[4.0,5.0],[4.5585,5.3808]], {strokeColor:'#D55E00', strokeWidth:2});
+bB01.create('text', [2.75, 5.25, 'xi = 0,36'], {fontSize:12, color:'#D55E00', cssStyle:'background-color:#ffffff; padding:0 2px'});
+// xi = 0.52; del punto (5, 3) al pie (5.8068, 3.5501); largo = xi/|w| = 0.9765
+bB01.create('arrow', [[5.0,3.0],[5.8068,3.5501]], {strokeColor:'#D55E00', strokeWidth:2});
+bB01.create('text', [5.95, 3.85, 'xi = 0,52'], {fontSize:12, color:'#D55E00', cssStyle:'background-color:#ffffff; padding:0 2px'});
+// xi = 1.604; del punto (4.6, 4) al pie (2.1114, 2.3032); largo = xi/|w| = 3.0120
+bB01.create('arrow', [[4.6,4.0],[2.1114,2.3032]], {strokeColor:'#D55E00', strokeWidth:2});
+bB01.create('text', [2.75, 2.35, 'xi = 1,60'], {fontSize:12, color:'#D55E00', cssStyle:'background-color:#ffffff; padding:0 2px'});
+bB01.create('text', [-0.3, 6.95, 'C = 0,1   (lambda = 1)'], {fontSize:13, color:'#333', cssStyle:'font-weight:bold; background-color:#ffffff; padding:0 2px'});
+bB01.create('text', [-0.3, 6.35, 'margen 1/||w|| = 1,8778'], {fontSize:12, color:'#666', cssStyle:'background-color:#ffffff; padding:0 2px'});
+bB01.create('text', [-0.3, 5.80, '3 puntos con xi > 0'], {fontSize:12, color:'#D55E00', cssStyle:'background-color:#ffffff; padding:0 2px'});
+</script>
+
+<p><br />
+Las flechas naranjas son los $\xi_i$. Cada una va del punto a su propia línea de puntos (la de $+1$ si es de la clase
+verde, la de $-1$ si es de la azul) y mide, sobre el plano, $\xi_i / \lVert w \rVert$, porque $\xi_i$ es un déficit de
+marcador y para convertirlo en distancia hay que dividir por la norma, igual que en (1). Los puntos sin flecha tienen
+$\xi_i = 0$.</p>
+
+<p>Con $C = 1$ la holgura es cara, así que el modelo sólo paga una (la del intruso, $\xi = 2{,}07$) y se queda con el
+pasillo más estrecho: margen 1,3416. Con $C = 0{,}1$ la holgura sale diez veces más barata, el pasillo se ensancha a
+1,8778 y ya son tres los puntos que pagan: el intruso ($\xi = 1{,}60$) y dos verdes que quedan dentro del pasillo
+($\xi = 0{,}36$ y $\xi = 0{,}52$).</p>
+
+<p>Nótese que los dos modelos clasifican mal el mismo punto, el intruso. Ensanchar el pasillo no ha añadido errores, sino
+puntos bien clasificados pero sin holgura suficiente. Por tanto, $\sum_i \xi_i$ no es el número de fallos: un punto con
+$\xi_i &lt; 1$ sigue del lado bueno de la frontera, y sólo con $\xi_i &gt; 1$ la ha cruzado.</p>
+
+<p>Las $\xi_i$, además, no son variables libres. Cada unidad de $\xi$ cuesta $C$, así que en el óptimo cada una valdrá lo
+mínimo que le permitan sus dos restricciones, $\xi_i \ge 1 - y_i f(x_i)$ y $\xi_i \ge 0$:</p>
+
+\[\xi_i = \max\bigl(0,\; 1 - y_i f(x_i)\bigr)\]
+
+<p>que es, precisamente, nuestra hinge loss (4): la hinge era “cuánto le falta al punto $i$ para cumplir la restricción”,
+y $\xi_i$ es lo que paga por no cumplirla. Sustituyéndola en (5) queda un problema sin restricciones:</p>
+
+\[\min_{w,b} \; \frac{1}{2}\lVert w \rVert^2 + C \sum_{i=1}^{n} \max\bigl(0,\; 1 - y_i (w^T x_i + b)\bigr)\]
+
+<p>Para ver la conexión con el post V dividimos toda la expresión por $nC$ (dividir por una constante positiva no cambia
+dónde está el mínimo):</p>
+
+\[J(w, b) = \frac{1}{n}\sum_{i=1}^{n} \max\bigl(0,\; 1 - y_i (w^T x_i + b)\bigr) + \frac{\lambda}{2}\lVert w \rVert^2
+\qquad\text{con}\qquad \lambda = \frac{1}{nC} \tag{6}\]
+
+<p>Es decir, la SVM de margen blando es el esquema del post V (<em>loss</em> más castigo a los pesos) con la hinge como <em>loss</em>.
+Hay dos diferencias de notación con aquel post: el castigo se escribe $\frac{\lambda}{2}\lVert w \rVert^2$, la variante
+que allí ya avisamos que veríamos (puro cambio de escala de $\lambda$ para que el 2 se cancele al derivar), y la <em>loss</em>
+es la media, dividida por $n$, en lugar de la suma. Por eso los valores de $\lambda$ de este post no se pueden comparar
+uno a uno con los del post V: aquí $\lambda$ vale $2/n$ veces lo que valía allí.</p>
+
+<p>El término $\frac{\lambda}{2}\lVert w \rVert^2$ es, por tanto, el mismo que en el post V castigaba los pesos grandes
+para que el modelo no memorizase y el que en (3) ensanchaba el pasillo. Además garantiza que el mínimo existe (no se
+puede bajar el objetivo indefinidamente estirando $w$, como le pasaba a la logística) y, al ser estrictamente convexo en
+$w$, que el $w$ óptimo es único.</p>
+
+<p>Con $\lambda = 1/(nC)$, $C$ y $\lambda$ son el mismo hiperparámetro: uno es el inverso del otro, salvo el factor $n$.
+En los dibujos de arriba, con $n = 10$, el panel de $C = 1$ es el de $\lambda = 0{,}1$ y el de $C = 0{,}1$ es el de
+$\lambda = 1$.</p>
+
+<ul>
+  <li>$C$ grande $\Leftrightarrow$ $\lambda$ pequeña: los errores salen caros, el modelo se esfuerza en clasificar bien cada
+punto, el margen se estrecha. Riesgo de sobreajuste.</li>
+  <li>$C$ pequeña $\Leftrightarrow$ $\lambda$ grande: los errores salen baratos, el modelo prefiere un pasillo ancho aunque
+se lleve puntos por delante. Riesgo de subajuste.</li>
+</ul>
+
+<p>En los extremos: con $C \to \infty$ ninguna violación resulta asumible y (5) tiende a (3), de modo que sobre datos
+separables se recupera el margen duro. Con $C \to 0$ la norma de $w$ se va a cero, todos los puntos quedan dentro del
+pasillo y el modelo apenas distingue unos de otros. El valor adecuado está entre medias y se elige por validación.</p>
+
+<p>Nótese, por cierto, que $b$ no se regulariza: no aparece en $\lVert w \rVert^2$. Tiene sentido, porque penalizar $b$
+sería penalizar que la frontera esté lejos del origen, y el origen no tiene nada de especial.</p>
+
+<h2 id="el-descenso-de-subgradiente">El descenso de subgradiente</h2>
+
+<p>Ya tenemos una función objetivo sin restricciones, así que sólo falta derivarla. Pero la hinge no es derivable en
+$m = 1$, en el codo de la bisagra: a la izquierda su derivada vale $-1$ y a la derecha vale $0$.</p>
+
+<p>Ya nos pasó con el pico del lasso en el post V, y la herramienta es la misma: el <strong>subgradiente</strong>. Para una función
+convexa $g$, se dice que $s$ es un subgradiente de $g$ en $m_0$ si la recta que pasa por $(m_0, g(m_0))$ con pendiente
+$s$ queda por debajo de la función en todas partes:</p>
+
+\[g(m) \ge g(m_0) + s\,(m - m_0) \qquad \forall m\]
+
+<p>En los puntos donde $g$ es derivable, el único subgradiente es la derivada. En el codo, en cambio, hay todo un
+intervalo: para la hinge en $m=1$, cualquier $s \in [-1, 0]$ vale, y el algoritmo funciona eligiendo cualquiera de
+ellos. Nosotros elegiremos el $0$, que equivale a preguntar <code class="language-plaintext highlighter-rouge">y*f &lt; 1</code> con desigualdad estricta:</p>
+
+\[\frac{\partial}{\partial w} \max(0,\, 1 - y_i f(x_i)) =
+\begin{cases} -y_i \, x_i &amp; \text{si } y_i f(x_i) &lt; 1 \\[2pt] 0 &amp; \text{si } y_i f(x_i) \ge 1 \end{cases}\]
+
+<p>Con lo que el (sub)gradiente completo de (6) queda:</p>
+
+\[\frac{\partial J}{\partial w} = \lambda w - \frac{1}{n}\sum_{i \,:\, y_i f(x_i) &lt; 1} y_i\, x_i,
+\qquad
+\frac{\partial J}{\partial b} = -\frac{1}{n}\sum_{i \,:\, y_i f(x_i) &lt; 1} y_i \tag{7}\]
+
+<p>Sólo contribuyen los puntos “activos” (dentro del margen o mal clasificados).</p>
+
+<p>Queda el matiz prometido sobre los puntos que se quedan justo en $m = 1$. Para el algoritmo da igual qué subgradiente
+elijamos en el codo, pero en el óptimo exacto a esos puntos les corresponde algún valor del intervalo $[-1, 0]$,
+normalmente distinto de cero. Es decir, también tiran de la frontera, con la fuerza justa para quedarse en el borde.
+Así es como los tres puntos del dibujo del margen máximo, todos con $m = 1$, sostienen ellos solos la solución, y por
+eso contamos como vectores de soporte los de $m \le 1$ y no sólo los de $m &lt; 1$. (La definición precisa es “los puntos
+cuyo coeficiente en la solución no es cero”; salvo casos degenerados, son los mismos.)</p>
+
+<p><strong>Ahora kernelicemos.</strong> Todo lo anterior vale igual sustituyendo $x_i$ por $\phi(x_i)$. El paso
+$w \leftarrow w - \eta\,\partial J/\partial w$ es entonces</p>
+
+\[w \leftarrow (1 - \eta\lambda)\,w + \frac{\eta}{n}\sum_{i \text{ activo}} y_i\, \phi(x_i)\]
+
+<p>y, usando la representación $w = \sum_j \beta_j \phi(x_j)$ del post VI, se traduce término a término en una
+actualización de los $\beta$:</p>
+
+\[\beta \leftarrow (1 - \eta\lambda)\,\beta, \qquad\text{y después}\qquad
+\beta_i \leftarrow \beta_i + \frac{\eta}{n}\,y_i \;\; \text{para cada } i \text{ activo} \tag{8}\]
+
+<p>El término $b$ va aparte, con su propio paso $b \leftarrow b - \eta\,\partial J/\partial b$. (Que también el óptimo
+tenga esa forma, y no sólo los pasos del algoritmo, lo garantiza el teorema del representante del post VI, que sigue
+valiendo con un $b$ sin penalizar.)</p>
+
+<p>Es decir: en cada iteración encogemos todos los coeficientes un poquito (eso es la regularización) y empujamos los de
+los puntos activos. A un punto que deja de estar activo, su $\beta$ se le va apagando. Y los marcadores se calculan con
+la matriz de Gram, $f = K\beta + b$, sin que aparezca $\phi$ por ninguna parte.</p>
+
+<p>Ojo: a diferencia del descenso de gradiente sobre funciones suaves, el descenso de subgradiente con paso fijo no
+converge exactamente al mínimo, sino que acaba oscilando en un entorno de él, de tamaño proporcional a $\eta$. En el
+modelo que implementaremos enseguida, en las últimas 2.000 iteraciones la función objetivo oscila entre 0,275399 y
+0,275716. Para nuestros fines sobra, pero por eso en la práctica se usan pasos decrecientes o se promedian los iterados.</p>
+
+<h2 id="el-coste-computacional">El coste computacional</h2>
+
+<p>Antes de escribir el código, hagamos las cuentas. Llamemos $n$ al número de observaciones, $d$ al número de variables
+medidas, $\tau$ al número de iteraciones y $D = \binom{d+p}{p}$ al número de features polinómicas ($p$, el grado del
+polinomio).</p>
+
+<p><strong>Con features explícitas</strong> (las columnas inventadas del post VI): construir la matriz de diseño cuesta $O(n\,D)$ y cada
+iteración del descenso de gradiente cuesta $O(n\,D)$, así que el total es</p>
+
+\[O(\tau \cdot n \cdot D) = O\!\left(\tau \cdot n \cdot \binom{d+p}{p}\right)\]
+
+<p>con $O(n D)$ de memoria. Es lineal en $n$ y en $\tau$, pero $D$ crece como $d^p$.</p>
+
+<p><strong>Con kernel</strong>: construir la matriz de Gram exige $n^2$ evaluaciones del kernel, cada una $O(d)$, o sea $O(n^2 d)$, y
+guardarla ocupa $O(n^2)$. Cada iteración es un producto matriz-vector $K\beta$, es decir, $O(n^2)$. Total:</p>
+
+\[O(n^2 d + \tau \cdot n^2)\]
+
+<p>Es decir, hemos cambiado la dependencia de $D$ por una dependencia de $n^2$, y $D$ ha desaparecido por completo,
+incluso si es infinito. Compensa cuando $D$ es grande y $n$ moderado, y no al revés: con un millón de observaciones, la
+matriz de Gram tiene $10^{12}$ entradas, 8 terabytes en <code class="language-plaintext highlighter-rouge">float64</code>. (Los resolutores exactos de SVM, que atacan el
+problema dual con algoritmos tipo SMO, evitan guardarla entera, pero sus costes van en la práctica de $O(n^2)$ a
+$O(n^3)$.)</p>
+
+<p>Además, predecir con un modelo kernelizado cuesta, por la (4) del post VI, $O(n_{sv} \cdot d)$ por cada punto nuevo,
+donde $n_{sv}$ es el número de vectores de soporte. Comparémoslo con lo que teníamos:</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">modelo</th>
+      <th style="text-align: left">entrenamiento</th>
+      <th style="text-align: left">memoria (entrenando)</th>
+      <th style="text-align: left">predicción (por punto)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">lineal (posts III-IV)</td>
+      <td style="text-align: left">$O(\tau \cdot n \cdot d)$</td>
+      <td style="text-align: left">$O(n d)$</td>
+      <td style="text-align: left">$O(d)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">features polinómicas</td>
+      <td style="text-align: left">$O(\tau \cdot n \cdot D)$</td>
+      <td style="text-align: left">$O(n D)$</td>
+      <td style="text-align: left">$O(D)$</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">kernel</td>
+      <td style="text-align: left">$O(n^2 d + \tau \cdot n^2)$</td>
+      <td style="text-align: left">$O(n^2)$</td>
+      <td style="text-align: left">$O(n_{sv} \cdot d)$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El modelo lineal y el polinómico son un vector de pesos y nada más, mientras que el kernelizado necesita, además, los
+puntos de entrenamiento a los que acompañan sus coeficientes.</p>
+
+<h2 id="manos-a-la-obra-implementación-en-python">Manos a la obra: implementación en Python</h2>
+
+<p>Ya tenemos todas las piezas: kernel RBF, hinge loss, regularización $\lambda$, actualización (8). Como en los posts
+anteriores, normalizamos las variables dentro de <code class="language-plaintext highlighter-rouge">train</code> (aquí es más importante que nunca: el kernel RBF mide
+distancias euclídeas, y con la longitud en milímetros y la masa en gramos las distancias estarían dominadas por la masa).
+Y elegimos los hiperparámetros <em>a priori</em>, sin mirar el test: $\gamma = 1/d = 0{,}5$ (un valor por defecto habitual) y
+$\lambda = 0{,}01$.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+</pre></td><td class="code"><pre><span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+
+<span class="k">def</span> <span class="nf">generar_piezas</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">n_validas</span><span class="p">,</span> <span class="n">n_rechazadas</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Datos SINTETICOS. Regla generadora: la pieza se rechaza si se desvia
+    demasiado del nominal en cualquier direccion (tolerancia de 2 mm en la
+    longitud y de 20 g en la masa). r es la desviacion medida en unidades
+    de tolerancia.</span><span class="sh">"""</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">r_ok</span> <span class="o">=</span> <span class="mf">0.95</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">rng</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n_validas</span><span class="p">))</span>      <span class="c1"># disco interior
+</span>    <span class="n">a_ok</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n_validas</span><span class="p">)</span>
+    <span class="n">r_ko</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mf">0.85</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">,</span> <span class="n">n_rechazadas</span><span class="p">)</span>                 <span class="c1"># corona exterior
+</span>    <span class="n">a_ko</span> <span class="o">=</span> <span class="n">rng</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n_rechazadas</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([</span><span class="n">r_ok</span><span class="p">,</span> <span class="n">r_ko</span><span class="p">])</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([</span><span class="n">a_ok</span><span class="p">,</span> <span class="n">a_ko</span><span class="p">])</span>
+    <span class="n">longitud</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">masa</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="mf">20.0</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="nf">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">concatenate</span><span class="p">([</span><span class="o">-</span><span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">(</span><span class="n">n_validas</span><span class="p">),</span> <span class="n">np</span><span class="p">.</span><span class="nf">ones</span><span class="p">(</span><span class="n">n_rechazadas</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">column_stack</span><span class="p">([</span><span class="n">longitud</span><span class="p">,</span> <span class="n">masa</span><span class="p">]),</span> <span class="n">y</span>
+
+
+<span class="k">class</span> <span class="nc">KernelSVM</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lambda_</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="n">gamma</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">lambda_</span> <span class="o">=</span> <span class="n">lambda_</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">beta</span> <span class="o">=</span> <span class="bp">None</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">b</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">X</span> <span class="o">=</span> <span class="bp">None</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">=</span> <span class="bp">None</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sd</span> <span class="o">=</span> <span class="bp">None</span>
+
+    <span class="k">def</span> <span class="nf">_kernel</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="p">((</span><span class="n">A</span><span class="p">[:,</span> <span class="bp">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">B</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">).</span><span class="nf">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">self</span><span class="p">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">d2</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">train</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x_data</span><span class="p">,</span> <span class="n">y_data</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">iterations</span><span class="o">=</span><span class="mi">20000</span><span class="p">):</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">x_data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">mu</span> <span class="o">=</span> <span class="n">raw</span><span class="p">.</span><span class="nf">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">sd</span> <span class="o">=</span> <span class="n">raw</span><span class="p">.</span><span class="nf">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">X</span> <span class="o">=</span> <span class="p">(</span><span class="n">raw</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+
+        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">y_data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_kernel</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">)</span>          <span class="c1"># matriz de Gram, n x n
+</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">beta</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">b</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="n">iterations</span><span class="p">):</span>
+            <span class="n">f</span> <span class="o">=</span> <span class="n">K</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">beta</span><span class="p">)</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">b</span>         <span class="c1"># marcadores de los n puntos
+</span>            <span class="n">dentro</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="n">f</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1.0</span>                <span class="c1"># los que violan el margen
+</span>            <span class="n">self</span><span class="p">.</span><span class="n">beta</span> <span class="o">*=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">learning_rate</span> <span class="o">*</span> <span class="n">self</span><span class="p">.</span><span class="n">lambda_</span><span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">beta</span><span class="p">[</span><span class="n">dentro</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">learning_rate</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">dentro</span><span class="p">]</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">b</span> <span class="o">+=</span> <span class="p">(</span><span class="n">learning_rate</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">dentro</span><span class="p">].</span><span class="nf">sum</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">score</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x_values</span><span class="p">):</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">asarray</span><span class="p">(</span><span class="n">x_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">self</span><span class="p">.</span><span class="n">sd</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="nf">_kernel</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">).</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">beta</span><span class="p">)</span> <span class="o">+</span> <span class="n">self</span><span class="p">.</span><span class="n">b</span>
+
+    <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x_values</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">where</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nf">score</span><span class="p">(</span><span class="n">x_values</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">norm_w</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_kernel</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">beta</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">K</span><span class="p">).</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">beta</span><span class="p">))</span>
+
+
+<span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">Y_TRAIN</span> <span class="o">=</span> <span class="nf">generar_piezas</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">X_TEST</span><span class="p">,</span> <span class="n">Y_TEST</span> <span class="o">=</span> <span class="nf">generar_piezas</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="n">svm</span> <span class="o">=</span> <span class="nc">KernelSVM</span><span class="p">(</span><span class="n">gamma</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lambda_</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">svm</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">,</span> <span class="n">Y_TRAIN</span><span class="p">)</span>
+
+<span class="n">F_TRAIN</span> <span class="o">=</span> <span class="n">svm</span><span class="p">.</span><span class="nf">score</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">)</span>
+<span class="c1"># vectores de soporte: los que están dentro del pasillo o justo en su borde (m &lt;= 1);
+# la pequeña tolerancia es por la oscilación del subgradiente alrededor de m = 1
+</span><span class="n">soporte</span> <span class="o">=</span> <span class="nf">int</span><span class="p">((</span><span class="n">Y_TRAIN</span> <span class="o">*</span> <span class="n">F_TRAIN</span> <span class="o">&lt;=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="mf">5e-3</span><span class="p">).</span><span class="nf">sum</span><span class="p">())</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">errores en entrenamiento =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">int</span><span class="p">((</span><span class="n">svm</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X_TRAIN</span><span class="p">)</span> <span class="o">!=</span> <span class="n">Y_TRAIN</span><span class="p">).</span><span class="nf">sum</span><span class="p">()),</span> <span class="sh">"</span><span class="s">/</span><span class="sh">"</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">Y_TRAIN</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">errores en test          =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">int</span><span class="p">((</span><span class="n">svm</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="n">X_TEST</span><span class="p">)</span> <span class="o">!=</span> <span class="n">Y_TEST</span><span class="p">).</span><span class="nf">sum</span><span class="p">()),</span> <span class="sh">"</span><span class="s">/</span><span class="sh">"</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">Y_TEST</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">vectores de soporte      =</span><span class="sh">"</span><span class="p">,</span> <span class="n">soporte</span><span class="p">,</span> <span class="sh">"</span><span class="s">/</span><span class="sh">"</span><span class="p">,</span> <span class="nf">len</span><span class="p">(</span><span class="n">Y_TRAIN</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">||w|| =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">round</span><span class="p">(</span><span class="n">svm</span><span class="p">.</span><span class="nf">norm_w</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="sh">"</span><span class="s"> margen 1/||w|| =</span><span class="sh">"</span><span class="p">,</span> <span class="nf">round</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">svm</span><span class="p">.</span><span class="nf">norm_w</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">marcadores de tres piezas nuevas =</span><span class="sh">"</span><span class="p">,</span>
+      <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="n">svm</span><span class="p">.</span><span class="nf">score</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.6</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">25.0</span><span class="p">]]),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">predicciones                     =</span><span class="sh">"</span><span class="p">,</span> <span class="n">svm</span><span class="p">.</span><span class="nf">predict</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.6</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">25.0</span><span class="p">]]))</span>
+<span class="c1"># errores en entrenamiento = 2 / 80
+# errores en test          = 7 / 40
+# vectores de soporte      = 36 / 80
+# ||w|| = 4.464  margen 1/||w|| = 0.224
+# marcadores de tres piezas nuevas = [-2.4636  0.2014  1.4361]
+# predicciones                     = [-1.  1.  1.]</span>
+</pre></td></tr></tbody></table></code></pre></figure>
+
+<p>Nótese que <code class="language-plaintext highlighter-rouge">norm_w</code> calcula $\lVert w \rVert$ sin construir $w$: por la (3) del post VI,
+$\lVert w \rVert^2 = \beta^T K \beta$.</p>
+
+<p>Y aquí está el dibujo: la frontera curva, su pasillo de margen y los vectores de soporte.</p>
+
+<div id="frontera_svm" class="jxgbox" style="width:100%; min-height:440px;"></div>
+<script type="text/javascript">
+// las 80 piezas de entrenamiento, las mismas del post VI
+var OK = [[-0.27,-7.6],[-0.59,14.0],[-0.09,13.0],[-0.35,-11.0],[0.16,11.2],[-1.69,0.7],[-1.58,-8.7],[0.3,7.4],[-0.18,-15.2],[-0.99,-3.1],[-1.35,-12.9],[-1.27,13.1],[-1.33,7.3],[-1.65,0.5],[-1.34,2.6],[-0.78,-15.4],[-1.13,-5.9],[-0.96,5.6],[1.0,0.1],[0.25,-8.7],[-1.37,-1.7],[-0.58,11.1],[-1.55,0.0],[0.18,1.2],[1.05,-7.2],[1.15,-0.7],[0.78,3.0],[-0.92,11.4],[-0.16,-12.4],[-0.41,9.6],[-0.79,-3.6],[-1.54,8.9],[0.26,-16.8],[1.43,-3.8],[0.85,-7.2],[-1.34,-12.7],[0.76,12.1],[1.18,-4.1],[1.78,2.7],[-0.32,10.3]];
+var KO = [[-1.19,-18.6],[2.14,-19.8],[-1.58,20.4],[-0.78,17.0],[-0.67,15.9],[2.06,18.8],[-1.34,-22.1],[1.18,-25.2],[-2.68,4.6],[-3.08,-11.8],[3.24,-8.6],[-0.64,-19.3],[-0.11,-33.9],[2.4,-19.9],[0.61,27.8],[-1.69,-23.4],[-0.55,-26.3],[1.84,-28.0],[-1.18,17.6],[-1.04,-25.8],[-2.51,-19.3],[-1.64,10.5],[2.25,16.7],[-1.46,19.3],[3.0,-7.0],[0.38,17.8],[2.11,18.3],[-2.19,24.0],[2.28,16.8],[-0.25,22.7],[2.47,-14.7],[-0.97,21.0],[-2.49,-14.9],[0.14,19.3],[-1.09,-19.2],[1.22,12.6],[0.46,-17.9],[-2.39,12.6],[0.86,19.4],[0.14,-26.3]];
+var FRONT_SVM = [[2.212,0.0],[2.195,2.31],[2.13,4.53],[2.019,6.56],[1.87,8.32],[1.696,9.79],[1.513,10.99],[1.329,11.97],[1.149,12.76],[0.976,13.43],[0.807,13.98],[0.644,14.46],[0.483,14.85],[0.323,15.19],[0.162,15.46],[0.0,15.66],[-0.166,15.79],[-0.337,15.84],[-0.513,15.77],[-0.694,15.58],[-0.879,15.23],[-1.067,14.68],[-1.253,13.91],[-1.433,12.9],[-1.603,11.65],[-1.759,10.15],[-1.896,8.44],[-2.014,6.54],[-2.11,4.49],[-2.183,2.29],[-2.229,0.0],[-2.246,-2.36],[-2.229,-4.74],[-2.175,-7.07],[-2.083,-9.27],[-1.955,-11.29],[-1.797,-13.06],[-1.618,-14.57],[-1.425,-15.83],[-1.225,-16.86],[-1.022,-17.71],[-0.819,-18.39],[-0.615,-18.92],[-0.41,-19.31],[-0.206,-19.56],[-0.0,-19.67],[0.206,-19.6],[0.411,-19.36],[0.614,-18.91],[0.813,-18.25],[1.004,-17.39],[1.187,-16.33],[1.359,-15.1],[1.521,-13.7],[1.671,-12.14],[1.809,-10.45],[1.933,-8.61],[2.041,-6.63],[2.127,-4.52],[2.187,-2.3],[2.212,-0.0]];
+var M_INT = [[1.465,0.0],[1.436,1.51],[1.382,2.94],[1.307,4.25],[1.215,5.41],[1.113,6.43],[1.005,7.3],[0.894,8.05],[0.782,8.69],[0.671,9.23],[0.56,9.71],[0.45,10.11],[0.34,10.45],[0.228,10.74],[0.115,10.98],[0.0,11.16],[-0.119,11.29],[-0.241,11.35],[-0.368,11.33],[-0.499,11.22],[-0.635,11.0],[-0.774,10.65],[-0.914,10.15],[-1.052,9.48],[-1.186,8.62],[-1.313,7.58],[-1.427,6.35],[-1.527,4.96],[-1.609,3.42],[-1.672,1.76],[-1.711,0.0],[-1.725,-1.81],[-1.711,-3.64],[-1.669,-5.42],[-1.597,-7.11],[-1.5,-8.66],[-1.38,-10.02],[-1.243,-11.19],[-1.096,-12.17],[-0.941,-12.96],[-0.784,-13.57],[-0.625,-14.04],[-0.467,-14.36],[-0.309,-14.55],[-0.154,-14.62],[-0.0,-14.56],[0.151,-14.38],[0.299,-14.07],[0.443,-13.64],[0.582,-13.08],[0.716,-12.4],[0.843,-11.61],[0.963,-10.69],[1.074,-9.67],[1.175,-8.54],[1.265,-7.31],[1.342,-5.98],[1.404,-4.56],[1.447,-3.08],[1.468,-1.54],[1.465,-0.0]];
+var M_EXT = [[3.322,0.0],[3.411,3.58],[3.416,7.26],[3.295,10.71],[3.028,13.48],[2.664,15.38],[2.282,16.58],[1.932,17.4],[1.622,18.02],[1.346,18.53],[1.096,18.98],[0.863,19.38],[0.642,19.74],[0.427,20.07],[0.214,20.35],[0.0,20.58],[-0.218,20.74],[-0.442,20.81],[-0.675,20.77],[-0.916,20.56],[-1.163,20.14],[-1.413,19.44],[-1.658,18.42],[-1.892,17.03],[-2.105,15.29],[-2.293,13.24],[-2.456,10.93],[-2.593,8.43],[-2.706,5.75],[-2.795,2.94],[-2.858,0.0],[-2.888,-3.03],[-2.876,-6.11],[-2.814,-9.14],[-2.694,-12.0],[-2.52,-14.55],[-2.303,-16.73],[-2.06,-18.54],[-1.804,-20.03],[-1.545,-21.27],[-1.288,-22.31],[-1.034,-23.23],[-0.781,-24.04],[-0.526,-24.76],[-0.267,-25.4],[-0.0,-25.92],[0.276,-26.27],[0.56,-26.35],[0.847,-26.07],[1.129,-25.35],[1.397,-24.19],[1.647,-22.67],[1.879,-20.87],[2.096,-18.87],[2.299,-16.7],[2.492,-14.39],[2.678,-11.92],[2.858,-9.29],[3.029,-6.44],[3.188,-3.35],[3.322,-0.0]];
+var SV = [[-0.59,14.0],[-0.09,13.0],[0.16,11.2],[-1.58,-8.7],[-0.18,-15.2],[-1.35,-12.9],[-1.27,13.1],[-0.78,-15.4],[-0.58,11.1],[-0.92,11.4],[-1.54,8.9],[0.26,-16.8],[1.43,-3.8],[-1.34,-12.7],[0.76,12.1],[1.78,2.7],[-1.19,-18.6],[-0.78,17.0],[-0.67,15.9],[-1.34,-22.1],[1.18,-25.2],[-2.68,4.6],[-0.64,-19.3],[-1.18,17.6],[-1.64,10.5],[2.25,16.7],[-1.46,19.3],[3.0,-7.0],[0.38,17.8],[2.47,-14.7],[-2.49,-14.9],[0.14,19.3],[-1.09,-19.2],[1.22,12.6],[0.46,-17.9],[0.86,19.4]];
+var MAL_SVM = [[-1.64,10.5],[0.46,-17.9]];
+
+var bS = JXG.JSXGraph.initBoard('frontera_svm', {boundingbox:[-3.6,36,3.6,-36], axis:true, showCopyright:false, showNavigation:false, keepaspectratio:false});
+var traza = function(board, datos, opciones) {
+    return board.create('curve', [_.map(datos, function(p){ return p[0]; }),
+                                  _.map(datos, function(p){ return p[1]; })], opciones);
+};
+traza(bS, M_INT,     {strokeColor:'#888888', strokeWidth:1, dash:2});
+traza(bS, M_EXT,     {strokeColor:'#888888', strokeWidth:1, dash:2});
+traza(bS, FRONT_SVM, {strokeColor:'#333333', strokeWidth:2});
+_.each(SV, function(p){ bS.create('point', p, {face:'o', size:6, withLabel:false, strokeColor:'#999999', strokeWidth:2, fillColor:'#ffffff'}); });
+_.each(OK, function(p){ bS.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'}); });
+_.each(KO, function(p){ bS.create('point', p, {face:'x', size:3, withLabel:false, strokeColor:'#009E73'}); });
+_.each(MAL_SVM, function(p){ bS.create('point', p, {face:'x', size:5, withLabel:false, strokeColor:'#D55E00', strokeWidth:3}); });
+bS.create('text', [-3.45, 33, 'frontera SVM (RBF): 2 errores de 80'], {fontSize:12, color:'#333'});
+bS.create('text', [-3.45, 29.5, 'a puntos, el pasillo del margen'], {fontSize:12, color:'#888'});
+bS.create('text', [-3.45, 26, 'en gris grueso, los 36 vectores de soporte'], {fontSize:12, color:'#999'});
+</script>
+
+<p><br />
+La frontera negra va en el centro, y las dos curvas de puntos son donde $f(x) = \pm 1$. Los 36 vectores de soporte son
+los puntos que caen dentro de ese pasillo (o al otro lado de la frontera) o justo en su borde: 26 de los primeros y 10
+de los segundos, los mismos que salen resolviendo el problema de forma exacta con un resolutor estándar. Los 44
+restantes dejan de recibir empujones del término de hinge y su coeficiente $\beta$ se va apagando, multiplicado por
+$(1-\eta\lambda)$ en cada pasada, hasta quedarse en menos de $3\cdot10^{-9}$. En la práctica son ceros, y esos 44 puntos
+podrían borrarse sin cambiar nada. (Contar los del borde exige un poco de tolerancia, $m \le 1{,}005$ en el código,
+porque el subgradiente los hace oscilar alrededor de $m = 1$: con $m &lt; 1$ estricto saldrían 29, y en las últimas 2.000
+iteraciones el recuento con tolerancia va saltando entre 29 y 36.) Nótese también que la frontera ya no es una cónica:
+el kernel RBF no la obliga a tener ninguna forma en particular.</p>
+
+<p>Ojo con leer ese margen de $0{,}224$ en milímetros o en gramos: está medido en el espacio de features del RBF, no en el
+plano de la pieza (en el dibujo, el pasillo se ensancha y se estrecha según la zona). Sirve para comparar modelos entre
+sí, como en la tabla que viene ahora.</p>
+
+<p>Y sobre los marcadores: los tres valores $-2{,}46$, $0{,}20$ y $1{,}44$ no son probabilidades. El modelo logístico
+polinómico del post VI daba para esas mismas tres piezas $0{,}000004$, $0{,}9715$ y $\approx 1$, es decir, “un 97,2 %
+de probabilidad de rechazo” para la segunda. La SVM dice “cae 0,20 unidades de margen del lado de rechazar”, que es una
+afirmación geométrica. (Esa pieza intermedia, de 1,6 mm y 12 g, cae en la zona donde las dos clases se solapan.)</p>
+
+<h3 id="jugando-con-λ">Jugando con λ</h3>
+
+<p>Repitamos el entrenamiento variando sólo $\lambda$ (con $\gamma = 0{,}5$ y $n = 80$ fijos):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: right">$\lambda$</th>
+      <th style="text-align: right">$C = 1/(n\lambda)$</th>
+      <th style="text-align: right">$\lVert w \rVert$</th>
+      <th style="text-align: right">margen $1/\lVert w \rVert$</th>
+      <th style="text-align: right">vect. soporte</th>
+      <th style="text-align: right">errores (train)</th>
+      <th style="text-align: right">errores (test)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right">1</td>
+      <td style="text-align: right">0,013</td>
+      <td style="text-align: right">0,251</td>
+      <td style="text-align: right">3,985</td>
+      <td style="text-align: right">80</td>
+      <td style="text-align: right">(21 / 80)</td>
+      <td style="text-align: right">(10 / 40)</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">0,3</td>
+      <td style="text-align: right">0,042</td>
+      <td style="text-align: right">0,836</td>
+      <td style="text-align: right">1,196</td>
+      <td style="text-align: right">80</td>
+      <td style="text-align: right">(21 / 80)</td>
+      <td style="text-align: right">(10 / 40)</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">0,1</td>
+      <td style="text-align: right">0,125</td>
+      <td style="text-align: right">2,258</td>
+      <td style="text-align: right">0,443</td>
+      <td style="text-align: right">78</td>
+      <td style="text-align: right">2 / 80</td>
+      <td style="text-align: right">6 / 40</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">0,03</td>
+      <td style="text-align: right">0,417</td>
+      <td style="text-align: right">3,363</td>
+      <td style="text-align: right">0,297</td>
+      <td style="text-align: right">53</td>
+      <td style="text-align: right">2 / 80</td>
+      <td style="text-align: right">5 / 40</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">0,01</td>
+      <td style="text-align: right">1,25</td>
+      <td style="text-align: right">4,464</td>
+      <td style="text-align: right">0,224</td>
+      <td style="text-align: right">36</td>
+      <td style="text-align: right">2 / 80</td>
+      <td style="text-align: right">7 / 40</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">0,003</td>
+      <td style="text-align: right">4,17</td>
+      <td style="text-align: right">6,933</td>
+      <td style="text-align: right">0,144</td>
+      <td style="text-align: right">25</td>
+      <td style="text-align: right">3 / 80</td>
+      <td style="text-align: right">7 / 40</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">0,001</td>
+      <td style="text-align: right">12,5</td>
+      <td style="text-align: right">8,856</td>
+      <td style="text-align: right">0,113</td>
+      <td style="text-align: right">19</td>
+      <td style="text-align: right">1 / 80</td>
+      <td style="text-align: right">6 / 40</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Al bajar $\lambda$ (subir $C$), la norma $\lVert w \rVert$ crece, el margen se estrecha y el número de vectores de
+soporte baja de 80 a 19. (La última fila todavía no ha convergido del todo: con 200.000 pasadas la norma sube a 9,007 y
+el margen baja a 0,111; los vectores de soporte y los errores no cambian.)</p>
+
+<p>Las dos primeras filas llevan los errores entre paréntesis porque no significan nada. Con $\lambda$ tan grande, todos
+los puntos quedan dentro del pasillo, y como las dos clases tienen 40 piezas cada una, los empujones que recibe $b$ en
+(7) se cancelan y $b$ no se mueve de cero. No es un fallo del algoritmo: en el óptimo exacto, $b$ queda indeterminado.
+Con $\lambda = 1$, cualquier $b$ entre $-0{,}80$ y $0{,}96$ da el mismo valor de la función objetivo, y según dónde
+caiga, el modelo comete entre 2 y 40 errores de entrenamiento; 21 son los que tocan con $b = 0$. Lo que sí se ve es el
+subajuste: con $\lambda = 1$ ningún punto pasa de $\lvert f(x) \rvert \approx 0{,}2$.</p>
+
+<p>Con las columnas de errores hay que ser prudente:</p>
+
+<ol>
+  <li>El test tiene 40 piezas. Una diferencia de uno o dos errores entre filas es ruido.</li>
+  <li>Enseño el error de test para todos los valores de $\lambda$, que es justo lo que el post V nos dijo que no usáramos
+para elegir: para eso está la validación. Con sólo 40 piezas reservadas, partirlas en dos dejaría demasiado poco (el
+remedio, la validación cruzada, lo veremos en el post IX), así que la tabla queda como curiosidad y el
+$\lambda = 0{,}01$ del modelo de arriba está elegido <em>a priori</em>, sin mirarla.</li>
+  <li>La columna de entrenamiento no es monótona (3 errores con $\lambda=0{,}003$ frente a 2 con $\lambda=0{,}01$) porque
+el descenso de subgradiente con paso fijo oscila alrededor del óptimo.</li>
+</ol>
+
+<p>El parámetro $\gamma$ da una tabla parecida, y ya la vimos dibujada en el post VI: aquellos tres paneles eran este
+modelo, con $\lambda = 0{,}01$ y sólo $\gamma$ cambiando. Con $\gamma = 0{,}05$ el modelo queda demasiado rígido (19
+errores de entrenamiento, 8 de test) y con $\gamma = 200$ memoriza en islas (0 de entrenamiento, 15 de test). Entre
+medias hay una meseta ancha (de $\gamma = 0{,}5$ a $\gamma = 5$ el test se mueve entre 5 y 7 errores), así que no hace
+falta afinar $\gamma$ con lupa.</p>
+
+<p>Y una comparación con el modelo del post VI (la primera fila es de allí):</p>
+
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th style="text-align: left">modelo</th>
+      <th style="text-align: right">errores (train)</th>
+      <th style="text-align: right">errores (test)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">logística + features polinómicas de grado 2</td>
+      <td style="text-align: right">2 / 80</td>
+      <td style="text-align: right">5 / 40</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">SVM con kernel RBF ($\gamma=0{,}5$, $\lambda=0{,}01$)</td>
+      <td style="text-align: right">2 / 80</td>
+      <td style="text-align: right">7 / 40</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El modelo polinómico juega con ventaja: los datos están fabricados con una regla elíptica, y una elipse es un polinomio
+de grado 2 en $x_1$ y $x_2$, así que su espacio de hipótesis contiene la respuesta exacta. El RBF, que no sabía nada de
+elipses, se queda a dos errores de test, que con 40 piezas es ruido.</p>
+
+<p>¿Features polinómicas o kernel, entonces, en un problema de verdad?</p>
+
+<p>Las features explícitas convienen cuando podemos permitírnoslas. El modelo es un vector de pesos que se puede mirar e
+interpretar, predecir cuesta $O(D)$ sin depender de $n$, y sigue siendo un modelo lineal. El problema es el
+$\binom{d+p}{p}$: con $d$ pequeño (digamos hasta 10 o 20 variables) y grado 2 o 3 es manejable; a partir de ahí, no.</p>
+
+<p>El kernel conviene cuando $d$ es grande o cuando no sabemos qué forma tiene la frontera. Da acceso a espacios de
+features que no podríamos construir, a cambio de $O(n^2)$ en tiempo y memoria (lo que pone un techo práctico en torno a
+las decenas de miles de observaciones) y de tener que conservar los vectores de soporte para predecir.</p>
+
+<p>En la práctica se suele empezar por el modelo lineal como línea base. Si se queda corto y $n$ es manejable, se prueba
+un RBF con $\gamma$ por defecto ($1/d$ es el valor típico, que es lo que hemos hecho aquí), y se usan features
+polinómicas cuando hay razones para sospechar una relación suave y de orden bajo o hace falta un modelo interpretable.
+En caso de duda, se prueban los dos y se compara en validación.</p>
+
+<p>Una última nota de contexto. Las SVM con kernel fueron el estado del arte en clasificación durante los años noventa y
+buena parte de los dos mil, y siguen siendo una buena opción con datasets de tamaño moderado. Las desplazó ese
+$O(n^2)$, cuando los datasets empezaron a medirse en millones de ejemplos, y, en problemas como las imágenes o el
+sonido, los modelos capaces de aprender sus propias features, que es de lo que va el próximo post.</p>
+
+<h2 id="recapitulando">Recapitulando</h2>
+
+<ul>
+  <li>Entre todas las fronteras que separan, la SVM elige la de margen máximo, y maximizar el margen es minimizar
+$\tfrac12\lVert w\rVert^2$, el mismo término que la regularización del post V.</li>
+  <li>La hinge loss $\max(0, 1-y f(x))$ sale de convertir la restricción del margen en penalización. Vale exactamente cero
+para los puntos holgados, así que sólo los vectores de soporte sostienen la solución.</li>
+  <li>Si los datos no son separables, o sólo lo son memorizando, el margen blando permite violar el margen a precio $C$,
+que es la $\lambda$ del post V con $\lambda = 1/(nC)$.</li>
+  <li>La hinge no es derivable en el codo, pero basta un subgradiente. Kernelizado, el algoritmo encoge todos los $\beta$ y
+empuja los de los puntos activos.</li>
+  <li>El precio es la matriz de Gram: $O(n^2)$ de memoria y $O(n^2)$ por iteración, más $O(n_{sv}\,d)$ por predicción.</li>
+</ul>
+
+<p><strong>Próximamente</strong></p>
+
+<p>En estos dos posts hemos decidido nosotros cuál era el mapa de features: primero el grado del polinomio, luego el
+kernel y su $\gamma$. ¿Y si la máquina pudiera aprender también el mapa de features, parametrizando $\phi$ y
+optimizándolo con el mismo descenso de gradiente de siempre?</p>
+
+<p>Eso es una <strong>red neuronal</strong>: apilar transformaciones lineales seguidas de funciones no lineales, de modo que cada capa
+fabrica las features que necesita la siguiente, y entrenarlo todo a la vez con la regla de la cadena, es decir, con
+<em>backpropagation</em>. En el próximo post la montamos desde cero y resolvemos con ella el ejemplo más famoso de problema
+que ninguna recta puede separar: el <strong>XOR</strong>.</p>
+
+    </div>
+</article>
+                
+
+<p class="share-links">Compartir:
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2026%2F09%2F24%2Fmachine-learning-desde-cero-VI-b.html" rel="noopener nofollow" target="_blank">LinkedIn</a> ·
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2026%2F09%2F24%2Fmachine-learning-desde-cero-VI-b.html&amp;text=Machine+learning+desde+cero+%28VI-b%29" rel="noopener nofollow" target="_blank">X</a> ·
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2026%2F09%2F24%2Fmachine-learning-desde-cero-VI-b.html" rel="noopener nofollow" target="_blank">Facebook</a> ·
+    <a href="mailto:?subject=Machine+learning+desde+cero+%28VI-b%29&amp;body=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2026%2F09%2F24%2Fmachine-learning-desde-cero-VI-b.html">Email</a>
+</p>
+                
+            </div>
+        </main>
+        <footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-col-wrapper">
+            <div class="footer-col footer-col-alt-1">
+                <a href="mailto:moriana.mitxel@gmail.com"><span class="email-link"><i class="fa fa-envelope"></i> moriana.mitxel@gmail.com</span></a>
+                <br>
+                <ul class="social-media-list">
+                    
+                    <li>
+                        <a href="https://github.com/bitumin"><i class="fa fa-github-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://facebook.com/mitxel.moriana"><i class="fa fa-facebook-official"></i></a>
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://linkedin.com/in/morianamitxel"><i class="fa fa-linkedin-square"></i></a>
+
+                    </li>
+                    
+                    
+                    <li>
+                        <a href="https://twitter.com/mitxelmoriana"><i class="fa fa-twitter-square"></i></a>
+
+                    </li>
+                    
+                </ul>
+            </div>
+            <div class="footer-col footer-col-alt-2">
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
+</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    </body>
+</html>

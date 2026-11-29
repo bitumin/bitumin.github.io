@@ -1,16 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learning machine learning">
+  
 
-  <title>Machine learning desde cero (I)</title>
+
+
+
+
+  <title>Machine learning desde cero (I): Regresión lineal unidimensional | Mitxel Moriana</title>
+  <meta name="description" content="Regresión lineal con una variable desde cero: mínimos cuadrados, derivación de la solución cerrada y código en Python.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">
+  
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="Machine learning desde cero (I): Regresión lineal unidimensional">
+  <meta property="og:description" content="Regresión lineal con una variable desde cero: mínimos cuadrados, derivación de la solución cerrada y código en Python.">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2016-11-14T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Machine learning">
+  
+  
+  <meta property="og:image" content="https://bitumin.github.io/headers/machine-learning-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-1.jpg">
+  
+  <meta name="twitter:title" content="Machine learning desde cero (I): Regresión lineal unidimensional">
+  <meta name="twitter:description" content="Regresión lineal con una variable desde cero: mínimos cuadrados, derivación de la solución cerrada y código en Python.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Machine learning desde cero (I): Regresión lineal unidimensional",
+    "description": "Regresión lineal con una variable desde cero: mínimos cuadrados, derivación de la solución cerrada y código en Python.",
+    "inLanguage": "es",
+    "datePublished": "2016-11-14T00:00:00+01:00",
+    "dateModified": "2016-11-14T00:00:00+01:00",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2016/11/14/machine-learning-desde-cero-I.html",
+    "url": "https://bitumin.github.io/machine-learning/2016/11/14/machine-learning-desde-cero-I.html",
+    "image": "https://bitumin.github.io/headers/machine-learning-1.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
 
   
   <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
-  <script type="text/javascript" async src="//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_CHTML"></script>
+  <script type="text/javascript" async src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS_CHTML"></script>
   
 
   
@@ -24,39 +74,23 @@
 
   
 
-  
 
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-  
 
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300&family=Lato:300">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
   <link rel="stylesheet" href="/css/main.css">
-  <link rel="canonical" href="http://mitxelmoriana.com/machine-learning/2016/11/14/machine-learning-desde-cero-I.html">
-  <link rel="alternate" type="application/rss+xml" title="MitxelMoriana" href="http://mitxelmoriana.com/feed.xml">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
     <body>
-        <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-    ga('create', 'UA-71923540-1', 'auto');
-    ga('send', 'pageview');
-</script>
-        <!--Sharing buttons JS-->
-<!--Facebook--><div id="fb-root"></div><script>(function(d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (d.getElementById(id)) return;js = d.createElement(s); js.id = id;js.src = "//connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v2.5&appId=184462238579593";fjs.parentNode.insertBefore(js, fjs);}(document, 'script', 'facebook-jssdk'));</script>
-<!--Twitter--><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
-<!--Linkedin--><script src="//platform.linkedin.com/in.js" type="text/javascript"> lang: es_ES</script>
-<!--Google+--><!--<script src="https://apis.google.com/js/platform.js" async defer>{lang: 'es'}</script>-->
         <header class="site-header">
   <div class="wrapper">
-    <a class="site-title" href="/">MitxelMoriana</a>
-    <nav class="site-nav">
-      <a href="#" class="menu-icon">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
         <svg viewBox="0 0 18 15">
           <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
           <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
@@ -65,18 +99,23 @@
       </a>
       <div class="trigger">
         
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
+        <a class="page-link" href="/en/" hreflang="en" lang="en">English</a>
       </div>
     </nav>
   </div>
 </header>
-        <div class="page-content">
+        <main class="page-content">
             <div class="wrapper">
-                <div id="sharing-btns-wrapper">
-    <!--Facebook--><div class="fb-share-button" data-href="http://mitxelmoriana.com/machine-learning/2016/11/14/machine-learning-desde-cero-I.html" data-layout="button"></div>
-    <!--Twitter--><a href="https://twitter.com/share" class="twitter-share-button" data-lang="es"></a>
-    <!--Linkedin--><script type="IN/Share"></script>
-    <!--Google+--><!--<div class="g-plus" data-action="share" data-annotation="none"></div>-->
-</div>
                 <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
     
     <div id="header-image-wrapper">
@@ -90,8 +129,10 @@
             <br><span class="post-subtitle">Regresión lineal unidimensional</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2016-11-14T00:00:00+01:00" itemprop="datePublished">Nov 14, 2016</time></p>
+        <p class="post-meta"><time datetime="2016-11-14T00:00:00+01:00" itemprop="datePublished">14 de noviembre de 2016</time> · Machine learning</p>
     </header>
+    
+    
     <div class="post-content" itemprop="articleBody">
         <h2 id="learning-machine-learning">Learning machine learning</h2>
 
@@ -104,12 +145,14 @@ esenciales para la comprensión de cada tema.</p>
 <h2 id="la-regresión-como-predicción">La regresión como predicción</h2>
 
 <p>Desde el punto de vista del machine learning, la regresión lineal es una forma de aprendizaje supervisado:
-nosotros entrenamos a la computadora de una familia de inputs y outputs y luego la invitamos
+nosotros entrenamos a la computadora con una familia de inputs y outputs y luego la invitamos
 a predecir cuál será el output para cualquier input arbitrario.</p>
 
-<p>Como en cualquier otro sistema de aprendizaje supervisado, proveemos a la computadora 
-de la función de entrenamiento, es decir, la función cuya ejecución 
-nos permite ir ajustando/mejorando el sistema predictivo.</p>
+<p>Como en cualquier otro sistema de aprendizaje supervisado, el esquema es siempre el mismo. Elegimos un <strong>modelo</strong>
+(aquí, una recta) con unos <strong>parámetros</strong> ajustables (su ordenada en el origen y su pendiente); le damos a la
+computadora ejemplos de inputs con su output correcto y un criterio de error que minimizar; <strong>entrenar</strong> es buscar los
+parámetros que hacen ese error lo más pequeño posible, y <strong>predecir</strong> es aplicar el modelo ya ajustado a un input
+nuevo.</p>
 
 <h2 id="regresión-lineal-con-una-sola-familia-de-inputs-o-regresión-lineal-unidimensional-o-mínimos-cuadrados-ordinarios-o-regresión-lineal-de-toda-la-vida">Regresión lineal con una sola familia de inputs o regresión lineal unidimensional o mínimos cuadrados ordinarios o regresión lineal de toda la vida</h2>
 
@@ -117,12 +160,12 @@ nos permite ir ajustando/mejorando el sistema predictivo.</p>
 (datos de salida o variable respuesta)
 es fácil ver que la regresión lineal consistirá en una recta. La mejor forma de “fácil verlo” es, por supuesto, mediante un ejemplo:</p>
 
-<p>Supongamos que tenemos una serie de datos, por ejemplo <code>metros cuadrados habitables</code> de una lista de viviendas. 
-Supongamos también que disponemos de los <code>precios</code> de cada una de las viviendas y que queremos realizar predicciones del 
-<code>precio</code> basándonos en nuestros datos sobre los <code>metros cuadrados habitables</code>.</p>
+<p>Supongamos que tenemos una serie de datos, por ejemplo <code class="language-plaintext highlighter-rouge">metros cuadrados habitables</code> de una lista de viviendas. 
+Supongamos también que disponemos de los <code class="language-plaintext highlighter-rouge">precios</code> de cada una de las viviendas y que queremos realizar predicciones del 
+<code class="language-plaintext highlighter-rouge">precio</code> basándonos en nuestros datos sobre los <code class="language-plaintext highlighter-rouge">metros cuadrados habitables</code>.</p>
 
-<p>Nuestro input serán los <code>metros cuadrados habitables</code> y nuestro output o variable que queremos predecir será, 
-por tanto, el <code>precio</code> de la vivienda.</p>
+<p>Nuestro input serán los <code class="language-plaintext highlighter-rouge">metros cuadrados habitables</code> y nuestro output o variable que queremos predecir será, 
+por tanto, el <code class="language-plaintext highlighter-rouge">precio</code> de la vivienda.</p>
 
 <p>A modo de ejemplo, dejo por aquí una tabla con nuestro input y output de ejemplo:</p>
 
@@ -253,41 +296,45 @@ por tanto, el <code>precio</code> de la vivienda.</p>
 
 <div id="pointscloud" class="jxgbox" style="width:400px; height:400px;"></div>
 <script type="text/javascript">
-var data = {
-    "92.7": 259000,
-    "109.2": 279000,
-    "114.5": 259000,
-    "91.8": 299000,
-    "115.2": 309000,
-    "317.7": 849000,
-    "278.7": 829000,
-    "113.8": 359000,
-    "144.2": 315000,
-    "90.6": 310000,
-    "104.1": 309000,
-    "94.8": 300000,
-    "154.6": 369000,
-    "138.2": 419000,
-    "127.8": 405000,
-    "139.4": 439000,
-    "116.7": 375000,
-    "157.0": 379000,
-    "169.1": 445000,
-    "153.5": 379000,
-    "165.1": 389000,
-    "139.7": 369000,
-    "170.1": 458000,
-    "111.5": 410000
-};
+var data = [
+    [92.7, 259000],
+    [139.4, 295000],
+    [109.2, 279000],
+    [114.5, 259000],
+    [104.1, 299000],
+    [91.8, 299000],
+    [115.2, 309000],
+    [139.4, 289000],
+    [317.7, 849000],
+    [278.7, 829000],
+    [113.8, 359000],
+    [144.2, 315000],
+    [90.6, 310000],
+    [104.1, 309000],
+    [94.8, 300000],
+    [139.4, 289000],
+    [154.6, 369000],
+    [138.2, 419000],
+    [127.8, 405000],
+    [139.4, 439000],
+    [116.7, 375000],
+    [157.0, 379000],
+    [169.1, 445000],
+    [153.5, 379000],
+    [165.1, 389000],
+    [139.7, 369000],
+    [170.1, 458000],
+    [111.5, 410000]
+];
 var board = JXG.JSXGraph.initBoard('pointscloud', {boundingbox:[-75,1000000,350,-100000], axis:true, showCopyright:false, showNavigation:false });
-_.each(data, function (price, sqmeters) {
-    board.create('point', [parseFloat(sqmeters), price], {face:'o', withLabel:false});
+_.each(data, function (point) {
+    board.create('point', point, {face:'o', withLabel:false});
 });
 </script>
 
 <p><br />
 A primera vista del gráfico, no parece descabellado pensar que existe una fuerte correlación positiva lineal entre 
-los <code>metros cuadrados habitables</code> y el <code>precio</code>. Dicho de otro modo, si nos pidieran que predijéramos un <code>precio</code> 
+los <code class="language-plaintext highlighter-rouge">metros cuadrados habitables</code> y el <code class="language-plaintext highlighter-rouge">precio</code>. Dicho de otro modo, si nos pidieran que predijéramos un <code class="language-plaintext highlighter-rouge">precio</code> 
 para una vivienda de 50 metros cuadrados, seguramente lo situaríamos, a ojo, alrededor de los 150.000 €, 
 ya que nuestro magnífico cerebro intuye que existe un patrón lineal, una recta imaginaria, que se ajusta a la nube 
 de puntos y que, aparentemente, predice con un margen de error aceptable el precio en función de los metros.
@@ -341,7 +388,7 @@ distancias ortogonales).</p>
 \[\epsilon_i = y_i - (\alpha+\beta x_i)\]
 
 <p>Como queremos minimizar la distancia de todos los puntos con respecto a la recta, una buena primera idea sería tratar
- de minimizar el sumatorio de los puntos:</p>
+ de minimizar el sumatorio de las distancias:</p>
 
 \[\sum\epsilon_i = \sum(y_i - (\alpha+\beta x_i))\]
 
@@ -350,16 +397,18 @@ caerán por debajo de la recta (distancia negativa), con lo cual la suma total t
 de cara a valorar el ajuste de la recta a la nube de puntos.</p>
 
 <p>Existen dos formas habituales de resolver este problemilla: hacer el sumatorio de valores absolutos de las distancias o
-hacer el sumatorio de cuadrados de la distancia. Las dos opciones son viables pero, como ya hicimos antes,
+hacer el sumatorio de cuadrados de la distancia. Las dos opciones son viables, pero
 optaremos por la opción que se comporta mejor analítica y algebraicamente que, en este caso, será el 
 cuadrado de las distancias (para los curiosos, aquí hay información sobre el modelo de 
 <a href="https://en.wikipedia.org/wiki/Least_absolute_deviations">mínimas desviaciones absolutas</a>).</p>
 
 <p>La desventaja de utilizar el cuadrado de las distancias en lugar del valor absoluto
-es que sobrevaloraremos aquellos puntos que estén muy desviados respecto a la recta. De hecho, existen 
-modelos de ajuste lineal más refinados que, por ejemplo, tratan de compensar la desviación ocasionada por el uso
-del cuadrado mediante la adición de sumandos “compensadores” o “regularizadores” (más info sobre el tema en
-<a href="https://en.wikipedia.org/wiki/Tikhonov_regularization">Tikhonov regularization</a>).</p>
+es que sobrevaloraremos aquellos puntos que estén muy desviados respecto a la recta. Para eso existen funciones de
+error más robustas (como la de <a href="https://en.wikipedia.org/wiki/Huber_loss">Huber</a> o las propias mínimas desviaciones
+absolutas), que no dejan que un punto con un error vertical anómalo arrastre la recta. Y existen también modelos más
+refinados que añaden a la función de error sumandos “regularizadores”, que penalizan los pesos demasiado grandes (más
+info sobre el tema en <a href="https://en.wikipedia.org/wiki/Tikhonov_regularization">Tikhonov regularization</a>); volveremos a
+ellos más adelante en la serie.</p>
 
 <p>Nosotros, por ahora, nos conformaremos con el modelo ordinario y, por tanto, intentaremos minimizar la expresión:</p>
 
@@ -372,6 +421,11 @@ que definen nuestra recta mejor ajustada.</p>
 <p>Como se trata de encontrar el mínimo de una función de dos variables, debemos realizar la derivada parcial de
 las distancias al cuadrado en función de cada una de las variables, igualar a cero y buscarnos la vida para 
 despejar $\alpha$ y $\beta$ a partir de las dos expresiones resultantes.</p>
+
+<p>(Igualar las derivadas a cero nos da un punto donde la función es plana, que en general podría ser un máximo o un
+punto de silla en lugar de un mínimo. Aquí no hay peligro: la suma de cuadrados es una función cuadrática de $\alpha$ y
+$\beta$ con forma de cuenco —lo que se llama una función <strong>convexa</strong>— que crece en todas direcciones, así que su único
+punto plano es el mínimo. Volveremos a esta palabra, convexa, muchas veces a lo largo de la serie.)</p>
 
 <p>Vayamos al lío. Derivando respecto a $\alpha$:</p>
 
@@ -424,14 +478,14 @@ con operaciones matriciales muy sencillas:</p>
 se pueden simplificar enormemente si les aplicamos las definiciones de <a href="https://es.wikipedia.org/wiki/Media_aritm%C3%A9tica">promedio</a>, 
 <a href="https://es.wikipedia.org/wiki/Varianza">varianza</a> y <a href="https://en.wikipedia.org/wiki/Covariance">covarianza</a> y expresamos $\alpha$ en función de $\beta$:</p>
 
-\[\beta = \frac{Cov(x,y)}{Var(x)} = \frac{ss_{xy}}{ss_{xx}} \tag{6}\]
+\[\beta = \frac{Cov(x,y)}{Var(x)} \tag{6}\]
 
 \[\alpha = \bar{y} - \beta \bar{x} \tag{7}\]
 
-<p>Para no dejar ningún cabo suelto, veamos como llegar a (5) a (6). Para ello, usaremos las definiciones de libro de varianza y covarianza, expandiremos los productos/cuadrados, sacando fuera del sumatorio
+<p>Para no dejar ningún cabo suelto, veamos cómo llegar de (6) a (5). Para ello, usaremos las definiciones de libro de varianza y covarianza, expandiremos los productos/cuadrados, sacando fuera del sumatorio
 lo que es constante (las medias $\bar{x}$ e $\bar{y}$, que no dependen del índice $i$) y usaremos la definición de promedio pasando <em>n</em> al otro lado: $\sum x_i = n\bar{x}$ y $\sum y_i = n\bar{y}$</p>
 
-\[\beta = \frac{ss_{xy}}{ss_{xx}} = \frac{\frac{1}{n}\sum(x_i - \bar{x})(y_i - \bar{y})}{\frac{1}{n}\sum(x_i - \bar{x})^2}\]
+\[\beta = \frac{Cov(x,y)}{Var(x)} = \frac{\frac{1}{n}\sum(x_i - \bar{x})(y_i - \bar{y})}{\frac{1}{n}\sum(x_i - \bar{x})^2}\]
 
 \[= \frac{\sum(x_i - \bar{x})(y_i - \bar{y})}{\sum(x_i - \bar{x})^2}\]
 
@@ -441,7 +495,7 @@ lo que es constante (las medias $\bar{x}$ e $\bar{y}$, que no dependen del índi
 
 \[= \frac{\sum x_i y_i - \frac{\sum x_i \sum y_i}{n}}{\sum x_i^2 - \frac{(\sum x_i)^2}{n}} = \frac{\frac{1}{n}(n\sum x_i y_i - \sum x_i \sum y_i)}{\frac{1}{n}(n\sum x_i^2 - (\sum x_i)^2)}\]
 
-\[= \frac{- \sum x_i \sum y_i + n\sum x_i y_i}{n\sum x_i^2 - (\sum x_i)^2} \therefore\]
+\[= \frac{- \sum x_i \sum y_i + n\sum x_i y_i}{n\sum x_i^2 - (\sum x_i)^2} \blacksquare\]
 
 <p>De forma similar, podemos armarnos de paciencia y demostrar que (7) y (4) son equivalentes:</p>
 
@@ -453,10 +507,10 @@ lo que es constante (las medias $\bar{x}$ e $\bar{y}$, que no dependen del índi
 
 \[= \frac{n\left(\sum x_i^2\sum y_i - \sum x_i\sum x_i y_i\right)}{n\left(n\sum x_i^2 - (\sum x_i)^2\right)}\]
 
-\[= \frac{\sum x_i^2\sum y_i - \sum x_i\sum x_i y_i}{n\sum x_i^2 - (\sum x_i)^2} \therefore\]
+\[= \frac{\sum x_i^2\sum y_i - \sum x_i\sum x_i y_i}{n\sum x_i^2 - (\sum x_i)^2} \blacksquare\]
 
 <p>Nuestro objetivo, sin embargo, no es tanto expresar elegantemente nuestro modelo como computarlo eficientemente. Para 
-ello utilizaremos una magnífica librería para python llamada numpy, ideal para mates discretas y computación científica
+ello utilizaremos una magnífica librería para python llamada numpy, ideal para cálculo numérico y computación científica
 en general.</p>
 
 <figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
@@ -512,13 +566,13 @@ en general.</p>
         <span class="n">sum_x</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">x_data</span><span class="p">)</span>
         <span class="n">sum_x_squared</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="nf">power</span><span class="p">(</span><span class="n">x_data</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
         <span class="n">sum_y</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">y_data</span><span class="p">)</span>
-        <span class="n">sum_xy</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">x_data</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">y_data</span><span class="p">))</span>
-
+        <span class="n">sum_xy</span> <span class="o">=</span> <span class="n">x_data</span><span class="p">.</span><span class="nf">dot</span><span class="p">(</span><span class="n">y_data</span><span class="p">)</span>                 <span class="c1"># el producto punto ya suma
+</span>
         <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([[</span><span class="n">n</span><span class="p">,</span> <span class="n">sum_x</span><span class="p">],</span> <span class="p">[</span><span class="n">sum_x</span><span class="p">,</span> <span class="n">sum_x_squared</span><span class="p">]])</span>
-        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">transpose</span><span class="p">([</span><span class="n">sum_y</span><span class="p">,</span> <span class="n">sum_xy</span><span class="p">])</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="n">sum_y</span><span class="p">,</span> <span class="n">sum_xy</span><span class="p">])</span>
 
-        <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">inv</span><span class="p">(</span><span class="n">a</span><span class="p">).</span><span class="nf">dot</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
-
+        <span class="n">self</span><span class="p">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">solve</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>              <span class="c1"># resolver es preferible a invertir
+</span>
     <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="p">]).</span><span class="nf">dot</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">w</span><span class="p">)</span>
 
@@ -538,9 +592,9 @@ en general.</p>
 <span class="n">slr</span> <span class="o">=</span> <span class="nc">SimpleLinearRegression</span><span class="p">()</span>
 <span class="n">slr</span><span class="p">.</span><span class="nf">train</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
 
-<span class="k">print</span> <span class="sh">"</span><span class="s">intercept (alpha) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">slr</span><span class="p">.</span><span class="nf">get_intercept</span><span class="p">()</span>  <span class="c1"># intercept (alpha) = 21502.4801962
-</span><span class="k">print</span> <span class="sh">"</span><span class="s">slope (beta) =</span><span class="sh">"</span><span class="p">,</span> <span class="n">slr</span><span class="p">.</span><span class="nf">get_slope</span><span class="p">()</span>  <span class="c1"># slope (beta) = 2563.87624406
-</span><span class="k">print</span> <span class="sh">"</span><span class="s">prize prediction for 50 m2 =</span><span class="sh">"</span><span class="p">,</span> <span class="n">slr</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>  <span class="c1"># prize prediction for 50 m2 = 149696.292399</span>
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">intercept (alpha) = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">slr</span><span class="p">.</span><span class="nf">get_intercept</span><span class="p">())</span>  <span class="c1"># intercept (alpha) = 21502.4802
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">slope (beta) = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">slr</span><span class="p">.</span><span class="nf">get_slope</span><span class="p">())</span>  <span class="c1"># slope (beta) = 2563.8762
+</span><span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">price prediction for 50 m2 = %.4f</span><span class="sh">"</span> <span class="o">%</span> <span class="n">slr</span><span class="p">.</span><span class="nf">predict</span><span class="p">(</span><span class="mi">50</span><span class="p">))</span>  <span class="c1"># price prediction for 50 m2 = 149696.2924</span>
 </pre></td></tr></tbody></table></code></pre></figure>
 
 <p>Ya podemos plotear nuestra línea de mejor ajuste y hacer predicciones en función de cualquier input
@@ -549,15 +603,31 @@ de metros cuadrados habitables:</p>
 <div id="linearregression" class="jxgbox" style="width:400px; height:400px;"></div>
 <script type="text/javascript">
 var board3 = JXG.JSXGraph.initBoard('linearregression', {boundingbox:[-25,1000000,350,-100000], axis:true, showCopyright:false, showNavigation:false });
-_.each(data, function (price, sqmeters) {
-    board3.create('point', [parseFloat(sqmeters), price], {face:'o', withLabel:false});
+_.each(data, function (point) {
+    board3.create('point', point, {face:'o', withLabel:false});
 });
 board3.create('line', [[0, 21502.4801962], [50, 149696.292399]]);
 </script>
 
 <p><br />
-Ahora bien, ¿y si quisiéramos hacer predicciones de los precios de
-las vivienda no sólo en función de los metros cuadrados sino también, por ejemplo, de su antiguedad en años?
+Dos advertencias antes de seguir, porque el propio ejemplo las pide a gritos.</p>
+
+<p>La primera: fíjate en las dos casas grandes, las de 317,7 y 278,7 m². Están tan lejos del resto que tiran de la recta
+casi ellas solas. Si las quitamos, la pendiente baja de 2.564 a 1.508 € por metro cuadrado, la predicción para 50 m²
+sube de 150.000 a 228.000 €, y la correlación entre metros y precio cae de 0,92 a 0,63. Ojo, que esto no es culpa
+de elevar las distancias al cuadrado: la recta pasa bastante cerca de las dos (la de 317,7 m² se queda a unos 13.000 €,
+y la otra a unos 93.000 €, menos que alguna de las casas normales), así que sus errores no tienen nada de anómalo. Lo
+que tienen es <strong>efecto palanca</strong> (<em>leverage</em>): su <em>input</em> está tan lejos del de las demás que actúan como el extremo de
+una palanca, y la recta tiene que girar hacia ellas, porque allí cualquier pequeño cambio de pendiente se traduce en un
+error enorme. Por eso ni siquiera las funciones de error robustas nos libran aquí: con mínimas desviaciones absolutas
+la pendiente sale de 2.571 € por metro cuadrado, prácticamente la misma.</p>
+
+<p>La segunda: la vivienda más pequeña de la tabla tiene 90,6 m², así que predecir el precio de una de 50 m² es
+<strong>extrapolar</strong>, es decir, usar la recta en una zona donde no tiene ni un solo dato que la respalde. Nada garantiza que
+la relación siga siendo lineal ahí fuera, y conviene desconfiar de cualquier predicción hecha lejos de los datos.</p>
+
+<p>Ahora bien, ¿y si quisiéramos hacer predicciones de los precios de
+las viviendas no sólo en función de los metros cuadrados sino también, por ejemplo, de su antigüedad en años?
 ¿y si queremos agregar muchas más variables predictoras?</p>
 
 <p>En el próximo post trataré de explicar las mates que hay detrás de la generalización a múltiples dimensiones a través
@@ -570,8 +640,16 @@ Una vez entendida la aproximación al problema general, trataremos de computar l
     </div>
 </article>
                 
+
+<p class="share-links">Compartir:
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html" rel="noopener nofollow" target="_blank">LinkedIn</a> ·
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html&amp;text=Machine+learning+desde+cero+%28I%29" rel="noopener nofollow" target="_blank">X</a> ·
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html" rel="noopener nofollow" target="_blank">Facebook</a> ·
+    <a href="mailto:?subject=Machine+learning+desde+cero+%28I%29&amp;body=https%3A%2F%2Fbitumin.github.io%2Fmachine-learning%2F2016%2F11%2F14%2Fmachine-learning-desde-cero-I.html">Email</a>
+</p>
+                
             </div>
-        </div>
+        </main>
         <footer class="site-footer">
     <div class="wrapper">
         <div class="footer-col-wrapper">
@@ -605,17 +683,15 @@ Una vez entendida la aproximación al problema general, trataremos de computar l
                 </ul>
             </div>
             <div class="footer-col footer-col-alt-2">
-                <p>Huola. Soy Mitxel, desarrollador y tecnófilo. En este blog hablo sobre asuntos relacionados con mi trabajo, así que encontrarás posts relacionados con nuevas tecnologías de la información y el arte de programar software para resolver problemas. ¡Espero que encuentres mis posts instructivos e inspiradores!
+                <p>Blog personal de Mitxel Moriana: ensayos, relatos y apuntes sobre programación y machine learning.
 </p>
             </div>
         </div>
     </div>
 </footer>
 
-<script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-
-
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>
