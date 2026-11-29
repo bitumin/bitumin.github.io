@@ -10,18 +10,18 @@
 
 
 
-  <title>Machine learning desde cero (VIII): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad | Mitxel Moriana</title>
+  <title>Machine learning desde cero (IX): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad | Mitxel Moriana</title>
   <meta name="description" content="Cómo hacer que una red neuronal aprenda: funciones de activación, el gradiente que se desvanece, inicialización de pesos y weight decay.">
   <meta name="author" content="Mitxel Moriana">
   
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-VIII.html">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-IX.html">
   <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
 
   <meta property="og:site_name" content="Mitxel Moriana">
-  <meta property="og:title" content="Machine learning desde cero (VIII): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad">
+  <meta property="og:title" content="Machine learning desde cero (IX): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad">
   <meta property="og:description" content="Cómo hacer que una red neuronal aprenda: funciones de activación, el gradiente que se desvanece, inicialización de pesos y weight decay.">
-  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-VIII.html">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-IX.html">
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-8.jpg">
   
-  <meta name="twitter:title" content="Machine learning desde cero (VIII): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad">
+  <meta name="twitter:title" content="Machine learning desde cero (IX): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad">
   <meta name="twitter:description" content="Cómo hacer que una red neuronal aprenda: funciones de activación, el gradiente que se desvanece, inicialización de pesos y weight decay.">
 
   
@@ -42,13 +42,13 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Machine learning desde cero (VIII): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad",
+    "headline": "Machine learning desde cero (IX): Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad",
     "description": "Cómo hacer que una red neuronal aprenda: funciones de activación, el gradiente que se desvanece, inicialización de pesos y weight decay.",
     "inLanguage": "es",
     "datePublished": "2026-09-26T00:00:00+02:00",
     "dateModified": "2026-09-26T00:00:00+02:00",
-    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-VIII.html",
-    "url": "https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-VIII.html",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-IX.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-IX.html",
     "image": "https://bitumin.github.io/headers/machine-learning-8.jpg",
     "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
     "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
@@ -122,7 +122,7 @@
     
     <header class="post-header wrapper">
         <h1 class="post-title" itemprop="name headline">
-            Machine learning desde cero (VIII)
+            Machine learning desde cero (IX)
             
             <br><span class="post-subtitle">Hacer que la red aprenda: activaciones, inicialización y el final de la convexidad</span>
             
@@ -132,7 +132,7 @@
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-tenemos-el-gradiente-pero-no-una-red-que-aprenda">Repasito: tenemos el gradiente, pero no una red que aprenda</h2>
 
-<p>En el <a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">post anterior</a> montamos una red neuronal desde cero y
+<p>En el <a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html">post anterior</a> montamos una red neuronal desde cero y
 derivamos <em>backpropagation</em>. El resultado fueron cinco expresiones que vamos a usar continuamente, así que conviene
 tenerlas a mano. Con $a^0 = x$ y, para cada capa $l = 1,\dots,L$:</p>
 
@@ -203,7 +203,7 @@ redes profundas:</p>
 
 \[g(z) = \max(0, z), \qquad g'(z) = \begin{cases} 1 &amp; \text{si } z &gt; 0 \\ 0 &amp; \text{si } z &lt; 0 \end{cases} \tag{7}\]
 
-<p>En $z = 0$ no es derivable (tiene un codo, igual que la <em>hinge loss</em> del post VI-b) y hacemos lo mismo que allí:
+<p>En $z = 0$ no es derivable (tiene un codo, igual que la <em>hinge loss</em> del post VII) y hacemos lo mismo que allí:
 elegimos un subgradiente cualquiera del intervalo $[0,1]$, típicamente el $0$.</p>
 
 <p>Su virtud es que su derivada vale exactamente 1 en toda la mitad positiva: por una unidad activa la culpa pasa sin
@@ -425,7 +425,7 @@ una capa de mil unidades se comporta siempre como una capa de una sola unidad re
 a esas unidades. Y con una sola unidad oculta no se resuelve el XOR: si $u = w^Tx + b$ es el marcador común de los
 clones, los marcadores de salida son $z^2 = \bigl(\sum_j W^2_{\cdot j}\bigr)\,g(u) + b^2$, funciones monótonas de un
 único $u$, así que la frontera vuelve a ser una recta, y en el
-<a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">post anterior</a> demostramos que ninguna recta vale.</p>
+<a href="/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html">post anterior</a> demostramos que ninguna recta vale.</p>
 
 <p>Con los ceros, además, la red ni siquiera se mueve. Con <code class="language-plaintext highlighter-rouge">tanh</code> tenemos $a^1 = \tanh(0) = 0$, así que por (4) el
 gradiente de $W^2$ es $\delta^2 (a^1)^T = 0$; y como $W^2 = 0$, la ecuación (3) da $\delta^1 = 0$, con lo que el
@@ -714,14 +714,14 @@ El test no se toca hasta el final.</p>
 
 <p>En el post V vimos que penalizar el tamaño de los pesos se traduce, en descenso de gradiente, en un sumando extra
 proporcional a $w$, que en la expresión (5) de aquel post leíamos como “encoger un poquito los pesos antes de cada
-paso”. Seguiremos la convención del post VI-b, con el $\tfrac12$ delante para que el 2 se cancele al derivar: la
+paso”. Seguiremos la convención del post VII, con el $\tfrac12$ delante para que el 2 se cancele al derivar: la
 penalización es $\frac{\lambda}{2}\lVert W^l\rVert^2$ y su gradiente $\lambda W^l$, que se suma a la ecuación (4):</p>
 
 \[\frac{\partial J}{\partial W^l} = \frac{1}{n}\sum_{i=1}^{n}\delta^l_i\,(a^{l-1}_i)^T + \lambda W^l\]
 
 <p>(el $1/n$ viene de que $J$ es la media de las $J_i$; en el código, el <code class="language-plaintext highlighter-rouge">delta</code> ya lo lleva dentro). Es una línea de
 código (<code class="language-plaintext highlighter-rouge">+ self.penalty * self.W[l]</code>). Los sesgos no se penalizan, por la misma razón por la que no penalizábamos el
-término independiente ni el $b$ de las SVM del post VI-b: desplazar la frontera no es lo mismo que retorcerla.</p>
+término independiente ni el $b$ de las SVM del post VII: desplazar la frontera no es lo mismo que retorcerla.</p>
 
 <figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
 2
@@ -1005,7 +1005,7 @@ linealmente con ellas. El precio es otro, y lo vemos a continuación.</p>
 quedarse atrapado, y en el IV repetíamos el argumento para softmax.</li>
   <li>En el post V precisábamos que convexa no significa mínimo único (puede haber un valle plano); la unicidad la da la
 convexidad estricta, que conseguíamos con el $\lambda I$ de ridge.</li>
-  <li>En el post VI-b lo usábamos con el margen máximo, que es estrictamente convexo en $w$ y por tanto tiene solución
+  <li>En el post VII lo usábamos con el margen máximo, que es estrictamente convexo en $w$ y por tanto tiene solución
 única cuando los datos son separables.</li>
 </ul>
 
@@ -1275,7 +1275,7 @@ acompañada de $16!\cdot2^{16} = 1{,}371\cdot10^{18}$ copias suyas, todas con la
 <p>Hemos visto que $J$ no es convexa y que sus soluciones no forman un valle recto como los de los posts anteriores:
 vienen en familias enormes de copias, y por el camino recto entre dos copias la <em>loss</em> sube. (Un matiz: en el XOR sin
 regularizar $J$ ni siquiera tiene mínimo, porque siempre puede bajar un poco más estirando los pesos, como la
-logística del post VI-b sobre datos separables; el argumento sólo necesita que la <em>loss</em> de $A$ esté por debajo de
+logística del post VII sobre datos separables; el argumento sólo necesita que la <em>loss</em> de $A$ esté por debajo de
 $0{,}17$.) Lo que no hemos comprobado es si entre esas copias hay caminos curvos por los que la <em>loss</em> no suba, así
 que no podemos decir que sean valles separados.</p>
 

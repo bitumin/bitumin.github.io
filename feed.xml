@@ -6,16 +6,16 @@
 </description>
     <link>https://bitumin.github.io/</link>
     <atom:link href="https://bitumin.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sun, 29 Nov 2026 10:05:53 +0100</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 10:05:53 +0100</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 10:07:50 +0100</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:07:50 +0100</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     <language>es</language>
     
       <item>
-        <title>Machine learning desde cero (VIII)</title>
+        <title>Machine learning desde cero (IX)</title>
         <description>&lt;h2 id=&quot;repasito-tenemos-el-gradiente-pero-no-una-red-que-aprenda&quot;&gt;Repasito: tenemos el gradiente, pero no una red que aprenda&lt;/h2&gt;
 
-&lt;p&gt;En el &lt;a href=&quot;/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html&quot;&gt;post anterior&lt;/a&gt; montamos una red neuronal desde cero y
+&lt;p&gt;En el &lt;a href=&quot;/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html&quot;&gt;post anterior&lt;/a&gt; montamos una red neuronal desde cero y
 derivamos &lt;em&gt;backpropagation&lt;/em&gt;. El resultado fueron cinco expresiones que vamos a usar continuamente, así que conviene
 tenerlas a mano. Con $a^0 = x$ y, para cada capa $l = 1,\dots,L$:&lt;/p&gt;
 
@@ -86,7 +86,7 @@ redes profundas:&lt;/p&gt;
 
 \[g(z) = \max(0, z), \qquad g&apos;(z) = \begin{cases} 1 &amp;amp; \text{si } z &amp;gt; 0 \\ 0 &amp;amp; \text{si } z &amp;lt; 0 \end{cases} \tag{7}\]
 
-&lt;p&gt;En $z = 0$ no es derivable (tiene un codo, igual que la &lt;em&gt;hinge loss&lt;/em&gt; del post VI-b) y hacemos lo mismo que allí:
+&lt;p&gt;En $z = 0$ no es derivable (tiene un codo, igual que la &lt;em&gt;hinge loss&lt;/em&gt; del post VII) y hacemos lo mismo que allí:
 elegimos un subgradiente cualquiera del intervalo $[0,1]$, típicamente el $0$.&lt;/p&gt;
 
 &lt;p&gt;Su virtud es que su derivada vale exactamente 1 en toda la mitad positiva: por una unidad activa la culpa pasa sin
@@ -308,7 +308,7 @@ una capa de mil unidades se comporta siempre como una capa de una sola unidad re
 a esas unidades. Y con una sola unidad oculta no se resuelve el XOR: si $u = w^Tx + b$ es el marcador común de los
 clones, los marcadores de salida son $z^2 = \bigl(\sum_j W^2_{\cdot j}\bigr)\,g(u) + b^2$, funciones monótonas de un
 único $u$, así que la frontera vuelve a ser una recta, y en el
-&lt;a href=&quot;/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html&quot;&gt;post anterior&lt;/a&gt; demostramos que ninguna recta vale.&lt;/p&gt;
+&lt;a href=&quot;/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html&quot;&gt;post anterior&lt;/a&gt; demostramos que ninguna recta vale.&lt;/p&gt;
 
 &lt;p&gt;Con los ceros, además, la red ni siquiera se mueve. Con &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tanh&lt;/code&gt; tenemos $a^1 = \tanh(0) = 0$, así que por (4) el
 gradiente de $W^2$ es $\delta^2 (a^1)^T = 0$; y como $W^2 = 0$, la ecuación (3) da $\delta^1 = 0$, con lo que el
@@ -597,14 +597,14 @@ El test no se toca hasta el final.&lt;/p&gt;
 
 &lt;p&gt;En el post V vimos que penalizar el tamaño de los pesos se traduce, en descenso de gradiente, en un sumando extra
 proporcional a $w$, que en la expresión (5) de aquel post leíamos como “encoger un poquito los pesos antes de cada
-paso”. Seguiremos la convención del post VI-b, con el $\tfrac12$ delante para que el 2 se cancele al derivar: la
+paso”. Seguiremos la convención del post VII, con el $\tfrac12$ delante para que el 2 se cancele al derivar: la
 penalización es $\frac{\lambda}{2}\lVert W^l\rVert^2$ y su gradiente $\lambda W^l$, que se suma a la ecuación (4):&lt;/p&gt;
 
 \[\frac{\partial J}{\partial W^l} = \frac{1}{n}\sum_{i=1}^{n}\delta^l_i\,(a^{l-1}_i)^T + \lambda W^l\]
 
 &lt;p&gt;(el $1/n$ viene de que $J$ es la media de las $J_i$; en el código, el &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;delta&lt;/code&gt; ya lo lleva dentro). Es una línea de
 código (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;+ self.penalty * self.W[l]&lt;/code&gt;). Los sesgos no se penalizan, por la misma razón por la que no penalizábamos el
-término independiente ni el $b$ de las SVM del post VI-b: desplazar la frontera no es lo mismo que retorcerla.&lt;/p&gt;
+término independiente ni el $b$ de las SVM del post VII: desplazar la frontera no es lo mismo que retorcerla.&lt;/p&gt;
 
 &lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;gutter gl&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1
 2
@@ -888,7 +888,7 @@ linealmente con ellas. El precio es otro, y lo vemos a continuación.&lt;/p&gt;
 quedarse atrapado, y en el IV repetíamos el argumento para softmax.&lt;/li&gt;
   &lt;li&gt;En el post V precisábamos que convexa no significa mínimo único (puede haber un valle plano); la unicidad la da la
 convexidad estricta, que conseguíamos con el $\lambda I$ de ridge.&lt;/li&gt;
-  &lt;li&gt;En el post VI-b lo usábamos con el margen máximo, que es estrictamente convexo en $w$ y por tanto tiene solución
+  &lt;li&gt;En el post VII lo usábamos con el margen máximo, que es estrictamente convexo en $w$ y por tanto tiene solución
 única cuando los datos son separables.&lt;/li&gt;
 &lt;/ul&gt;
 
@@ -1158,7 +1158,7 @@ acompañada de $16!\cdot2^{16} = 1{,}371\cdot10^{18}$ copias suyas, todas con la
 &lt;p&gt;Hemos visto que $J$ no es convexa y que sus soluciones no forman un valle recto como los de los posts anteriores:
 vienen en familias enormes de copias, y por el camino recto entre dos copias la &lt;em&gt;loss&lt;/em&gt; sube. (Un matiz: en el XOR sin
 regularizar $J$ ni siquiera tiene mínimo, porque siempre puede bajar un poco más estirando los pesos, como la
-logística del post VI-b sobre datos separables; el argumento sólo necesita que la &lt;em&gt;loss&lt;/em&gt; de $A$ esté por debajo de
+logística del post VII sobre datos separables; el argumento sólo necesita que la &lt;em&gt;loss&lt;/em&gt; de $A$ esté por debajo de
 $0{,}17$.) Lo que no hemos comprobado es si entre esas copias hay caminos curvos por los que la &lt;em&gt;loss&lt;/em&gt; no suba, así
 que no podemos decir que sean valles separados.&lt;/p&gt;
 
@@ -1221,8 +1221,8 @@ rates&lt;/em&gt; adaptativos y normalización de las entradas.&lt;/p&gt;
 
 </description>
         <pubDate>Sat, 26 Sep 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-VIII.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-VIII.html</guid>
+        <link>https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-IX.html</link>
+        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/09/26/machine-learning-desde-cero-IX.html</guid>
         
         <category>ai,</category>
         
@@ -1244,7 +1244,7 @@ rates&lt;/em&gt; adaptativos y normalización de las entradas.&lt;/p&gt;
       </item>
     
       <item>
-        <title>Machine learning desde cero (VII)</title>
+        <title>Machine learning desde cero (VIII)</title>
         <description>&lt;h2 id=&quot;repasito-hasta-ahora-phi-lo-elegíamos-nosotros&quot;&gt;Repasito: hasta ahora $\phi$ lo elegíamos nosotros&lt;/h2&gt;
 
 &lt;p&gt;En los dos posts anteriores conseguimos fronteras que no eran rectas cambiando los datos de sitio:&lt;/p&gt;
@@ -1254,7 +1254,7 @@ rates&lt;/em&gt; adaptativos y normalización de las entradas.&lt;/p&gt;
 $\phi(x)$ y seguíamos usando la misma maquinaria lineal, porque el modelo seguía siendo lineal en los pesos. Cuando el
 número de columnas explotaba, el &lt;em&gt;kernel trick&lt;/em&gt; nos permitía calcular los productos punto $\phi(x_i)^T\phi(x_j)$ sin
 construir las features.&lt;/li&gt;
-  &lt;li&gt;En el &lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html&quot;&gt;post VI-b&lt;/a&gt;, con el margen máximo y la &lt;em&gt;hinge loss&lt;/em&gt;, llegábamos a las SVM.&lt;/li&gt;
+  &lt;li&gt;En el &lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html&quot;&gt;post VII&lt;/a&gt;, con el margen máximo y la &lt;em&gt;hinge loss&lt;/em&gt;, llegábamos a las SVM.&lt;/li&gt;
 &lt;/ul&gt;
 
 &lt;p&gt;En ambos casos el mapa $\phi$ lo elegíamos nosotros: primero el grado del polinomio, luego el kernel y su $\gamma$. En
@@ -2004,7 +2004,7 @@ ecuaciones marcadas en el código:&lt;/p&gt;
             &lt;span class=&quot;k&quot;&gt;raise&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;ValueError&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;activacion desconocida: %r&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;activation&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
         &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;sizes&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;list&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;sizes&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;              &lt;span class=&quot;c1&quot;&gt;# p.ej. [2, 2, 2] = 2 entradas, 2 ocultas, 2 clases
 &lt;/span&gt;        &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;activation&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;activation&lt;/span&gt;
-        &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;penalty&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;penalty&lt;/span&gt;                &lt;span class=&quot;c1&quot;&gt;# la lambda del weight decay (post V), con el 1/2 del post VI-b
+        &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;penalty&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;penalty&lt;/span&gt;                &lt;span class=&quot;c1&quot;&gt;# la lambda del weight decay (post V), con el 1/2 del post VII
 &lt;/span&gt;        &lt;span class=&quot;n&quot;&gt;rng&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;random&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;default_rng&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
         &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;W&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;b&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;[],&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;[]&lt;/span&gt;
         &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;entrada&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;salida&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;zip&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;sizes&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[:&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;sizes&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:]):&lt;/span&gt;
@@ -2112,7 +2112,7 @@ $(P - Y)^TX$, dividida por $n$ (allí la columna de unos iba dentro de $X$; aqu�
 eso en el código &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;W[l]&lt;/code&gt; va con &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;A[l]&lt;/code&gt; y no con &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;A[l-1]&lt;/code&gt;.&lt;/li&gt;
   &lt;li&gt;El &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;+ self.penalty * self.W[l]&lt;/code&gt; de (4) es el &lt;em&gt;weight decay&lt;/em&gt; del post V, que usaremos en el próximo post (con él los
 pesos influyen en $J$ también directamente, y por eso ese término se deriva aparte). Con &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;penalty=0.0&lt;/code&gt;, el valor por
-defecto, no hace nada. &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;loss&lt;/code&gt; suma $\tfrac12\lambda\lVert W\rVert^2$, con el $\tfrac12$ del post VI-b, para que su
+defecto, no hace nada. &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;loss&lt;/code&gt; suma $\tfrac12\lambda\lVert W\rVert^2$, con el $\tfrac12$ del post VII, para que su
 derivada sea $\lambda W$.&lt;/li&gt;
   &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;g_prima&lt;/code&gt; recibe tanto $z$ como $a$: como \(\sigma&apos; = \sigma(1-\sigma)\) y \(\tanh&apos; = 1 - \tanh^2\), la derivada se
 puede calcular a partir del valor ya calculado de la activación.&lt;/li&gt;
@@ -2297,8 +2297,8 @@ con validación y &lt;em&gt;weight decay&lt;/em&gt;, miraremos qué ha aprendido
 convexa y echaremos las cuentas de lo que cuesta todo esto.&lt;/p&gt;
 </description>
         <pubDate>Fri, 25 Sep 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html</guid>
+        <link>https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html</link>
+        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html</guid>
         
         <category>ai,</category>
         
@@ -2320,7 +2320,7 @@ convexa y echaremos las cuentas de lo que cuesta todo esto.&lt;/p&gt;
       </item>
     
       <item>
-        <title>Machine learning desde cero (VI-b)</title>
+        <title>Machine learning desde cero (VII)</title>
         <description>&lt;h2 id=&quot;repasito&quot;&gt;Repasito&lt;/h2&gt;
 
 &lt;p&gt;En el &lt;a href=&quot;/machine-learning/2026/09/23/machine-learning-desde-cero-VI.html&quot;&gt;post VI&lt;/a&gt; aprendimos a curvar la frontera, y conviene
@@ -3271,8 +3271,8 @@ fabrica las features que necesita la siguiente, y entrenarlo todo a la vez con l
 que ninguna recta puede separar: el &lt;strong&gt;XOR&lt;/strong&gt;.&lt;/p&gt;
 </description>
         <pubDate>Thu, 24 Sep 2026 00:00:00 +0200</pubDate>
-        <link>https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html</link>
-        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html</guid>
+        <link>https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html</link>
+        <guid isPermaLink="true">https://bitumin.github.io/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html</guid>
         
         <category>ai,</category>
         
@@ -3314,7 +3314,7 @@ los pesos grandes.&lt;/li&gt;
 este post veremos cómo trazar curvas reutilizando todo lo que ya tenemos, qué problema aparece cuando hay muchas
 variables y cómo lo resuelve el llamado &lt;em&gt;kernel trick&lt;/em&gt;. La elección de la frontera cuando hay varias que valen, y el
 modelo que sale de ahí (la SVM), quedan para el
-&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html&quot;&gt;próximo post&lt;/a&gt;.&lt;/p&gt;
+&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html&quot;&gt;próximo post&lt;/a&gt;.&lt;/p&gt;
 
 &lt;h2 id=&quot;un-problema-donde-no-hay-recta-que-valga&quot;&gt;Un problema donde no hay recta que valga&lt;/h2&gt;
 
@@ -3590,7 +3590,7 @@ por un motivo que explicamos después del código.&lt;/p&gt;
 &lt;p&gt;Son 2 errores de 80 en entrenamiento y 5 de 40 en test. En cuanto a la $\lambda$: resulta que una cónica puede separar
 las 80 piezas de entrenamiento sin ningún error y, cuando eso ocurre, la entropía cruzada sin regularizar no tiene
 mínimo: los pesos crecen indefinidamente y el resultado depende de cuándo paremos (veremos por qué en el
-&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html&quot;&gt;próximo post&lt;/a&gt;). Con el término de regularización el
+&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html&quot;&gt;próximo post&lt;/a&gt;). Con el término de regularización el
 mínimo existe y el descenso de gradiente converge a él. Dibujemos la frontera:&lt;/p&gt;
 
 &lt;div id=&quot;frontera_poly&quot; class=&quot;jxgbox&quot; style=&quot;width:100%; min-height:420px;&quot;&gt;&lt;/div&gt;
@@ -3854,7 +3854,7 @@ influyen en todos, y la frontera se vuelve rígida y muy suave).&lt;/p&gt;
 &lt;p&gt;Veámoslo. Arriba, la campana $K(r) = e^{-\gamma r^2}$ en función de la distancia $r$ entre dos puntos, para tres valores
 de $\gamma$; abajo, la región que cada uno declara “rechazo” (en naranja), con los 80 puntos de entrenamiento encima.
 Un detalle: estos tres paneles están calculados con el modelo del
-&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html&quot;&gt;próximo post&lt;/a&gt; (una SVM con kernel RBF), con la misma
+&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html&quot;&gt;próximo post&lt;/a&gt; (una SVM con kernel RBF), con la misma
 regularización en los tres y cambiando sólo $\gamma$; de momento nos interesa únicamente el efecto de la campana. Las
 distancias, y por tanto $\gamma$, se miden con las dos variables normalizadas, como en los posts anteriores.&lt;/p&gt;
 
@@ -3999,7 +3999,7 @@ punto, y hay que guardarlo.&lt;/p&gt;
 bien, ¿cuál elegimos? La respuesta, el margen máximo, nos llevará a la &lt;em&gt;hinge loss&lt;/em&gt; y a la máquina de vectores soporte,
 en la que la mayoría de los coeficientes $\beta_j$ valen cero.&lt;/p&gt;
 
-&lt;p&gt;&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html&quot;&gt;Machine learning desde cero (VI-b) - Margen máximo y máquinas de vectores soporte&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html&quot;&gt;Machine learning desde cero (VII) - Margen máximo y máquinas de vectores soporte&lt;/a&gt;&lt;/p&gt;
 </description>
         <pubDate>Wed, 23 Sep 2026 00:00:00 +0200</pubDate>
         <link>https://bitumin.github.io/machine-learning/2026/09/23/machine-learning-desde-cero-VI.html</link>
@@ -6251,7 +6251,7 @@ error, y en ese caso la &lt;em&gt;loss&lt;/em&gt; siempre puede bajar un poco m�
 de gradiente no converge: lo paramos nosotros. Si pasamos de 20000 a 3 millones de iteraciones, la &lt;em&gt;loss&lt;/em&gt; apenas baja
 (de 5,2609 a 5,2514) y las predicciones y fronteras casi no se mueven, pero el término independiente de isquemia pasa
 de 47,6 a 97,2. Es decir, los pesos impresos dependen del número de iteraciones. Lo que hace que el mínimo exista es la
-regularización, que veremos en el post V (y en el post VI-b volveremos sobre lo que ocurre con datos separables).&lt;/p&gt;
+regularización, que veremos en el post V (y en el post VII volveremos sobre lo que ocurre con datos separables).&lt;/p&gt;
 
 &lt;h2 id=&quot;las-fronteras-de-decisión&quot;&gt;Las fronteras de decisión&lt;/h2&gt;
 
@@ -7463,7 +7463,7 @@ conocida como &lt;em&gt;cross-entropy loss&lt;/em&gt;, &lt;em&gt;logistic loss&l
 locales en los que quedarse atrapado: cualquier mínimo al que lleguemos será el global. ¡Muy buenas noticias!
 (Con un matiz: la convexidad garantiza que un mínimo, si existe, es global, pero no que exista. Si los datos se pueden
 separar con una recta sin ningún error, los &lt;em&gt;weights&lt;/em&gt; crecen sin límite y el mínimo nunca se alcanza, como veremos en el
-post VI-b. Aquí no nos pasa, porque hay 3 errores que ninguna recta puede evitar.)&lt;/p&gt;
+post VII. Aquí no nos pasa, porque hay 3 errores que ninguna recta puede evitar.)&lt;/p&gt;
 
 &lt;h2 id=&quot;sin-solución-cerrada-el-descenso-de-gradiente&quot;&gt;Sin solución cerrada: el descenso de gradiente&lt;/h2&gt;
 

@@ -10,18 +10,18 @@
 
 
 
-  <title>Machine learning desde cero (VII): Redes neuronales y backpropagation | Mitxel Moriana</title>
+  <title>Machine learning desde cero (VIII): Redes neuronales y backpropagation | Mitxel Moriana</title>
   <meta name="description" content="Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.">
   <meta name="author" content="Mitxel Moriana">
   
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">
+  <link rel="canonical" href="https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html">
   <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://bitumin.github.io/feed.xml">
 
   <meta property="og:site_name" content="Mitxel Moriana">
-  <meta property="og:title" content="Machine learning desde cero (VII): Redes neuronales y backpropagation">
+  <meta property="og:title" content="Machine learning desde cero (VIII): Redes neuronales y backpropagation">
   <meta property="og:description" content="Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.">
-  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html">
+  <meta property="og:url" content="https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html">
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://bitumin.github.io/headers/machine-learning-7.jpg">
   
-  <meta name="twitter:title" content="Machine learning desde cero (VII): Redes neuronales y backpropagation">
+  <meta name="twitter:title" content="Machine learning desde cero (VIII): Redes neuronales y backpropagation">
   <meta name="twitter:description" content="Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.">
 
   
@@ -42,13 +42,13 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Machine learning desde cero (VII): Redes neuronales y backpropagation",
+    "headline": "Machine learning desde cero (VIII): Redes neuronales y backpropagation",
     "description": "Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.",
     "inLanguage": "es",
     "datePublished": "2026-09-25T00:00:00+02:00",
     "dateModified": "2026-09-25T00:00:00+02:00",
-    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html",
-    "url": "https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VII.html",
+    "mainEntityOfPage": "https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html",
+    "url": "https://bitumin.github.io/machine-learning/2026/09/25/machine-learning-desde-cero-VIII.html",
     "image": "https://bitumin.github.io/headers/machine-learning-7.jpg",
     "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://bitumin.github.io/"},
     "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
@@ -122,7 +122,7 @@
     
     <header class="post-header wrapper">
         <h1 class="post-title" itemprop="name headline">
-            Machine learning desde cero (VII)
+            Machine learning desde cero (VIII)
             
             <br><span class="post-subtitle">Redes neuronales y backpropagation</span>
             
@@ -139,7 +139,7 @@
 $\phi(x)$ y seguíamos usando la misma maquinaria lineal, porque el modelo seguía siendo lineal en los pesos. Cuando el
 número de columnas explotaba, el <em>kernel trick</em> nos permitía calcular los productos punto $\phi(x_i)^T\phi(x_j)$ sin
 construir las features.</li>
-  <li>En el <a href="/machine-learning/2026/09/24/machine-learning-desde-cero-VI-b.html">post VI-b</a>, con el margen máximo y la <em>hinge loss</em>, llegábamos a las SVM.</li>
+  <li>En el <a href="/machine-learning/2026/09/24/machine-learning-desde-cero-VII.html">post VII</a>, con el margen máximo y la <em>hinge loss</em>, llegábamos a las SVM.</li>
 </ul>
 
 <p>En ambos casos el mapa $\phi$ lo elegíamos nosotros: primero el grado del polinomio, luego el kernel y su $\gamma$. En
@@ -889,7 +889,7 @@ ecuaciones marcadas en el código:</p>
             <span class="k">raise</span> <span class="nc">ValueError</span><span class="p">(</span><span class="sh">"</span><span class="s">activacion desconocida: %r</span><span class="sh">"</span> <span class="o">%</span> <span class="n">activation</span><span class="p">)</span>
         <span class="n">self</span><span class="p">.</span><span class="n">sizes</span> <span class="o">=</span> <span class="nf">list</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>              <span class="c1"># p.ej. [2, 2, 2] = 2 entradas, 2 ocultas, 2 clases
 </span>        <span class="n">self</span><span class="p">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">activation</span>
-        <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span>                <span class="c1"># la lambda del weight decay (post V), con el 1/2 del post VI-b
+        <span class="n">self</span><span class="p">.</span><span class="n">penalty</span> <span class="o">=</span> <span class="n">penalty</span>                <span class="c1"># la lambda del weight decay (post V), con el 1/2 del post VII
 </span>        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
         <span class="n">self</span><span class="p">.</span><span class="n">W</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">b</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">entrada</span><span class="p">,</span> <span class="n">salida</span> <span class="ow">in</span> <span class="nf">zip</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">sizes</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">self</span><span class="p">.</span><span class="n">sizes</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
@@ -997,7 +997,7 @@ $(P - Y)^TX$, dividida por $n$ (allí la columna de unos iba dentro de $X$; aqu�
 eso en el código <code class="language-plaintext highlighter-rouge">W[l]</code> va con <code class="language-plaintext highlighter-rouge">A[l]</code> y no con <code class="language-plaintext highlighter-rouge">A[l-1]</code>.</li>
   <li>El <code class="language-plaintext highlighter-rouge">+ self.penalty * self.W[l]</code> de (4) es el <em>weight decay</em> del post V, que usaremos en el próximo post (con él los
 pesos influyen en $J$ también directamente, y por eso ese término se deriva aparte). Con <code class="language-plaintext highlighter-rouge">penalty=0.0</code>, el valor por
-defecto, no hace nada. <code class="language-plaintext highlighter-rouge">loss</code> suma $\tfrac12\lambda\lVert W\rVert^2$, con el $\tfrac12$ del post VI-b, para que su
+defecto, no hace nada. <code class="language-plaintext highlighter-rouge">loss</code> suma $\tfrac12\lambda\lVert W\rVert^2$, con el $\tfrac12$ del post VII, para que su
 derivada sea $\lambda W$.</li>
   <li><code class="language-plaintext highlighter-rouge">g_prima</code> recibe tanto $z$ como $a$: como \(\sigma' = \sigma(1-\sigma)\) y \(\tanh' = 1 - \tanh^2\), la derivada se
 puede calcular a partir del valor ya calculado de la activación.</li>
