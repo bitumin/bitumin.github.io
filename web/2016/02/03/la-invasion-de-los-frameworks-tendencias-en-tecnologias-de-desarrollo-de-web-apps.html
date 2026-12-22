@@ -1,12 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
     <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Introducción de rigor">
+  
 
-  <title>La invasión de los frameworks</title>
+
+
+
+
+  <title>La invasión de los frameworks: Tendencias en tecnologías de desarrollo de web apps | Mitxel Moriana</title>
+  <meta name="description" content="Repaso a las tendencias en frameworks de desarrollo de aplicaciones web, de back end y de front end, con datos de popularidad.">
+  <meta name="author" content="Mitxel Moriana">
+  
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mitxelmoriana.com/web/2016/02/03/la-invasion-de-los-frameworks-tendencias-en-tecnologias-de-desarrollo-de-web-apps.html">
+  <link rel="alternate" type="application/rss+xml" title="Mitxel Moriana" href="https://mitxelmoriana.com/feed.xml">
+
+  <meta property="og:site_name" content="Mitxel Moriana">
+  <meta property="og:title" content="La invasión de los frameworks: Tendencias en tecnologías de desarrollo de web apps">
+  <meta property="og:description" content="Repaso a las tendencias en frameworks de desarrollo de aplicaciones web, de back end y de front end, con datos de popularidad.">
+  <meta property="og:url" content="https://mitxelmoriana.com/web/2016/02/03/la-invasion-de-los-frameworks-tendencias-en-tecnologias-de-desarrollo-de-web-apps.html">
+  <meta property="og:locale" content="es_ES">
+  
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2016-02-03T00:00:00+01:00">
+  <meta property="article:author" content="Mitxel Moriana">
+  <meta property="article:section" content="Programación">
+  
+  
+  <meta property="og:image" content="https://mitxelmoriana.com/headers/framework.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mitxelmoriana.com/headers/framework.jpg">
+  
+  <meta name="twitter:title" content="La invasión de los frameworks: Tendencias en tecnologías de desarrollo de web apps">
+  <meta name="twitter:description" content="Repaso a las tendencias en frameworks de desarrollo de aplicaciones web, de back end y de front end, con datos de popularidad.">
+
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "La invasión de los frameworks: Tendencias en tecnologías de desarrollo de web apps",
+    "description": "Repaso a las tendencias en frameworks de desarrollo de aplicaciones web, de back end y de front end, con datos de popularidad.",
+    "inLanguage": "es",
+    "datePublished": "2016-02-03T00:00:00+01:00",
+    "dateModified": "2016-02-03T00:00:00+01:00",
+    "mainEntityOfPage": "https://mitxelmoriana.com/web/2016/02/03/la-invasion-de-los-frameworks-tendencias-en-tecnologias-de-desarrollo-de-web-apps.html",
+    "url": "https://mitxelmoriana.com/web/2016/02/03/la-invasion-de-los-frameworks-tendencias-en-tecnologias-de-desarrollo-de-web-apps.html",
+    "image": "https://mitxelmoriana.com/headers/framework.jpg",
+    "author": {"@type": "Person", "name": "Mitxel Moriana", "url": "https://mitxelmoriana.com/"},
+    "publisher": {"@type": "Person", "name": "Mitxel Moriana"}
+  }
+  </script>
+  
+
 
   
 
@@ -16,39 +65,23 @@
 
   
 
-  
 
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-  
 
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300&family=Lato:300">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
   <link rel="stylesheet" href="/css/main.css">
-  <link rel="canonical" href="http://mitxelmoriana.com/web/2016/02/03/la-invasion-de-los-frameworks-tendencias-en-tecnologias-de-desarrollo-de-web-apps.html">
-  <link rel="alternate" type="application/rss+xml" title="MitxelMoriana" href="http://mitxelmoriana.com/feed.xml">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
     <body>
-        <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-    ga('create', 'UA-71923540-1', 'auto');
-    ga('send', 'pageview');
-</script>
-        <!--Sharing buttons JS-->
-<!--Facebook--><div id="fb-root"></div><script>(function(d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (d.getElementById(id)) return;js = d.createElement(s); js.id = id;js.src = "//connect.facebook.net/es_ES/sdk.js#xfbml=1&version=v2.5&appId=184462238579593";fjs.parentNode.insertBefore(js, fjs);}(document, 'script', 'facebook-jssdk'));</script>
-<!--Twitter--><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
-<!--Linkedin--><script src="//platform.linkedin.com/in.js" type="text/javascript"> lang: es_ES</script>
-<!--Google+--><!--<script src="https://apis.google.com/js/platform.js" async defer>{lang: 'es'}</script>-->
         <header class="site-header">
   <div class="wrapper">
-    <a class="site-title" href="/">MitxelMoriana</a>
-    <nav class="site-nav">
-      <a href="#" class="menu-icon">
+    <a class="site-title" href="/">Mitxel Moriana</a>
+    <nav class="site-nav" aria-label="Secciones">
+      <a href="#" class="menu-icon" aria-label="Menú">
         <svg viewBox="0 0 18 15">
           <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
           <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
@@ -57,18 +90,22 @@
       </a>
       <div class="trigger">
         
+          <a class="page-link" href="/ensayos/">Ensayos</a>
+        
+          <a class="page-link" href="/relatos/">Relatos</a>
+        
+          <a class="page-link" href="/machine-learning/">Machine learning</a>
+        
+          <a class="page-link" href="/programacion/">Programación</a>
+        
+        <a class="page-link" href="/proyectos/">Proyectos</a>
+        <a class="page-link" href="/cv/">CV</a>
       </div>
     </nav>
   </div>
 </header>
-        <div class="page-content">
+        <main class="page-content">
             <div class="wrapper">
-                <div id="sharing-btns-wrapper">
-    <!--Facebook--><div class="fb-share-button" data-href="http://mitxelmoriana.com/web/2016/02/03/la-invasion-de-los-frameworks-tendencias-en-tecnologias-de-desarrollo-de-web-apps.html" data-layout="button"></div>
-    <!--Twitter--><a href="https://twitter.com/share" class="twitter-share-button" data-lang="es"></a>
-    <!--Linkedin--><script type="IN/Share"></script>
-    <!--Google+--><!--<div class="g-plus" data-action="share" data-annotation="none"></div>-->
-</div>
                 <article class="post with-header-image" itemscope itemtype="http://schema.org/BlogPosting">
     
     <div id="header-image-wrapper">
@@ -82,14 +119,14 @@
             <br><span class="post-subtitle">Tendencias en tecnologías de desarrollo de web apps</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2016-02-03T00:00:00+01:00" itemprop="datePublished">Feb 3, 2016</time></p>
+        <p class="post-meta"><time datetime="2016-02-03T00:00:00+01:00" itemprop="datePublished">3 de febrero de 2016</time> · Programación</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="introducción-de-rigor">Introducción de rigor</h2>
 
 <p>Hace ya unos días escribí un post sobre <a href="/web/2016/01/02/estrategias-de-desarrollo-web.html" target="_blank">estrategias de desarrollo web</a> en el que recomendaba escoger diferentes tecnologías de desarrollo web en función del tipo de proyecto al que nos enfrentamos: CMS, frameworks, templates, static site generators… Y mencionaba, de pasada, alguna de las aplicaciones más populares en cada campo.</p>
 
-<p>Por suerte para el consumidor, cada vez es más sencillo y barato desarrollar sitios webs estándar: gracias a los miles de templates y decenas de CMS disponibles no es necesario tener prácticamente ningún conocimiento técnico para producir casi cualquier tipo de web habitual (portales de noticias, foros, blogs, e-shops, etc.). De hecho, <strong>existen proyectos de AI que prometen diseñar y generar sitios webs automáticamente, sin intervención humana</strong> más allá de ir agregando contenidos, al respecto véase <a href="https://thegrid.io/" target="_blank">TheGrid</a>.</p>
+<p>Por suerte para el consumidor, cada vez es más sencillo y barato desarrollar sitios webs estándar: gracias a los miles de templates y decenas de CMS disponibles no es necesario tener prácticamente ningún conocimiento técnico para producir casi cualquier tipo de web habitual (portales de noticias, foros, blogs, e-shops, etc.). De hecho, <strong>existen proyectos de AI que prometen diseñar y generar sitios webs automáticamente, sin intervención humana</strong> más allá de ir agregando contenidos, al respecto véase <a href="https://thegrid.io/" target="_blank" rel="noopener noreferrer">TheGrid</a>.</p>
 
 <p>El mundo del desarrollo web, por fuerza, se ha visto empujado o bien hacia el desarrollo de apps, plugins, extensiones o templates para aquellos CMS, o bien hacia áreas mucho más técnicas o especializadas, como por ejemplo:</p>
 
@@ -163,15 +200,15 @@
 
 <p>En cualquier caso, no olvides que es tan importante la popularidad relativa entre herramientas como la <strong>tendencia</strong> que sigue esa popularidad, lo que nos permite identificar nuevas herramientas que están ganando terreno a otras más viejas y que están cayendo en desuso.</p>
 
-<h3 id="comparativas-google-trends">Comparativas <a href="https://www.google.com/trends/explore">Google Trends</a>:</h3>
+<h3 id="comparativas-google-trends">Comparativas <a href="https://www.google.com/trends/explore" target="_blank" rel="noopener noreferrer">Google Trends</a>:</h3>
 
 <h4 id="php-frameworks">PHP frameworks</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcphp.png" alt="PHP frameworks" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcphp.png" alt="PHP frameworks" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0jwy148,+/m/04n23m7,+/m/02qgdkj,+/m/0cdvjh,+/m/09t3sp" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0jwy148,+/m/04n23m7,+/m/02qgdkj,+/m/0cdvjh,+/m/09t3sp" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
-<p>En una encuesta realizada en Marzo del año pasado (ver <a href="http://www.sitepoint.com/best-php-framework-2015-sitepoint-survey-results/" target="_blank">aquí</a>) Laravel se situaba a la cabeza de los frameworks PHP más usados, seguido de Nette, Yii (1 y 2), CodeIgniter, Zend (1 y 2) y CakePHP. Este gráfico parece confirmar los datos de la encuesta, pero además nos ofrece una perspectiva temporal interesantísima:</p>
+<p>En una encuesta realizada en Marzo del año pasado (ver <a href="http://www.sitepoint.com/best-php-framework-2015-sitepoint-survey-results/" target="_blank" rel="noopener noreferrer">aquí</a>) Laravel se situaba a la cabeza de los frameworks PHP más usados, seguido de Nette, Yii (1 y 2), CodeIgniter, Zend (1 y 2) y CakePHP. Este gráfico parece confirmar los datos de la encuesta, pero además nos ofrece una perspectiva temporal interesantísima:</p>
 
 <p>Laravel, en tan sólo tres años, se ha hecho con el liderazgo de los frameworks PHP y, no sólo eso, sino que todo ellos parecen estar perdiendo popularidad al mismo tiempo que Laravel la gana. En cuestiones de frameworks PHP, por tanto, apostar por <strong>Laravel</strong> sería la apuesta más segura.</p>
 
@@ -180,9 +217,9 @@
 
 <h4 id="python-frameworks">Python frameworks</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcpython.png" alt="Python frameworks" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcpython.png" alt="Python frameworks" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=Django+framework,+Pyramid+framework,+Flask+framework,+Bottle+framework" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=Django+framework,+Pyramid+framework,+Flask+framework,+Bottle+framework" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
 <p>En el mundillo python, en cambio, no parece haber tanta competencia por los primeros puestos de liderazgo entre los frameworks full-stack. Sí que podríamos dudar entre qué microframework elegir, aunque Flask parece ir a la cabeza, pero a la hora de desarrolar apps hechas y derechas sólo deberíamos tener un nombre en mente: <strong>Django</strong>.</p>
 
@@ -191,9 +228,9 @@
 
 <h4 id="javascript-client-side-frameworkslibraries">JavaScript client-side frameworks/libraries</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcJSfront.png" alt="JavaScript client-side frameworks/libraries" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcJSfront.png" alt="JavaScript client-side frameworks/libraries" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0j45p7w,+/m/0268gyp,+/m/0fs46gx,+/m/0bj6c0,+/m/0g3gd1" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0j45p7w,+/m/0268gyp,+/m/0fs46gx,+/m/0bj6c0,+/m/0g3gd1" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
 <p>Del lado cliente tengo la sensación de que durante muchos años se han venido haciendo las cosas de la misma manera: escribir código JavaScript y utilizar jQuery para agilizar el trabajo y hacerlo compatible con la mayoría de browsers.</p>
 
@@ -208,11 +245,11 @@
 
 <h4 id="javascriptcoffeescriptserver-side-js-frameworks">Javascript/CoffeeScript/server-side JS frameworks</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcJS.png" alt="Javascript/CoffeeScript/server-side JS frameworks" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcJS.png" alt="Javascript/CoffeeScript/server-side JS frameworks" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=backboneJS,+EmberJS,+Express+Node.JS,+MeteorJS,+SailsJS" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=backboneJS,+EmberJS,+Express+Node.JS,+MeteorJS,+SailsJS" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
-<p>Hace unos años no me hubiese podido creer que JavaScript sería la base para tecnologías del lado servidor como mínimo tan buenas como cualquier otra. Habría sido inimaginable leer posts como <a href="http://www.nearform.com/nodecrunch/node-js-becoming-go-technology-enterprise/" target="_blank">éste</a> en los que se habla de Node.JS (un JS runtime environment, una plataforma de ejecución de código JS del lado servidor) como la gran panacea del desarrollo web.</p>
+<p>Hace unos años no me hubiese podido creer que JavaScript sería la base para tecnologías del lado servidor como mínimo tan buenas como cualquier otra. Habría sido inimaginable leer posts como <a href="http://www.nearform.com/nodecrunch/node-js-becoming-go-technology-enterprise/" target="_blank" rel="noopener noreferrer">éste</a> en los que se habla de Node.JS (un JS runtime environment, una plataforma de ejecución de código JS del lado servidor) como la gran panacea del desarrollo web.</p>
 
 <p>A primar vista la gráfica sugiere que en este relativamente nuevo mundillo de los full-stack frameworks basados en tecnologías JavaScript/Node.JS parece haber una competencia feroz por hacerse con el primer puesto.</p>
 
@@ -225,9 +262,9 @@
 
 <h4 id="ruby-frameworks">Ruby frameworks</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcruby.png" alt="My helpful screenshot" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcruby.png" alt="My helpful screenshot" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0505cl,+/m/05zt0xc,+Cramp+ruby,+Padrino+ruby,+Ramaze" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0505cl,+/m/05zt0xc,+Cramp+ruby,+Padrino+ruby,+Ramaze" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
 <p>Con el mundillo Ruby ocurre algo muy parecido a con Python. No hay pelea, no hay color, hay un ganador, sólo un ganador y nada más que un ganador, así que lo único que podemos analizar es la propia tendencia en la popularidad del líder indiscutible: <strong>Ruby on Rails</strong>.</p>
 
@@ -240,9 +277,9 @@
 
 <h4 id="javagroovyscala-frameworks">Java/Groovy/Scala frameworks</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcjava.png" alt="Java/Groovy/Scala frameworks" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcjava.png" alt="Java/Groovy/Scala frameworks" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0dhx5b,+/m/027lgcc,+/m/02bcj2,+/m/0dj45_,+/m/06hr64" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0dhx5b,+/m/027lgcc,+/m/02bcj2,+/m/0dj45_,+/m/06hr64" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
 <p>Creo que esta gráfica, donde se aprecia caída generalizada en la popularidad de los frameworks basados en Java, podría inducir a extraer conclusiones precipitadas y erróneas. El mundillo del desarrollo web en Java está fuertemente influenciado por el desarrollo de apps para móviles y teniendo en cuenta que el desarrollo para dispositivos portátiles no hace más que crecer, lo más sensato es suponer que los web frameworks basados en Java o intermediarios entre Java y tecnologías más próximas a las tradicionales tienen aún mucha pelea que dar.</p>
 
@@ -253,9 +290,9 @@
 
 <h4 id="full-stack-web-frameworks-cross-tech">Full-stack web frameworks cross-tech</h4>
 
-<p><img src="http://mitxelmoriana.com/images/fcALL.png" alt="Full-stack web frameworks cross-tech" /></p>
+<p><img src="https://mitxelmoriana.com/images/fcALL.png" alt="Full-stack web frameworks cross-tech" /></p>
 
-<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0jwy148,+/m/06y_qx,+Node.js,+/m/0505cl,+/m/0dhx5b" target="_blank">Haz click aquí para ver el gráfico interactivo</a></p>
+<p><a href="http://www.google.com/trends/fetchComponent?hl=en-US&amp;cmpt=q&amp;content=1&amp;cid=TIMESERIES_GRAPH_0&amp;export=5&amp;w=640&amp;h=330&amp;q=/m/0jwy148,+/m/06y_qx,+Node.js,+/m/0505cl,+/m/0dhx5b" target="_blank" rel="noopener noreferrer">Haz click aquí para ver el gráfico interactivo</a></p>
 
 <p>No sería decente despedirme sin una comparativa entre los líderes full-stack de cada una de las categorías anteriores. He de confesar que he hecho un poquito de trampa a la hora de añadir en la comparativa a Node.JS en lugar de a algún framework basado en JavaScript o que corra sobre Node.JS, pero creo que Node.JS, como tecnología subyacente, puede ser un buen indicador de vanguardia sobre la evolución futura de frameworks basados en server-side JS.</p>
 
@@ -273,7 +310,7 @@
 
 <!--#### Front-end tools cross-tech-->
 
-<!--![Front-end tools cross-tech](http://mitxelmoriana.com/images/fcfrontALL.png)-->
+<!--![Front-end tools cross-tech](https://mitxelmoriana.com/images/fcfrontALL.png)-->
 
 <!--[Haz click aquí para ver el gráfico interactivo][graph-8]{:target="_blank"}-->
 
@@ -285,7 +322,7 @@
 </article>
                 
             </div>
-        </div>
+        </main>
         <footer class="site-footer">
     <div class="wrapper">
         <div class="footer-col-wrapper">
@@ -295,41 +332,28 @@
                 <ul class="social-media-list">
                     
                     <li>
-                        <a href="https://github.com/bitumin"><i class="fa fa-github-square"></i></a>
+                        <a href="https://github.com/bitumin" target="_blank" rel="noopener noreferrer"><i class="fa fa-github-square"></i></a>
 
                     </li>
                     
                     
                     <li>
-                        <a href="https://facebook.com/mitxel.moriana"><i class="fa fa-facebook-official"></i></a>
-                    </li>
-                    
-                    
-                    <li>
-                        <a href="https://linkedin.com/in/morianamitxel"><i class="fa fa-linkedin-square"></i></a>
-
-                    </li>
-                    
-                    
-                    <li>
-                        <a href="https://twitter.com/mitxelmoriana"><i class="fa fa-twitter-square"></i></a>
+                        <a href="https://linkedin.com/in/morianamitxel" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin-square"></i></a>
 
                     </li>
                     
                 </ul>
             </div>
             <div class="footer-col footer-col-alt-2">
-                <p>Huola. Soy Mitxel, desarrollador y tecnófilo. En este blog hablo sobre asuntos relacionados con mi trabajo, así que encontrarás posts relacionados con nuevas tecnologías de la información y el arte de programar software para resolver problemas. ¡Espero que encuentres mis posts instructivos e inspiradores!
+                <p>Ensayos, relatos y apuntes sobre programación y machine learning.
 </p>
             </div>
         </div>
     </div>
 </footer>
 
-<script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-
-
+<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>
