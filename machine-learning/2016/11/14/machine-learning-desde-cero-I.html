@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2016-11-14T00:00:00+01:00">
+  <meta property="article:published_time" content="2016-11-14T00:00:00+08:00">
   <meta property="article:author" content="Mitxel Moriana">
   <meta property="article:section" content="Machine learning">
   
@@ -45,8 +45,8 @@
     "headline": "Machine learning desde cero (I): Regresión lineal unidimensional",
     "description": "Regresión lineal con una variable desde cero: mínimos cuadrados, derivación de la solución cerrada y código en Python.",
     "inLanguage": "es",
-    "datePublished": "2016-11-14T00:00:00+01:00",
-    "dateModified": "2016-11-14T00:00:00+01:00",
+    "datePublished": "2016-11-14T00:00:00+08:00",
+    "dateModified": "2016-11-14T00:00:00+08:00",
     "mainEntityOfPage": "https://mitxelmoriana.com/machine-learning/2016/11/14/machine-learning-desde-cero-I.html",
     "url": "https://mitxelmoriana.com/machine-learning/2016/11/14/machine-learning-desde-cero-I.html",
     "image": "https://mitxelmoriana.com/headers/machine-learning-1.jpg",
@@ -77,9 +77,8 @@
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-merriweather/5.3.1/300.min.css" integrity="sha512-UiIw3Y2Ah0AlNFw/2ME7fMZs5RTPBPgaaV3ok6DmZZKGASIGhpfiYLaBj2zYLfPZIvpX70f6j8/UCui0Gew7eg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" integrity="sha512-rSWTr6dChYCbhpHaT1hg2tf4re2jUxBWTuZbujxKg96+T87KQJriMzBzW5aqcb8jmzBhhNSx4XYGA6/Y+ok1vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
@@ -127,16 +126,16 @@
             <br><span class="post-subtitle">Regresión lineal unidimensional</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2016-11-14T00:00:00+01:00" itemprop="datePublished">14 de noviembre de 2016</time> · Machine learning</p>
+        <p class="post-meta"><time datetime="2016-11-14T00:00:00+08:00" itemprop="datePublished">14 de noviembre de 2016</time> · Machine learning</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="learning-machine-learning">Learning machine learning</h2>
 
 <p>Como yo tengo memoria de pez y un blog de tecnología he decidido ir subiendo los apuntes que voy tomando sobre
 los temas de machine learning sobre los que voy leyendo, junto con los desarrollos matemáticos que a mí me parecen 
-esenciales para la comprensión de cada tema.</p>
+esenciales para una mejor comprensión de cada tema.</p>
 
-<p>Pues nada, dejo por aquí mis apuntes sobre la regresión lineal.</p>
+<p>Pues nada, empecemos por la regresión lineal.</p>
 
 <h2 id="la-regresión-como-predicción">La regresión como predicción</h2>
 
@@ -332,7 +331,7 @@ _.each(data, function (point) {
 A primera vista del gráfico, no parece descabellado pensar que existe una fuerte correlación positiva lineal entre 
 los <code class="language-plaintext highlighter-rouge">metros cuadrados habitables</code> y el <code class="language-plaintext highlighter-rouge">precio</code>. Dicho de otro modo, si nos pidieran que predijéramos un <code class="language-plaintext highlighter-rouge">precio</code> 
 para una vivienda de 50 metros cuadrados, seguramente lo situaríamos, a ojo, alrededor de los 150.000 €, 
-ya que nuestro magnífico cerebro intuye que existe un patrón lineal, una recta imaginaria, que se ajusta a la nube 
+ya que nuestro magnífico cerebro intuye que existe un patrón, una recta imaginaria, que se ajusta a la nube 
 de puntos y que, aparentemente, predice con un margen de error aceptable el precio en función de los metros.
 Nuestro objetivo es, por tanto, calcular esa recta imaginaria que mejor se ajusta a la nube de puntos.</p>
 
@@ -342,7 +341,7 @@ no se ajustará perfectamente, veremos que existe cierta distancia entre cada pu
 Así pues, una forma matemática de expresar “la recta que mejor se ajusta a la nube de puntos” podría ser: 
 “aquella recta que minimiza el sumatorio de distancias entre la recta imaginaria y cada uno de los puntos”.</p>
 
-<p>El lector avispado ahora se preguntará: ¿qué distancia puntos-recta tomaremos? ¿la distancia recta-puntos horizontal? 
+<p>El lector avispado ahora se preguntará: ¿qué distancia puntos-recta tomaremos?, ¿la distancia recta-puntos horizontal?, 
 ¿la distancia recta-puntos vertical o la distancia al punto perpendicular a la recta (mínima distancia punto-recta)?</p>
 
 <div id="verticaldistances" class="jxgbox" style="width:400px; height:400px;"></div>
@@ -362,10 +361,10 @@ board2.create('line', [[4, 2.5], [3.25, 3.25]], {straightFirst: false, straightL
 </script>
 
 <p><br />
-En la regresión lineal ordinaria se toman las distancias verticales. Primeramente porque nuestro objetivo es predecir el valor
-de la vertical (el precio, en el ejemplo) y su ajuste con respecto a la recta (la predicción) y en segundo lugar porque la 
-posición horizontal de cada punto es de sobras conocida en cada caso, no introduce ningún posible error y, por tanto, no 
-tiene mucho sentido ponderarla (y, de paso, complicar los cálculos).</p>
+En la regresión lineal ordinaria se toman las distancias verticales. En nuestro ejemplo,
+tiene sentido ya que nuestro objetivo es predecir el valor
+de la vertical (el precio, en el ejemplo) y su ajuste con respecto a la recta (la predicción), es decir, asumimos que los metros cuadrados son siempre conocidos en cada caso, no introducen ningún posible error y, por tanto, no 
+tiene mucho sentido ponderar a su vez las distancias horizontales (y, de paso, complicar los cálculos).</p>
 
 <p>Existen modelos distintos a la regresión lineal ordinaria en los que tiene sentido tomar las distancias perpendiculares:
 modelos basados en datos aproximados que introducen posibles errores en las dos direcciones, modelos no lineales, etc.
@@ -404,7 +403,7 @@ error más robustas (como la de <a href="https://en.wikipedia.org/wiki/Huber_los
 absolutas), que no dejan que un punto con un error vertical anómalo arrastre la recta. Y existen también modelos más
 refinados que añaden a la función de error sumandos “regularizadores”, que penalizan los pesos demasiado grandes (más
 info sobre el tema en <a href="https://en.wikipedia.org/wiki/Tikhonov_regularization" target="_blank" rel="noopener noreferrer">Tikhonov regularization</a>); volveremos a
-ellos más adelante en la serie.</p>
+ellos más adelante.</p>
 
 <p>Nosotros, por ahora, nos conformaremos con el modelo ordinario y, por tanto, intentaremos minimizar la expresión:</p>
 
@@ -418,10 +417,9 @@ que definen nuestra recta mejor ajustada.</p>
 las distancias al cuadrado en función de cada una de las variables, igualar a cero y buscarnos la vida para 
 despejar $\alpha$ y $\beta$ a partir de las dos expresiones resultantes.</p>
 
-<p>(Igualar las derivadas a cero nos da un punto donde la función es plana, que en general podría ser un máximo o un
-punto de silla en lugar de un mínimo. Aquí no hay peligro: la suma de cuadrados es una función cuadrática de $\alpha$ y
-$\beta$ con forma de cuenco —lo que se llama una función <strong>convexa</strong>— que crece en todas direcciones, así que su único
-punto plano es el mínimo. Volveremos a esta palabra, convexa, muchas veces a lo largo de la serie.)</p>
+<p>Nótese que igualar las derivadas a cero nos permite encontrar un punto donde la función es “plana”: recordemos que la definición clásica de la derivada es la de “pendiente de la recta tangente a cada punto”, por lo que igualando a cero y despejando obtenemos el punto donde la pendiente de la recta tangente es cero, que en general podría ser un máximo o un
+punto de silla en lugar de un mínimo. Aquí no hay peligro: la suma de cuadrados es una función cuadrática con forma de cuenco —lo que se llama una función <strong>convexa</strong>— que crece en todas direcciones, así que su único
+punto con una recta tangenta plana es un mínimo, garantizado. Pero más adelante veremos casos menos sencillos donde nos será útil recordar el concepto de convexidad.</p>
 
 <p>Vayamos al lío. Derivando respecto a $\alpha$:</p>
 
@@ -605,31 +603,26 @@ _.each(data, function (point) {
 board3.create('line', [[0, 21502.4801962], [50, 149696.292399]]);
 </script>
 
-<p><br />
-Dos advertencias antes de seguir, porque el propio ejemplo las pide a gritos.</p>
+<p><br /></p>
+
+<p>Antes de continuar, dos advertencias:</p>
 
 <p>La primera: fíjate en las dos casas grandes, las de 317,7 y 278,7 m². Están tan lejos del resto que tiran de la recta
-casi ellas solas. Si las quitamos, la pendiente baja de 2.564 a 1.508 € por metro cuadrado, la predicción para 50 m²
-sube de 150.000 a 228.000 €, y la correlación entre metros y precio cae de 0,92 a 0,63. Ojo, que esto no es culpa
-de elevar las distancias al cuadrado: la recta pasa bastante cerca de las dos (la de 317,7 m² se queda a unos 13.000 €,
-y la otra a unos 93.000 €, menos que alguna de las casas normales), así que sus errores no tienen nada de anómalo. Lo
-que tienen es <strong>efecto palanca</strong> (<em>leverage</em>): su <em>input</em> está tan lejos del de las demás que actúan como el extremo de
-una palanca, y la recta tiene que girar hacia ellas, porque allí cualquier pequeño cambio de pendiente se traduce en un
-error enorme. Por eso ni siquiera las funciones de error robustas nos libran aquí: con mínimas desviaciones absolutas
-la pendiente sale de 2.571 € por metro cuadrado, prácticamente la misma.</p>
+casi ellas solas. Si las quitáramos, la pendiente cambiaría de valor bastante abruptamente. Estos puntos en nuestra familia de datos de ejemplo ejercen un <strong>efecto palanca</strong> (<em>leverage</em>): su <em>input</em> está tan lejos del de las demás que actúan como el extremo de
+una palanca, y la recta tiene que girar hacia ellas, porque cualquier pequeño cambio de pendiente se traduciría, en esa región, en un error enorme.</p>
 
 <p>La segunda: la vivienda más pequeña de la tabla tiene 90,6 m², así que predecir el precio de una de 50 m² es
 <strong>extrapolar</strong>, es decir, usar la recta en una zona donde no tiene ni un solo dato que la respalde. Nada garantiza que
-la relación siga siendo lineal ahí fuera, y conviene desconfiar de cualquier predicción hecha lejos de los datos.</p>
+la relación siga siendo lineal ahí fuera, y conviene desconfiar, en general, de cualquier predicción hecha lejos de los datos.</p>
 
-<p>Ahora bien, ¿y si quisiéramos hacer predicciones de los precios de
+<p>Por supuesto que estas dos cuestiones son consecuencia de estos inputs simples y simplificados, pero no está de más notar este tipo de cuestiones para ir entrenando nuestro espíritu crítico-estadístico.</p>
+
+<p>Dicho esto, ¿y si quisiéramos hacer predicciones de los precios de
 las viviendas no sólo en función de los metros cuadrados sino también, por ejemplo, de su antigüedad en años?
 ¿y si queremos agregar muchas más variables predictoras?</p>
 
 <p>En el próximo post trataré de explicar las mates que hay detrás de la generalización a múltiples dimensiones a través
-del ejemplo más sencillo posible: dos inputs predictores en lugar de uno y su generalización para n inputs. 
-Una vez entendida la aproximación al problema general, trataremos de computar la regresión lineal con un sencillo
- script de python, que podremos “alimentar” con cualquier set de datos de entrada y salida.</p>
+del ejemplo más sencillo posible: dos inputs predictores en lugar de uno y su generalización para n inputs.</p>
 
 <p><a href="/machine-learning/2016/12/01/machine-learning-desde-cero-II.html">Machine learning desde cero (II) - Regresión lineal multidimensional</a></p>
 
@@ -667,8 +660,8 @@ Una vez entendida la aproximación al problema general, trataremos de computar l
     </div>
 </footer>
 
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" integrity="sha512-jGsMH83oKe9asCpkOVkBnUrDDTp8wl+adkB2D+//JtlxO4SrLoJdhbOysIFQJloQFD+C4Fl1rMsQZF76JjV0eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

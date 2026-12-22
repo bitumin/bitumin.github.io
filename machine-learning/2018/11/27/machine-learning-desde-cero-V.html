@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2018-11-27T00:00:00+01:00">
+  <meta property="article:published_time" content="2018-11-27T00:00:00+08:00">
   <meta property="article:author" content="Mitxel Moriana">
   <meta property="article:section" content="Machine learning">
   
@@ -45,8 +45,8 @@
     "headline": "Machine learning desde cero (V): Sobreajuste y regularización",
     "description": "Sobreajuste y regularización: train, validación y test, sesgo y varianza, ridge en forma cerrada, weight decay y lasso, con código en Python.",
     "inLanguage": "es",
-    "datePublished": "2018-11-27T00:00:00+01:00",
-    "dateModified": "2018-11-27T00:00:00+01:00",
+    "datePublished": "2018-11-27T00:00:00+08:00",
+    "dateModified": "2018-11-27T00:00:00+08:00",
     "mainEntityOfPage": "https://mitxelmoriana.com/machine-learning/2018/11/27/machine-learning-desde-cero-V.html",
     "url": "https://mitxelmoriana.com/machine-learning/2018/11/27/machine-learning-desde-cero-V.html",
     "image": "https://mitxelmoriana.com/headers/machine-learning-5.jpg",
@@ -77,9 +77,8 @@
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-merriweather/5.3.1/300.min.css" integrity="sha512-UiIw3Y2Ah0AlNFw/2ME7fMZs5RTPBPgaaV3ok6DmZZKGASIGhpfiYLaBj2zYLfPZIvpX70f6j8/UCui0Gew7eg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" integrity="sha512-rSWTr6dChYCbhpHaT1hg2tf4re2jUxBWTuZbujxKg96+T87KQJriMzBzW5aqcb8jmzBhhNSx4XYGA6/Y+ok1vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
@@ -127,7 +126,7 @@
             <br><span class="post-subtitle">Sobreajuste y regularización</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2018-11-27T00:00:00+01:00" itemprop="datePublished">27 de noviembre de 2018</time> · Machine learning</p>
+        <p class="post-meta"><time datetime="2018-11-27T00:00:00+08:00" itemprop="datePublished">27 de noviembre de 2018</time> · Machine learning</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito">Repasito</h2>
@@ -146,36 +145,28 @@ $\partial J / \partial W = (P - Y)^T X$.</li>
 </ul>
 
 <p>Al final del post contábamos los errores de entrenamiento (dos de treinta y seis) y avisábamos de que “conviene
-recordar que los estamos contando sobre los mismos datos con los que hemos entrenado”. En este post toca saldar esa
-deuda.</p>
+recordar que los estamos contando sobre los mismos datos con los que hemos entrenado”. En este post vamos a elaborar este asunto que, en la práctica, cuando se trabaja con datos reales, es de capital importancia.</p>
 
 <h2 id="el-error-de-entrenamiento-no-mide-lo-que-queremos-medir">El error de entrenamiento no mide lo que queremos medir</h2>
 
-<p>Queremos un modelo para predecir, es decir, para que acierte con observaciones que nunca ha visto. Sin embargo, todo
-lo que hemos medido hasta ahora (el sumatorio de distancias al cuadrado del post I, el número de errores del post III,
-la entropía cruzada del post IV) se calcula sobre los datos de entrenamiento. Es como evaluar a un alumno con el mismo
-examen que le hemos dejado estudiar con las respuestas delante.</p>
+<p>Queremos un modelo para predecir, es decir, para que acierte con observaciones que nunca ha visto. Sin embargo, todos los cálculos de pesos que hemos hecho hasta ahora (el sumatorio de distancias al cuadrado del post I, el número de errores del post III,
+la entropía cruzada del post IV) lo hemos calculado íntegramente sobre los datos de entrenamiento, sin elaborar ningún test sobre datos nunca vistos.</p>
 
 <p>Un modelo que se limitase a guardar la tabla entera y a devolver la respuesta apuntada tendría un error de
-entrenamiento nulo y, sin embargo, no sabría qué decir ante una observación nueva. Es el caso extremo de un fenómeno
-gradual que se llama <strong>sobreajuste</strong> (<em>overfitting</em>): que el modelo, en lugar de capturar la tendencia de fondo,
-memorice también el ruido particular de las observaciones que le hemos enseñado. El sobreajuste no se ve en el error
+entrenamiento nulo y, sin embargo, no nos dice nada de la fiabilidad ante una observación nueva. Es el caso extremo de un fenómeno
+gradual que se llama <strong>sobreajuste</strong> (<em>overfitting</em>): el modelo, en lugar de capturar la tendencia de fondo,
+memoriza el “ruido” particular de las observaciones que le hemos enseñado. El sobreajuste no se ve en el error
 de entrenamiento; al contrario, cuanto más sobreajusta un modelo, mejor es su error de entrenamiento.</p>
 
-<p>La solución es apartar una parte de los datos: no se la enseñamos al modelo durante el entrenamiento y la usamos
+<p>La solución a todo esto es apartar una parte de los datos: no se la enseñamos al modelo durante el entrenamiento y la usamos
 después para examinarlo. A la parte con la que entrenamos la llamaremos <strong>conjunto de entrenamiento</strong> (<em>train</em>) y a la
 parte reservada, <strong>conjunto de test</strong>. El error sobre el conjunto de test es nuestra estimación de lo bien que
 predeciremos observaciones nuevas.</p>
 
-<p>Un ejemplo que ya tenemos a mano: al final del <a href="/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">post III</a>
-la frontera de fuerza bruta cometía 3 errores y la de regresión logística, 4. Esos dos números no permiten decir cuál
-de las dos predice mejor, porque son errores de entrenamiento y, además, la fuerza bruta minimiza precisamente ese
-número. Para compararlas haría falta un conjunto de test.</p>
+<h2 id="ejemplo-de-laboratorio-con-polinomios-de-grado-creciente">Ejemplo de laboratorio con polinomios de grado creciente</h2>
 
-<h2 id="al-laboratorio-polinomios-de-grado-creciente">Al laboratorio: polinomios de grado creciente</h2>
-
-<p>Para ver el sobreajuste necesitamos un modelo al que podamos subirle y bajarle la capacidad de memorizar. Un buen
-candidato es el <strong>polinomio</strong>: en lugar de ajustar una recta $y = w_0 + w_1x$, ajustaremos</p>
+<p>Para estudiar el fenómeno de sobreajuste podemos usar un modelo al que podamos subirle y bajarle fácilmente la capacidad de memorizar. Un buen
+candidato es la <strong>regresión polinómica</strong>: en lugar de ajustar una recta $y = w_0 + w_1x$, ajustaremos</p>
 
 \[\hat{y} = w_0 + w_1 x + w_2 x^2 + \dots + w_D x^D\]
 
@@ -184,13 +175,11 @@ maquinaria: basta con tomar como variables predictoras las potencias $x, x^2, \d
 fórmula $w = (X^TX)^{-1}X^TT$ del post II (que en los libros se conoce como <strong>ecuaciones normales</strong>). El grado $D$ es
 nuestro mando: con $D=1$ tenemos una recta; con $D$ grande, una curva capaz de retorcerse todo lo que haga falta.</p>
 
-<p>Los datos los voy a fabricar yo mismo. Son datos sintéticos, salidos de una fórmula y un generador de números
-aleatorios, y los usamos porque así conocemos la ley verdadera (cosa que con datos reales no ocurre) y podremos
-comprobar si el modelo la ha encontrado. La ley es este polinomio de tercer grado:</p>
+<p>Como datos de input generaremos números aleatorios a partir de una fórmula polinómica exacta, ya que así conocemos la ley verdadera detrás de los números, lo qe nos servirá para ver cómo nuestros modelos se aproximan o se ajustan a ella:</p>
 
 \[f(x) = 2 + 8x - 30x^2 + 22x^3\]
 
-<p>y a cada observación le sumamos ruido gaussiano de media cero y desviación típica $\sigma = 0{,}25$ (ojo, que esta
+<p>A cada observación le sumamos ruido gaussiano de media cero y desviación típica $\sigma = 0{,}25$ (ojo, que esta
 $\sigma$ no es la sigmoide de los posts anteriores). Medimos en 12 valores de $x$ equiespaciados entre 0 y 1, que
 serán nuestro conjunto de entrenamiento:</p>
 
@@ -418,21 +407,15 @@ con las columnas centradas el término independiente es sencillamente la media d
 
 <p>El error de entrenamiento baja monótonamente con el grado: cuantos más parámetros le damos al polinomio, mejor se pega
 a los 12 puntos. El error de test, en cambio, baja hasta el grado 3 y a partir de ahí, con algún altibajo, sube. Es la
-famosa curva en forma de U, y su mínimo cae en el grado 3, que es el grado de la ley verdadera. (Enseño la columna de
-test de todos los grados porque esto es un laboratorio; más abajo veremos que, en un problema real, el test no se usa
-para elegir nada.)</p>
+famosa curva en forma de U, y su mínimo cae en el grado 3, que es el grado de la ley verdadera.</p>
 
 <p>Es lo que anunciábamos al final del post anterior: el polinomio de grado 3 ajusta <em>peor</em> los
-datos de entrenamiento que el de grado 11 (0,2229 contra 0) y sin embargo predice mucho mejor los datos nuevos (0,2585
-contra 1,4164).</p>
+datos de entrenamiento que el de grado 11 (0,2229 contra 0) y sin embargo predice mucho mejor los datos nuevos (0,2585 contra 1,4164).</p>
 
 <p>Nótese también la tercera columna (el mayor de los pesos en valor absoluto, sin contar el término independiente): a
-medida que subimos el grado, los pesos crecen sin parar, de $0{,}55$ en el grado 1 a más de siete millones en el grado</p>
-<ol>
-  <li>Un polinomio que tiene que pasar por doce puntos concretos se estira y se
+medida que subimos el grado, los pesos crecen sin parar, de $0{,}55$ en el grado 1 a más de siete millones en el grado 11. Un polinomio que tiene que pasar por doce puntos concretos se estira y se
 encoge con violencia entre punto y punto, y lo consigue con coeficientes enormes que casi se cancelan entre sí.
-Volveremos a esta columna cuando hablemos de regularización.</li>
-</ol>
+Volveremos a esta columna cuando hablemos de regularización.</p>
 
 <p>Veámoslo dibujado. En gris discontinuo, la ley verdadera $f(x)$; los puntos azules son las 12 observaciones de
 entrenamiento:</p>
@@ -459,7 +442,7 @@ _.each(XTR, function (x, i) {
 });
 bA.create('text', [0.30, 4.05, 'ley verdadera f(x)'], {fontSize:12, color:'#777777'});
 bA.create('text', [0.30, 3.80, 'grado 1 (se queda corto)'], {fontSize:12, color:'#009E73'});
-bA.create('text', [0.30, 3.55, 'grado 3 (justo)'], {fontSize:12, color:'#0072B2'});
+bA.create('text', [0.30, 3.55, 'grado 3 (no está mal)'], {fontSize:12, color:'#0072B2'});
 bA.create('text', [0.30, 3.30, 'grado 11 (se pasa de listo)'], {fontSize:12, color:'#D55E00'});
 </script>
 
@@ -820,21 +803,20 @@ cuadrado de las distancias, comentábamos que existen modelos que añaden a la f
 “regularizadores” para penalizar los pesos demasiado grandes, y enlazábamos la <strong>regularización de Tikhonov</strong>. Esta es
 $\lVert T - Xw \rVert^2 + \lVert \Gamma w \rVert^2$ para una matriz $\Gamma$ cualquiera; ridge es el caso particular
 $\Gamma = \sqrt{\lambda}\, I$. Enseguida veremos que además resuelve el problema de la inversa de $X^TX$ que dejamos
-anotado en la letra pequeña del post II.</p>
+anotado que mencionamos en el post II.</p>
 
 <p>Un detalle práctico: al término independiente $w_0$ no se le penaliza. $w_0$ no controla la flexibilidad de la curva,
 sólo la sube o la baja en bloque, y penalizarlo empujaría las predicciones hacia cero sin motivo (si le sumáramos una
 constante a las $y$, el modelo cambiaría). Por eso en el código hay una matriz identidad con un $0$ en la esquina,
 <code class="language-plaintext highlighter-rouge">I[0, 0] = 0.0</code>.</p>
 
-<p>Y un aviso de notación: en las fórmulas seguiré escribiendo $\lambda I$ y $\lambda\lVert w\rVert^2$, que es como se
+<p>Aviso de notación: en las fórmulas seguiré escribiendo $\lambda I$ y $\lambda\lVert w\rVert^2$, que es como se
 escriben en todas partes, pero la matriz que de verdad sumamos es esa identidad con el cero en la esquina, y la norma
 que de verdad penalizamos es $\sum_{j\geq1} w_j^2$.</p>
 
 <h2 id="la-solución-cerrada-de-ridge">La solución cerrada de ridge</h2>
 
-<p>Vamos a repetir, paso a paso, el camino del post II, pero arrastrando el término nuevo. Primero expandimos (2), con el
-cariño que exige multiplicar matrices y no escalares:</p>
+<p>Vamos a repetir, paso a paso, los cálculos del post II, pero con el nuevo término. Primero expandimos (2), teniendo en cuenta que estamos realizando operaciones matriciales:</p>
 
 \[J(w) = (T - Xw)^T(T - Xw) + \lambda\,w^Tw\]
 
@@ -866,7 +848,7 @@ derecha (¡ojo con el orden, que esto son matrices!). Para poder hacerlo necesit
 
 \[w = (X^TX + \lambda I)^{-1} X^T T \tag{4}\]
 
-<p>Es la fórmula del post II, $w = (X^TX)^{-1}X^TT$, con un $\lambda I$ sumado dentro del paréntesis.</p>
+<p>Nótese que es la fórmula del post II, $w = (X^TX)^{-1}X^TT$, pero con un $\lambda I$ sumando dentro del paréntesis.</p>
 
 <h3 id="xtx--lambda-i-siempre-es-invertible">$X^TX + \lambda I$ siempre es invertible</h3>
 
@@ -987,7 +969,9 @@ reparte el peso a partes iguales entre las dos.</p>
 # grado 15, lambda = 0.01  -&gt; RMSE train = 0.2473   RMSE test = 0.2444</span>
 </pre></td></tr></tbody></table></code></pre></figure>
 
-<p><strong>Por qué el código usa <code class="language-plaintext highlighter-rouge">lstsq</code> cuando no hay penalización.</strong> Con 12 observaciones y 12 parámetros, el polinomio de
+<p><strong>Por qué el código usa <code class="language-plaintext highlighter-rouge">lstsq</code> cuando no hay penalización.</strong></p>
+
+<p>Con 12 observaciones y 12 parámetros, el polinomio de
 grado 11 pasa exactamente por los doce puntos, así que su error de entrenamiento debe ser cero, y con <code class="language-plaintext highlighter-rouge">lstsq</code> lo es.
 Con las ecuaciones normales, en cambio, sale un número distinto de cero y que además depende del orden en que le
 pasemos los puntos, cuando el problema es el mismo. La causa es el <strong>número de condición</strong> de $X^TX$, que mide cuánto
@@ -1246,13 +1230,11 @@ de test.</p>
   <li><strong>Test</strong>: para medir el error una sola vez, al final, cuando ya no vamos a tocar nada más.</li>
 </ul>
 
-<p>(En este post no he sido tan estricto: he ido enseñando la columna de test en todas las tablas, y con ella señalábamos
-el grado 3, porque en un laboratorio interesa ver qué pasa. En un problema real el grado se elegiría con validación,
-igual que $\lambda$.)</p>
+<p>Al principio de este post no hemos sido tan estrictos: hemos ido viendo la columna de test en todas las tablas, y con ella señalábamos
+que el grado 3 se comportaba mejor, pero en un problema real tanto el grado como la $\lambda$ las elegiríamos con los datos de validación.</p>
 
 <p>Cuando hay pocos datos, apartar una parte para validación duele. La alternativa habitual es la <strong>validación cruzada</strong>:
-partir el entrenamiento en $k$ trozos, entrenar $k$ veces dejando fuera uno distinto cada vez y promediar. La dejo
-apuntada para el post sobre evaluación de modelos, donde también veremos el $R^2$ que dejamos pendiente en el post II.</p>
+partir el entrenamiento en $k$ trozos, entrenar $k$ veces dejando fuera uno distinto cada vez y promediar. Dejamos este tema apuntado para post específicos sobre evaluación de modelos, donde también veremos el $R^2$ que dejamos pendiente en el post II.</p>
 
 <p>Un apunte práctico: $\lambda$ se busca en escala logarítmica ($10^{-5}, 10^{-4}, 10^{-3}\dots$), no lineal, porque lo
 que importa es el orden de magnitud: al pasar de $\lambda = 0{,}001$ a $\lambda = 0{,}01$ el mayor de los pesos
@@ -1275,7 +1257,7 @@ Que el grado 11 con $\lambda = 0{,}01$ lo mejore en este test es la misma suerte
 con 3000 conjuntos de entrenamiento distintos (como hicimos con el sesgo y la varianza) y medimos el error esperado
 sobre datos nuevos, el grado 3 gana en el 91 % de los casos, aunque por poco: $0{,}282$ contra $0{,}299$ de media. Lo
 interesante es que la diferencia es pequeña: sin tener que adivinar el grado, un polinomio con doce parámetros
-regularizado se queda a un 6 % del modelo correcto. Y sus pesos, que antes llegaban a 7,3 millones, ahora no pasan de
+regularizado se queda a un 6 % del modelo “correcto”. Y sus pesos, que antes llegaban a 7,3 millones, ahora no pasan de
 $3{,}2436$ en valor absoluto.</p>
 
 <p>Dibujado, es el mismo polinomio de grado 11 con y sin regularización:</p>
@@ -1302,7 +1284,7 @@ La curva azul ya no pasa por todos los puntos, pero se parece mucho más a la le
 
 <p>De paso, acabamos de contestar una pregunta que dejamos en el aire al final del
 <a href="/machine-learning/2016/12/01/machine-learning-desde-cero-II.html">post II</a>: si una curva puede ajustarse perfectamente a la
-nube de puntos, ¿hasta qué punto conviene alisarla? Hasta donde diga el conjunto de validación.</p>
+nube de puntos, ¿hasta qué punto conviene alisarla? Hasta donde nos diga el conjunto de validación.</p>
 
 <h2 id="l1-el-lasso-y-la-aparición-de-los-ceros">L1: el lasso y la aparición de los ceros</h2>
 
@@ -1694,8 +1676,8 @@ $\lVert w \rVert$, esta vez para maximizar un margen, junto con el término de r
     </div>
 </footer>
 
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" integrity="sha512-jGsMH83oKe9asCpkOVkBnUrDDTp8wl+adkB2D+//JtlxO4SrLoJdhbOysIFQJloQFD+C4Fl1rMsQZF76JjV0eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

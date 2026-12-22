@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2016-12-01T00:00:00+01:00">
+  <meta property="article:published_time" content="2016-12-01T00:00:00+08:00">
   <meta property="article:author" content="Mitxel Moriana">
   <meta property="article:section" content="Machine learning">
   
@@ -45,8 +45,8 @@
     "headline": "Machine learning desde cero (II): Regresión lineal multidimensional",
     "description": "Regresión lineal con varias variables: la forma matricial, las ecuaciones normales derivadas paso a paso y código en Python.",
     "inLanguage": "es",
-    "datePublished": "2016-12-01T00:00:00+01:00",
-    "dateModified": "2016-12-01T00:00:00+01:00",
+    "datePublished": "2016-12-01T00:00:00+08:00",
+    "dateModified": "2016-12-01T00:00:00+08:00",
     "mainEntityOfPage": "https://mitxelmoriana.com/machine-learning/2016/12/01/machine-learning-desde-cero-II.html",
     "url": "https://mitxelmoriana.com/machine-learning/2016/12/01/machine-learning-desde-cero-II.html",
     "image": "https://mitxelmoriana.com/headers/machine-learning-2.jpg",
@@ -80,9 +80,8 @@
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-merriweather/5.3.1/300.min.css" integrity="sha512-UiIw3Y2Ah0AlNFw/2ME7fMZs5RTPBPgaaV3ok6DmZZKGASIGhpfiYLaBj2zYLfPZIvpX70f6j8/UCui0Gew7eg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" integrity="sha512-rSWTr6dChYCbhpHaT1hg2tf4re2jUxBWTuZbujxKg96+T87KQJriMzBzW5aqcb8jmzBhhNSx4XYGA6/Y+ok1vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
@@ -130,7 +129,7 @@
             <br><span class="post-subtitle">Regresión lineal multidimensional</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2016-12-01T00:00:00+01:00" itemprop="datePublished">1 de diciembre de 2016</time> · Machine learning</p>
+        <p class="post-meta"><time datetime="2016-12-01T00:00:00+08:00" itemprop="datePublished">1 de diciembre de 2016</time> · Machine learning</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-unidimensional">Repasito unidimensional</h2>
@@ -487,10 +486,9 @@ con especial cariño (siguiendo las propiedades de vectores y matrices):</p>
 &amp;= T^TT - 2w^TX^TT + w^TX^TXw
 \end{aligned}\]
 
-<p>El paso de la segunda línea a la tercera es el que pide ese cariño. El término $T^TXw$ es un simple número (un vector
+<p>Para pasar de la segunda a la tercera línea, nótese que el término $T^TXw$ es un simple número (un vector
 fila por una matriz por un vector columna), y un número es igual a su traspuesto:
-$T^TXw = (T^TXw)^T = w^TX^TT$. Así que los dos términos del medio son en realidad el mismo, y se juntan en
-$-2w^TX^TT$.</p>
+$T^TXw = (T^TXw)^T = w^TX^TT$. Así que los dos términos del medio son en realidad el mismo, y los podemos “juntar” en forma de $-2w^TX^TT$.</p>
 
 <p>Nuestra función objetivo para el caso general será, por tanto:</p>
 
@@ -519,10 +517,9 @@ $(A + A^T)w$. Como $X^TX$ es simétrica ($(X^TX)^T = X^TX$), el tercer término 
 
 \[w = (X^TX)^{-1}X^TT \tag{3}\]
 
-<p>(Letra pequeña: para despejar así necesitamos que $X^TX$ tenga inversa, y no siempre la tiene. Falla, por ejemplo, si
-hay más parámetros que observaciones o si una variable predictora es combinación lineal exacta de otras (o es
-constante, que la hace colineal con la columna de unos). Lo retomaremos más adelante en la serie, cuando hablemos de
-regularización, donde un pequeño truco lo arregla de raíz.)</p>
+<p>Aquí nos hemos tomado una pequeña licencia: para despejar de esta forma es necesario que $X^TX$ tenga inversa, pero no siempre la tiene. Fallaría, por ejemplo, si
+hay más parámetros que observaciones o si una variable predictora es combinación lineal exacta de otras (o si es
+constante, lo que la haría colineal con la columna de unos). Este problema lo retomaremos más adelante, cuando hablemos de regularización, donde hablaremos también de los trucos para solventarlo.</p>
 
 <p>Nótese que esta expresión (3) nos permite calcular los parámetros $\beta$ para cualquier número de variables predictoras,
 incluyendo nuestro ejemplo al principio de este post (dos variables predictoras) y, también, el ejemplo del primer
@@ -690,7 +687,7 @@ a las nubes de puntos en cualesquiera dimensiones, es decir, hacer predicciones 
 <p>Por supuesto, estos métodos no lineales plantearán nuevas cuestiones y dificultades: ¿cómo calcularemos la función 
 curva que mejor se ajusta a la nube de puntos? ¿si es posible ajustar perfectamente a la nube de puntos, hasta qué punto
 es más fiable dejar ciertas distancias figura-punto y alisar la figura geométrica curvada? ¿si hemos de alisarla, 
-hasta qué punto hemos de alisarla? Confío en que todas estas cuestiones las iremos viendo más adelante.</p>
+hasta qué punto hemos de alisarla? Todas estas cuestiones las iremos tratando más adelante.</p>
 
 <p>Por otro lado, el análisis de la bondad de ajuste es un tema 
 muy importante de cara a evitar algunos problemas típicos de la regresión lineal, por ejemplo:</p>
@@ -760,8 +757,8 @@ duda de que también se puede hacer magia estadística con el más espartano y o
     </div>
 </footer>
 
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" integrity="sha512-jGsMH83oKe9asCpkOVkBnUrDDTp8wl+adkB2D+//JtlxO4SrLoJdhbOysIFQJloQFD+C4Fl1rMsQZF76JjV0eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

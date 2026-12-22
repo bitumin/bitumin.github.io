@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2020-01-19T00:00:00+01:00">
+  <meta property="article:published_time" content="2020-01-19T00:00:00+08:00">
   <meta property="article:author" content="Mitxel Moriana">
   <meta property="article:section" content="Machine learning">
   
@@ -45,8 +45,8 @@
     "headline": "Machine learning desde cero (VI): Modelos no lineales: features polinómicas y kernel trick",
     "description": "Modelos no lineales: features polinómicas, el kernel trick, el kernel RBF y qué hace que un kernel sea válido, con código en Python.",
     "inLanguage": "es",
-    "datePublished": "2020-01-19T00:00:00+01:00",
-    "dateModified": "2020-01-19T00:00:00+01:00",
+    "datePublished": "2020-01-19T00:00:00+08:00",
+    "dateModified": "2020-01-19T00:00:00+08:00",
     "mainEntityOfPage": "https://mitxelmoriana.com/machine-learning/2020/01/19/machine-learning-desde-cero-VI.html",
     "url": "https://mitxelmoriana.com/machine-learning/2020/01/19/machine-learning-desde-cero-VI.html",
     "image": "https://mitxelmoriana.com/headers/machine-learning-6.jpg",
@@ -77,9 +77,8 @@
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-merriweather/5.3.1/300.min.css" integrity="sha512-UiIw3Y2Ah0AlNFw/2ME7fMZs5RTPBPgaaV3ok6DmZZKGASIGhpfiYLaBj2zYLfPZIvpX70f6j8/UCui0Gew7eg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" integrity="sha512-rSWTr6dChYCbhpHaT1hg2tf4re2jUxBWTuZbujxKg96+T87KQJriMzBzW5aqcb8jmzBhhNSx4XYGA6/Y+ok1vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
@@ -127,7 +126,7 @@
             <br><span class="post-subtitle">Modelos no lineales: features polinómicas y kernel trick</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2020-01-19T00:00:00+01:00" itemprop="datePublished">19 de enero de 2020</time> · Machine learning</p>
+        <p class="post-meta"><time datetime="2020-01-19T00:00:00+08:00" itemprop="datePublished">19 de enero de 2020</time> · Machine learning</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-todo-lo-que-sabemos-trazar-es-una-raya">Repasito: todo lo que sabemos trazar es una raya</h2>
@@ -279,14 +278,11 @@ Su frontera de decisión es donde el marcador vale cero:</p>
 
 \[w_0 + w_1 x_1 + w_2 x_2 + w_3 x_1^2 + w_4 x_1 x_2 + w_5 x_2^2 = 0\]
 
-<p>que es la ecuación general de una <strong>cónica</strong>: una elipse, una parábola, una hipérbola o un par de rectas, según los pesos.
-¡Ahí está la curva que prometimos en el <a href="/machine-learning/2017/05/07/machine-learning-desde-cero-III.html">post III</a>!</p>
+<p>que es la ecuación general de una <strong>cónica</strong>: una elipse, una parábola, una hipérbola o un par de rectas, según los pesos.</p>
 
 <p>Nótese que el modelo ya no es lineal en $x$, pero sigue siendo lineal en $w$, y todo lo que hemos construido hasta ahora
 (el gradiente $X^T(\sigma(Xw) - T)$, el descenso de gradiente, la convexidad, la regularización) sólo dependía de esto
-último. Por tanto, no hay que cambiar nada del algoritmo: basta con darle otra matriz de diseño. Lo único que añadimos
-es el término $\lambda\lVert w\rVert^2$ del post V (con $\lambda = 0{,}01$ y sin penalizar el término independiente),
-por un motivo que explicamos después del código.</p>
+último. Por tanto, no hay que cambiar nada del algoritmo: basta con darle otra matriz de diseño. Añadiremos también el término $\lambda\lVert w\rVert^2$ que explicamos en el post anterior (con $\lambda = 0{,}01$ y sin penalizar el término independiente, por un motivo que explicamos después).</p>
 
 <figure class="highlight"><pre><code class="language-python" data-lang="python"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
 2
@@ -445,8 +441,7 @@ bQ.create('text', [-3.4, 28, 'en naranja, los 2 errores'], {fontSize:12, color:'
 
 <p><br />
 La frontera es una elipse, y los dos errores de entrenamiento son las dos piezas que caen prácticamente encima de ella
-(el modelo les asigna una probabilidad de rechazo de 0,540 y 0,437). Hemos trazado nuestra primera curva sin tocar el
-algoritmo: sólo hemos cambiado las columnas de la matriz de diseño.</p>
+(el modelo les asigna una probabilidad de rechazo de 0,540 y 0,437).</p>
 
 <h2 id="el-precio-la-explosión-combinatoria">El precio: la explosión combinatoria</h2>
 
@@ -538,9 +533,7 @@ encuentre el algoritmo que lo encuentre. Si, como en el post V, el término inde
 fuera de la suma, como haremos en el próximo post.)</p>
 
 <p>Esto significa que, aunque $\phi(x)$ tenga cien millones de componentes, el $w$ que vamos a encontrar queda descrito por
-sólo $n$ números, los $\beta_j$, uno por observación. (Lo he comprobado entrenando con 20 puntos un modelo con 28
-columnas polinómicas, las de grado 6 en dos variables: el $w$ resultante se escribe como combinación de esos 20 puntos
-con un residuo de $2 \cdot 10^{-14}$, ruido de coma flotante.)</p>
+sólo $n$ números, los $\beta_j$, uno por observación.</p>
 
 <p>Sustituyamos ahora (3) en el marcador de un punto nuevo (a partir de aquí lo llamaré $f(x)$ en vez de $z$, porque la
 letra $z$ nos hará falta enseguida para otra cosa):</p>
@@ -870,8 +863,8 @@ en la que la mayoría de los coeficientes $\beta_j$ valen cero.</p>
     </div>
 </footer>
 
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" integrity="sha512-jGsMH83oKe9asCpkOVkBnUrDDTp8wl+adkB2D+//JtlxO4SrLoJdhbOysIFQJloQFD+C4Fl1rMsQZF76JjV0eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

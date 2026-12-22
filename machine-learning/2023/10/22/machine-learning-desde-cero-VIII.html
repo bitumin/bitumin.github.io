@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2023-10-22T00:00:00+02:00">
+  <meta property="article:published_time" content="2023-10-22T00:00:00+08:00">
   <meta property="article:author" content="Mitxel Moriana">
   <meta property="article:section" content="Machine learning">
   
@@ -45,8 +45,8 @@
     "headline": "Machine learning desde cero (VIII): Redes neuronales y backpropagation",
     "description": "Redes neuronales desde cero: el XOR, la notación por capas y las cuatro ecuaciones de backpropagation derivadas paso a paso, con código en Python.",
     "inLanguage": "es",
-    "datePublished": "2023-10-22T00:00:00+02:00",
-    "dateModified": "2023-10-22T00:00:00+02:00",
+    "datePublished": "2023-10-22T00:00:00+08:00",
+    "dateModified": "2023-10-22T00:00:00+08:00",
     "mainEntityOfPage": "https://mitxelmoriana.com/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html",
     "url": "https://mitxelmoriana.com/machine-learning/2023/10/22/machine-learning-desde-cero-VIII.html",
     "image": "https://mitxelmoriana.com/headers/machine-learning-7.jpg",
@@ -77,9 +77,8 @@
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-merriweather/5.3.1/300.min.css" integrity="sha512-UiIw3Y2Ah0AlNFw/2ME7fMZs5RTPBPgaaV3ok6DmZZKGASIGhpfiYLaBj2zYLfPZIvpX70f6j8/UCui0Gew7eg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" integrity="sha512-rSWTr6dChYCbhpHaT1hg2tf4re2jUxBWTuZbujxKg96+T87KQJriMzBzW5aqcb8jmzBhhNSx4XYGA6/Y+ok1vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
@@ -127,7 +126,7 @@
             <br><span class="post-subtitle">Redes neuronales y backpropagation</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2023-10-22T00:00:00+02:00" itemprop="datePublished">22 de octubre de 2023</time> · Machine learning</p>
+        <p class="post-meta"><time datetime="2023-10-22T00:00:00+08:00" itemprop="datePublished">22 de octubre de 2023</time> · Machine learning</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-hasta-ahora-phi-lo-elegíamos-nosotros">Repasito: hasta ahora $\phi$ lo elegíamos nosotros</h2>
@@ -615,7 +614,7 @@ vector $\delta^{l+1}$, que es lo que hace la traspuesta. En forma vectorial:</p>
 <p>donde $\odot$ es el producto elemento a elemento (o <strong>producto de Hadamard</strong>), que aparece porque $g$ se aplica
 componente a componente.</p>
 
-<p>En palabras: la culpa de una unidad se obtiene repartiendo hacia atrás la culpa de las unidades a las que alimenta, con
+<p>En otras palabras: la culpa de una unidad se obtiene repartiendo hacia atrás la culpa de las unidades a las que alimenta, con
 los mismos pesos por los que fue la señal, y multiplicando por la pendiente de su activación. Hacia delante
 multiplicamos por $W^{l+1}$; hacia atrás, por su traspuesta. De ahí el nombre de propagación hacia atrás.</p>
 
@@ -736,7 +735,7 @@ $J_i = \tfrac12\lVert a^L - y\rVert^2$, sale \(\delta^L = (a^L - y)\odot\sigma'(
 que una salida saturada y equivocada aprenda muy despacio. (Con salida lineal y error cuadrático vuelve a salir
 “predicción menos objetivo”, $\hat y - y$.)</p>
 
-<p>En palabras:</p>
+<p>En otras palabras:</p>
 
 <ul>
   <li>(2): la culpa de la capa de salida es la probabilidad predicha menos la deseada. Si has dado un 0,9 a la clase
@@ -1215,8 +1214,8 @@ convexa y echaremos las cuentas de lo que cuesta todo esto.</p>
     </div>
 </footer>
 
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" integrity="sha512-jGsMH83oKe9asCpkOVkBnUrDDTp8wl+adkB2D+//JtlxO4SrLoJdhbOysIFQJloQFD+C4Fl1rMsQZF76JjV0eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

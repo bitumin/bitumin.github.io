@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
   
   <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2018-03-11T00:00:00+01:00">
+  <meta property="article:published_time" content="2018-03-11T00:00:00+08:00">
   <meta property="article:author" content="Mitxel Moriana">
   <meta property="article:section" content="Machine learning">
   
@@ -45,8 +45,8 @@
     "headline": "Machine learning desde cero (IV): Clasificación multiclase",
     "description": "Clasificación multiclase con softmax: entropía cruzada categórica, derivación del gradiente y fronteras entre tres clases, con código en Python.",
     "inLanguage": "es",
-    "datePublished": "2018-03-11T00:00:00+01:00",
-    "dateModified": "2018-03-11T00:00:00+01:00",
+    "datePublished": "2018-03-11T00:00:00+08:00",
+    "dateModified": "2018-03-11T00:00:00+08:00",
     "mainEntityOfPage": "https://mitxelmoriana.com/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html",
     "url": "https://mitxelmoriana.com/machine-learning/2018/03/11/machine-learning-desde-cero-IV.html",
     "image": "https://mitxelmoriana.com/headers/machine-learning-4.jpg",
@@ -77,9 +77,8 @@
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
   <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Merriweather:300|Lato:300,400,700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fontsource-merriweather/5.3.1/300.min.css" integrity="sha512-UiIw3Y2Ah0AlNFw/2ME7fMZs5RTPBPgaaV3ok6DmZZKGASIGhpfiYLaBj2zYLfPZIvpX70f6j8/UCui0Gew7eg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" integrity="sha512-rSWTr6dChYCbhpHaT1hg2tf4re2jUxBWTuZbujxKg96+T87KQJriMzBzW5aqcb8jmzBhhNSx4XYGA6/Y+ok1vQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/main.css">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
@@ -127,7 +126,7 @@
             <br><span class="post-subtitle">Clasificación multiclase</span>
             
         </h1>
-        <p class="post-meta"><time datetime="2018-03-11T00:00:00+01:00" itemprop="datePublished">11 de marzo de 2018</time> · Machine learning</p>
+        <p class="post-meta"><time datetime="2018-03-11T00:00:00+08:00" itemprop="datePublished">11 de marzo de 2018</time> · Machine learning</p>
     </header>
     <div class="post-content" itemprop="articleBody">
         <h2 id="repasito-sobre-la-clasificación-binaria">Repasito sobre la clasificación binaria</h2>
@@ -146,8 +145,7 @@ $p = P(y=1 \mid x)$ acotada entre $0$ y $1$.</li>
 \[J(w) = -\sum_{i=1}^{n} \left[\, y_i \log p_i + (1 - y_i) \log(1 - p_i) \,\right]\]
 
 <ul>
-  <li>Como esta función no tiene solución cerrada, la minimizábamos con descenso de gradiente, y el gradiente se podía
-expresar como:</li>
+  <li>Como esta función no tiene solución cerrada, la minimizábamos con descenso de gradiente, cuya expresión calculamos:</li>
 </ul>
 
 \[\frac{\partial J(w)}{\partial w} = \sum_{i=1}^{n} (p_i - y_i)\,x_i = X^T\left(\sigma(Xw) - T\right)\]
@@ -164,12 +162,11 @@ queremos clasificar su estado en <strong>tres</strong> categorías posibles en l
 
 <ul>
   <li><strong>Sano</strong> (corazón sano),</li>
-  <li><strong>Isquemia</strong> (cardiopatía isquémica: el corazón “envejecido” que alcanza frecuencias máximas bajas),</li>
+  <li><strong>Isquemia</strong> (cardiopatía isquémica: un corazón “envejecido” con frecuencias máximas bajas),</li>
   <li><strong>Taquiarritmia</strong> (frecuencias cardíacas anormalmente altas).</li>
 </ul>
 
-<p>Dejo por aquí nuestra tabla de ejemplo (12 pacientes de cada categoría). Son datos sintéticos, inventados para ilustrar
-y bastante limpios, no mediciones clínicas reales:</p>
+<p>Dejo por aquí nuestra tabla de ejemplo con datos sintéticos, inventados (no son mediciones clínicas reales):</p>
 
 <table class="table table-sm">
   <thead>
@@ -363,7 +360,7 @@ y bastante limpios, no mediciones clínicas reales:</p>
   </tbody>
 </table>
 
-<p>Si ploteamos la nube de puntos usando un color (y una forma) distintos para cada categoría, obtenemos algo así:</p>
+<p>Si ploteamos la nube de puntos usando un color (y una forma) distintos para cada categoría, edad en el eje horizontal y frecuencias en el vertical, obtenemos:</p>
 
 <div id="nube3" class="jxgbox" style="width:400px; height:400px;"></div>
 <script type="text/javascript">
@@ -376,41 +373,130 @@ bN.create('axis', [[0, 110], [100, 110]]);
 _.each(SANO, function(p){ bN.create('point', p, {face:'o', size:3, withLabel:false, strokeColor:'#0072B2', fillColor:'#ffffff'}); });
 _.each(ISQ,  function(p){ bN.create('point', p, {face:'[]', size:3, withLabel:false, strokeColor:'#D55E00', fillColor:'#D55E00'}); });
 _.each(TAQ,  function(p){ bN.create('point', p, {face:'^', size:3, withLabel:false, strokeColor:'#009E73', fillColor:'#009E73'}); });
-bN.create('text', [58, 200, 'edad (x) / FC (y)'], {fontSize:11, color:'#555'});
 </script>
 
 <p><br />
-A ojo se distinguen bastante bien las tres “manchas”: los sanos (círculos azules) a la izquierda, los isquémicos
+A ojo podemos distinguir bastante bien tres áreas distintas (ventajas de habernos inventado los datos): los sanos (círculos azules) a la izquierda, los isquémicos
 (cuadrados naranjas) abajo a la derecha, y las taquiarritmias (triángulos verdes) arriba. Nuestro objetivo, al igual que en
-la clasificación binaria, será encontrar las fronteras lineales que separan estas regiones. Con una sola recta ya no
-será suficiente: necesitaremos varias fronteras que troceen el plano en tres regiones.</p>
+la clasificación binaria, será encontrar las fronteras lineales que separan estas regiones. Por otro lado, es evidente que una sola recta no
+será suficiente para dividir el plano en tres: necesitaremos varias fronteras que lo troceen.</p>
 
-<h2 id="un-marcador-por-clase">Un marcador por clase</h2>
+<h2 id="primera-idea-un-clasificador-binario-por-clase">Primera idea: un clasificador binario por clase</h2>
 
-<p>En el post anterior teníamos un único marcador $z = w^T x$, proporcional a la distancia (con signo) del punto a la
-frontera. Con $K$ clases usaremos un marcador para cada una:</p>
+<p>Acabamos de aprender a hacer clasificación binaria, ¿y si reducimos el problema multiclase a varios problemas binarios?</p>
 
-\[z_k = w_k^T x \qquad k = 1, \dots, K\]
+<p>Esta idea no es descabellada, se utiliza en la práctica y funciona razonablemente bien. Para $K$ clases,
+entrenaremos $K$ clasificadores logísticos binarios independientes. Si definimos cada clasificador como
+“de esta clase” vs “no de esta clase”, la estrategia se conoce como <em>one-vs-all</em> (también llamada <em>one-vs-rest</em>):</p>
 
-<p>Ojo con la notación: aquí $w_k$ ya no es la componente $k$ de $w$, como en el post anterior, sino el vector de pesos
-entero de la clase $k$ (y $x$ sigue llevando el 1 como primera componente). Cuanto mayor sea $z_k$ respecto a los
-demás, más probable debería ser la clase $k$.</p>
+<ul>
+  <li>Clasificador 1: <strong>“¿sano?”</strong> vs “no sano” (isquémicos y taquiarrítmicos juntos).</li>
+  <li>Clasificador 2: <strong>“¿isquemia?”</strong> vs “no isquemia” (sanos y taquiarrítmicos juntos).</li>
+  <li>Clasificador 3: <strong>“¿taquiarritmia?”</strong> vs “no taquiarritmia” (sanos e isquémicos juntos).</li>
+</ul>
 
-<p>Nos falta convertir esos $K$ marcadores en $K$ probabilidades $p_k = P(y = k \mid x)$. Para que se puedan leer como
-las probabilidades de las $K$ clases, tienen que ser positivas y sumar 1.</p>
+<p>Cada uno nos da una probabilidad $p_k = \sigma(w_k^T x)$, y para clasificar un punto nuevo nos quedamos, sin más, con
+la clase cuyo clasificador parezca “más seguro”:</p>
 
-<p>Podríamos pasar cada marcador por su propia sigmoide, es decir, entrenar $K$ clasificadores binarios independientes
-del tipo “de esta clase” vs “no de esta clase” (estrategia conocida como <em>one-vs-all</em> o <em>one-vs-rest</em>). Se utiliza en
-la práctica, pero como cada clasificador se entrena por su cuenta, las $K$ probabilidades $\sigma(w_k^T x)$ no suman 1
-(salvo por casualidad) y nada garantiza que se puedan comparar entre sí. Es preferible un único modelo que reparta la
-probabilidad entre todas las clases a la vez.</p>
+\[\hat{y} = \operatorname*{arg\,max}_{k} \; \sigma(w_k^T x)\]
+
+<p>Aquí aparece por primera vez el operador <strong>arg max</strong> (del inglés <em>argument of the maximum</em>), que conviene no confundir
+con el <strong>máximo</strong> a secas. Mientras que $\max_k$ devuelve el <strong>valor</strong> más grande de una lista, \(\operatorname*{arg\,max}_{k}\)
+devuelve la <strong>posición</strong> (el índice $k$) en la que se alcanza ese valor máximo. Es decir, uno nos dice <em>cuánto</em> y el otro
+<em>cuál</em>. Por ejemplo, si para un paciente los tres clasificadores (sano, isquemia, taquiarritmia) arrojan las probabilidades
+$(0{,}2,\; 0{,}7,\; 0{,}1)$, entonces $\max = 0{,}7$ pero $\operatorname*{arg\,max} = 2$ (si contamos desde 1; en el código,
+donde contamos desde 0, sería 1), es decir, la segunda clase (isquemia) es la clase con la mayor probabilidad.</p>
+
+<p>Aunque este planteamiento no es malo, tiene algunas desventajas:</p>
+
+<p>La primera es geométrica. Si preguntamos a cada clasificador por separado (¿sí o no?), cada uno traza,
+independientemente, su propia recta, y las tres rectas, colocadas a la vez, dejan zonas del plano donde el veredicto
+no es claro:</p>
+
+<div id="ovaamb" class="jxgbox" style="width:400px; height:340px;"></div>
+<script type="text/javascript">
+var bO = JXG.JSXGraph.initBoard('ovaamb', {boundingbox:[-0.5,6,6.5,-1], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:true});
+// esquema (no son nuestros datos): tres rectas que forman un triangulo central.
+// Cada clasificador dice "si" en el lado de su recta que queda lejos del triangulo.
+var A1=[1,1.2], A2=[5,4.2];   // frontera "sano":  si por encima-izquierda
+var B1=[1.3,4.5], B2=[5.2,1]; // frontera "taqui": si por encima-derecha
+var C1=[0.4,2.0], C2=[6,2.0]; // frontera "isquemia": si por debajo
+// cunas donde DOS clasificadores dicen "si" (calculadas en python, recortadas a una caja mayor que la visible)
+var cuna = {fillColor:'#999999', fillOpacity:0.18, borders:{visible:false}, vertices:{visible:false}, withLines:false};
+bO.create('polygon', [[3.167,2.825],[9.5,7.575],[9.5,8],[-2.6,8]], cuna);   // sano + taqui
+bO.create('polygon', [[2.067,2],[-3,2],[-3,-1.8]], cuna);                  // sano + isquemia
+bO.create('polygon', [[4.086,2],[9.5,-2.859],[9.5,2]], cuna);              // taqui + isquemia
+// triangulo central donde NINGUNO dice "si": vertices = intersecciones exactas de las tres rectas
+bO.create('polygon', [[2.067,2],[4.086,2],[3.167,2.825]], {fillColor:'#555555', fillOpacity:0.45, borders:{visible:false}, vertices:{visible:false}, withLines:false});
+bO.create('line', [A1,A2], {strokeColor:'#0072B2', strokeWidth:2, dash:0});
+bO.create('line', [B1,B2], {strokeColor:'#009E73', strokeWidth:2});
+bO.create('line', [C1,C2], {strokeColor:'#D55E00', strokeWidth:2});
+bO.create('text', [0.0, 3.4, 'sólo sano dice sí'], {fontSize:11, color:'#0072B2'});
+bO.create('text', [4.3, 3.0, 'sólo taqui dice sí'], {fontSize:11, color:'#009E73'});
+bO.create('text', [2.0, 0.6, 'sólo isquemia dice sí'], {fontSize:11, color:'#D55E00'});
+bO.create('text', [2.8, 2.3, 'ningún sí'], {fontSize:11, color:'#000'});
+bO.create('text', [2.6, 4.9, 'dos dicen sí'], {fontSize:11, color:'#333'});
+</script>
+
+<p><br /></p>
+
+<p>Si entrenamos los tres clasificadores <em>one-vs-all</em> sobre nuestra tabla (con la
+<code class="language-plaintext highlighter-rouge">LogisticRegression</code> del post anterior tal cual, una vez por clase), en torno al 5% del recuadro que ploteamos al principio será una región sin ningún sí, y en torno al 26% serán regiones con dos sí.</p>
+
+<p>El <code class="language-plaintext highlighter-rouge">argmax</code> disimula este problema —siempre nos dará alguna predicción—, pero lo hace sin mucha base: las tres
+probabilidades que compara no pueden ponerse en común, ya que cada clasificador se ha entrenado <strong>por su cuenta</strong>, con su
+propio equilibrio de positivos/negativos. Es decir, nada garantiza que un $\sigma(w_1^T x) = 0{,}7$ del clasificador
+“sano” signifique “lo mismo” (tenga la misma confianza real) que un $\sigma(w_2^T x) = 0{,}7$ del clasificador “isquemia”.</p>
+
+<p>De hecho, hay un síntoma estadístico que delata esta situación: para cada predicción las tres probabilidades
+<strong>no sumarán 1</strong> (salvo por casualidad).</p>
+
+\[\sigma(w_1^T x) + \sigma(w_2^T x) + \sigma(w_3^T x) \;\neq\; 1\]
+
+<p>Si de verdad representaran la probabilidad de que el paciente sea de cada clase, entonces deberían sumar 1.
+Que no sumen 1 es la prueba de que no tenemos una auténtica distribución de probabilidad, sino tres números
+sueltos que hemos calculado por separado.</p>
+
+<p>¿Y si en lugar de “cada clase contra el resto”, entrenamos un
+clasificador binario para <strong>cada par</strong> de clases (sano-vs-isquemia, sano-vs-taquiarritmia, isquemia-vs-taquiarritmia) y
+luego clasificamos por <strong>votación</strong>: cada clasificador vota por una de sus dos clases y gana la más votada?</p>
+
+<p>Esta otra estrategia recibe el nombre de <em>one-vs-one</em>.</p>
+
+<p>Tampoco es mala idea, pero también tiene desventajas. Por ejemplo, para $K$ clases necesitaremos</p>
+
+\[\binom{K}{2} = \frac{K(K-1)}{2}\]
+
+<p>clasificadores. Con 3 clases son 3, muy manejable; pero con 10 clases son 45, y con 100 clases son 4950. El número de
+modelos crece de forma <strong>cuadrática</strong> con el número de clases. Además, la votación puede acabar en <strong>empate</strong> (cada clase
+con un voto), y de nuevo nos quedamos sin una probabilidad bien definida en conjunto.</p>
+
+<h2 id="segunda-idea-normalizar-para-que-sumen-1">Segunda idea: normalizar para que sumen 1</h2>
+
+<p>¿Cómo podríamos resolver las desventajas vistas? Idealmente, queremos encontrar un modelo de clasificador o clasificadores
+que se comporte computacionalmente bien, que sea estadísticamente sólido y cuyas probabilidades resultantes <strong>sumen 1</strong>.
+¿Y si calculamos un marcador $z_k = w_k^T x$ para cada clase y luego <strong>dividimos cada uno por la suma de todos</strong>, forzando así que
+el total sea 1?</p>
+
+\[p_k \stackrel{?}{=} \frac{z_k}{\sum_{j=1}^{K} z_j}\]
+
+<p>Es una idea interesante, pero no funciona. El marcador $z_k = w_k^T x$ es una distancia con signo: puede
+ser <strong>negativa</strong>. Y una “probabilidad” negativa no significa nada. Peor aún: si los marcadores se reparten entre positivos
+y negativos, la suma del denominador puede dar casi <strong>cero</strong> (o incluso negativa), y la expresión explota o cambia de signo
+de forma absurda. Por ejemplo, con marcadores $z = (3, -1, -2)$ la suma es $0$ y estaríamos dividiendo por cero; con
+$z = (2, -5, 1)$ obtendríamos $p_2 = -5 / (-2) = 2{,}5$, una “probabilidad” del 250 %.</p>
+
+<p>La lección es doble. Necesitamos, antes de normalizar, <strong>transformar los marcadores en números positivos</strong> (para que
+tengan sentido como probabilidades y para que el denominador nunca se anule). Y esa transformación, idealmente, debería
+ser <strong>monótona creciente</strong> (a mayor marcador, mayor probabilidad) y suave (derivable, fácilmente optimizable).
+¿Conocemos alguna función que convierta números reales en números reales positivos, de forma monótona creciente y suave?</p>
 
 <h2 id="la-función-softmax">La función softmax</h2>
 
 <p>Los marcadores son números reales cualesquiera (pueden ser negativos), así que antes de repartir la probabilidad hay
 que convertirlos en números positivos, y conviene hacerlo con una función creciente (a mayor marcador, mayor
 probabilidad) y derivable. La exponencial $e^{z}$ cumple las tres condiciones. Si exponenciamos cada marcador y luego
-dividimos por la suma de todos, obtenemos una distribución de probabilidad como mandan los dioses:</p>
+dividimos por la suma de todos, obtenemos una distribución de probabilidad como los dioses de las matemáticas mandan:</p>
 
 \[p_k = \frac{e^{z_k}}{\displaystyle\sum_{j=1}^{K} e^{z_j}} \qquad \text{con } z_k = w_k^T x \tag{1}\]
 
@@ -419,22 +505,15 @@ probabilidades que cumplen, por construcción, las dos propiedades que buscábam
 
 \[p_k &gt; 0 \quad \forall k \qquad \text{y} \qquad \sum_{k=1}^{K} p_k = \frac{\sum_k e^{z_k}}{\sum_j e^{z_j}} = 1\]
 
-<p>Para clasificar un punto nuevo nos quedaremos con la clase de mayor probabilidad:</p>
-
-\[\hat{y} = \operatorname*{arg\,max}_{k} \; p_k\]
-
-<p>El operador <strong>arg max</strong> (del inglés <em>argument of the maximum</em>) no devuelve el valor más grande de una lista, como
-hace $\max_k$, sino la posición (el índice $k$) en la que se alcanza. Por ejemplo, si para un paciente las
-probabilidades de (sano, isquemia, taquiarritmia) son $(0{,}2,\; 0{,}7,\; 0{,}1)$, entonces $\max = 0{,}7$ y
-$\operatorname*{arg\,max} = 2$ (contando desde 1; en el código, donde contamos desde 0, sería 1), es decir, isquemia.</p>
-
 <p>El nombre <em>softmax</em> (“máximo suave”) viene de que se comporta como una versión suavizada del <code class="language-plaintext highlighter-rouge">argmax</code>: la clase con el
 marcador más grande se lleva la mayor parte de la probabilidad, pero sin llegar a asignar probabilidad 1 al ganador y 0
 al resto. Nótese que lo único que cuenta es la diferencia entre marcadores, ya que $p_k / p_j = e^{z_k - z_j}$: cada
 unidad de ventaja en el marcador multiplica el cociente de probabilidades por $e$. En la jerga, a los marcadores $z_k$
-se les llama <strong>logits</strong>.</p>
+se los llama <strong>logits</strong>.</p>
 
-<p>¿Por qué la exponencial y no otra función positiva y creciente? Volvamos un momento al caso binario: si en
+<p>¿Por qué la exponencial y no otra función positiva y creciente? Aunque no sea intuitivo a primera vista, en el fondo estamos elaborando un modelo que generaliza para todos los casos, incluido el binario.</p>
+
+<p>Para verlo, volvamos un momento al caso binario: si en
 $p = \sigma(w^T x)$ despejamos $w^T x$, obtenemos</p>
 
 \[\log\frac{p}{1-p} = w^T x\]
@@ -463,11 +542,11 @@ regresión logística con sus dos clases.</p>
 
 \[p_1 = \frac{1}{1 + e^{z_2 - z_1}} = \frac{1}{1 + e^{-(z_1 - z_2)}} = \sigma(z_1 - z_2)\]
 
-<p>¡Ahí está nuestra vieja amiga la sigmoide! Como $z_1 - z_2 = w_1^T x - w_2^T x = (w_1 - w_2)^T x$, la regresión
+<p>Y, efectivamente, aparece nuestra vieja amiga la sigmoide. Como $z_1 - z_2 = w_1^T x - w_2^T x = (w_1 - w_2)^T x$, la regresión
 logística binaria es un softmax de dos clases donde el único vector de pesos que importa es la diferencia $w_1 - w_2$.</p>
 
-<p>Esto explica, de paso, un detalle: softmax está <strong>sobre-parametrizado</strong>. Si a todos los vectores de pesos $w_k$ les
-sumamos un mismo vector $c$, los marcadores cambian todos en la misma cantidad $c^T x$, y como $e^{c^T x}$ aparece
+<p>Nótese un detalle: softmax está <strong>sobre-parametrizado</strong>. Si a todos los vectores de pesos $w_k$ les
+sumamos un mismo vector $c$, los marcadores cambian todos en la misma cantidad $c^T x$ y, como $e^{c^T x}$ aparece
 tanto arriba como en cada término de abajo, se cancela y las probabilidades no varían. Con $K=2$ eso significa que
 sólo hace falta un vector ($w_1 - w_2$), y por eso en el post anterior nos bastaba con uno solo. Esta redundancia no
 molesta al descenso de gradiente.</p>
@@ -505,7 +584,7 @@ que ya vimos.)</p>
 
 <p>donde ahora $W$ es la matriz que apila los $K$ vectores de pesos (una fila por clase). Como antes, tomamos logaritmos
 (convierte productorios en sumatorios y baja los exponentes) y cambiamos el signo para tener una función a minimizar.
-Obtenemos la <strong>entropía cruzada categórica</strong> (<em>categorical cross-entropy</em>):</p>
+Obtenemos la <strong>entropía cruzada categórica</strong> o <em>categorical cross-entropy</em>:</p>
 
 \[J(W) = -\sum_{i=1}^{n} \sum_{k=1}^{K} y_{ik} \, \log p_{ik} \tag{2}\]
 
@@ -588,7 +667,7 @@ con los $y_{ik}$), el gradiente completo es:</p>
 
 \[\frac{\partial J(W)}{\partial W} = (P - Y)^T X \tag{6}\]
 
-<p>Tiene la misma estructura que el gradiente de la regresión logística binaria, $X^T(\sigma(Xw) - T)$ (“predicción menos
+<p>Nótese que tiene la misma estructura que el gradiente de la regresión logística binaria, $X^T(\sigma(Xw) - T)$ (“predicción menos
 objetivo”, multiplicada por los datos), sólo que ahora $P$, $Y$ y $W$ son matrices. Que aquí el producto aparezca “al
 revés”, $(P-Y)^T X$ en lugar de $X^T(P-Y)$, es sólo porque $W$ guarda las clases en filas: así el gradiente sale con la
 misma forma que $W$, $K$ filas por $d+1$ columnas, que es lo que necesitamos para restárselo. La regla de actualización
@@ -599,16 +678,15 @@ del descenso de gradiente queda, entonces:</p>
 <h2 id="estabilidad-numérica">Estabilidad numérica</h2>
 
 <p>Antes de programar hay que tener en cuenta que la definición (1) de softmax nos pide calcular $e^{z_k}$, y la
-exponencial se dispara: $e^{1000}$ es tan grande que el ordenador lo representa como <code class="language-plaintext highlighter-rouge">inf</code> (desbordamiento u
+exponencial puede dispararse fácilmente: $e^{1000}$ es tan grande que el ordenador lo representa como <code class="language-plaintext highlighter-rouge">inf</code> (desbordamiento u
 <em>overflow</em>). Al dividir <code class="language-plaintext highlighter-rouge">inf</code> entre <code class="language-plaintext highlighter-rouge">inf</code> obtenemos <code class="language-plaintext highlighter-rouge">nan</code>, que en la siguiente actualización contamina todos los pesos.</p>
 
-<p>Por suerte, a todos los marcadores de un paciente les podemos restar la misma constante sin que cambie el resultado
-(es la misma redundancia que vimos antes). Les restaremos su propio máximo $M = \max_k z_k$ (uso $M$ mayúscula para no
-confundirla con el índice de clase $m$ de antes):</p>
+<p>Para evitar esto, a todos los marcadores de un paciente les vamos a restar su propio máximo $M = \max_k z_k$ (uso $M$ mayúscula para no
+confundirla con el índice de clase $m$ de antes), que al ser la misma constante para todos no alterará el resultado:</p>
 
 \[p_k = \frac{e^{z_k}}{\sum_j e^{z_j}} = \frac{e^{z_k - M}}{\sum_j e^{z_j - M}}\]
 
-<p>La igualdad es exacta (multiplicamos arriba y abajo por $e^{-M}$). Ahora el mayor de los exponentes es $0$, con lo que
+<p>La igualdad es exacta (multiplicamos arriba y abajo por $e^{-M}$), pero ahora el mayor de los exponentes es $0$, con lo que
 $e^0 = 1$ es lo más grande que puede aparecer y no hay desbordamiento posible. Y si algún $e^{z_k-M}$ se hace diminuto
 y se redondea a cero, tampoco pasa nada, porque el denominador tendrá al menos el término $e^0=1$ y nunca se anulará.
 Este truco, aplicado al $\log\sum e^{z_j}$, se conoce como <em>log-sum-exp</em>.</p>
@@ -799,8 +877,7 @@ avisamos en el post anterior). En nuestra tabla los isquémicos se pueden separa
 error, y en ese caso la <em>loss</em> siempre puede bajar un poco más haciendo los pesos más grandes, de modo que el descenso
 de gradiente no converge: lo paramos nosotros. Si pasamos de 20000 a 3 millones de iteraciones, la <em>loss</em> apenas baja
 (de 5,2609 a 5,2514) y las predicciones y fronteras casi no se mueven, pero el término independiente de isquemia pasa
-de 47,6 a 97,2. Es decir, los pesos impresos dependen del número de iteraciones. Lo que hace que el mínimo exista es la
-regularización, que veremos en el post V (y en el post VII volveremos sobre lo que ocurre con datos separables).</p>
+de 47,6 a 97,2. Es decir, los pesos impresos dependen del número de iteraciones. Trataremos de este asunto con mayor profundidad cuando hablemos de regularización más adelante.</p>
 
 <h2 id="las-fronteras-de-decisión">Las fronteras de decisión</h2>
 
@@ -936,8 +1013,8 @@ volveremos a encontrarnos con softmax y con el descenso de gradiente.</p>
     </div>
 </footer>
 
-<script defer src="//ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-<script defer src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js" integrity="sha512-jGsMH83oKe9asCpkOVkBnUrDDTp8wl+adkB2D+//JtlxO4SrLoJdhbOysIFQJloQFD+C4Fl1rMsQZF76JjV0eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 
     </body>
 </html>

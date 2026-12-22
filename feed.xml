@@ -6,8 +6,8 @@
 </description>
     <link>https://mitxelmoriana.com/</link>
     <atom:link href="https://mitxelmoriana.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 10 Dec 2026 17:12:13 +0100</pubDate>
-    <lastBuildDate>Thu, 10 Dec 2026 17:12:13 +0100</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 20:28:39 +0800</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 20:28:39 +0800</lastBuildDate>
     <generator>Jekyll v4.3.4</generator>
     <language>es</language>
     
@@ -493,7 +493,7 @@ ahorrársela cuando la respuesta es “no está”; así lo usan RocksDB y Cassa
 del $0{,}81\ \%$), a partir del número de ceros con que empiezan sus hashes.&lt;/li&gt;
 &lt;/ul&gt;
 </description>
-        <pubDate>Sun, 29 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Sun, 29 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/29/data-structures-XII.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/29/data-structures-XII.html</guid>
         
@@ -1362,7 +1362,7 @@ no conseguía relacionar palabras lejanas; en el III sustituimos el transporte p
 atención; y hoy le hemos añadido el orden, varias cabezas y lo necesario para apilarla. Todas las piezas han salido de
 lo que ya teníamos de la serie anterior: productos punto, softmax, una red de una capa oculta y backpropagation.&lt;/p&gt;
 </description>
-        <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Fri, 27 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/11/27/camino-a-los-transformers-IV.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/27/camino-a-los-transformers-IV.html</guid>
         
@@ -1899,7 +1899,7 @@ variante que usan las tablas de rutas de Linux, los enrutadores HTTP y Redis.&lt
 a “¿está esta clave?” con unos pocos bits por clave a cambio de equivocarse de vez en cuando, y una mención a
 HyperLogLog.&lt;/p&gt;
 </description>
-        <pubDate>Tue, 24 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Tue, 24 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/24/data-structures-XI.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/24/data-structures-XI.html</guid>
         
@@ -2779,7 +2779,7 @@ cuenta referencias, sólo lo recorre para encontrar ciclos.&lt;/li&gt;
 clave no está en los nodos sino en el camino que lleva hasta ellos, y que son la estructura que hay detrás del
 autocompletado.&lt;/p&gt;
 </description>
-        <pubDate>Sun, 22 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Sun, 22 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/22/data-structures-X.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/22/data-structures-X.html</guid>
         
@@ -3339,7 +3339,7 @@ peso entre todas las posiciones y cuesta $T^2$ marcadores.&lt;/li&gt;
 posición está cada palabra (&lt;em&gt;positional encoding&lt;/em&gt;), varias consultas a la vez (&lt;em&gt;multi-head attention&lt;/em&gt;) y lo que hace
 falta para apilar muchas capas y que se dejen entrenar (conexiones residuales y &lt;em&gt;layer norm&lt;/em&gt;).&lt;/p&gt;
 </description>
-        <pubDate>Sat, 21 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Sat, 21 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/11/21/camino-a-los-transformers-III.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/21/camino-a-los-transformers-III.html</guid>
         
@@ -4038,7 +4038,7 @@ temporizadores.&lt;/li&gt;
 &lt;p&gt;En el próximo post, &lt;em&gt;Data structures X&lt;/em&gt;, veremos los grafos: cómo se representan, cómo se recorren en anchura y en
 profundidad, y cómo la cola de prioridad de hoy sirve para encontrar el camino más corto entre dos nodos.&lt;/p&gt;
 </description>
-        <pubDate>Tue, 17 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Tue, 17 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/17/data-structures-IX.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/17/data-structures-IX.html</guid>
         
@@ -4834,7 +4834,7 @@ niveles.&lt;/li&gt;
 pero que devuelven siempre el elemento mínimo (o el máximo) en $O(\log n)$, y que además se guardan en un &lt;em&gt;array&lt;/em&gt;,
 sin nodos ni referencias.&lt;/p&gt;
 </description>
-        <pubDate>Sat, 14 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Sat, 14 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/14/data-structures-VIII.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/14/data-structures-VIII.html</guid>
         
@@ -5894,7 +5894,7 @@ pasos como posiciones las separan, y el cálculo es secuencial.&lt;/li&gt;
 demás: cómo se decide a cuáles mirar con productos punto y un softmax (las &lt;em&gt;queries&lt;/em&gt;, &lt;em&gt;keys&lt;/em&gt; y &lt;em&gt;values&lt;/em&gt;) y qué es la
 &lt;em&gt;self-attention&lt;/em&gt;.&lt;/p&gt;
 </description>
-        <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Fri, 13 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/11/13/camino-a-los-transformers-II.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/13/camino-a-los-transformers-II.html</guid>
         
@@ -6633,7 +6633,7 @@ inserción: con un millón de claves barajadas una búsqueda visita 25 nodos de 
 en cada borrado para garantizar una altura $O(\log n)$ sea cual sea el orden de las claves, y los árboles B que
 utilizan las bases de datos.&lt;/p&gt;
 </description>
-        <pubDate>Tue, 10 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Tue, 10 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/10/data-structures-VII.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/10/data-structures-VII.html</guid>
         
@@ -7217,7 +7217,7 @@ palabra. Las palabras que aparecen en los mismos contextos acaban con vectores p
 &lt;p&gt;En el próximo post veremos los modelos de secuencia: las redes recurrentes (RNN) y las LSTM, que leen la frase palabra a
 palabra guardando un resumen de lo leído, y los límites que acabaron motivando el mecanismo de atención.&lt;/p&gt;
 </description>
-        <pubDate>Sun, 08 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/11/08/camino-a-los-transformers-I.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/11/08/camino-a-los-transformers-I.html</guid>
         
@@ -7732,7 +7732,7 @@ ninguno de los dos.&lt;/li&gt;
 &lt;p&gt;En el próximo post, &lt;em&gt;Data structures VII&lt;/em&gt;, veremos los árboles y los árboles binarios de búsqueda, la estructura
 que mantiene las claves ordenadas sin desplazar nada al insertar.&lt;/p&gt;
 </description>
-        <pubDate>Wed, 04 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Wed, 04 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/04/data-structures-VI.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/04/data-structures-VI.html</guid>
         
@@ -8331,7 +8331,7 @@ son tablas hash.&lt;/li&gt;
 &lt;p&gt;En el próximo post, &lt;em&gt;Data structures VI&lt;/em&gt;, veremos los conjuntos y los mapas: dos tipos abstractos, como la pila y la
 cola, que se suelen implementar sobre una tabla hash, y qué cambia cuando necesitamos que sus claves estén ordenadas.&lt;/p&gt;
 </description>
-        <pubDate>Mon, 02 Nov 2026 00:00:00 +0100</pubDate>
+        <pubDate>Mon, 02 Nov 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/11/02/data-structures-V.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/11/02/data-structures-V.html</guid>
         
@@ -8899,7 +8899,7 @@ extremos son $O(1)$ (amortizado al insertar) sin renunciar a la memoria contigua
 &lt;p&gt;En el próximo post, &lt;em&gt;Data structures V&lt;/em&gt;, veremos las tablas hash, la estructura que permite buscar un valor por su
 clave en $O(1)$ y que está detrás de los &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;array&lt;/code&gt; de PHP y de los objetos y los &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Map&lt;/code&gt; de JS.&lt;/p&gt;
 </description>
-        <pubDate>Tue, 27 Oct 2026 00:00:00 +0100</pubDate>
+        <pubDate>Tue, 27 Oct 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/10/27/data-structures-IV.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/10/27/data-structures-IV.html</guid>
         
@@ -9688,7 +9688,7 @@ guardan referencias a los nodos.&lt;/li&gt;
 &lt;p&gt;En el próximo post, &lt;em&gt;Data structures IV&lt;/em&gt;, veremos las pilas y las colas, dos estructuras que se definen por las
 operaciones que permiten y que se pueden construir tanto sobre un &lt;em&gt;array&lt;/em&gt; como sobre una lista enlazada.&lt;/p&gt;
 </description>
-        <pubDate>Sun, 25 Oct 2026 00:00:00 +0200</pubDate>
+        <pubDate>Sun, 25 Oct 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/10/25/data-structures-III.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/10/25/data-structures-III.html</guid>
         
@@ -10172,7 +10172,7 @@ memoria.&lt;/li&gt;
 &lt;p&gt;En el próximo post, &lt;em&gt;Data structures III&lt;/em&gt;, veremos las listas enlazadas: una estructura que inserta y elimina en
 $O(1)$ allí donde el &lt;em&gt;array&lt;/em&gt; necesita $O(n)$, a cambio de renunciar a la memoria contigua.&lt;/p&gt;
 </description>
-        <pubDate>Wed, 21 Oct 2026 00:00:00 +0200</pubDate>
+        <pubDate>Wed, 21 Oct 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/data-structures/2026/10/21/data-structures-II.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/data-structures/2026/10/21/data-structures-II.html</guid>
         
@@ -10845,7 +10845,7 @@ mil no fue mejor que la mejor de diez.&lt;/li&gt;
 ($48\ \%$ de error) con cualquier número de unidades.&lt;/li&gt;
 &lt;/ul&gt;
 </description>
-        <pubDate>Sun, 04 Oct 2026 00:00:00 +0200</pubDate>
+        <pubDate>Sun, 04 Oct 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/10/04/capas-ocultas-aleatorias-fijas.html</guid>
         
@@ -11692,7 +11692,7 @@ dos mandos de la máquina. Pero lo que la red usa para clasificar está en direc
 varianza no significa mucha utilidad.&lt;/li&gt;
 &lt;/ul&gt;
 </description>
-        <pubDate>Sun, 09 Aug 2026 00:00:00 +0200</pubDate>
+        <pubDate>Sun, 09 Aug 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/08/09/aprendizaje-no-supervisado.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/08/09/aprendizaje-no-supervisado.html</guid>
         
@@ -12716,7 +12716,7 @@ variables, y el número de árboles se elige con validación.&lt;/li&gt;
 de la red del post IX. Con los mismos datos girados 45 grados, gana la red.&lt;/li&gt;
 &lt;/ul&gt;
 </description>
-        <pubDate>Sat, 27 Jun 2026 00:00:00 +0200</pubDate>
+        <pubDate>Sat, 27 Jun 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/06/27/arboles-de-decision-y-ensembles.html</guid>
         
@@ -13906,7 +13906,7 @@ mano, una red que aprende las suyas) y el cuidado con el que medimos el resultad
 entrenamiento de hoy para trabajar con texto: primero convirtiendo palabras en vectores, después con modelos de
 secuencia y el mecanismo de atención, hasta llegar al Transformer.&lt;/p&gt;
 </description>
-        <pubDate>Sun, 12 Apr 2026 00:00:00 +0200</pubDate>
+        <pubDate>Sun, 12 Apr 2026 00:00:00 +0800</pubDate>
         <link>https://mitxelmoriana.com/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html</link>
         <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2026/04/12/machine-learning-desde-cero-XI.html</guid>
         
@@ -13930,848 +13930,78 @@ secuencia y el mecanismo de atención, hasta llegar al Transformer.&lt;/p&gt;
       </item>
     
       <item>
-        <title>Machine learning desde cero (X)</title>
-        <description>&lt;h2 id=&quot;repasito-hasta-ahora-hemos-contado-errores&quot;&gt;Repasito: hasta ahora hemos contado errores&lt;/h2&gt;
+        <title>El número cero</title>
+        <description>&lt;p&gt;En aritmética, el cero representa, la neutralidad, la esterilidad o la nada, porque al ser sumado o restado, no modifica la cantidad original. En geometría, física o ingeniería, en cambio, el cero frecuentemente representa el punto o coordenada, sin extensión propia, a partir del cual se toman el resto de las medidas y, en este sentido, es un elemento de origen o referencia.&lt;/p&gt;
 
-&lt;p&gt;En el &lt;a href=&quot;/machine-learning/2025/02/02/machine-learning-desde-cero-IX.html&quot;&gt;post anterior&lt;/a&gt; dimos por buena una red neuronal porque
-fallaba 27 piezas de 400 en test, y desde el &lt;a href=&quot;/machine-learning/2017/05/07/machine-learning-desde-cero-III.html&quot;&gt;post III&lt;/a&gt; venimos comparando clasificadores del mismo modo: la logística
-con features polinómicas del &lt;a href=&quot;/machine-learning/2020/01/19/machine-learning-desde-cero-VI.html&quot;&gt;post VI&lt;/a&gt; fallaba 5 piezas de
-40, la SVM del &lt;a href=&quot;/machine-learning/2021/03/06/machine-learning-desde-cero-VII.html&quot;&gt;post VII&lt;/a&gt; fallaba 7, y decíamos que “con 40
-piezas, uno o dos errores es ruido”. Contar errores sobre datos que el modelo no ha visto es un buen punto de partida,
-pero deja varias preguntas sin contestar:&lt;/p&gt;
+&lt;p&gt;Si nos atenemos a esta última conceptualización, el cero podría ser análogo a ideas religiosas relacionadas con los estados previos a la creación, con el vacío primordial. A mí me recuerda inmediatamente a la idea helénica de Caos como vacío, el estado anterior al cosmos, a partir del cual se formaron todas las cosas.&lt;/p&gt;
 
-&lt;ul&gt;
-  &lt;li&gt;¿Cuánto ruido tiene exactamente un recuento hecho sobre 40 piezas, o sobre 400?&lt;/li&gt;
-  &lt;li&gt;Apartar datos para validar sale caro cuando hay pocos. En el
-&lt;a href=&quot;/machine-learning/2018/11/27/machine-learning-desde-cero-V.html&quot;&gt;post V&lt;/a&gt; dejamos apuntada la alternativa, la validación
-cruzada.&lt;/li&gt;
-  &lt;li&gt;En regresión medimos el error con el RMSE, que está en las unidades de $y$ y por sí solo no dice si es mucho o poco.
-El $R^2$ lleva pendiente desde el &lt;a href=&quot;/machine-learning/2016/12/01/machine-learning-desde-cero-II.html&quot;&gt;post II&lt;/a&gt;.&lt;/li&gt;
-  &lt;li&gt;Un recuento trata todos los errores por igual, y en una fábrica no cuesta lo mismo rechazar una pieza buena que dar
-por buena una defectuosa. Además, cuando una clase es mucho más frecuente que la otra, el porcentaje de aciertos
-engaña.&lt;/li&gt;
-&lt;/ul&gt;
+&lt;p&gt;Como ausencia de todo, incluso de la capacidad de concebir algo, se podría poner en relación con el concepto de lo inefable. En budismo y otras religiones asiáticas, podría relacionarse con experiencias iluminadoras que, según se dice, no pueden ser expresadas con palabras sin traicionar su verdadero significado.&lt;/p&gt;
 
-&lt;p&gt;En este post no hay modelos nuevos. Reutilizaremos los de posts anteriores, y los bloques de código dan por hecho lo
-siguiente: del post V, la clase &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PolynomialRegression&lt;/code&gt;, la función &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;rmse&lt;/code&gt; y los datos del laboratorio de polinomios
-(&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;X_TRAIN&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Y_TRAIN&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;X_VAL&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Y_VAL&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;X_TEST&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Y_TEST&lt;/code&gt;); del post II, la clase &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LinearRegression&lt;/code&gt; y los datos de
-las viviendas (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;X1&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;X2&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Y&lt;/code&gt;); y del post VI, la función &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;generar_piezas&lt;/code&gt; y la clase &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LogisticaPolinomica&lt;/code&gt; (sólo la
-función y la clase, sin las líneas que generan los datos de aquel post).&lt;/p&gt;
+&lt;p&gt;En matemáticas, el cero es el número entero que separa los números positivos de los negativos, pudiéndose entender como el límite o frontera que los separa. Y es interesante notar que, como estos dos conjuntos de números son simétricos, el cero es también una suerte de espejo que refleja cada número en su opuesto.&lt;/p&gt;
 
-&lt;h2 id=&quot;cuánto-nos-podemos-fiar-de-5-errores-de-40&quot;&gt;¿Cuánto nos podemos fiar de 5 errores de 40?&lt;/h2&gt;
+&lt;p&gt;Todo espejo, además, guarda una lección. Si nos situamos frente a él, nos presenta en primer plano a nosotros mismos —a menudo a nuestro principal adversario—, pero a nuestra espalda refleja también cuanto nos rodea: las circunstancias, las personas, la naturaleza misma. Así, el espejo no sólo nos muestra lo fundamental e inmediato, sino que es también una ventana al mundo ilimitado del conocimiento, la influencia y la acción, que se extiende a nuestro alrededor, inadvertidamente, a nuestras espaldas.&lt;/p&gt;
 
-&lt;p&gt;Cada pieza de test es un experimento con dos resultados posibles: el modelo la falla con probabilidad $p$ o la acierta
-con probabilidad $1-p$, donde $p$ es la tasa de error verdadera del modelo, es decir, la que mediríamos con infinitas
-piezas nuevas. Una variable que vale 1 con probabilidad $p$ y 0 con probabilidad $1-p$ tiene media $p$ y varianza&lt;/p&gt;
+&lt;p&gt;En historia de las matemáticas, el estudio comparado del uso del cero es un tema interesante puesto que, por ejemplo, en los sistemas numéricos no posicionales&lt;sup id=&quot;fnref:1&quot;&gt;&lt;a href=&quot;#fn:1&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;, como el egipcio o el babilónico&lt;sup id=&quot;fnref:2&quot;&gt;&lt;a href=&quot;#fn:2&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;, el cero no era utilizado en absoluto, mientras que, en los sistemas posicionales&lt;sup id=&quot;fnref:3&quot;&gt;&lt;a href=&quot;#fn:3&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;, ocupaba un papel como mínimo tan importante como el resto de los números, tuviera o no símbolo propio, puesto que en algunos de estos sistemas se representaba sencillamente como un espacio en blanco.&lt;/p&gt;
 
-\[\mathbb{E}[e^2] - \mathbb{E}[e]^2 = p - p^2 = p(1-p)\]
+&lt;p&gt;Otro dato curioso es que, en el antiguo Egipto, se utilizaba el jeroglífico &lt;em&gt;nefer&lt;/em&gt; para indicar el nivel de referencia en el plano de una construcción o para indicar el balance neutral en un libro de contabilidad, aplicaciones que podríamos relacionar con nuestro actual cero. Sin embargo, este jeroglífico, lejos de significar ideas como la nada o el vacío, para los egipcios significaba perfección y belleza.&lt;/p&gt;
 
-&lt;p&gt;El número de errores en $n$ piezas independientes es la suma de $n$ de esas variables, y la varianza de una suma de
-variables independientes es la suma de las varianzas (lo usamos en el post anterior para la escala de la
-inicialización), así que vale $n\,p(1-p)$. La tasa de error que medimos, $\hat{p}$, es ese número dividido por $n$, y
-al dividir por $n$ la varianza se divide por $n^2$. Su desviación típica se llama &lt;strong&gt;error estándar&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;En este sentido, el cero, al modo egipcio, podría inspirarnos ideas de neutralidad absoluta y, en particular, la neutralidad sinónima de perfección. Esta concepción evoca la de la balanza, cuyo mecanismo imparcial representa la mesura perfecta, la Justicia ideal. Y, en el ámbito de la religión, a mí me recuerda a aquellos dioses y potencias que representan fenómenos naturales o potencias absolutas.&lt;/p&gt;
 
-\[\mathrm{EE} = \sqrt{\frac{\hat{p}\,(1-\hat{p})}{n}} \tag{1}\]
+&lt;p&gt;Así, por ejemplo, el Dios Padre cristiano, concebido como Amor incondicional, que, según Jesucristo, “hace salir el sol sobre buenos y malos, y hace llover sobre justos e injustos”&lt;sup id=&quot;fnref:4&quot;&gt;&lt;a href=&quot;#fn:4&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;. Y también el Buda, que —tal como es descrito en el &lt;em&gt;Sadharma pundarika sutra&lt;/em&gt;&lt;sup id=&quot;fnref:5&quot;&gt;&lt;a href=&quot;#fn:5&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;5&lt;/a&gt;&lt;/sup&gt; utilizando exactamente la misma parábola— se nos presenta como fuente de iluminación universal, compasión y servicio absolutos:&lt;/p&gt;
 
-&lt;p&gt;(Dentro de la raíz debería ir la $p$ verdadera; como no la conocemos, ponemos la medida.) Si $n$ no es muy pequeño, la
-tasa medida se reparte alrededor de la verdadera aproximadamente como una campana de Gauss, y unas 95 de cada 100 veces
-cae a menos de dos errores estándar de ella. Por eso se suele dar la medida acompañada del intervalo
-$\hat{p} \pm 2\,\mathrm{EE}$, que es un
-&lt;a href=&quot;https://en.wikipedia.org/wiki/Confidence_interval&quot;&gt;intervalo de confianza&lt;/a&gt; aproximado del 95 %.&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;”[…] Como al alcance de la mano, en todas partes, igual e inconmensurable, cae la lluvia y humedece la tierra. Pastos y hierbas, árboles grandes y pequeños, todo tipo de cultivos y plantas [crecen] en los ríos, en los valles escarpados […]. Y, aunque todos reciben la misma humedad, [cada uno alcanza] un tamaño mayor o menor de acuerdo [a sus diferencias]. El Buda es exactamente así. Él aparece en el mundo como una gran nube que todo lo cubre […]. Él ilumina y explica la esencia de las enseñanzas, para el bien de todos los seres”.&lt;/p&gt;
+&lt;/blockquote&gt;
 
-&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;gutter gl&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;numpy&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;as&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;
+&lt;p&gt;Es interesante apuntar que tanto en el cristianismo como en el budismo Mahayana, aunque se nos presentan de esta manera el Amor y la Compasión como fenómenos naturales absolutos, desapasionados y distantes, en ambas religiones se subraya la importancia de aproximarnos nosotros mismos a ese modo de obrar&lt;sup id=&quot;fnref:6&quot;&gt;&lt;a href=&quot;#fn:6&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;6&lt;/a&gt;&lt;/sup&gt;.&lt;/p&gt;
 
+&lt;p&gt;En termodinámica, el cero absoluto (0 K) es la temperatura teórica más baja posible. Aunque en el espacio la temperatura promedio es de 2,7 Kelvin, en laboratorios se pueden alcanzar temperaturas de hasta 38 billonésimas partes de 1 K. Este tipo de bajas temperaturas tienen mucho interés para la física, puesto que cerca de ellas se observan estados peculiares de la materia, como la superconductividad&lt;sup id=&quot;fnref:7&quot;&gt;&lt;a href=&quot;#fn:7&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;7&lt;/a&gt;&lt;/sup&gt; o la superfluidez&lt;sup id=&quot;fnref:8&quot;&gt;&lt;a href=&quot;#fn:8&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;8&lt;/a&gt;&lt;/sup&gt;. Fenómenos completamente extraños a nuestra intuición, acostumbrada a temperaturas mucho más veraniegas. En este sentido, el cero representa tanto un horizonte extremo como un mundo ajeno a nuestra experiencia.&lt;/p&gt;
 
-&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;error_estandar&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;errores&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;p&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;errores&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sqrt&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;p&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mf&quot;&gt;1.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;p&gt;En psicología, el estudio del cero, como número o abstracción concreta que representa la ausencia de algo, también tiene gran interés. Así, hoy en día se realizan experimentos tanto con niños en edad preescolar como con animales, para tratar de esclarecer cómo y en qué momento se desarrolla la capacidad para entender el cero. Experimentos que ponen de manifiesto que este número tiene una carga cultural más sofisticada que el resto de los números enteros y que, en especial como símbolo que representa la nada, es relativamente más difícil de comprender.&lt;/p&gt;
 
+&lt;p&gt;En los dramas mitológicos védicos podríamos relacionar al dios Svarbhanu con el número cero. Este sabio &lt;em&gt;asura&lt;/em&gt; o demonio, dispuesto a robar el &lt;em&gt;amritha&lt;/em&gt; (o elixir de la inmortalidad) de los &lt;em&gt;devas&lt;/em&gt;, trató de colarse entre ellos. Al darse cuenta, Surya y Chandra (el Sol y la Luna) lo denunciaron y la diosa Mohini trató de decapitarlo inmediatamente, pero no antes de que Svarbhanu hubiese conseguido alimentarse del &lt;em&gt;amritha&lt;/em&gt;. Así, en vez de morir, su cabeza se convirtió en el dios Rahu y su cuerpo se convirtió en el dios-serpiente Ketu. Dioses-astro que persiguen eternamente a Surya y Chandra para alimentarse de ellos, como venganza.&lt;/p&gt;
 
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;medida                           errores/n      tasa    EE     intervalo (2 EE)&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nombre&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;errores&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;logistica polinomica (VI)&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;40&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                           &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;SVM con kernel RBF (VII)&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;7&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;40&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                           &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;red de los dos mandos (IX)&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;27&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;400&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                           &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;un 12,5 % con n = 400&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;50&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;400&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                           &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;un 12,5 % con n = 4000&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;500&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;4000&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                           &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;un 12,5 % con n = 40000&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5000&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;40000&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;ee&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;error_estandar&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;errores&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;%-30s %6d/%-6d %6.2f %% %5.2f   [%5.2f, %5.2f] %%&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;
-          &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;nombre&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;errores&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;100&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;p&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;100&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;ee&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;100&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;p&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;ee&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;100&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;p&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;ee&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-&lt;span class=&quot;c1&quot;&gt;# medida                           errores/n      tasa    EE     intervalo (2 EE)
-# logistica polinomica (VI)           5/40      12.50 %  5.23   [ 2.04, 22.96] %
-# SVM con kernel RBF (VII)            7/40      17.50 %  6.01   [ 5.48, 29.52] %
-# red de los dos mandos (IX)         27/400      6.75 %  1.25   [ 4.24,  9.26] %
-# un 12,5 % con n = 400              50/400     12.50 %  1.65   [ 9.19, 15.81] %
-# un 12,5 % con n = 4000            500/4000    12.50 %  0.52   [11.45, 13.55] %
-# un 12,5 % con n = 40000          5000/40000   12.50 %  0.17   [12.17, 12.83] %&lt;/span&gt;
-&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Estos dos nuevos astros, de gran importancia en la astrología india, en realidad no tienen entidad propia, y representan, en su lugar, los momentos del ciclo astronómico en que se producen los eclipses solares y lunares, respectivamente. Puesto que son dos astros-sombra, al igual que el cero, no representan algo, sino la ausencia de algo: en este caso, la ausencia de luz de los astros principales.&lt;/p&gt;
 
-&lt;p&gt;Los 5 errores de 40 de la logística polinómica son un $12{,}5\ \%$ con un error estándar de $5{,}2$ puntos: la tasa
-verdadera puede estar en cualquier sitio entre el $2\ \%$ y el $23\ \%$. Los 7 de 40 de la SVM dan un intervalo del
-$5{,}5\ \%$ al $29{,}5\ \%$, que se solapa casi por completo con el anterior. Es decir, con 40 piezas no podemos decir
-cuál de los dos modelos es mejor, y aquel “uno o dos errores es ruido” se quedaba corto: aquí un error estándar son
-algo más de dos piezas, y el intervalo abarca cuatro por cada lado. (Como los dos modelos se examinan con las mismas
-40 piezas, la comparación fina se hace mirando sólo las piezas en las que discrepan; con cifras como estas la
-conclusión no cambia.)&lt;/p&gt;
-
-&lt;p&gt;Nótese en las tres últimas filas cómo cae el error estándar al crecer $n$: $1{,}65$ puntos con 400 piezas, $0{,}52$
-con 4.000 y $0{,}17$ con 40.000. La $n$ está dentro de una raíz, así que para reducir el ruido a la mitad hay que
-cuadruplicar el test. Los 27 errores de 400 del post anterior son un $6{,}75\ \%$ con un intervalo del $4{,}2\ \%$ al
-$9{,}3\ \%$ (allí usamos esta misma fórmula, escrita en número de errores en lugar de en tasa, para estimar en $\pm 5$
-errores la incertidumbre de cada casilla de la tabla de validación).&lt;/p&gt;
-
-&lt;p&gt;Dos avisos. El primero es que (1) supone que las piezas de test son independientes, que se parecen a las que vendrán
-después y que el test no se ha usado para elegir nada. El segundo es que la aproximación falla cuando hay muy pocos
-errores: con 0 errores de 40, (1) da un error estándar de cero, y nadie se creería una tasa de error exactamente nula.
-En ese caso hay una cuenta sencilla: si la tasa verdadera fuera $p$, la probabilidad de no ver ningún error en $n$
-piezas sería $(1-p)^n \approx e^{-np}$, que baja del $5\ \%$ cuando $np &amp;gt; 3$ (porque $\ln 0{,}05 \approx -3$). Por
-tanto, cero errores de $n$ son compatibles con cualquier tasa por debajo de $3/n$: con 40 piezas, hasta un
-$7{,}5\ \%$.&lt;/p&gt;
-
-&lt;p&gt;La conclusión práctica es que para evaluar hacen falta muchas observaciones, y eso choca con lo que hicimos en el post
-V, donde apartábamos una parte de los datos sólo para validar.&lt;/p&gt;
-
-&lt;h2 id=&quot;validación-cruzada-de-k-trozos&quot;&gt;Validación cruzada de k trozos&lt;/h2&gt;
-
-&lt;p&gt;En el laboratorio de polinomios del post V teníamos 12 observaciones de entrenamiento y 15 de validación, además de
-las 40 de test. Cada modelo se entrenaba sólo con 12 y se validaba sólo con 15, y ya avisábamos de que con tan pocas
-las cifras de validación tenían mucho ruido.&lt;/p&gt;
-
-&lt;p&gt;La &lt;strong&gt;validación cruzada&lt;/strong&gt; (&lt;em&gt;cross-validation&lt;/em&gt;) aprovecha mejor esas 27 observaciones. Las barajamos, las repartimos en
-$k$ trozos (&lt;em&gt;folds&lt;/em&gt;) de tamaño parecido y entrenamos $k$ modelos: cada uno se entrena con $k-1$ trozos y predice el
-trozo que ha quedado fuera. Al terminar, cada una de las 27 observaciones tiene una predicción hecha por un modelo que
-no la ha visto, y con esas 27 predicciones calculamos el error como siempre. Así, todas las observaciones sirven para
-validar (una vez) y para entrenar ($k-1$ veces).&lt;/p&gt;
-
-&lt;div id=&quot;trozos&quot; class=&quot;jxgbox&quot; style=&quot;width:100%; min-height:250px;&quot;&gt;&lt;/div&gt;
-&lt;script type=&quot;text/javascript&quot;&gt;
-var bK = JXG.JSXGraph.initBoard(&apos;trozos&apos;, {boundingbox:[-2.2, 6.7, 10.3, -0.3], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
-_.each([0, 1, 2, 3, 4], function (i) {
-    var y = 4 - i;
-    bK.create(&apos;text&apos;, [-2.0, y + 0.45, &apos;modelo &apos; + (i + 1)], {fontSize:12, color:&apos;#555555&apos;, fixed:true});
-    _.each([0, 1, 2, 3, 4], function (j) {
-        var fuera = (i === j), x = 2 * j;
-        bK.create(&apos;polygon&apos;, [[x, y + 0.1], [x + 1.85, y + 0.1], [x + 1.85, y + 0.8], [x, y + 0.8]],
-                  {fillColor: fuera ? &apos;#D55E00&apos; : &apos;#0072B2&apos;, fillOpacity: fuera ? 0.75 : 0.25, fixed:true,
-                   borders:{strokeColor: fuera ? &apos;#D55E00&apos; : &apos;#0072B2&apos;, strokeWidth:1, fixed:true},
-                   vertices:{visible:false, fixed:true}});
-    });
-});
-bK.create(&apos;text&apos;, [0, 6.25, &apos;las observaciones, barajadas y repartidas en k = 5 trozos&apos;], {fontSize:12, color:&apos;#333333&apos;, fixed:true});
-bK.create(&apos;text&apos;, [0, 5.8, &apos;en azul, los trozos con los que se entrena cada modelo&apos;], {fontSize:12, color:&apos;#0072B2&apos;, fixed:true});
-bK.create(&apos;text&apos;, [0, 5.35, &apos;en naranja, el trozo que queda fuera y que ese modelo predice&apos;], {fontSize:12, color:&apos;#D55E00&apos;, fixed:true});
-&lt;/script&gt;
-
-&lt;p&gt;&lt;br /&gt;
-Vamos a usarla para elegir un hiperparámetro, el grado del polinomio. En el post V señalábamos el grado 3 mirando la
-columna de test, cosa que nos permitíamos por estar en un laboratorio. Ahora lo elegiremos sin tocar el test, con dos
-barajados distintos para $k = 5$ y con $k = 27$:&lt;/p&gt;
-
-&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;gutter gl&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;c1&quot;&gt;# (reutilizamos la clase PolynomialRegression, la funcion rmse y los datos del post V)
-&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;X_LAB&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;concatenate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;([&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_TRAIN&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_VAL&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;])&lt;/span&gt;     &lt;span class=&quot;c1&quot;&gt;# las 27 observaciones que no son de test
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;concatenate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;([&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Y_TRAIN&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_VAL&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;])&lt;/span&gt;
-
-
-&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;trozos&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;k&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;Baraja los indices 0..n-1 y los reparte en k trozos de tamano parecido.&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;array_split&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;random&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;default_rng&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;permutation&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;n&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;k&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-
-&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;predicciones_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;crear_modelo&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;k&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;Cada observacion recibe la prediccion de un modelo que no la ha visto.&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;empty&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fuera&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;trozos&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;k&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-        &lt;span class=&quot;n&quot;&gt;dentro&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;setdiff1d&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;arange&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fuera&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-        &lt;span class=&quot;n&quot;&gt;modelo&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;crear_modelo&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;().&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;train&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;dentro&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;dentro&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;])&lt;/span&gt;
-        &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fuera&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;modelo&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fuera&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;])&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;
-
-
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;grado   k=5 (particion A)   k=5 (particion B)   k=27&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;grado&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;range&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;12&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;crear&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;lambda&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PolynomialRegression&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;grado&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;%5d %15.4f %19.4f %11.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;
-          &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;grado&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt;
-             &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predicciones_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;crear&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-             &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predicciones_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;crear&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;seed&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-             &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predicciones_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;crear&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;27&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;final&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PolynomialRegression&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;train&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_LAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;grado 3 entrenado con las 27: RMSE test = %.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;final&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
-&lt;span class=&quot;c1&quot;&gt;# grado   k=5 (particion A)   k=5 (particion B)   k=27
-#     1          0.7036              0.6587      0.6398
-#     2          0.8041              0.6390      0.6334
-#     3          0.2911              0.3342      0.3080
-#     4          0.3237              0.3393      0.3241
-#     5          0.4367              0.3556      0.3473
-#     6          0.3603              0.3535      0.3546
-#     7          2.1727              0.5007      0.3780
-#     8          6.2966              0.4248      0.3982
-#     9         13.3294              1.5464      1.4647
-#    10         25.4262              5.3033      5.8572
-#    11          7.1532             12.5772     11.7254
-# grado 3 entrenado con las 27: RMSE test = 0.2527&lt;/span&gt;
-&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-
-&lt;p&gt;De esta tabla se pueden sacar varias cosas.&lt;/p&gt;
-
-&lt;p&gt;La primera es que el mínimo está en el grado 3 en las tres columnas, que es el grado de la ley verdadera, y lo hemos
-encontrado sin mirar el test. La curva en U del post V sigue ahí: los grados 1 y 2 se quedan cortos y los grados altos
-se disparan. Se disparan mucho más que en aquella tabla porque, cuando al trozo que queda fuera le toca un punto de
-un extremo, el polinomio tiene que predecir donde no tiene datos que lo sujeten.&lt;/p&gt;
-
-&lt;p&gt;La segunda es que las columnas A y B no coinciden, y lo único que cambia entre ellas es cómo hemos barajado: para el
-grado 3 dan $0{,}2911$ y $0{,}3342$. El número que sale de la validación cruzada también tiene ruido, así que no
-conviene fiarse de diferencias pequeñas. En la partición B, por ejemplo, los grados 3 y 4 quedan a cinco milésimas
-($0{,}3342$ y $0{,}3393$), y con eso no se puede decir que uno sea mejor que otro; en caso de empate, el más simple.
-Si se quiere reducir ese ruido, se repite la validación cruzada con varios barajados y se promedia.&lt;/p&gt;
-
-&lt;p&gt;La tercera es la elección de $k$. Con $k = n$ (aquí 27) cada modelo se entrena con todas las observaciones menos una,
-y no hay nada que barajar; se llama &lt;em&gt;leave-one-out&lt;/em&gt;, y a cambio hay que entrenar $n$ modelos. Con $k$ pequeño se
-entrena pocas veces, pero cada modelo ve menos datos que el modelo final (con $k = 2$, la mitad), y el error que
-medimos es pesimista. Los valores habituales son $k = 5$ y $k = 10$.&lt;/p&gt;
-
-&lt;p&gt;Elegido el grado, entrenamos el modelo definitivo con las 27 observaciones y, ahora sí, miramos el test: $0{,}2527$,
-algo mejor que el $0{,}2585$ que daba el mismo grado entrenado con 12.&lt;/p&gt;
-
-&lt;p&gt;Dos precauciones:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;Todo lo que se aprende de los datos tiene que ocurrir dentro del bucle. Nuestra clase calcula la media y la
-desviación típica de cada columna dentro de &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;train&lt;/code&gt;, así que cada uno de los $k$ modelos normaliza con sus propios
-datos de entrenamiento. Si normalizáramos las 27 observaciones antes de repartirlas, el trozo que queda fuera habría
-influido en el entrenamiento.&lt;/li&gt;
-  &lt;li&gt;El error de validación cruzada del ganador es optimista, por lo mismo que vimos en el post V: lo hemos elegido por
-ser el mínimo de once candidatos. Para medir el modelo final sigue haciendo falta un test que no haya intervenido en
-nada.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;En clasificación se hace igual, contando errores en lugar de sumar cuadrados. Si una clase es escasa, conviene
-repartir cada clase por separado para que todos los trozos tengan la misma proporción (validación cruzada
-&lt;strong&gt;estratificada&lt;/strong&gt;); de lo contrario, a algún trozo le pueden tocar muy pocas observaciones de la clase escasa.&lt;/p&gt;
-
-&lt;h2 id=&quot;en-regresión-el-r-junto-al-rmse&quot;&gt;En regresión: el R² junto al RMSE&lt;/h2&gt;
-
-&lt;p&gt;El RMSE del grado 3 es $0{,}2585$, en las unidades de $y$. Para saber si eso es mucho o poco hay que compararlo con
-algo, y el &lt;strong&gt;coeficiente de determinación&lt;/strong&gt; $R^2$ lo compara con el modelo más simple posible, el que predice siempre
-la media $\bar{y}$:&lt;/p&gt;
-
-\[R^2 = 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2} \tag{2}\]
-
-&lt;p&gt;El numerador es el sumatorio de distancias al cuadrado de nuestro modelo (la función de error del &lt;a href=&quot;/machine-learning/2016/11/14/machine-learning-desde-cero-I.html&quot;&gt;post I&lt;/a&gt;) y el
-denominador, el del modelo constante. Si nuestro modelo acierta siempre, $R^2 = 1$; si lo hace igual que la media,
-$R^2 = 0$; y si lo hace peor, sale negativo. Dividiendo numerador y denominador por $n$ queda&lt;/p&gt;
-
-\[R^2 = 1 - \frac{\mathrm{RMSE}^2}{\operatorname{Var}(y)}\]
-
-&lt;p&gt;y de ahí la lectura habitual: $R^2$ es la fracción de la varianza de $y$ que el modelo explica. El RMSE dice cuánto
-nos equivocamos y el $R^2$ lo pone en relación con lo que varía aquello que queremos predecir.&lt;/p&gt;
-
-&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;gutter gl&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;c1&quot;&gt;# (reutilizamos lo anterior y, del post II, la clase LinearRegression y los datos X1, X2, Y)
-&lt;/span&gt;
-&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;r2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;asarray&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;dtype&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;float&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;asarray&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;dtype&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;float&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;1.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;mean&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;modelo                    R2 train   R2 test   RMSE test&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nombre&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;grado&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;lam&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;grado 1&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;grado 3&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                           &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;grado 11&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;11&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;grado 11, lambda = 0.01&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;11&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.01&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;m&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;PolynomialRegression&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;grado&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;lam&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;train&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_TRAIN&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TRAIN&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;%-24s %9.4f %9.4f %11.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;nombre&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;r2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_TRAIN&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TRAIN&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                                        &lt;span class=&quot;nf&quot;&gt;r2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
-                                        &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;m&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;ley&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;2.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;8.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_TEST&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;30.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_TEST&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;22.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X_TEST&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;**&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;3&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;%-24s %9s %9.4f %11.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;la ley verdadera&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;sh&quot;&gt;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;r2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;ley&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;ley&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;desviacion tipica de Y_TEST = %.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y_TEST&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;std&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt;
-
-&lt;span class=&quot;c1&quot;&gt;# las viviendas del post II: 28 observaciones y ningun conjunto de test
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;lr&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;LinearRegression&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;lr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;train&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;array&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;([&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;lr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;b&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;a&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;b&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;zip&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)])&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;viviendas, entrenamiento:   R2 = %.4f   RMSE = %.0f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;r2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;pred_cv&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;empty&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;                   &lt;span class=&quot;c1&quot;&gt;# validacion cruzada con k = n
-&lt;/span&gt;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;range&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;lr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;train&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;delete&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;delete&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;delete&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;pred_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;lr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;],&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;X2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;i&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;])&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;viviendas, dejando una fuera: R2 = %.4f   RMSE = %.0f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;r2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;rmse&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred_cv&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;desviacion tipica del precio = %.0f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Y&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;std&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt;
-&lt;span class=&quot;c1&quot;&gt;# modelo                    R2 train   R2 test   RMSE test
-# grado 1                     0.4172    0.5712      0.5432
-# grado 3                     0.9321    0.9029      0.2585
-# grado 11                    1.0000   -1.9157      1.4164
-# grado 11, lambda = 0.01     0.9143    0.9137      0.2436
-# la ley verdadera                      0.9085      0.2509
-# desviacion tipica de Y_TEST = 0.8295
-# viviendas, entrenamiento:   R2 = 0.8685   RMSE = 50407
-# viviendas, dejando una fuera: R2 = 0.8263   RMSE = 57937
-# desviacion tipica del precio = 139017&lt;/span&gt;
-&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-
-&lt;p&gt;En el laboratorio, el grado 3 explica el $90{,}3\ \%$ de la varianza del test y la recta, el $57{,}1\ \%$. El grado
-11 tiene $R^2 = 1$ en entrenamiento y $-1{,}92$ en test: predice peor que la media (su RMSE de test es $1{,}4164$ y
-la desviación típica de &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Y_TEST&lt;/code&gt;, $0{,}8295$). Al $R^2$ de entrenamiento le pasa lo mismo que al error de
-entrenamiento: con mínimos cuadrados, añadir columnas nunca lo empeora, así que el que interesa es el medido sobre
-datos que el modelo no ha visto.&lt;/p&gt;
-
-&lt;p&gt;Nótese la fila de la ley verdadera: la propia $f(x)$ con la que fabricamos los datos se queda en $0{,}9085$. El ruido
-($\sigma = 0{,}25$) es varianza de $y$ que ningún modelo puede explicar, y pone un techo en torno a
-$1 - \sigma^2/\operatorname{Var}(y)$. Por tanto, un $R^2$ bajo puede ser culpa del modelo o de los datos. (Que el
-grado 11 regularizado saque $0{,}9137$, por encima de ese techo, es la suerte de muestreo que ya comentamos en el post
-V.)&lt;/p&gt;
-
-&lt;p&gt;En cuanto a las viviendas del post II, el plano que ajustamos explica el $86{,}9\ \%$ de la varianza del precio, con
-un RMSE de 50.407 €. Pero ese es un $R^2$ de entrenamiento, y con 28 viviendas no hay de dónde sacar un test. La
-validación cruzada con $k = n$ da la cifra que buscábamos allí cuando preguntábamos cómo de fiables serían las
-predicciones: $R^2 = 0{,}8263$ y un error típico de 57.937 € en viviendas que el modelo no ha visto, para unos precios
-cuya desviación típica es de 139.017 €.&lt;/p&gt;
-
-&lt;p&gt;Un último aviso: el $R^2$ depende de la varianza de $y$ en la muestra concreta. El mismo modelo, con el mismo RMSE,
-tendría un $R^2$ mayor sobre un conjunto de viviendas con precios más dispersos. Por eso conviene dar las dos cifras.&lt;/p&gt;
-
-&lt;h2 id=&quot;en-clasificación-la-matriz-de-confusión&quot;&gt;En clasificación: la matriz de confusión&lt;/h2&gt;
-
-&lt;p&gt;Volvamos a la fábrica de piezas del post VI. Allí generamos tantas piezas rechazadas como válidas, y en una fábrica de
-verdad la mayoría sale bien. Usaremos el mismo generador con 360 piezas válidas y 40 rechazadas, tanto para entrenar
-como para el test, y el mismo modelo: la regresión logística con features polinómicas de grado 2.&lt;/p&gt;
-
-&lt;p&gt;Cuando las dos clases no importan lo mismo, se llama &lt;strong&gt;positiva&lt;/strong&gt; a la que queremos detectar. Aquí es la pieza
-rechazada (la etiqueta 1). Cada predicción cae entonces en uno de cuatro casos:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Verdadero positivo&lt;/strong&gt; (TP): la pieza es defectuosa y el modelo la rechaza.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Falso positivo&lt;/strong&gt; (FP): la pieza es buena y el modelo la rechaza.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Falso negativo&lt;/strong&gt; (FN): la pieza es defectuosa y el modelo la acepta.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Verdadero negativo&lt;/strong&gt; (TN): la pieza es buena y el modelo la acepta.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;La tabla con los cuatro recuentos es la &lt;strong&gt;matriz de confusión&lt;/strong&gt;, y de ella salen las medidas habituales:&lt;/p&gt;
-
-\[\text{accuracy} = \frac{TP + TN}{n} \qquad \text{precision} = \frac{TP}{TP + FP} \qquad
-\text{recall} = \frac{TP}{TP + FN} \tag{3}\]
-
-&lt;p&gt;La &lt;em&gt;accuracy&lt;/em&gt; es la proporción de aciertos, uno menos la tasa de error que hemos usado hasta ahora. La &lt;em&gt;precision&lt;/em&gt;
-(precisión) responde a “de las piezas que el modelo rechaza, ¿cuántas eran defectuosas?”, y el &lt;em&gt;recall&lt;/em&gt;
-(exhaustividad o sensibilidad) a “de las piezas defectuosas, ¿cuántas rechaza el modelo?”. Las dos se suelen resumir
-en una sola cifra, el $F_1$, que es su &lt;a href=&quot;https://en.wikipedia.org/wiki/Harmonic_mean&quot;&gt;media armónica&lt;/a&gt;:&lt;/p&gt;
-
-\[F_1 = \frac{2\,\text{precision}\cdot\text{recall}}{\text{precision} + \text{recall}} = \frac{2\,TP}{2\,TP + FP + FN} \tag{4}\]
-
-&lt;p&gt;Se usa la media armónica porque la domina el menor de los dos valores: con &lt;em&gt;precision&lt;/em&gt; 1 y &lt;em&gt;recall&lt;/em&gt; 0, la media
-aritmética sería $0{,}5$ y el $F_1$ es 0.&lt;/p&gt;
-
-&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;gutter gl&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;c1&quot;&gt;# (reutilizamos generar_piezas y la clase LogisticaPolinomica del post VI)
-&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;X_FAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;generar_piezas&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;2026&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;360&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;40&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;     &lt;span class=&quot;c1&quot;&gt;# entrenamiento: 360 validas, 40 rechazadas
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T_FAB&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;astype&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;                  &lt;span class=&quot;c1&quot;&gt;# 1 = rechazada (la clase positiva)
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;generar_piezas&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;7&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;360&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;40&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;     &lt;span class=&quot;c1&quot;&gt;# test
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T_NUEVAS&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;y&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;astype&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-
-&lt;span class=&quot;n&quot;&gt;modelo&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;LogisticaPolinomica&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;modelo&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;train&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_FAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;T_FAB&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;P_NUEVAS&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;modelo&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;predict_proba&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;X_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;    &lt;span class=&quot;c1&quot;&gt;# P(rechazada) de cada pieza de test
-&lt;/span&gt;
-
-&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;matriz_confusion&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;t&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;())&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;
-
-
-&lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;metricas&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;accuracy&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;precision&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;else&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;float&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;nan&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;recall&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;f1&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;2&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;accuracy&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;precision&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;recall&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;f1&lt;/span&gt;
-
-
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;modelo                     TP   FP   FN   TN   accuracy  precision  recall     F1&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;nombre&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;aceptarlo todo&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;zeros&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;len&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;dtype&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)),&lt;/span&gt;
-                     &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;logistica, umbral 0,5&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;P_NUEVAS&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;=&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;astype&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;c&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;matriz_confusion&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pred&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-    &lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;%-24s %4d %4d %4d %4d %10.4f %10.4f %7.4f %6.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;nombre&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;c&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;metricas&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;c&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;c&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;recall = %d/%d, con error estandar %.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;error_estandar&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]))&lt;/span&gt;
-&lt;span class=&quot;c1&quot;&gt;# modelo                     TP   FP   FN   TN   accuracy  precision  recall     F1
-# aceptarlo todo              0    0   40  360     0.9000        nan  0.0000 0.0000
-# logistica, umbral 0,5      29    0   11  360     0.9725     1.0000  0.7250 0.8406
-# recall = 29/40, con error estandar 0.0706&lt;/span&gt;
-&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-
-&lt;p&gt;La primera fila es un “modelo” que no hace nada: acepta todas las piezas. Tiene una &lt;em&gt;accuracy&lt;/em&gt; del $90\ \%$, porque
-el $90\ \%$ de las piezas son buenas, y no detecta ni una defectuosa (su &lt;em&gt;precision&lt;/em&gt; sale &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;nan&lt;/code&gt; porque no rechaza
-ninguna pieza y la división es $0/0$). Con clases desbalanceadas, la &lt;em&gt;accuracy&lt;/em&gt; la domina la clase mayoritaria, y
-cualquier cifra hay que compararla con la de este modelo trivial.&lt;/p&gt;
-
-&lt;p&gt;La logística acierta el $97{,}25\ \%$, que suena muy bien. Su matriz de confusión es esta:&lt;/p&gt;
-
-&lt;table class=&quot;table table-sm&quot;&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th style=&quot;text-align: left&quot;&gt; &lt;/th&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;el modelo rechaza&lt;/th&gt;
-      &lt;th style=&quot;text-align: center&quot;&gt;el modelo acepta&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;pieza defectuosa (40)&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;TP = 29&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;FN = 11&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;pieza buena (360)&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;FP = 0&lt;/td&gt;
-      &lt;td style=&quot;text-align: center&quot;&gt;TN = 360&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;Todo lo que rechaza es defectuoso (&lt;em&gt;precision&lt;/em&gt; 1), pero deja pasar 11 de las 40 piezas defectuosas (&lt;em&gt;recall&lt;/em&gt;
-$0{,}725$). El $97{,}25\ \%$ escondía que más de una de cada cuatro piezas malas llega al cliente.&lt;/p&gt;
-
-&lt;p&gt;Nótese que en la &lt;em&gt;precision&lt;/em&gt;, el &lt;em&gt;recall&lt;/em&gt; y el $F_1$ no aparecen los verdaderos negativos: las 360 piezas buenas bien
-aceptadas, que son las que inflan la &lt;em&gt;accuracy&lt;/em&gt;, no cuentan. Y nótese también sobre cuántas piezas está medida cada
-cifra. El &lt;em&gt;recall&lt;/em&gt; se mide sólo sobre las 40 defectuosas, así que su error estándar es de 7 puntos aunque el test
-tenga 400 piezas. Y la &lt;em&gt;precision&lt;/em&gt; de 1 son 29 aciertos de 29: por la cuenta de $3/n$ de antes, es compatible con una
-&lt;em&gt;precision&lt;/em&gt; verdadera del $90\ \%$.&lt;/p&gt;
-
-&lt;h2 id=&quot;el-umbral-de-decisión&quot;&gt;El umbral de decisión&lt;/h2&gt;
-
-&lt;p&gt;Lo que calcula el modelo es una probabilidad, y somos nosotros quienes la convertimos en “rechazada” o “válida”
-cortándola en $0{,}5$. Nada obliga a cortar ahí. Supongamos que dar por buena una pieza defectuosa (un falso negativo) nos cuesta 10 veces
-más que rechazar una buena (un falso positivo), que sólo hay que volver a medir. Para una pieza a la que el modelo
-asigna una probabilidad $p$ de ser defectuosa, aceptarla cuesta de media $10\,p$ y rechazarla, $1\cdot(1-p)$. Conviene
-rechazarla cuando&lt;/p&gt;
-
-\[10\,p &amp;gt; 1 - p \quad\Longleftrightarrow\quad p &amp;gt; \tfrac{1}{11} \approx 0{,}091\]
-
-&lt;p&gt;y, en general, con costes \(c_{FN}\) y \(c_{FP}\), cuando \(p &amp;gt; c_{FP}/(c_{FP} + c_{FN})\). El umbral de $0{,}5$ es
-el que corresponde a que los dos errores cuesten lo mismo.&lt;/p&gt;
-
-&lt;p&gt;(La cuenta supone que las probabilidades del modelo son de fiar, es decir, que de las piezas a las que asigna un
-$0{,}2$ aproximadamente el $20\ \%$ son defectuosas; de un modelo así se dice que está &lt;strong&gt;calibrado&lt;/strong&gt;. Cuando no se
-sabe, el umbral se trata como un hiperparámetro más y se elige con validación.)&lt;/p&gt;
-
-&lt;p&gt;Veamos qué pasa al mover el umbral. La última columna es el coste, $10\,FN + FP$, y la penúltima la &lt;strong&gt;tasa de falsos
-positivos&lt;/strong&gt;, $\mathrm{TFP} = FP/(FP + TN)$, la fracción de piezas buenas que rechazamos, que usaremos enseguida. El
-mismo bloque calcula después la curva ROC, que explicamos a continuación.&lt;/p&gt;
-
-&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;gutter gl&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;c1&quot;&gt;# (seguimos con el modelo y las piezas del bloque anterior)
-&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;umbral    TP   FP   FN   TN   accuracy  precision  recall     F1     TFP   coste&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;umbral&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mf&quot;&gt;0.5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.2&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;1.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;11.0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.05&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.02&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mf&quot;&gt;0.01&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;matriz_confusion&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;T_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;P_NUEVAS&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;umbral&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;astype&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
-    &lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;%6.3f %5d %4d %4d %4d %10.4f %10.4f %7.4f %6.4f %7.4f %7d&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;
-          &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;umbral&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;metricas&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tn&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;10&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;fp&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
-
-&lt;span class=&quot;c1&quot;&gt;# la curva ROC: recorremos las piezas de mayor a menor P(rechazada)
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;orden&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;argsort&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;P_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;T_NUEVAS&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;orden&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;==&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;recall&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;cumsum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;          &lt;span class=&quot;c1&quot;&gt;# sube 1/P con cada positiva
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;tfp&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;np&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;cumsum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;         &lt;span class=&quot;c1&quot;&gt;# avanza 1/N con cada negativa
-&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;auc&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;recall&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;].&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;/&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;      &lt;span class=&quot;c1&quot;&gt;# area: un rectangulo por negativa
-&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;AUC = %.4f&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;auc&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;nf&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;pares (rechazada, valida) mal ordenados = %d de %d&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;
-      &lt;span class=&quot;o&quot;&gt;%&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;round&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;((&lt;/span&gt;&lt;span class=&quot;mf&quot;&gt;1.0&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;-&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;auc&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()),&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;*&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;~&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;positiva&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;sum&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()))&lt;/span&gt;
-&lt;span class=&quot;c1&quot;&gt;# umbral    TP   FP   FN   TN   accuracy  precision  recall     F1     TFP   coste
-#  0.500    29    0   11  360     0.9725     1.0000  0.7250 0.8406  0.0000     110
-#  0.300    33    1    7  359     0.9800     0.9706  0.8250 0.8919  0.0028      71
-#  0.200    34    4    6  356     0.9750     0.8947  0.8500 0.8718  0.0111      64
-#  0.091    36   19    4  341     0.9425     0.6545  0.9000 0.7579  0.0528      59
-#  0.050    37   37    3  323     0.9000     0.5000  0.9250 0.6491  0.1028      67
-#  0.020    38   58    2  302     0.8500     0.3958  0.9500 0.5588  0.1611      78
-#  0.010    40   68    0  292     0.8300     0.3704  1.0000 0.5405  0.1889      68
-# AUC = 0.9860
-# pares (rechazada, valida) mal ordenados = 202 de 14400&lt;/span&gt;
-&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-
-&lt;p&gt;Al bajar el umbral el modelo rechaza más piezas: el &lt;em&gt;recall&lt;/em&gt; sube y la &lt;em&gt;precision&lt;/em&gt; baja. Con el umbral de $1/11$
-detectamos 36 de las 40 defectuosas a cambio de rechazar 19 buenas, y el coste baja de 110 a 59, el menor de la tabla.
-La &lt;em&gt;accuracy&lt;/em&gt;, en cambio, ha empeorado, de $0{,}9725$ a $0{,}9425$. Y con el umbral en $0{,}05$ la &lt;em&gt;accuracy&lt;/em&gt; es del
-$90\ \%$, la misma que la del modelo que lo acepta todo, cuando este detecta 37 de las 40 piezas defectuosas y aquel
-ninguna.&lt;/p&gt;
-
-&lt;p&gt;Geométricamente, mover el umbral es mover la frontera. En el post VI la frontera era la curva donde el marcador vale
-cero, que es donde la probabilidad vale $0{,}5$; con un umbral $u$ pasa a ser la curva donde el marcador vale
-$\log\frac{u}{1-u}$, que es otra elipse, más pequeña cuanto menor sea $u$. En la figura de más abajo se puede mover.&lt;/p&gt;
-
-&lt;h2 id=&quot;la-curva-roc-y-el-auc&quot;&gt;La curva ROC y el AUC&lt;/h2&gt;
-
-&lt;p&gt;Cada umbral da una matriz de confusión distinta. La &lt;strong&gt;curva ROC&lt;/strong&gt; (&lt;em&gt;receiver operating characteristic&lt;/em&gt;) las dibuja
-todas a la vez: para cada umbral, un punto con la tasa de falsos positivos en el eje horizontal y el &lt;em&gt;recall&lt;/em&gt; en el
-vertical.&lt;/p&gt;
-
-&lt;p&gt;Se construye así. Ordenamos las piezas de test de mayor a menor probabilidad de rechazo y vamos bajando el umbral
-desde arriba, pieza a pieza. Con el umbral por encima de todas no rechazamos ninguna, y estamos en $(0, 0)$. Cada vez
-que el umbral rebasa una pieza defectuosa ganamos un verdadero positivo y la curva sube $1/P$ (siendo $P$ el número
-de positivas, aquí 40). Cada vez que rebasa una pieza buena ganamos un falso positivo y la curva avanza $1/N$ hacia la
-derecha (con $N = 360$ negativas). Al final las rechazamos todas y llegamos a $(1, 1)$.&lt;/p&gt;
-
-&lt;p&gt;Un modelo que ordenara perfectamente pondría primero todas las defectuosas: la curva subiría recta hasta $(0, 1)$ y
-después iría hacia la derecha. Uno que ordenara al azar iría mezclando subidas y avances y seguiría, más o menos, la
-diagonal.&lt;/p&gt;
-
-&lt;p&gt;Con el deslizador se mueve el umbral. A la izquierda, las 400 piezas de test y la frontera que corresponde a ese
-umbral (el modelo acepta lo que queda dentro); a la derecha, la curva ROC y el punto en el que estamos:&lt;/p&gt;
-
-&lt;div style=&quot;display:flex; flex-wrap:wrap; gap:4px;&quot;&gt;
-&lt;div id=&quot;umbral_piezas&quot; class=&quot;jxgbox&quot; style=&quot;flex:1 1 45%; min-width:280px; height:430px;&quot;&gt;&lt;/div&gt;
-&lt;div id=&quot;umbral_roc&quot; class=&quot;jxgbox&quot; style=&quot;flex:1 1 45%; min-width:280px; height:430px;&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;footnotes&quot; role=&quot;doc-endnotes&quot;&gt;
+  &lt;ol&gt;
+    &lt;li id=&quot;fn:1&quot;&gt;
+      &lt;p&gt;Aquellos que representaban la adición de millares, centenas, decenas, etc. mediante la repetición de símbolos, en lugar de mediante la posición de los símbolos. &lt;a href=&quot;#fnref:1&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:2&quot;&gt;
+      &lt;p&gt;El egipcio era decimal o en base 10; el babilónico, sexagesimal o en base 60. &lt;a href=&quot;#fnref:2&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:3&quot;&gt;
+      &lt;p&gt;Como el nuestro actual. &lt;a href=&quot;#fnref:3&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:4&quot;&gt;
+      &lt;p&gt;Cita aproximada de Mateo 5:44-46. &lt;a href=&quot;#fnref:4&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:5&quot;&gt;
+      &lt;p&gt;&lt;em&gt;Sutra del Loto del Verdadero Dharma&lt;/em&gt;. Capítulo 5, de las Hierbas Medicinales. &lt;a href=&quot;#fnref:5&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:6&quot;&gt;
+      &lt;p&gt;En el Nuevo Testamento de forma explícita (ver Mateo 5); en el &lt;em&gt;Sutra del Loto&lt;/em&gt; se sobreentiende, pues se invita a todos los seres a alcanzar el Despertar (en sánscrito &lt;em&gt;Buddhatva&lt;/em&gt;; en inglés &lt;em&gt;Buddhahood&lt;/em&gt;; en castellano se pierde en la traducción la idea de que el Despertar equivale a transformarse en Buda). &lt;a href=&quot;#fnref:6&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:7&quot;&gt;
+      &lt;p&gt;Ausencia de resistencia eléctrica: los electrones circulan indefinidamente, sin disipar energía. &lt;a href=&quot;#fnref:7&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li id=&quot;fn:8&quot;&gt;
+      &lt;p&gt;Ausencia de viscosidad: el fluido circula indefinidamente sin perder energía cinética. &lt;a href=&quot;#fnref:8&quot; class=&quot;reversefootnote&quot; role=&quot;doc-backlink&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
 &lt;/div&gt;
-&lt;script type=&quot;text/javascript&quot;&gt;
-// las 400 piezas de test (validas y rechazadas) y los pesos del modelo en las variables originales:
-// marcador = c0 + c1 x1 + c2 x2 + c3 x1^2 + c4 x1 x2 + c5 x2^2
-var PZ_OK = [[-0.15,14.9],[-1.77,-3.0],[-0.34,16.4],[-0.9,-0.9],[-0.72,-7.5],[-1.73,-4.0],[-0.11,0.8],[0.44,-16.7],[1.19,-12.1],[0.56,11.7],[0.69,7.9],[0.76,6.5],[0.95,-1.2],[1.18,-4.5],[0.16,13.4],[1.39,-2.7],[0.5,18.3],[-1.69,-0.7],[-1.5,0.2],[1.63,-9.6],[0.85,2.2],[-0.3,7.0],[-1.2,-8.7],[0.36,1.6],[0.03,3.6],[-1.33,3.0],[0.95,-8.8],[0.13,-18.2],[0.72,-13.3],[0.09,-13.6],[-0.35,-12.9],[0.55,-7.7],[-0.09,-1.9],[-0.07,-8.3],[-0.5,15.0],[0.42,7.4],[0.05,-11.5],[0.06,1.0],[1.51,-8.4],[-0.61,-4.3],[-0.47,8.6],[1.64,-6.9],[0.76,11.2],[-1.74,-1.6],[1.28,8.3],[1.6,-3.5],[-0.51,-2.6],[0.46,-13.2],[-0.27,13.3],[0.57,-16.8],[-0.33,-10.9],[-0.91,-11.5],[0.44,-1.4],[-1.08,4.8],[-0.93,5.5],[-0.26,-6.9],[0.87,-14.8],[-0.6,10.1],[-0.91,-16.5],[0.37,14.1],[-1.4,-4.7],[0.18,-15.1],[1.43,6.2],[-0.1,-7.3],[1.25,1.2],[0.9,-2.4],[-1.18,2.4],[-0.5,3.2],[-0.35,-18.4],[-0.87,-1.3],[-0.19,-15.5],[0.9,5.3],[-1.64,-6.8],[-1.44,-5.5],[0.63,-2.9],[1.69,4.3],[-1.77,5.4],[-1.23,-13.3],[-1.36,-4.5],[0.65,3.3],[-0.69,-4.6],[0.32,18.0],[0.47,13.3],[0.58,-5.6],[0.58,16.9],[-1.46,4.3],[0.0,-14.3],[-0.31,-11.2],[-1.15,-4.0],[0.33,-8.7],[-0.36,0.8],[-1.29,-12.2],[0.55,-11.8],[-0.61,-12.6],[-0.68,-8.4],[-1.37,9.2],[-0.28,-1.1],[-0.92,7.0],[-0.01,-3.3],[-0.49,4.5],[-1.83,3.9],[0.05,-15.4],[-1.24,-0.3],[-0.72,11.7],[0.82,-15.7],[-0.82,7.6],[0.82,-12.1],[0.35,-15.3],[-1.07,3.7],[-0.32,-13.3],[1.62,3.6],[-1.39,11.6],[0.47,-5.7],[-1.61,-8.8],[-0.13,-0.5],[-0.84,-14.2],[-0.75,-15.4],[-0.61,-3.5],[-1.08,5.9],[0.7,15.7],[-0.06,2.2],[-0.4,14.5],[-1.53,7.1],[1.36,-0.1],[-0.97,12.9],[-0.86,2.9],[-0.59,6.1],[-1.0,-5.6],[0.76,-2.6],[0.86,-7.2],[-1.33,12.9],[-0.15,14.3],[0.83,-7.4],[-0.99,0.4],[-0.73,-17.0],[1.13,5.6],[1.26,-14.0],[-0.53,12.6],[-1.37,0.5],[0.58,17.0],[-1.44,7.9],[0.68,-12.8],[0.58,-11.0],[-1.76,2.9],[0.14,-12.1],[-1.76,4.8],[-0.35,3.6],[-1.19,-3.5],[0.41,13.1],[-0.75,16.9],[-0.26,-9.2],[0.22,-16.9],[1.46,5.5],[-0.17,-16.0],[0.62,-13.7],[-1.76,6.3],[1.01,4.2],[-0.49,-10.9],[0.02,8.6],[-0.27,-3.4],[-0.63,6.1],[-1.18,-13.8],[-0.09,17.4],[-0.63,0.9],[-1.46,-2.3],[-0.89,-9.6],[0.42,14.0],[1.5,-3.6],[-0.26,10.2],[-0.64,17.5],[-0.05,13.0],[1.37,6.2],[-1.34,7.1],[0.11,-8.1],[-0.12,-4.6],[0.41,11.5],[1.08,12.6],[-0.74,15.5],[0.19,-16.1],[-0.64,0.5],[1.61,-8.4],[-0.94,-14.2],[-1.29,-12.3],[0.15,-13.7],[0.0,-18.2],[-0.23,3.4],[-0.01,3.3],[-0.25,1.0],[-0.95,0.6],[0.6,7.4],[-0.77,3.0],[-0.91,-11.0],[0.25,2.8],[0.94,11.1],[0.36,6.9],[-0.33,15.3],[0.27,-0.7],[1.04,1.7],[0.74,16.8],[0.71,12.0],[-1.69,2.7],[1.53,1.5],[-1.43,3.9],[0.43,7.1],[-0.18,14.3],[0.1,-3.7],[0.68,15.6],[-1.38,-12.5],[-1.46,9.7],[-0.37,2.1],[0.45,-10.1],[0.57,9.1],[0.57,-2.9],[1.18,-9.3],[-0.83,-14.8],[1.01,3.3],[-0.91,-15.1],[-1.37,-10.0],[0.09,-6.8],[0.37,16.2],[1.71,-5.2],[0.64,-5.5],[1.08,9.5],[-0.6,13.9],[1.45,3.0],[0.29,-5.1],[1.33,-7.9],[1.51,-1.0],[-1.32,-11.2],[-0.86,-14.7],[-0.47,-9.8],[-1.46,-6.9],[1.69,-5.2],[-1.4,-11.3],[-0.39,6.6],[-0.31,-0.3],[1.52,1.8],[-0.14,-8.7],[-0.49,-13.4],[-1.62,8.8],[0.7,-9.4],[0.03,-9.5],[-0.67,11.0],[1.36,7.2],[0.41,4.5],[0.47,10.7],[-0.23,6.6],[-1.46,5.0],[1.56,-7.6],[-0.21,11.5],[0.93,-6.9],[-0.59,-12.6],[0.53,-7.0],[-0.78,5.4],[1.09,0.2],[0.3,-12.5],[0.02,5.4],[1.03,12.9],[0.44,-13.8],[-0.41,-9.6],[0.12,5.1],[-0.18,16.5],[0.64,-2.6],[-0.08,6.9],[-0.2,-6.6],[0.37,3.9],[0.72,-16.6],[0.73,6.6],[-1.05,-1.1],[1.69,3.8],[-1.42,-4.6],[0.47,-6.8],[1.08,6.3],[-0.27,17.7],[0.11,-11.6],[-1.25,-10.1],[-0.23,5.5],[-1.12,-11.7],[-1.61,4.7],[1.12,-13.1],[-0.42,15.0],[0.06,-11.6],[-0.32,-3.6],[-0.08,-13.7],[-1.19,11.5],[-0.13,-8.2],[-0.31,-9.3],[-1.06,9.0],[1.62,2.7],[1.75,-4.2],[-0.15,-6.6],[0.23,7.8],[-0.2,-16.9],[-0.27,15.0],[-1.58,3.1],[1.21,-14.6],[-1.74,5.9],[-0.41,17.0],[-0.57,15.7],[1.06,5.6],[0.29,14.9],[-0.11,8.1],[0.77,14.7],[1.53,6.4],[-1.58,3.4],[0.28,12.4],[-0.08,-11.7],[1.09,-5.8],[-0.05,3.4],[-1.57,-7.7],[-1.4,-0.6],[1.05,5.4],[1.0,9.9],[1.21,-10.7],[-1.16,1.9],[0.58,-16.3],[1.66,7.4],[-0.98,-6.6],[0.47,-5.3],[1.11,-12.3],[1.89,0.7],[-0.72,-1.0],[-1.09,11.8],[0.11,-17.2],[1.63,8.1],[-0.06,6.6],[0.22,-5.3],[-1.85,3.6],[-0.62,1.9],[0.78,-1.6],[-0.61,13.0],[1.23,3.3],[-1.28,10.3],[0.47,6.8],[1.58,8.9],[-0.81,-3.7],[1.6,-4.8],[-0.43,-2.4],[-0.79,-10.4],[-0.15,3.1],[-0.96,-4.6],[0.01,-10.6],[-1.36,-8.6],[0.42,-12.1],[-0.43,-1.4],[0.61,18.0],[-1.55,-8.9],[-1.82,1.0],[0.48,8.1],[-0.87,-8.1],[0.37,-8.3],[0.44,5.0],[-0.33,-1.0],[-0.14,-13.4],[-0.55,3.8],[-0.1,7.9],[-1.22,12.7],[-1.28,-3.4],[-0.32,-7.5],[-1.45,-5.6]];
-var PZ_KO = [[-1.17,14.8],[-2.71,-16.5],[-0.65,33.0],[1.84,4.0],[-1.05,18.8],[0.07,-20.1],[-0.12,32.3],[-2.76,18.8],[0.06,-17.8],[-1.91,12.7],[1.55,-13.3],[2.22,-12.5],[-1.25,31.2],[-0.16,-18.2],[-0.04,20.1],[1.65,19.8],[-2.44,10.1],[-2.43,-18.3],[2.29,-9.8],[1.19,15.5],[-0.55,-22.7],[-3.43,5.3],[2.06,22.5],[1.88,-3.3],[-1.05,-29.7],[1.56,16.4],[2.58,-17.3],[1.37,10.4],[2.73,18.0],[-0.98,17.4],[2.33,-9.6],[2.83,6.0],[2.28,-12.9],[-1.53,-12.9],[1.78,8.0],[-2.01,-9.2],[-1.73,4.6],[-1.92,-8.2],[-0.16,-19.3],[-1.1,-22.9]];
-var PZ_C = [-18.366613472369355, -0.1328224922348271, 0.005976801057162284, 4.945035318922198, 0.009910172578559338, 0.04509874738204922];
-
-function marcador(p) {
-    return PZ_C[0] + PZ_C[1]*p[0] + PZ_C[2]*p[1] + PZ_C[3]*p[0]*p[0] + PZ_C[4]*p[0]*p[1] + PZ_C[5]*p[1]*p[1];
-}
-var Z_OK = _.map(PZ_OK, marcador), Z_KO = _.map(PZ_KO, marcador);
-
-// la curva ROC: recorremos las piezas de mayor a menor marcador
-var TODAS = _.map(Z_KO, function (z) { return [z, 1]; }).concat(_.map(Z_OK, function (z) { return [z, 0]; }));
-TODAS.sort(function (a, b) { return b[0] - a[0]; });
-var ROC_X = [0], ROC_Y = [0], AREA = 0;
-(function () {
-    var tp = 0, fp = 0;
-    _.each(TODAS, function (q) {
-        if (q[1] === 1) { tp += 1; } else { fp += 1; AREA += tp; }
-        ROC_X.push(fp / Z_OK.length);
-        ROC_Y.push(tp / Z_KO.length);
-    });
-    AREA = AREA / (Z_OK.length * Z_KO.length);
-})();
-
-function rechazadas(zs, corte) {
-    var k = 0;
-    for (var i = 0; i &lt; zs.length; i++) { if (zs[i] &gt;= corte) { k += 1; } }
-    return k;
-}
-function coma(x, d) { return x.toFixed(d).replace(&apos;.&apos;, &apos;,&apos;); }
-
-var bU = JXG.JSXGraph.initBoard(&apos;umbral_piezas&apos;, {boundingbox:[-3.8, 46, 3.8, -50], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
-bU.create(&apos;axis&apos;, [[0,0],[1,0]], {strokeColor:&apos;#dddddd&apos;, ticks:{visible:false}});
-bU.create(&apos;axis&apos;, [[0,0],[0,1]], {strokeColor:&apos;#dddddd&apos;, ticks:{visible:false}});
-_.each(PZ_OK, function (p) { bU.create(&apos;point&apos;, p, {face:&apos;o&apos;, size:1, withLabel:false, strokeColor:&apos;#0072B2&apos;, fillColor:&apos;#ffffff&apos;, fixed:true}); });
-_.each(PZ_KO, function (p) { bU.create(&apos;point&apos;, p, {face:&apos;x&apos;, size:3, withLabel:false, strokeColor:&apos;#009E73&apos;, fixed:true}); });
-// el deslizador mueve el marcador de corte, log(u / (1 - u)); arranca en u = 1/11
-var sU = bU.create(&apos;slider&apos;, [[-3.3, -44], [1.0, -44], [-6, Math.log(0.1), 6]], {name:&apos;&apos;, snapWidth:0.05, withLabel:false});
-function corte() { return sU.Value(); }
-function umbral() { return 1 / (1 + Math.exp(-corte())); }
-// la frontera, en polares alrededor del nominal: una ecuacion de segundo grado en r para cada angulo
-function radio(t) {
-    var ct = 2 * Math.cos(t), st = 20 * Math.sin(t);
-    var A = PZ_C[3]*ct*ct + PZ_C[4]*ct*st + PZ_C[5]*st*st, B = PZ_C[1]*ct + PZ_C[2]*st, C = PZ_C[0] - corte();
-    return (-B + Math.sqrt(B*B - 4*A*C)) / (2*A);
-}
-bU.create(&apos;curve&apos;, [function (t) { return 2 * radio(t) * Math.cos(t); },
-                    function (t) { return 20 * radio(t) * Math.sin(t); }, 0, 2 * Math.PI],
-          {strokeColor:&apos;#333333&apos;, strokeWidth:2});
-bU.create(&apos;text&apos;, [1.3, -44, function () { return &apos;umbral = &apos; + coma(umbral(), 3); }], {fontSize:14, cssStyle:&apos;font-weight:bold&apos;});
-bU.create(&apos;text&apos;, [-3.6, 42, &apos;o válidas / x rechazadas&apos;], {fontSize:12, color:&apos;#555555&apos;});
-bU.create(&apos;text&apos;, [-3.6, 37.5, &apos;en negro, la frontera para este umbral&apos;], {fontSize:12, color:&apos;#333333&apos;});
-
-var bR = JXG.JSXGraph.initBoard(&apos;umbral_roc&apos;, {boundingbox:[-0.14, 1.12, 1.08, -0.16], axis:false, showCopyright:false, showNavigation:false, keepaspectratio:false});
-bR.create(&apos;axis&apos;, [[0,0],[1,0]], {strokeColor:&apos;#cccccc&apos;, ticks:{insertTicks:false, ticksDistance:0.2, minorTicks:0}});
-bR.create(&apos;axis&apos;, [[0,0],[0,1]], {strokeColor:&apos;#cccccc&apos;, ticks:{insertTicks:false, ticksDistance:0.2, minorTicks:0}});
-bR.create(&apos;segment&apos;, [[0,0],[1,1]], {strokeColor:&apos;#999999&apos;, strokeWidth:1, dash:2, fixed:true});
-bR.create(&apos;curve&apos;, [ROC_X, ROC_Y], {strokeColor:&apos;#0072B2&apos;, strokeWidth:2});
-function TPu() { return rechazadas(Z_KO, corte()); }
-function FPu() { return rechazadas(Z_OK, corte()); }
-bR.create(&apos;point&apos;, [function () { return FPu() / Z_OK.length; }, function () { return TPu() / Z_KO.length; }],
-          {face:&apos;o&apos;, size:5, withLabel:false, strokeColor:&apos;#D55E00&apos;, fillColor:&apos;#D55E00&apos;});
-var blanco = &apos;background-color:#ffffff; padding:0 2px&apos;;
-bR.create(&apos;text&apos;, [0.30, 0.62, function () {
-    return &apos;TP = &apos; + TPu() + &apos;, FP = &apos; + FPu() + &apos;, FN = &apos; + (Z_KO.length - TPu()) + &apos;, TN = &apos; + (Z_OK.length - FPu()); }],
-    {fontSize:13, color:&apos;#333333&apos;, cssStyle:blanco});
-bR.create(&apos;text&apos;, [0.30, 0.54, function () { return &apos;recall = &apos; + coma(TPu() / Z_KO.length, 3) + &apos;, TFP = &apos; + coma(FPu() / Z_OK.length, 3); }],
-    {fontSize:13, color:&apos;#D55E00&apos;, cssStyle:blanco});
-bR.create(&apos;text&apos;, [0.30, 0.46, function () {
-    return &apos;precision = &apos; + (TPu() + FPu() &gt; 0 ? coma(TPu() / (TPu() + FPu()), 3) : &apos;sin definir&apos;); }],
-    {fontSize:13, color:&apos;#D55E00&apos;, cssStyle:blanco});
-bR.create(&apos;text&apos;, [0.30, 0.34, &apos;AUC = &apos; + coma(AREA, 4)], {fontSize:13, color:&apos;#0072B2&apos;, cssStyle:blanco});
-bR.create(&apos;text&apos;, [0.30, 0.26, &apos;a rayas, ordenar al azar&apos;], {fontSize:12, color:&apos;#777777&apos;, cssStyle:blanco});
-bR.create(&apos;text&apos;, [0.55, -0.11, &apos;tasa de falsos positivos&apos;], {fontSize:12, color:&apos;#555555&apos;});
-bR.create(&apos;text&apos;, [0.03, 1.07, &apos;recall&apos;], {fontSize:12, color:&apos;#555555&apos;});
-bU.addChild(bR);
-&lt;/script&gt;
-
-&lt;p&gt;&lt;br /&gt;
-En $u = 0{,}5$ estamos en el borde izquierdo de la curva (ningún falso positivo, &lt;em&gt;recall&lt;/em&gt; $0{,}725$). Al bajar el
-umbral la elipse se encoge, van quedando fuera piezas defectuosas de la franja de solape (la curva sube) y también
-piezas buenas (la curva avanza), y el punto recorre la curva hacia la derecha.&lt;/p&gt;
-
-&lt;p&gt;Para resumir la curva en un número se usa el área que queda debajo, el &lt;strong&gt;AUC&lt;/strong&gt; (&lt;em&gt;area under the curve&lt;/em&gt;), y esa área
-tiene una lectura directa. La curva avanza hacia la derecha una vez por cada pieza buena, siempre $1/N$, y en ese
-momento su altura es la fracción de piezas defectuosas que ya hemos rebasado, es decir, las que el modelo ha puesto
-por delante de esa pieza buena. El área es la suma de esos $N$ rectángulos, y por tanto es la fracción de parejas
-(defectuosa, buena) en las que la defectuosa recibe más probabilidad de rechazo que la buena. Dicho de otro modo:&lt;/p&gt;
-
-\[\mathrm{AUC} = P\bigl(\text{una pieza defectuosa al azar puntúe más alto que una pieza buena al azar}\bigr)\]
-
-&lt;p&gt;Un modelo perfecto tiene AUC 1 y uno que ordena al azar, $0{,}5$. El nuestro tiene $0{,}9860$: de las
-$40 \cdot 360 = 14.400$ parejas, ordena mal 202. Es justo la cuenta que hace el código, sumando para cada pieza buena
-el &lt;em&gt;recall&lt;/em&gt; acumulado hasta ella.&lt;/p&gt;
-
-&lt;p&gt;El AUC tiene tres propiedades que conviene conocer. No depende del umbral, porque los recorre todos. No depende de la
-proporción entre clases, porque sus dos ejes son tasas calculadas dentro de cada clase. Y sólo depende del orden de
-las probabilidades, no de sus valores, así que no dice nada sobre si están calibradas.&lt;/p&gt;
-
-&lt;p&gt;Por lo mismo, tiene sus límites. El AUC mide lo bien que ordena el modelo en conjunto, y nosotros acabaremos
-trabajando con un umbral concreto: dos modelos con el mismo AUC pueden ser muy distintos en la zona de la curva que
-nos interesa. Y con clases desbalanceadas una tasa de falsos positivos pequeña pueden ser muchas piezas. En el umbral
-de $1/11$ la tasa de falsos positivos es de sólo el $5{,}3\ \%$, pero como hay nueve piezas buenas por cada
-defectuosa, una de cada tres piezas que rechazamos era buena (&lt;em&gt;precision&lt;/em&gt; $0{,}65$). Por eso, junto a la curva ROC,
-conviene mirar la matriz de confusión en el umbral que se vaya a usar.&lt;/p&gt;
-
-&lt;h2 id=&quot;el-coste-computacional&quot;&gt;El coste computacional&lt;/h2&gt;
-
-&lt;p&gt;Sea $n$ el número de observaciones sobre las que evaluamos. Una vez hechas las predicciones, la matriz de confusión y
-todas las medidas de (3) y (4), igual que el RMSE y el $R^2$, cuestan una pasada: $O(n)$. La curva ROC necesita
-ordenar las observaciones, $O(n \log n)$, y con ellas ordenadas el AUC sale en la misma pasada (contar las parejas una
-a una costaría $O(P \cdot N)$).&lt;/p&gt;
-
-&lt;p&gt;Lo caro es la validación cruzada. Cada uno de los $k$ modelos se entrena con $n(k-1)/k$ observaciones, así que cuesta
-aproximadamente $k$ entrenamientos, y si con ella elegimos entre $m$ valores de un hiperparámetro,&lt;/p&gt;
-
-\[O(k \cdot m \cdot \text{coste de un entrenamiento})\]
-
-&lt;p&gt;que es el factor que ya anotamos en el post V. Con &lt;em&gt;leave-one-out&lt;/em&gt; son $n$ entrenamientos por candidato. Como
-referencia, la tabla de 20 combinaciones del post anterior (unidades ocultas y &lt;em&gt;weight decay&lt;/em&gt;) se convertiría, con
-$k = 5$, en 100 entrenamientos de 40.000 iteraciones. Eso sí, todos son independientes entre sí y se pueden hacer en
-paralelo.&lt;/p&gt;
-
-&lt;p&gt;Y la precisión de la evaluación también tiene su precio, aunque no se pague en operaciones: por (1), el error estándar
-baja como $1/\sqrt{n}$, y cada cifra decimal de más en una tasa de error pide cien veces más observaciones de test.&lt;/p&gt;
-
-&lt;h2 id=&quot;recapitulando&quot;&gt;Recapitulando&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;Una tasa de error medida sobre $n$ observaciones tiene un error estándar de $\sqrt{\hat{p}(1-\hat{p})/n}$. Con 40
-piezas, 5 y 7 errores no se distinguen; para reducir el ruido a la mitad hay que cuadruplicar el test.&lt;/li&gt;
-  &lt;li&gt;La validación cruzada de $k$ trozos usa todas las observaciones para entrenar y para validar, a cambio de entrenar
-$k$ veces. Su resultado depende del barajado y, si se usa para elegir, sigue haciendo falta un test aparte.&lt;/li&gt;
-  &lt;li&gt;En regresión, $R^2 = 1 - \mathrm{RMSE}^2/\operatorname{Var}(y)$ compara el modelo con predecir la media. Puede ser
-negativo en test, y el ruido de los datos le pone un techo.&lt;/li&gt;
-  &lt;li&gt;En clasificación, la matriz de confusión separa los dos tipos de error. La &lt;em&gt;accuracy&lt;/em&gt; engaña con clases
-desbalanceadas (aceptarlo todo ya daba un $90\ \%$); la &lt;em&gt;precision&lt;/em&gt;, el &lt;em&gt;recall&lt;/em&gt; y el $F_1$ miran sólo la clase que
-queremos detectar.&lt;/li&gt;
-  &lt;li&gt;El umbral de decisión se elige según lo que cueste cada error: con costes 10 a 1, $1/11$ en lugar de $0{,}5$.&lt;/li&gt;
-  &lt;li&gt;La curva ROC recorre todos los umbrales, y el AUC es la probabilidad de que el modelo ordene bien una pareja
-(positiva, negativa).&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;&lt;strong&gt;Próximamente&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;Con esto sabemos medir lo que hace un modelo, pero la red del post IX la seguimos entrenando con decenas de miles de
-iteraciones, un &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;learning_rate&lt;/code&gt; elegido a ojo y recorriendo todas las observaciones en cada paso. En el próximo post,
-que cerrará la serie, volveremos a ella para entrenarla con descenso de gradiente estocástico y por &lt;em&gt;minibatches&lt;/em&gt;,
-momento, &lt;em&gt;learning rates&lt;/em&gt; adaptativos y normalización de las entradas.&lt;/p&gt;
 </description>
-        <pubDate>Sat, 15 Nov 2025 00:00:00 +0100</pubDate>
-        <link>https://mitxelmoriana.com/machine-learning/2025/11/15/machine-learning-desde-cero-X.html</link>
-        <guid isPermaLink="true">https://mitxelmoriana.com/machine-learning/2025/11/15/machine-learning-desde-cero-X.html</guid>
+        <pubDate>Wed, 07 Jan 2026 00:00:00 +0800</pubDate>
+        <link>https://mitxelmoriana.com/ensayos/2026/01/07/el-numero-cero.html</link>
+        <guid isPermaLink="true">https://mitxelmoriana.com/ensayos/2026/01/07/el-numero-cero.html</guid>
         
-        <category>ai,</category>
+        <category>filosofía</category>
         
-        <category>machine</category>
-        
-        <category>learning,</category>
-        
-        <category>deep</category>
-        
-        <category>learning,</category>
-        
-        <category>python,</category>
-        
-        <category>programming</category>
+        <category>símbolos</category>
         
         
-        <category>machine-learning</category>
+        <category>ensayos</category>
         
       </item>
     
